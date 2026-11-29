@@ -21,6 +21,16 @@ export interface Character {
   show: "study" | "story";
   // Possessive pronoun, as the bio uses it ("Start with her first story")
   possessive: "her" | "his" | "their";
+  // Meta description for the character page. Without it, the bio's first sentence is used.
+  metaDescription?: string;
+  // Small pill in the character page hero, e.g. "Season 2 · January 2027".
+  heroBadge?: string;
+  // Line under the character's episode list (or in place of it while there are none),
+  // e.g. "New Elowen stories start in Season 2, January 2027." Setting it also lets
+  // published stories show on the page while the character is comingSoon.
+  seasonNote?: string;
+  // Hero category label ("Story Brew · Bedtime") to use before the character has stories.
+  category?: string;
 }
 
 export const characters: Character[] = [
@@ -114,14 +124,35 @@ export const characters: Character[] = [
   {
     slug: "caspian",
     name: "Caspian",
-    role: "The Rational Wizard",
-    description: "60s, wizard. Lives quietly in his tower.",
-    bio: "In his 60s, a quiet and slightly absent-minded wizard who has lived alone in a tower for decades. Used to the world arranging itself around him through magic, he has slowly stopped noticing it. Warm beneath his distance, deeply curious when reminded how to be.",
-    tags: ["Wonder", "Solitude", "Small discoveries", "The cost of habit", "Learning to look again"],
+    role: "The Young Wizard",
+    description: "A kind young wizard who is still learning his magic.",
+    bio: "Caspian is a young wizard in a green coat. He lives in a tall tower above a quiet village. He is curious and kind, and he loves to help. His magic is strong, but he is still learning, and sometimes a spell goes a little wrong. At night, he helps anyone who needs him, from a lost cloud to a little dragon who is afraid of the dark. His tower is the closest place to the sky, so he often meets Elowen, the Star Helper.",
+    tags: ["Curiosity", "Kindness", "Learning magic", "Helping others", "Small discoveries"],
     color: "#7CACDD",
     hasAvatar: true,
     show: "story",
     possessive: "his",
+    metaDescription:
+      "Meet Caspian, a kind young wizard who is still learning his magic. Calm B1–B2 English bedtime stories from Story Brew.",
+  },
+  {
+    slug: "elowen",
+    name: "Elowen",
+    role: "The Star Helper",
+    description: "A dreamy, brave girl who helps the stars at night.",
+    bio: "Elowen is a girl who could not sleep. One night, a little gold star came to her window and took her to a quiet meadow in the sky, where the stars live. Now she is a Star Helper. When a star needs her, the little star comes to her window again. She lives in a magic valley, and she often crosses paths with Caspian, the young wizard in the tower. Her stories are calm night adventures about kindness, small wishes and happy memories.",
+    tags: ["Night sky", "Kindness", "Quiet courage", "Small wishes", "Happy memories"],
+    color: "#9A93E0",
+    hasAvatar: true,
+    comingSoon: true,
+    comingSoonLabel: "Joins in season 2, January 2027",
+    heroBadge: "Season 2 · January 2027",
+    seasonNote: "New Elowen stories start in Season 2, January 2027.",
+    category: "Bedtime",
+    show: "story",
+    possessive: "her",
+    metaDescription:
+      "Meet Elowen, a dreamy girl who helps the stars at night. Calm B1–B2 English bedtime stories from Story Brew, coming in Season 2.",
   },
 ];
 

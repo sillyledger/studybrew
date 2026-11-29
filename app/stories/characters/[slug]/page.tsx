@@ -32,7 +32,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!character) return { title: "Character Not Found | Study Brew" };
   return {
     title: `${character.name}, ${character.role} | Study Brew Stories`,
-    description: `${firstSentence(character.bio)} Short English stories for B1–B2 learners.`,
+    description:
+      character.metaDescription ??
+      `${firstSentence(character.bio)} Short English stories for B1–B2 learners.`,
   };
 }
 
@@ -79,9 +81,10 @@ export default async function CharacterPage({ params }: Props) {
   const stories = (await getStoryList()).filter(
     (s) => !s.isStoryValley && s.characterKeys.includes(character.slug)
   );
-  const hasStories = stories.length > 0 && !character.comingSoon;
+  // A coming-soon character stays empty unless it has a season note (published early stories).
+  const hasStories = stories.length > 0 && (!character.comingSoon || Boolean(character.seasonNote));
   const first = hasStories ? stories[stories.length - 1] : null; // oldest
-  const category = hasStories ? mostCommon(stories.map((s) => s.category)) : undefined;
+  const category = hasStories ? mostCommon(stories.map((s) => s.category)) : character.category;
   const avgMinutes = hasStories
     ? Math.round(stories.reduce((sum, s) => sum + s.minutes, 0) / stories.length)
     : 0;
@@ -129,6 +132,11 @@ export default async function CharacterPage({ params }: Props) {
                   {category ? ` · ${category}` : ""}
                 </span>
               </div>
+              {character.heroBadge && (
+                <span className="mb-4 inline-block rounded-full border border-line bg-panel px-2.5 py-1 text-[0.72rem] font-medium leading-none text-text-muted-2">
+                  {character.heroBadge}
+                </span>
+              )}
               <h1 className="text-[clamp(3rem,7vw,5.4rem)] font-bold leading-[0.92] tracking-[-0.04em]">
                 {character.name}
               </h1>
@@ -233,10 +241,15 @@ export default async function CharacterPage({ params }: Props) {
             </section>
 
             <CharacterStories name={character.name} stories={stories} />
+            {character.seasonNote && (
+              <p className="mt-6 text-[0.9rem] text-text-muted">{character.seasonNote}</p>
+            )}
           </>
         ) : (
           <section className="rounded-[18px] border border-dashed border-line-strong px-6 py-12 text-center">
-            <p className="text-[1.15rem] font-bold">{comingSoonSentence(character)}</p>
+            <p className="text-[1.15rem] font-bold">
+              {character.seasonNote ?? comingSoonSentence(character)}
+            </p>
             <Link
               href="/stories"
               className="mt-3 inline-block border-b border-teal-dim pb-0.5 text-[0.88rem] font-medium text-teal transition-colors hover:border-teal"
