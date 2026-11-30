@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@/lib/supabase";
+import { findPublicStory } from "@/lib/public-story";
 import { characters } from "@/lib/characters";
 import { CATEGORIES } from "@/app/flashcards/english/data";
 import { HELP_ARTICLES, HELP_TOPICS, helpArticleHref, helpTopicHref } from "@/lib/help";
@@ -66,11 +67,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const supabase = createClient();
     const { data: stories } = await supabase
       .from("posts")
-      .select("slug, published_at")
+      .select("slug, title, published_at")
       .eq("target_site", "studybrew.co")
       .eq("status", "published");
 
-    storyRoutes = (stories ?? []).map((story) => ({
+    // /stories/[slug] is a 404 unless the app's API has the story, so only
+    // list the ones it has. If the API seems down (none found), keep them all
+    // rather than emptying the sitemap.
+    const posts = stories ?? [];
+    const found = await Promise.all(
+      posts.map((p) => findPublicStory(p.slug, async () => p.title ?? null, { revalidate: 3600 }).then(Boolean))
+    );
+    const live = found.some(Boolean) ? posts.filter((_, i) => found[i]) : posts;
+
+    storyRoutes = live.map((story) => ({
       url: `${BASE_URL}/stories/${story.slug}`,
       lastModified: story.published_at ? new Date(story.published_at) : undefined,
       changeFrequency: "monthly",

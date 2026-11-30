@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
-import { redirect } from 'next/navigation'
+import { cache } from 'react'
+import { notFound, redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
 import Nav from '@/components/Nav'
-import LegacyStory from '@/components/story/LegacyStory'
 import AlsoOn, { xiaoyuzhouLink } from '@/components/story/AlsoOn'
 import ListenBox from '@/components/story/ListenBox'
 import StoryQuiz from '@/components/story/StoryQuiz'
@@ -16,7 +16,6 @@ import {
   appleEmbedUrl,
   categoryHref,
   findPublicStory,
-  getPublicStory,
   mainCharacter,
   spotifyEmbedUrl,
   STORY_VALLEY_SHOW,
@@ -25,7 +24,7 @@ import {
 
 // /stories/[slug] for Study Brew and Story Brew. The story comes from the
 // app's public API (lib/public-story.ts); when the API doesn't have it, the
-// old page (posts table) is shown instead. Server-rendered except the listen
+// page is a 404. Server-rendered except the listen
 // box, tap-a-word and the quiz (components/story). Story Valley stories
 // redirect to /stories/story-valley/[slug] (no analytics, no embeds there).
 
@@ -35,37 +34,44 @@ interface Props {
   params: Promise<{ slug: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params
+type SitePost = { title: string; seo_title: string | null; seo_description: string | null }
 
-  const supabase = createClient()
-  const { data: story } = await supabase
+/** The site's own posts row (SEO title and description), if there is one. */
+const getPost = cache(async (slug: string): Promise<SitePost | null> => {
+  const { data } = await createClient()
     .from('posts')
     .select('title, seo_title, seo_description')
     .eq('slug', slug)
     .eq('target_site', 'studybrew.co')
     .eq('status', 'published')
-    .single()
+    .maybeSingle<SitePost>()
+  return data ?? null
+})
 
-  if (!story) {
-    // Only in the app: use its title and teaser.
-    const api = await getPublicStory(slug)
-    if (api) return { title: `${api.title} | Study Brew`, description: api.teaser || undefined }
-    return { title: 'Story Not Found | Study Brew' }
-  }
+/** The app's story, shared by the metadata and the page so they agree: by
+    slug, or if the app uses a different slug, by the site post's title. */
+const getStory = cache((slug: string) =>
+  findPublicStory(slug, async () => (await getPost(slug))?.title ?? null)
+)
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const [story, post] = await Promise.all([getStory(slug), getPost(slug)])
+  if (!story) return { title: 'Story Not Found | Study Brew' }
 
   return {
-    title: story.seo_title || `${story.title} | Study Brew`,
+    title: post?.seo_title || `${story.title} | Study Brew`,
     description:
-      story.seo_description || 'A short, calm audio story for B1–B2 English learners.',
+      post?.seo_description ||
+      story.teaser ||
+      'A short, calm audio story for B1–B2 English learners.',
   }
 }
 
 export default async function StoryPage({ params }: Props) {
   const { slug } = await params
-  // By slug; if the app uses a different slug, by the site post's title.
-  const story = await findPublicStory(slug, () => postTitle(slug))
-  if (!story) return <LegacyStory slug={slug} />
+  const story = await getStory(slug)
+  if (!story) notFound()
   if (story.show.slug === STORY_VALLEY_SHOW) redirect(`/stories/story-valley/${story.slug}`)
 
   // Spotify, Apple and the "Also on" sites can't be reached from mainland
@@ -178,14 +184,3 @@ async function moreStories(story: PublicStory, pageSlug: string, characterSlug: 
     }))
 }
 
-/** The site post's title, for matching the app's story by title. */
-async function postTitle(slug: string): Promise<string | null> {
-  const { data } = await createClient()
-    .from('posts')
-    .select('title')
-    .eq('slug', slug)
-    .eq('target_site', 'studybrew.co')
-    .eq('status', 'published')
-    .maybeSingle()
-  return data?.title ?? null
-}

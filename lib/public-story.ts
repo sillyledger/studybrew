@@ -2,8 +2,8 @@
 // Story Brew only; Story Valley has its own page).
 //
 // GET https://app.studybrew.co/api/public/stories/[slug] → PublicStory, or 404
-// when the story isn't published there. On a 404 (or any error) the page falls
-// back to the `posts` table and the old layout, so nothing breaks.
+// when the story isn't published there. /stories/[slug] is then a 404 too;
+// Story Valley episodes still fall back to the `posts` table (old layout).
 
 import { characters } from "./characters";
 
@@ -33,9 +33,13 @@ export interface PublicStory {
   xiaoyuzhou_url?: string | null;
 }
 
+/** Fetch options: story pages read fresh (default). The sitemap, which is
+    cached for an hour, passes { revalidate: 3600 } so it can stay static. */
+type FetchOpts = { revalidate?: number };
+
 /** The story by its app slug, or null when the API doesn't have it (404) or
     can't be reached. Anything other than 200/404 is logged (Vercel logs). */
-export async function getPublicStory(slug: string): Promise<PublicStory | null> {
+export async function getPublicStory(slug: string, opts: FetchOpts = {}): Promise<PublicStory | null> {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
   const url = `${API}/stories/${slug}`;
   try {
@@ -44,7 +48,10 @@ export async function getPublicStory(slug: string): Promise<PublicStory | null> 
     // minutes. A second, stale-while-revalidate cache on top kept serving an
     // old copy after the app added a field (xiaoyuzhou_url): the first visit
     // after a change got the old story, only the next one the new.
-    const res = await fetch(url, { cache: "no-store" });
+    const res = await fetch(
+      url,
+      opts.revalidate ? { next: { revalidate: opts.revalidate } } : { cache: "no-store" }
+    );
     if (!res.ok) {
       if (res.status !== 404) console.warn(`[public-story] ${url} → ${res.status}`);
       return null;
@@ -76,14 +83,18 @@ export function titleSlugs(title: string): string[] {
 
 /** The app's story for a site page: by slug first; if the slugs differ, by
     the site post's title (siteTitle) turned into a slug. */
-export async function findPublicStory(slug: string, siteTitle: () => Promise<string | null>): Promise<PublicStory | null> {
-  const direct = await getPublicStory(slug);
+export async function findPublicStory(
+  slug: string,
+  siteTitle: () => Promise<string | null>,
+  opts: FetchOpts = {}
+): Promise<PublicStory | null> {
+  const direct = await getPublicStory(slug, opts);
   if (direct) return direct;
   const title = await siteTitle();
   if (!title) return null;
   for (const candidate of titleSlugs(title)) {
     if (candidate === slug) continue;
-    const story = await getPublicStory(candidate);
+    const story = await getPublicStory(candidate, opts);
     if (story) return story;
   }
   return null;

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import { ShieldIcon } from "@/components/Icons";
 import LegacyStoryValley from "@/components/story/LegacyStoryValley";
@@ -32,32 +34,71 @@ interface Props {
 
 const DEFAULT_DESCRIPTION = "A simple A1-A2 English story for kids, read aloud by a non-native speaker. No AI voices.";
 
+type SitePost = { title: string; seo_title: string | null; seo_description: string | null; content: string | null };
+
+/** The episode from both places, shared by the metadata and the page (one
+    lookup per request, so they always agree): the app's public API story,
+    and the site's own `posts` row. Null when it's in neither. */
+const getEpisode = cache(async (slug: string) => {
+  const [api, { data: post }] = await Promise.all([
+    getPublicStory(slug),
+    createClient()
+      .from("posts")
+      .select("title, seo_title, seo_description, content")
+      .eq("slug", slug)
+      .eq("target_site", "storyvalley.co")
+      .eq("status", "published")
+      .maybeSingle<SitePost>(),
+  ]);
+  const story = api && api.show.slug === STORY_VALLEY_SHOW ? api : null;
+  if (!story && !post) return null;
+  return { story, post: post ?? null };
+});
+
+/** First sentence-ish line of text, under 160 characters. */
+function shortLine(text: string | null | undefined): string | undefined {
+  const t = (text ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  if (!t) return undefined;
+  if (t.length < 160) return t;
+  const cut = t.slice(0, 157);
+  return `${cut.slice(0, cut.lastIndexOf(" ") > 80 ? cut.lastIndexOf(" ") : 157)}…`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const episode = await getEpisode(slug);
+  if (!episode) return { title: "Story Not Found | Study Brew" };
 
-  const supabase = createClient();
-  const { data: episode } = await supabase
-    .from("posts")
-    .select("title, seo_title, seo_description")
-    .eq("slug", slug)
-    .eq("target_site", "storyvalley.co")
-    .eq("status", "published")
-    .single();
-
-  if (!episode) {
-    return { title: "Story Not Found | Study Brew" };
-  }
+  const { story, post } = episode;
+  const name = story?.title ?? post?.title ?? "";
+  const title = post?.seo_title || `${name} | Story Valley | Study Brew`;
+  const description =
+    shortLine(post?.seo_description) ??
+    shortLine(story?.teaser) ??
+    shortLine(story?.body.find((b) => b.type === "paragraph")?.text) ??
+    shortLine(post?.content) ??
+    DEFAULT_DESCRIPTION;
 
   return {
-    title: episode.seo_title || `${episode.title} | Study Brew`,
-    description: episode.seo_description || DEFAULT_DESCRIPTION,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url: `https://studybrew.co/stories/story-valley/${slug}`,
+      siteName: "Study Brew",
+      type: "article",
+    },
   };
 }
 
 export default async function StoryValleyEpisode({ params }: Props) {
   const { slug } = await params;
-  const story = await getPublicStory(slug);
-  if (!story || story.show.slug !== STORY_VALLEY_SHOW) return <LegacyStoryValley slug={slug} />;
+  const episode = await getEpisode(slug);
+  if (!episode) notFound();
+  const { story } = episode;
+  // Not in the app's API: the old layout from the site's own posts table.
+  if (!story) return <LegacyStoryValley slug={slug} />;
 
   // Mainland China: only Play here and 小宇宙 (no Spotify, Apple or "Also on").
   const inChina = (await headers()).get("x-vercel-ip-country") === "CN";
