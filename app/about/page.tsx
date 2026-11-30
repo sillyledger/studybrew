@@ -28,7 +28,7 @@ const personSchema = {
     "name": "Indonesia",
   },
   "homeLocation": [
-    { "@type": "Place", "name": "Taipei" },
+    { "@type": "Place", "name": "Taichung" },
     { "@type": "Place", "name": "London" },
   ],
   "alumniOf": {
