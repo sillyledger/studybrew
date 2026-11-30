@@ -34,7 +34,7 @@ const SHOW_CARDS: ShowCard[] = [
       { slug: "anna", name: "Anna" },
       { slug: "daniel", name: "Daniel" },
       { slug: "lisa", name: "Lisa" },
-      { slug: "mei", name: "Mei" },
+      { slug: "chloe", name: "Chloe" },
     ],
     links: linksFor("study"),
   },
