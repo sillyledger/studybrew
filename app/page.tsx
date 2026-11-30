@@ -4,7 +4,8 @@ import { headers } from "next/headers";
 import Nav from "@/components/Nav";
 import Cup from "@/components/Cup";
 import NoteDemo from "@/components/home/NoteDemo";
-import { CheckIcon, SearchIcon } from "@/components/Icons";
+import NotebookTools from "@/components/home/NotebookTools";
+import { CheckIcon } from "@/components/Icons";
 import { APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
 import { pricingForCountry } from "@/lib/pricing";
 
@@ -185,187 +186,13 @@ function Steps() {
   );
 }
 
-/* ---------- Toolkit ---------- */
-
-function Tile({ title, body, wide, last, children }: {
-  title: string;
-  body: React.ReactNode;
-  wide?: boolean;
-  /** Odd one out in the two-column layout: spans both columns there. */
-  last?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <li className={`${CARD} ${wide ? "lg:col-span-3" : "lg:col-span-2"} ${last ? "md:col-span-2" : ""}`}>
-      <h3 className="text-[0.98rem]">{title}</h3>
-      <p className="mt-[5px] text-[0.78rem] leading-[1.5] text-text-muted">{body}</p>
-      {children}
-    </li>
-  );
-}
-
-const ROW = "flex items-center gap-2.5 border-t border-line py-[7px] text-[0.74rem] first:border-t-0";
-const KBD = "inline-block rounded-[5px] border border-line-strong px-1.5 py-px text-[0.62rem] text-text-muted";
-const CHIP = "flex items-center gap-1.5 rounded-full border border-line px-[11px] py-[5px] text-[0.7rem]";
-
-const CAST = [
-  { slug: "anna", name: "Anna" },
-  { slug: "daniel", name: "Daniel" },
-  { slug: "lisa", name: "Lisa" },
-  { slug: "chloe", name: "Chloe" },
-  { slug: "marco", name: "Marco" },
-  { slug: "luna", name: "Luna" },
-];
-
-const PRACTICE = [
-  { href: "/flashcards", label: "Flashcards", sub: "Free decks to warm up", color: "text-yellow" },
-  { href: "/practice/tongue-twisters", label: "Tongue twisters", sub: "30 classic drills", color: "text-teal" },
-  { href: "/practice/minimal-pairs", label: "Minimal pairs", sub: "Hear the difference", color: "text-blue" },
-];
-
-function Toolkit() {
-  return (
-    <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
-      <Tile title="Notebooks and folders" body="One for each class, topic or goal.">
-        <div className={`${VIS} min-h-[120px]`}>
-          {(
-            [
-              ["bg-blue", "Science class", "12 notes"],
-              ["bg-coral", "IELTS reading", "8 notes"],
-              ["bg-yellow", "Work emails", "5 notes"],
-            ] as const
-          ).map(([dot, name, n]) => (
-            <div key={name} className={ROW}>
-              <span className={`h-[7px] w-[7px] shrink-0 rounded-[2px] ${dot}`} />
-              {name}
-              <span className="ml-auto text-[0.66rem] text-text-muted-2">{n}</span>
-            </div>
-          ))}
-        </div>
-      </Tile>
-
-      <Tile title="Find anything" body={<>Search every note with <span className={KBD}>⌘K</span>.</>}>
-        <div className={`${VIS} min-h-[120px]`}>
-          <div className="mb-2 flex items-center gap-2 rounded-[9px] border border-line-strong px-2.5 py-2">
-            <SearchIcon className="h-4 w-4 shrink-0" />
-            slee
-            <span className={`ml-auto ${KBD}`}>⌘K</span>
-          </div>
-          <div className={ROW}>
-            Why we sleep<span className="ml-auto text-[0.66rem] text-text-muted-2">Science class</span>
-          </div>
-          <div className={ROW}>
-            Sleep and memory<span className="ml-auto text-[0.66rem] text-text-muted-2">IELTS reading</span>
-          </div>
-        </div>
-      </Tile>
-
-      <Tile title="Every word, one list" body="See what is new, still learning or known.">
-        <div className={`${VIS} min-h-[120px]`}>
-          <div className="flex flex-wrap gap-2">
-            {(
-              [
-                ["bg-blue", "New 14"],
-                ["bg-coral", "Learning 31"],
-                ["bg-teal", "Known 52"],
-              ] as const
-            ).map(([dot, label]) => (
-              <span key={label} className={CHIP}>
-                <i className={`h-[7px] w-[7px] rounded-full ${dot}`} />
-                {label}
-              </span>
-            ))}
-          </div>
-        </div>
-      </Tile>
-
-      <Tile wide title="Free stories, read by a real person" body="Graded stories you can read, listen to, and save words from.">
-        <Link href="/stories" aria-label="Browse the stories" className={`${VIS_LINK} min-h-[120px]`}>
-          <div className="flex">
-            {CAST.map((c, i) => (
-              <img
-                key={c.slug}
-                src={`/characters/${c.slug}.svg`}
-                alt={c.name}
-                width={48}
-                height={48}
-                className={`h-10 w-10 rounded-[11px] border-2 border-panel-2 bg-panel sm:h-12 sm:w-12 sm:rounded-[12px] ${i ? "-ml-2 sm:-ml-2.5" : ""}`}
-              />
-            ))}
-          </div>
-          <div aria-hidden="true">
-            <div className="mt-3.5 flex items-center gap-2.5 text-[0.68rem] text-text-muted-2">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-teal text-teal-ink">
-                <svg viewBox="0 0 24 24" className="ml-0.5 h-3 w-3" fill="currentColor">
-                  <path d="M7 4.5v15l12-7.5z" />
-                </svg>
-              </span>
-              <span className="truncate">Anna misses her train</span>
-              <span className="relative h-1 min-w-[40px] flex-1 rounded-full bg-line-strong">
-                <span className="absolute inset-y-0 left-0 w-[40%] rounded-full bg-teal" />
-              </span>
-              2:14
-            </div>
-            <div className="mt-2.5 flex gap-1.5 text-[0.62rem] text-text-muted">
-              <span className="rounded-md border border-teal px-[7px] py-0.5 text-teal">0.75×</span>
-              <span className="rounded-md border border-line-strong px-[7px] py-0.5">1×</span>
-              <span className="rounded-md border border-line-strong px-[7px] py-0.5">1.25×</span>
-            </div>
-          </div>
-        </Link>
-      </Tile>
-
-      <Tile wide title="Export anytime" body="Your words are yours, on every plan.">
-        <div className={`${VIS} flex min-h-[120px] flex-col gap-2.5 sm:flex-row`}>
-          {(
-            [
-              ["CSV file", "Works with Anki and Quizlet"],
-              ["Excel (.xlsx)", "Opens in Excel and Numbers"],
-            ] as const
-          ).map(([name, sub]) => (
-            <div key={name} className="flex-1 rounded-[10px] border border-line-strong p-3 text-[0.7rem]">
-              <b className="mb-[3px] block text-[0.82rem]">{name}</b>
-              <span className="text-text-muted-2">{sub}</span>
-            </div>
-          ))}
-        </div>
-      </Tile>
-
-      <Tile wide title="Free practice" body="No account needed.">
-        <div className={`${VIS} min-h-[120px]`}>
-          <div className="flex flex-wrap gap-2">
-            {PRACTICE.map((p) => (
-              <Link
-                key={p.href}
-                href={p.href}
-                className="min-w-[120px] flex-1 rounded-[10px] border border-line px-3 py-2.5 text-[0.74rem] transition-colors hover:border-line-strong hover:bg-panel-hover"
-              >
-                <b className={`mb-[3px] block text-[0.66rem] uppercase tracking-[0.1em] ${p.color}`}>
-                  {p.label}
-                </b>
-                {p.sub}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </Tile>
-
-      <Tile wide last title="Works in China" body="Tested with learners in mainland China. Sign up with any email.">
-        <div className={`${VIS} min-h-[120px]`}>
-          <div className="flex flex-wrap gap-2">
-            {["QQ Mail", "163", "Gmail", "Outlook"].map((m) => (
-              <span key={m} className={CHIP}>
-                {m}
-              </span>
-            ))}
-          </div>
-        </div>
-      </Tile>
-    </ul>
-  );
-}
-
 /* ---------- Page ---------- */
+
+const HERO_POINTS = [
+  "Works in mainland China",
+  "Sign up with Gmail, QQ Mail, 163 or any email",
+  "No AI, no ads",
+];
 
 const LEAVES_OUT = [
   {
@@ -433,6 +260,14 @@ export default async function Home() {
           <div className="mt-[30px] flex justify-center">
             <SignupButton className={BTN_PRIMARY} />
           </div>
+          <ul className="mx-auto mt-5 flex max-w-[720px] flex-wrap justify-center gap-x-5 gap-y-2 text-[0.8rem] text-text-muted">
+            {HERO_POINTS.map((t) => (
+              <li key={t} className="flex items-center gap-1.5">
+                <CheckIcon className="h-3.5 w-3.5 shrink-0 text-teal" />
+                {t}
+              </li>
+            ))}
+          </ul>
           {!SIGNUPS_OPEN && (
             <p className="mt-4 text-[0.84rem] text-text-muted-2">Opening soon.</p>
           )}
@@ -454,15 +289,11 @@ export default async function Home() {
 
         {/* Toolkit */}
         <section aria-label="The rest of the notebook" className={SECTION}>
-          <SectionHead
-            eyebrow="The rest of the notebook"
-            title={<>Quietly there{BR} when you need it.</>}
-            lead="Small tools that stay out of the way. Most of them are on the Free plan."
-          />
-          <Toolkit />
-          <Link href="/help" className={MORE}>
-            See all help articles →
-          </Link>
+          <Eyebrow>The rest of the notebook</Eyebrow>
+          <SectionTitle>Quietly there when you need it.</SectionTitle>
+          <div className="mt-10 md:mt-[46px]">
+            <NotebookTools />
+          </div>
         </section>
 
         {/* What Study Brew leaves out */}

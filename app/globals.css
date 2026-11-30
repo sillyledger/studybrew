@@ -137,3 +137,15 @@ h1, h2, h3, h4, h5, h6,
   .home-pop { animation: none; }
   .home-demo-cup rect { transition: none; }
 }
+
+/* Home page, "The rest of the notebook": the preview fades in on switch. */
+@keyframes home-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.home-fade {
+  animation: home-fade 0.25s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-fade { animation: none; }
+}
