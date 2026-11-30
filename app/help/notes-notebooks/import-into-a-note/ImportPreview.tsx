@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-// Same look as the import demo in components/FeatureShowcase.tsx.
+// Same look as the old home page import demo.
 const MINI_BUTTON = "rounded-lg bg-teal px-3 py-1.5 text-[0.72rem] font-bold text-teal-ink";
 const MINI_OUTLINE =
   "rounded-lg border border-line-strong px-3 py-1.5 text-[0.72rem] font-semibold text-text-primary transition-colors hover:bg-panel-hover";

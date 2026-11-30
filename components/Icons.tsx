@@ -136,6 +136,19 @@ export const ShieldIcon = (p: IconProps) => (
   </Svg>
 );
 
+export const HomeIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M3 10.5 12 3l9 7.5V21H3z" />
+  </Svg>
+);
+
+export const SearchIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-4-4" />
+  </Svg>
+);
+
 /** Coloured square tile that holds an icon. */
 export const ICON_TILE = {
   teal: "bg-teal/15 text-teal",

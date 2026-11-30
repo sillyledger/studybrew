@@ -120,3 +120,20 @@ h1, h2, h3, h4, h5, h6,
     opacity: 0.5;
   }
 }
+
+/* Home page demo: a newly saved word (its meaning, its row in the list)
+   drops in gently. Meanings fade when "Definitions under words" is off. */
+@keyframes home-pop {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.home-pop {
+  animation: home-pop 0.35s ease;
+}
+.home-demo-cup rect {
+  transition: y 0.5s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-pop { animation: none; }
+  .home-demo-cup rect { transition: none; }
+}
