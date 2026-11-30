@@ -54,6 +54,16 @@ export default function CookiePolicyPage() {
         here&quot;) and Story Valley pages use no third-party players.
       </p>
 
+      <h2 className={h2}>Checkout</h2>
+      <p className={p}>
+        The Paddle checkout loads only on the checkout page (studybrew.co/checkout).
+        There,{" "}
+        <a className={a} href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">
+          Paddle
+        </a>{" "}
+        may set cookies needed for payment.
+      </p>
+
       <h2 className={h2}>Pages without analytics</h2>
       <p className={p}>
         The Story Valley page (studybrew.co/stories/story-valley) loads no

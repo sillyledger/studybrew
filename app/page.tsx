@@ -7,7 +7,7 @@ import NoteDemo from "@/components/home/NoteDemo";
 import NotebookTools from "@/components/home/NotebookTools";
 import WaitlistForm from "@/components/WaitlistForm";
 import { CheckIcon } from "@/components/Icons";
-import { APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
+import { APP_UPGRADE_URL, APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
 import { pricingForCountry } from "@/lib/pricing";
 
 // The Plus price depends on the visitor's country (same as /pricing), so
@@ -344,9 +344,9 @@ export default async function Home() {
                 <small className="text-[0.8rem] font-medium tracking-normal text-text-muted">a year</small>
               </div>
               <PlanList items={PLUS_PLAN} />
-              <Link href="/pricing" className={`${BTN_PRIMARY} mt-auto w-full`}>
+              <a href={APP_UPGRADE_URL} className={`${BTN_PRIMARY} mt-auto w-full`}>
                 Get Plus
-              </Link>
+              </a>
             </div>
             <div className="flex flex-col rounded-[20px] border border-dashed border-line-strong bg-panel-2 p-7">
               <div className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-text-muted-2">Tutor</div>

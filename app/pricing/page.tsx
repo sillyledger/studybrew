@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import Nav from "@/components/Nav";
 import WaitlistForm from "@/components/WaitlistForm";
 import { CheckIcon } from "@/components/Icons";
-import { SIGNUPS_OPEN, APP_WELCOME_URL } from "@/lib/site";
+import { SIGNUPS_OPEN, APP_WELCOME_URL, APP_UPGRADE_URL } from "@/lib/site";
 import { pricingForCountry } from "@/lib/pricing";
 
 // Prices depend on the visitor's country, so render per request (never cached
@@ -82,7 +82,7 @@ const FAQ = [
   },
   {
     q: "How can I pay?",
-    a: "Plus is a yearly subscription. Pay with card, Apple Pay or Alipay. It renews each year until you cancel, and you can cancel anytime. In mainland China you can also pay once with WeChat Pay for one year, which doesn't renew. Prices include tax.",
+    a: "Plus is a yearly subscription. Pay with card or Apple Pay. It renews each year until you cancel, and you can cancel anytime. In mainland China you can also pay once with WeChat Pay for one year, which doesn't renew. Prices include tax.",
   },
   {
     q: "Why are all stories free?",
@@ -252,13 +252,12 @@ export default async function PricingPage() {
               Billed yearly · about {price.symbol}
               {price.plusMonthly} a month
             </p>
-            <span
-              role="button"
-              aria-disabled="true"
-              className="mt-6 inline-flex w-full cursor-default select-none items-center justify-center rounded-[9px] border border-line bg-panel-hover px-4 py-3 text-[0.9rem] font-semibold text-text-muted-2"
+            <a
+              href={APP_UPGRADE_URL}
+              className={`${BTN} mt-6 w-full border border-teal bg-teal px-4 py-3 text-[0.9rem] text-teal-ink`}
             >
-              Coming soon
-            </span>
+              Get Plus
+            </a>
             <p className="mt-2.5 text-center text-[0.78rem] leading-[1.45] text-text-muted-2">
               Have a Beta code? Sign up free, then enter it in Settings → Plan.
             </p>

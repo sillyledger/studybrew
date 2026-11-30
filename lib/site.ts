@@ -9,6 +9,8 @@ export const SIGNUPS_OPEN = true;
 export const APP_URL = "https://app.studybrew.co";
 export const APP_WELCOME_URL = `${APP_URL}/welcome`;
 export const APP_LOGIN_URL = `${APP_URL}/login`;
+/** "Get Plus" buttons go here; the app sends the user on to /checkout. */
+export const APP_UPGRADE_URL = `${APP_URL}/upgrade`;
 
 /** Sign-up buttons on the story pages: "Sign up free" once sign-ups open,
     otherwise "Sign-ups open soon" → /roadmap (and no "Log in"). */
