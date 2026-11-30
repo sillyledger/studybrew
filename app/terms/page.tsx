@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <LegalLayout title="Terms of Service" lastUpdated="August 20, 2026">
+    <LegalLayout title="Terms of Service" lastUpdated="November 30, 2026">
       <p className={p}>
         These Terms of Service govern your use of Study Brew, the
         language-learning application available at{" "}
@@ -55,17 +55,43 @@ export default function TermsOfServicePage() {
         updated terms.
       </p>
 
-      <h2 id="refunds" className={h2}>Refund Policy</h2>
+      <h2 id="payments" className={h2}>Plans and Payments</h2>
       <p className={p}>
-        Once paid plans are live, payments will be processed by Paddle. If
-        you're charged and have a valid reason to request a refund,
-        for example, a billing error or a service issue, contact us at{" "}
-        <a className={a} href="mailto:p@ryoka.xyz">p@ryoka.xyz</a>{" "}
-        within 14 days of the charge, and we'll review your request.
+        Study Brew has two plans: Free and Plus. A Tutor plan is coming
+        later.
       </p>
       <p className={p}>
-        Refund requests made after this window, or without a valid reason,
-        will be considered on a case-by-case basis.
+        Plus is a yearly subscription. It renews automatically each year
+        until you cancel. You can cancel anytime in your account. Plus
+        stays active until the end of the year you paid for, and then your
+        account moves to Free. You keep all your notes and words.
+      </p>
+      <p className={p}>
+        In some places, Plus can be bought as a one-time payment for one
+        year, for example with WeChat Pay in mainland China. This payment
+        does not renew.
+      </p>
+      <p className={p}>
+        Lifetime Plus can be given through a code. It has no renewal and no
+        payment.
+      </p>
+      <p className={p}>
+        Payments are handled by Paddle (Paddle.com), our reseller and
+        merchant of record. Paddle handles billing, taxes and invoices.
+      </p>
+      <p className={p}>
+        Prices are shown in your local currency where available (USD, CNY
+        or TWD) and include taxes where they apply.
+      </p>
+
+      <h2 id="refunds" className={h2}>Refunds</h2>
+      <p className={p}>
+        You can ask for a refund within 14 days of a payment, whether it is
+        your first payment or a renewal. Email us at{" "}
+        <a className={a} href="mailto:p@ryoka.xyz">p@ryoka.xyz</a>.
+      </p>
+      <p className={p}>
+        Requests made after 14 days are looked at case by case.
       </p>
 
       <h2 className={h2}>Contact</h2>

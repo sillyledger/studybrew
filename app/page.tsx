@@ -70,7 +70,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 function SectionHead({ eyebrow, title, lead }: {
   eyebrow: string;
   title: React.ReactNode;
-  lead: string;
+  lead?: string;
 }) {
   return (
     <div className="mb-[46px] grid items-end gap-4 md:grid-cols-2 md:gap-12">
@@ -78,7 +78,7 @@ function SectionHead({ eyebrow, title, lead }: {
         <Eyebrow>{eyebrow}</Eyebrow>
         <SectionTitle>{title}</SectionTitle>
       </div>
-      <p className="max-w-[56ch] text-[1rem] leading-[1.65] text-text-muted">{lead}</p>
+      {lead && <p className="max-w-[56ch] text-[1rem] leading-[1.65] text-text-muted">{lead}</p>}
     </div>
   );
 }
@@ -324,7 +324,6 @@ export default async function Home() {
           <SectionHead
             eyebrow="Pricing"
             title="Free to start."
-            lead="Plus is one payment a year, for when you bring your own material. It doesn't renew by itself."
           />
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <div className="flex flex-col rounded-[20px] border border-line bg-panel-2 p-7">

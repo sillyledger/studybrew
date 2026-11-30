@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalLayout title="Privacy policy" lastUpdated="14 November 2026">
+    <LegalLayout title="Privacy policy" lastUpdated="November 14, 2026">
       <p className={p}>
         Study Brew is an app for learning English. This page tells you what we
         keep about you, why, and how to delete it. Questions? Email <Email />.
