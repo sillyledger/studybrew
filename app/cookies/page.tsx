@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import LegalLayout from "@/components/LegalLayout";
 
 const h2 = "mt-10 text-[1.3rem] font-bold text-text-primary first:mt-0";
 const p = "mt-3 text-[0.95rem] leading-[1.7] text-text-muted";
 const ul = "mt-3 list-disc space-y-2 pl-5 text-[0.95rem] leading-[1.7] text-text-muted";
 const a = "text-teal underline decoration-teal-dim underline-offset-2 hover:text-text-primary";
+
+export const metadata: Metadata = {
+  title: "Cookie Policy | Study Brew",
+  description: "Which cookies Study Brew uses and how to manage them.",
+};
 
 export default function CookiePolicyPage() {
   return (

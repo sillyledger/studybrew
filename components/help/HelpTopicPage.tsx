@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import HelpArticleLayout from "./HelpArticleLayout";
-import { getHelpTopic, helpArticleHref, helpTopicHref, type HelpDot } from "@/lib/help";
+import {
+  HELP_TOPIC_META_DESCRIPTIONS,
+  getHelpTopic,
+  helpArticleHref,
+  helpTopicHref,
+  type HelpDot,
+} from "@/lib/help";
 
 const EYEBROW: Record<HelpDot, string> = {
   teal: "text-teal",
@@ -19,8 +25,8 @@ function requireTopic(slug: string) {
 export function helpTopicMetadata(slug: string): Metadata {
   const topic = requireTopic(slug);
   return {
-    title: `${topic.title} help | Study Brew`,
-    description: topic.intro,
+    title: `${topic.title} | Study Brew Help`,
+    description: HELP_TOPIC_META_DESCRIPTIONS[slug] ?? topic.intro,
     alternates: { canonical: `https://studybrew.co${helpTopicHref(slug)}` },
   };
 }

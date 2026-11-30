@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import LegalLayout from "@/components/LegalLayout";
 
@@ -16,6 +17,11 @@ function Email() {
     </a>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | Study Brew",
+  description: "What Study Brew stores, why, and how you can export or delete your data.",
+};
 
 export default function PrivacyPolicyPage() {
   return (

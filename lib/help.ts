@@ -144,6 +144,23 @@ export function helpArticleHref(article: Pick<HelpArticle, "topic" | "slug">): s
   return `/help/${article.topic}/${article.slug}`;
 }
 
+/** Meta descriptions for the topic pages (search results only; the page shows
+    the shorter intro). Plain sentences, under 160 characters. */
+export const HELP_TOPIC_META_DESCRIPTIONS: Record<string, string> = {
+  "getting-started":
+    "How to start with Study Brew: save your first word in a minute, try it as a guest without an account, and use it on your phone.",
+  "notes-notebooks":
+    "How to import web pages, PDFs, Word files and text into notes, keep them in notebooks and folders, and search or restore them.",
+  "words-review":
+    "How to tap a word to see its meaning and save it, review your words each day, and export them as CSV or Excel.",
+  "stories-audio":
+    "How to listen to Study Brew stories here, on Spotify or on Apple Podcasts, and save new words while you read and listen.",
+  "account-plans":
+    "What the Free and Plus plans include, and how to turn on Plus with a beta code.",
+  "privacy-data":
+    "What Study Brew stores and never does with your data, and how to download your words or delete your account.",
+};
+
 export function helpTopicHref(slug: string): string {
   return `/help/${slug}`;
 }
