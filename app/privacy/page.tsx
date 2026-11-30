@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalLayout title="Privacy policy" lastUpdated="November 14, 2026">
+    <LegalLayout title="Privacy policy" lastUpdated="November 30, 2026">
       <p className={p}>
         Study Brew is an app for learning English. This page tells you what we
         keep about you, why, and how to delete it. Questions? Email <Email />.
@@ -107,8 +107,9 @@ export default function PrivacyPolicyPage() {
           website (not the app).
         </li>
         <li>
-          <strong className={b}>Paddle:</strong> will handle payments when paid
-          plans start. We will never see or store your card details.
+          <strong className={b}>Paddle:</strong> handles payments, billing and
+          taxes as our merchant of record. We will never see or store your
+          card details.
         </li>
       </ul>
       <p className={p}>Their servers may be in another country than yours.</p>

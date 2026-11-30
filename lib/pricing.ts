@@ -1,6 +1,6 @@
 // Prices for the /pricing page. Change amounts here; the page picks the
 // currency from the visitor's country (x-vercel-ip-country).
-// Plus is billed once a year; `monthly` is only the "about … a month" hint.
+// Plus is a yearly subscription; `monthly` is only the "about … a month" hint.
 
 export type CurrencyCode = "USD" | "CNY" | "TWD";
 

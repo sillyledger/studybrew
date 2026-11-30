@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Pricing | Study Brew",
   description:
-    "Every story is free. Plus is one yearly payment for bringing your own material: course PDFs, class notes and unlimited words.",
+    "Study Brew is free to start. Plus is a yearly plan for bringing your own material: unlimited words, notebooks and decks, and more imports.",
 };
 
 type Feature = { text: string; note?: string };
@@ -82,7 +82,7 @@ const FAQ = [
   },
   {
     q: "How can I pay?",
-    a: "One payment a year with card, Apple Pay, or Alipay in mainland China. Prices include tax. It doesn't renew by itself: we email you before your year ends.",
+    a: "Plus is a yearly subscription. Pay with card, Apple Pay or Alipay. It renews each year until you cancel, and you can cancel anytime. In mainland China you can also pay once with WeChat Pay for one year, which doesn't renew. Prices include tax.",
   },
   {
     q: "Why are all stories free?",
@@ -249,7 +249,7 @@ export default async function PricingPage() {
               <span className="whitespace-nowrap text-[0.86rem] text-text-muted">a year</span>
             </div>
             <p className="mt-1.5 min-h-[1.2rem] text-[0.78rem] text-text-muted-2">
-              One payment a year · about {price.symbol}
+              Billed yearly · about {price.symbol}
               {price.plusMonthly} a month
             </p>
             <span
