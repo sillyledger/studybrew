@@ -438,10 +438,6 @@ export default async function Home() {
           )}
 
           <div className="relative mt-14 md:mt-[76px]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-[10%] -top-10 h-[300px] bg-[radial-gradient(ellipse_at_center,rgba(93,202,165,0.13),transparent_70%)]"
-            />
             <NoteDemo />
           </div>
         </section>

@@ -115,7 +115,7 @@ export default function NoteDemo() {
   const sipHref = SIGNUPS_OPEN ? APP_LOGIN_URL : "/roadmap";
 
   return (
-    <div className="relative grid overflow-hidden rounded-[22px] border border-line-strong bg-panel-2 text-left shadow-[0_50px_140px_rgba(0,0,0,0.55)] min-[900px]:min-h-[640px] min-[900px]:grid-cols-[minmax(0,1fr)_270px] min-[1140px]:grid-cols-[220px_minmax(0,1fr)_290px]">
+    <div className="relative grid overflow-hidden rounded-[22px] border border-line-strong bg-panel-2 text-left min-[900px]:min-h-[640px] min-[900px]:grid-cols-[minmax(0,1fr)_270px] min-[1140px]:grid-cols-[220px_minmax(0,1fr)_290px]">
       {/* Sidebar (wide screens only) */}
       <aside
         aria-hidden="true"
