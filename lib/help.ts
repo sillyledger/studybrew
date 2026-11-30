@@ -10,6 +10,8 @@ export type HelpArticle = {
   title: string;
   description: string;
   live: boolean;
+  /** Extra words people might search for (help search only, never shown). */
+  keywords?: string[];
 };
 
 export type HelpTopic = {
@@ -40,18 +42,21 @@ export const HELP_TOPICS: HelpTopic[] = [
       title: "Get started in 5 minutes",
       description: "Save your first word in about a minute, no account needed.",
       live: true,
+      keywords: ["start", "begin", "first word", "quick start", "how to use", "new"],
     },
     {
       slug: "trying-without-an-account",
       title: "Trying it without an account",
       description: "What you can do as a guest, and how to keep your words.",
       live: true,
+      keywords: ["guest", "no account", "sign up", "register", "keep words", "email"],
     },
     {
       slug: "using-on-your-phone",
       title: "Using it on your phone",
       description: "Use Study Brew in your phone's browser.",
       live: true,
+      keywords: ["phone", "mobile", "iphone", "android", "home screen", "app"],
     },
   ]),
   topic("notes-notebooks", "Notes & notebooks", "blue", "Importing, notebooks and folders, search and trash.", [
@@ -60,18 +65,21 @@ export const HELP_TOPICS: HelpTopic[] = [
       title: "Import into a note",
       description: "Bring in a web page, PDF, Word file or text.",
       live: true,
+      keywords: ["import", "pdf", "word", "docx", "link", "url", "web page", "paste", "upload", "file"],
     },
     {
       slug: "notebooks-and-folders",
       title: "Notebooks & folders",
       description: "Keep your notes in notebooks and coloured folders.",
       live: true,
+      keywords: ["notebook", "folder", "organise", "organize", "colour", "color", "class"],
     },
     {
       slug: "search-and-trash",
       title: "Search and trash",
       description: "Find any note fast, and get deleted ones back.",
       live: true,
+      keywords: ["search", "find", "cmd k", "trash", "delete note", "restore", "undo"],
     },
   ]),
   topic("words-review", "Words & review", "coral", "Saving words, reviewing them, and exporting them.", [
@@ -80,18 +88,21 @@ export const HELP_TOPICS: HelpTopic[] = [
       title: "Tap a word, save it",
       description: "See what a word means and save it.",
       live: true,
+      keywords: ["save word", "meaning", "definition", "dictionary", "translate", "tap"],
     },
     {
       slug: "how-reviewing-works",
       title: "How reviewing works",
       description: "Flip, rate, and empty the cup each day.",
       live: true,
+      keywords: ["review", "cup", "streak", "sip", "flashcard", "spaced repetition", "again", "good", "easy"],
     },
     {
       slug: "export-your-words",
       title: "Export your words",
       description: "Download your words as CSV or Excel.",
       live: true,
+      keywords: ["export", "csv", "excel", "xlsx", "anki", "quizlet", "download"],
     },
   ]),
   topic("stories-audio", "Stories & audio", "yellow", "Listening to stories and saving words from them.", [
@@ -100,12 +111,14 @@ export const HELP_TOPICS: HelpTopic[] = [
       title: "Listening to stories",
       description: "Play stories here, on Spotify or Apple Podcasts.",
       live: true,
+      keywords: ["listen", "audio", "play", "spotify", "apple podcasts", "speed", "podcast"],
     },
     {
       slug: "saving-words-from-stories",
       title: "Saving words from stories",
       description: "Save words while you read and listen.",
       live: true,
+      keywords: ["story", "save word", "read", "listen"],
     },
   ]),
   topic("account-plans", "Account & plans", "teal", "Free and Plus, and beta codes.", [
@@ -114,12 +127,14 @@ export const HELP_TOPICS: HelpTopic[] = [
       title: "Free and Plus",
       description: "What each plan includes.",
       live: true,
+      keywords: ["price", "plan", "plus", "free", "limits", "pay", "subscription", "cancel", "upgrade"],
     },
     {
       slug: "beta-codes",
       title: "Beta codes",
       description: "Turn on Plus with a beta code.",
       live: true,
+      keywords: ["code", "beta", "redeem", "lifetime", "promo"],
     },
   ]),
   topic("privacy-data", "Privacy & data", "blue", "What Study Brew stores, and how to export or delete it.", [
@@ -128,12 +143,14 @@ export const HELP_TOPICS: HelpTopic[] = [
       title: "What Study Brew stores",
       description: "What we keep, and what we never do.",
       live: true,
+      keywords: ["privacy", "data", "ai", "ads", "cookies", "safe"],
     },
     {
       slug: "export-or-delete-your-data",
       title: "Export or delete your data",
       description: "Download your words or delete your account.",
       live: true,
+      keywords: ["delete account", "export", "download", "remove", "gdpr", "close account"],
     },
   ]),
 ];

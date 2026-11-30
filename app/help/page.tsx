@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import HelpSearch from "@/components/help/HelpSearch";
 import {
   BookIcon,
   BookmarkIcon,
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 const RAIL: { label: string; count: number; color: string; href: string; active?: boolean }[] = [
-  { label: "Start here", count: 3, color: "bg-teal", href: "#start-here", active: true },
+  { label: "Start here", count: helpTopicCount("getting-started"), color: "bg-teal", href: "#start-here", active: true },
   ...(
     [
       ["Notes & notebooks", "notes-notebooks", "bg-blue"],
@@ -292,21 +293,7 @@ export default function HelpPage() {
               Pick a topic and see the answers in context, with little previews of where each thing happens in the app.
             </p>
 
-            <div className="mt-6 flex max-w-[540px] items-center gap-3 rounded-[13px] border border-line-strong bg-panel-2 px-4 py-3.5 text-left text-[0.9rem] text-text-muted-2">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                className="h-[18px] w-[18px] shrink-0"
-                aria-hidden="true"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-4-4" />
-              </svg>
-              <span>Search for an answer…</span>
-              <kbd className="ml-auto rounded border border-line-strong px-1.5 py-0.5 font-sans text-[0.72rem]">⌘ K</kbd>
-            </div>
+            <HelpSearch />
 
             <div className="mt-4 flex flex-wrap gap-2">
               {CHIPS.map((chip) => (
