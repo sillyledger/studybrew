@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <LegalLayout title="Cookie Policy" lastUpdated="November 14, 2026">
+    <LegalLayout title="Cookie Policy" lastUpdated="November 30, 2026">
       <p className={p}>
         This Cookie Policy explains how Study Brew uses cookies on{" "}
         <strong>app.studybrew.co</strong> and <strong>studybrew.co</strong>.
@@ -36,6 +36,22 @@ export default function CookiePolicyPage() {
         advertising features, including Google signals and ad
         personalization. The website has no sign-in, so it sets no sign-in
         cookies.
+      </p>
+
+      <h2 className={h2}>Spotify and Apple Podcasts players</h2>
+      <p className={p}>
+        Story pages can show a Spotify or Apple Podcasts player. These
+        players only load when you click Spotify or Apple. Once loaded,{" "}
+        <a className={a} href="https://www.spotify.com/legal/cookies-policy/" target="_blank" rel="noopener noreferrer">
+          Spotify
+        </a>{" "}
+        or{" "}
+        <a className={a} href="https://www.apple.com/legal/privacy/en-ww/cookies/" target="_blank" rel="noopener noreferrer">
+          Apple
+        </a>{" "}
+        may set their own cookies, under their own cookie policies. If you
+        don't click them, nothing loads from them. Our own player (&quot;Play
+        here&quot;) and Story Valley pages use no third-party players.
       </p>
 
       <h2 className={h2}>Pages without analytics</h2>
