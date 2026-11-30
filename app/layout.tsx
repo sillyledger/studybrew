@@ -15,7 +15,8 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: "Study Brew",
-  description: "English stories for B1-B2 learners",
+  description:
+    "A note-taking app for English learners. Tap a word to see its meaning, save it, and review it later. Free stories and reads included.",
 };
 
 export default function RootLayout({
