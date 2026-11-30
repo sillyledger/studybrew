@@ -4,8 +4,11 @@
 
 export const SIGNUPS_OPEN = true;
 
-export const APP_WELCOME_URL = "https://app.studybrew.co/welcome";
-export const APP_LOGIN_URL = "https://app.studybrew.co/login";
+/** The live app. next.config.js redirects /app here (it can't import this
+    file, so the URL is repeated there). */
+export const APP_URL = "https://app.studybrew.co";
+export const APP_WELCOME_URL = `${APP_URL}/welcome`;
+export const APP_LOGIN_URL = `${APP_URL}/login`;
 
 /** Sign-up buttons on the story pages: "Sign up free" once sign-ups open,
     otherwise "Sign-ups open soon" → /roadmap (and no "Log in"). */

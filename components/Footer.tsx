@@ -1,11 +1,12 @@
 import SiteLink from "@/components/SiteLink";
+import { APP_URL } from "@/lib/site";
 
 const PRODUCT_LINKS = [
   { href: "/flashcards", label: "Flashcards" },
   { href: "/stories", label: "Stories" },
   { href: "/practice", label: "Practice" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/app", label: "App" },
+  { href: APP_URL, label: "App" },
 ];
 
 const COMPANY_LINKS = [
