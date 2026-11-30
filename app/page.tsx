@@ -5,6 +5,7 @@ import Nav from "@/components/Nav";
 import Cup from "@/components/Cup";
 import NoteDemo from "@/components/home/NoteDemo";
 import NotebookTools from "@/components/home/NotebookTools";
+import WaitlistForm from "@/components/WaitlistForm";
 import { CheckIcon } from "@/components/Icons";
 import { APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
 import { pricingForCountry } from "@/lib/pricing";
@@ -223,12 +224,20 @@ const PLUS_PLAN = [
   "Course PDFs up to 300 pages",
 ];
 
-function PlanList({ items }: { items: string[] }) {
+// Trimmed from the Tutor card on /pricing.
+const TUTOR_PLAN = [
+  "A shared space for each student",
+  "Words you mark in the lesson go straight into their review",
+  "See what each student keeps forgetting",
+  "Lesson notes and materials in one place",
+];
+
+function PlanList({ items, tone = "teal" }: { items: string[]; tone?: "teal" | "blue" }) {
   return (
     <ul className="mb-6 mt-[18px] flex flex-col gap-[9px] text-[0.84rem]">
       {items.map((t) => (
         <li key={t} className="flex gap-2.5">
-          <CheckIcon className="mt-[3px] h-4 w-4 shrink-0 text-teal" />
+          <CheckIcon className={`mt-[3px] h-4 w-4 shrink-0 ${tone === "blue" ? "text-blue" : "text-teal"}`} />
           {t}
         </li>
       ))}
@@ -317,7 +326,7 @@ export default async function Home() {
             title="Free to start."
             lead="Plus is one payment a year, for when you bring your own material. It doesn't renew by itself."
           />
-          <div className="grid max-w-[860px] gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <div className="flex flex-col rounded-[20px] border border-line bg-panel-2 p-7">
               <div className="text-[0.72rem] font-semibold uppercase tracking-[0.14em]">Free</div>
               <div className="mt-2.5 text-[1.9rem] font-bold tracking-[-0.03em]">
@@ -339,6 +348,22 @@ export default async function Home() {
               <Link href="/pricing" className={`${BTN_PRIMARY} mt-auto w-full`}>
                 Get Plus
               </Link>
+            </div>
+            <div className="flex flex-col rounded-[20px] border border-dashed border-line-strong bg-panel-2 p-7">
+              <div className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-text-muted-2">Tutor</div>
+              <div className="mt-2.5 text-[1.9rem] font-bold tracking-[-0.03em]">
+                <span className="inline-block rounded-full border border-blue/30 bg-blue/10 px-3 py-1 align-middle text-[0.8rem] font-semibold leading-none tracking-normal text-blue">
+                  Coming soon
+                </span>
+              </div>
+              <PlanList items={TUTOR_PLAN} tone="blue" />
+              <WaitlistForm
+                list="tutor"
+                tone="light"
+                submitLabel="Join"
+                note={null}
+                className="mt-auto w-full"
+              />
             </div>
           </div>
           <Link href="/pricing" className={MORE}>
