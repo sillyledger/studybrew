@@ -10,6 +10,15 @@ const OLD_CATEGORY_PAGES = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Share images (lib/og.tsx) read fonts and SVGs from disk: ship them with
+  // those routes.
+  outputFileTracingIncludes: {
+    "/**/opengraph-image": [
+      "./assets/fonts/*.ttf",
+      "./public/studybrew-logo.svg",
+      "./public/characters/*.svg",
+    ],
+  },
   async redirects() {
     return [
       // Flashcards are English-only now: the old language pages go to the deck shelf.

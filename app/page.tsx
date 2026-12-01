@@ -269,7 +269,7 @@ export default async function Home() {
           <div className="mt-[30px] flex justify-center">
             <SignupButton className={BTN_PRIMARY} />
           </div>
-          <ul className="mx-auto mt-5 flex max-w-[720px] flex-wrap justify-center gap-x-5 gap-y-2 text-[0.8rem] text-text-muted">
+          <ul className="mx-auto mt-5 flex w-fit max-w-[720px] flex-col items-start gap-y-2 text-left text-[0.8rem] text-text-muted sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-5">
             {HERO_POINTS.map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <CheckIcon className="h-3.5 w-3.5 shrink-0 text-teal" />
@@ -326,7 +326,7 @@ export default async function Home() {
             title="Free to start."
           />
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <div className="flex flex-col rounded-[20px] border border-line bg-panel-2 p-7">
+            <div className="flex flex-col rounded-[20px] border border-line bg-panel-2 p-6 sm:p-7">
               <div className="text-[0.72rem] font-semibold uppercase tracking-[0.14em]">Free</div>
               <div className="mt-2.5 text-[1.9rem] font-bold tracking-[-0.03em]">
                 {price.symbol}
@@ -336,7 +336,7 @@ export default async function Home() {
               <PlanList items={FREE_PLAN} />
               <SignupButton className={`${BTN_GHOST} mt-auto w-full`} closedLabel="Sign-ups open soon" />
             </div>
-            <div className="flex flex-col rounded-[20px] border border-teal-dim bg-panel-2 p-7">
+            <div className="flex flex-col rounded-[20px] border border-teal-dim bg-panel-2 p-6 sm:p-7">
               <div className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-teal">Plus</div>
               <div className="mt-2.5 text-[1.9rem] font-bold tracking-[-0.03em]">
                 {price.symbol}
@@ -348,7 +348,7 @@ export default async function Home() {
                 Get Plus
               </a>
             </div>
-            <div className="flex flex-col rounded-[20px] border border-dashed border-line-strong bg-panel-2 p-7">
+            <div className="flex flex-col rounded-[20px] border border-dashed border-line-strong bg-panel-2 p-6 sm:p-7">
               <div className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-text-muted-2">Tutor</div>
               <div className="mt-2.5 text-[1.9rem] font-bold tracking-[-0.03em]">
                 <span className="inline-block rounded-full border border-blue/30 bg-blue/10 px-3 py-1 align-middle text-[0.8rem] font-semibold leading-none tracking-normal text-blue">

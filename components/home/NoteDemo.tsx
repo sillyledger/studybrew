@@ -160,15 +160,18 @@ export default function NoteDemo() {
       {/* The note */}
       <div className="flex min-w-0 flex-col">
         <div className="flex h-[52px] items-center justify-between gap-4 border-b border-line px-5 text-[0.76rem] text-text-muted md:px-7">
-          <span className="min-w-0 truncate">Science class / Why we sleep</span>
+          <span className="min-w-0 truncate">
+            <span className="hidden sm:inline">Science class / </span>Why we sleep
+          </span>
           <button
             type="button"
             role="switch"
+            aria-label="Definitions under words"
             aria-checked={showMeanings}
             onClick={() => setShowMeanings(!showMeanings)}
             className="flex shrink-0 items-center gap-2 rounded-md text-text-muted hover:text-text-primary"
           >
-            Definitions under words
+            Definitions<span className="hidden sm:inline"> under words</span>
             <span
               aria-hidden="true"
               className={`relative h-4 w-7 rounded-full transition-colors ${

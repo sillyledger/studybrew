@@ -14,9 +14,22 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://studybrew.co"),
   title: "Study Brew",
   description:
     "A note-taking app for English learners. Tap a word to see its meaning, save it, and review it later. Free stories and reads included.",
+  // Share previews. og:title and og:description follow each page's own title
+  // and description (Next fills them in), and "./" makes og:url the page's own
+  // URL. The image is app/opengraph-image.tsx unless a route has its own.
+  openGraph: {
+    siteName: "Study Brew",
+    type: "website",
+    locale: "en_US",
+    url: "./",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({

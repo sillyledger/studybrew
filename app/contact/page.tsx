@@ -27,8 +27,8 @@ export default function ContactPage() {
 
       {/* Contact panel */}
       <div className="mx-auto w-full max-w-[1180px] px-6 pb-20 md:px-14">
-        <div className="relative max-w-[560px] rounded-[22px] bg-panel py-12 pl-12 pr-10 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.7)] md:pl-[4.5rem]">
-          <span className="absolute -left-px top-[3.2rem] h-8 w-2 rounded-r-[6px] bg-teal" />
+        <div className="relative max-w-[560px] rounded-[22px] bg-panel px-7 py-9 sm:py-12 sm:pl-12 sm:pr-10 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.7)] md:pl-[4.5rem]">
+          <span className="absolute -left-px top-[2.45rem] h-8 sm:top-[3.2rem] w-2 rounded-r-[6px] bg-teal" />
           <div className="mb-2 font-medium text-[0.74rem] text-text-muted-2">
             Email
           </div>

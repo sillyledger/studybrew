@@ -88,6 +88,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `https://studybrew.co/stories/story-valley/${slug}`,
       siteName: "Study Brew",
       type: "article",
+      locale: "en_US",
     },
   };
 }
