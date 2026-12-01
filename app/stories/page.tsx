@@ -56,7 +56,7 @@ const SHOW_CARDS: ShowCard[] = [
     name: STORY_SHOWS["story-valley"].name,
     color: STORY_SHOWS["story-valley"].color,
     level: "A1–A2",
-    description: "Easy stories to share with your child, with Sara, Lucy and Tom.",
+    description: "Easy stories to share with your child, with Sara, Lucy, Tom and Ben.",
     cast: storyValleyCast.map(({ slug, name }) => ({ slug, name })),
     note: "● Played right here · no tracking",
   },

@@ -21,7 +21,7 @@ import { STORY_COLUMNS, toStoryItem, type PostRow } from "../../../lib/stories-l
 export const metadata: Metadata = {
   title: "Story Valley | Study Brew",
   description:
-    "Easy A1–A2 English stories with Sara, Lucy and Tom, read by a non-native speaker who learned English too. Made to share with your child.",
+    "Easy A1–A2 English stories with Sara, Lucy, Tom and Ben, read by a non-native speaker who learned English too. Made to share with your child.",
 };
 
 const GREEN = "#8FCB6E";
@@ -31,6 +31,7 @@ const CAST_LINE: Record<string, string> = {
   sara: "6 years old. Loves her garden.",
   lucy: "A small orange cat who explores.",
   tom: "7 years old. Likes to fix things.",
+  ben: "6 years old. Helps at the bakery.",
 };
 
 const AUDIENCES = [
@@ -166,6 +167,10 @@ function CastAvatars() {
         "relative z-[2] -mx-3 h-[94px] w-[94px] -translate-y-3 md:-mx-5 md:h-[156px] md:w-[156px] md:-translate-y-6"
       )}
       {avatar("tom", "relative z-[1] h-[72px] w-[72px] rotate-6 md:h-[120px] md:w-[120px]")}
+      {avatar(
+        "ben",
+        "relative z-0 -ml-3 h-[64px] w-[64px] -rotate-3 md:-ml-5 md:h-[104px] md:w-[104px]"
+      )}
     </div>
   );
 }
@@ -265,7 +270,7 @@ export default async function StoryValley({
                 Easy English stories to share with your child
               </h1>
               <p className="mt-4 max-w-[48ch] text-[1rem] leading-[1.65] text-text-muted">
-                Short stories about Sara, Lucy and Tom, read slowly by a non-native speaker who learned English too. Listen
+                Short stories about Sara, Lucy, Tom and Ben, read slowly by a non-native speaker who learned English too. Listen
                 together, and learn the words yourself along the way.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -357,7 +362,7 @@ export default async function StoryValley({
           <h2 className="text-[clamp(1.6rem,3vw,2.1rem)] font-bold leading-tight">
             Meet the characters
           </h2>
-          <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
             {[
               { key: null, name: "Everyone", line: "All characters", n: total, slug: null },
               ...storyValleyCast.map((m) => ({
@@ -419,7 +424,7 @@ export default async function StoryValley({
           </div>
           {episodes.length === 0 ? (
             <p className="rounded-[18px] border border-dashed border-line-strong px-6 py-12 text-center text-text-muted">
-              {active ? `No episodes with ${active.name} yet.` : "No episodes yet."}
+              {active ? `${active.name}'s first stories are coming soon.` : "No episodes yet."}
             </p>
           ) : (
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
