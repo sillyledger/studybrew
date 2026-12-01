@@ -1,7 +1,6 @@
 // Everything /stories needs to list stories, in one place.
 //
-// Stories come from the Supabase `posts` table (the same table and client as
-// the category pages). Each post is turned into a small, serialisable
+// Stories come from the Supabase `posts` table. Each post is turned into a small, serialisable
 // StoryListItem: no story text is sent to the browser.
 //
 // To limit which stories /stories shows (for example a hand-picked list),
@@ -26,6 +25,7 @@ export const STORY_CATEGORIES = [
   { slug: "travel", label: "Travel" },
   { slug: "career", label: "Career" },
   { slug: "bedtime", label: "Bedtime" },
+  { slug: "fantasy", label: "Fantasy" },
 ] as const;
 
 export interface StoryListItem {

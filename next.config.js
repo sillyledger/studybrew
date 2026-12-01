@@ -1,3 +1,13 @@
+/** Old /stories/<slug> category pages and the /stories filter they now open. */
+const OLD_CATEGORY_PAGES = [
+  { slug: "daily-life", query: "category=daily-life" },
+  { slug: "travel", query: "category=travel" },
+  { slug: "career", query: "category=career" },
+  // Bedtime stories are Story Brew's, so open that show too.
+  { slug: "bedtime", query: "show=story-brew&category=bedtime" },
+  { slug: "fantasy", query: "category=fantasy" },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
@@ -9,6 +19,14 @@ const nextConfig = {
       { source: "/stories/characters/mei", destination: "/stories/characters/chloe", permanent: true },
       // The app is live: /app goes straight to it (same URL as APP_URL in lib/site.ts).
       { source: "/app", destination: "https://app.studybrew.co", permanent: true },
+      // The old category pages are gone for now: send them to /stories with that
+      // category filtered. Temporary (307), as category pages may come back here.
+      // Any query string on the old URL is passed through.
+      ...OLD_CATEGORY_PAGES.map(({ slug, query }) => ({
+        source: `/stories/${slug}`,
+        destination: `/stories?${query}`,
+        permanent: false,
+      })),
     ];
   },
 };

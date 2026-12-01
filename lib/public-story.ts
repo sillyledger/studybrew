@@ -114,14 +114,15 @@ export function mainCharacter(story: PublicStory) {
   };
 }
 
-/** Category pages that exist on the site, by slug. */
-const CATEGORY_PAGES = new Set(["bedtime", "daily-life", "fantasy", "travel", "career"]);
+/** Categories with a filter on /stories (see STORY_CATEGORIES in lib/stories-list.ts). */
+const CATEGORY_FILTERS = new Set(["bedtime", "daily-life", "fantasy", "travel", "career"]);
 
-/** Back link target for a category name ("Daily Life" → /stories/daily-life). */
+/** Back link target for a category name ("Daily Life" → /stories?category=daily-life). */
 export function categoryHref(category: string | null | undefined): string {
   const c = (category ?? "").trim().toLowerCase();
   const slug = c.startsWith("bedtime") ? "bedtime" : c.replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-  return CATEGORY_PAGES.has(slug) ? `/stories/${slug}` : "/stories";
+  if (!CATEGORY_FILTERS.has(slug)) return "/stories";
+  return slug === "bedtime" ? "/stories?show=story-brew&category=bedtime" : `/stories?category=${slug}`;
 }
 
 /** open.spotify.com/episode/… → the Spotify embed. Null for anything else. */
