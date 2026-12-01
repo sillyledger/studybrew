@@ -41,7 +41,7 @@ export const characters: Character[] = [
     description: "28, freelance photographer. Always exploring.",
     bio: "Anna is a 28-year-old freelance photographer who is always exploring new places. She notices small details other people miss, and she is never afraid to ask questions or start a conversation with a stranger.",
     tags: ["28 years old", "Freelance photographer", "Curious"],
-    color: "#E8A45A",
+    color: "#F0997B", // coral token (tailwind `coral`), same as her avatar ring
     hasAvatar: true,
     show: "study",
     possessive: "her",
