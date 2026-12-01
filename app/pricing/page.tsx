@@ -190,20 +190,13 @@ export default async function PricingPage() {
           <h1 className="text-[clamp(3rem,8vw,5.4rem)] font-bold leading-[0.95] tracking-[-0.035em]">
             Fair prices,
             <br />
-            <span className="text-teal">made for students.</span>
+            made for students.
           </h1>
           <p className="mt-6 max-w-[52ch] text-[1.05rem] leading-[1.65] text-text-muted">
             Every story is free, for everyone. Plus is for when you bring your own material:
             course PDFs, class notes and more words than the free plan holds.
           </p>
         </section>
-
-        {/* Beta */}
-        <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl border border-yellow/35 bg-gradient-to-r from-yellow/[0.09] to-coral/[0.06] px-5 py-4">
-          <p className="min-w-[240px] flex-1 text-[0.92rem] leading-[1.5] text-text-primary">
-            Study Brew is in Beta. Sign up free and use it while we keep building.
-          </p>
-        </div>
 
         {/* Plans */}
         <section aria-label="Plans" className="grid grid-cols-1 gap-4 lg:grid-cols-3">
