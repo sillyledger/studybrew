@@ -294,7 +294,7 @@ function SignUpSheet({ word, onClose }: { word: SavedWord; onClose: () => void }
         <h2 id="save-word-title" className="text-[1.3rem] font-bold tracking-[-0.03em]">Save this word</h2>
         <div className="mt-4 rounded-[14px] bg-cream px-4 py-3.5 text-cream-ink">
           <span className="block text-[1.02rem] font-bold">{word.word}</span>
-          <span className="mt-0.5 block text-[0.88rem] leading-[1.5] text-[#4a4134]">{word.meaning}</span>
+          <span className="mt-0.5 block text-[0.88rem] leading-[1.5] text-cream-muted">{word.meaning}</span>
         </div>
         <p className="mt-4 text-[0.92rem] leading-[1.6] text-text-muted">
           {SIGNUP.open

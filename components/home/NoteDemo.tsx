@@ -119,7 +119,7 @@ export default function NoteDemo() {
       {/* Sidebar (wide screens only) */}
       <aside
         aria-hidden="true"
-        className="hidden border-r border-line bg-[#1a1a1d] px-3.5 py-5 min-[1140px]:block"
+        className="hidden border-r border-line bg-panel-2 px-3.5 py-5 min-[1140px]:block"
       >
         <div className="mx-1.5 mb-5 flex items-center gap-2.5 text-[0.84rem] font-semibold">
           <span className="grid h-6 w-6 place-items-center rounded-[7px] bg-teal text-[11px] text-teal-ink">
@@ -194,7 +194,7 @@ export default function NoteDemo() {
           <h2 className="mb-5 text-[1.9rem] leading-tight">Why we sleep</h2>
           <div
             ref={textRef}
-            className="relative text-[1.06rem] leading-[2.9] text-[rgba(232,232,232,0.9)]"
+            className="relative text-[1.06rem] leading-[2.9] text-[color-mix(in_srgb,var(--color-text-primary)_90%,transparent)]"
           >
             {TOKENS.map(({ word, punct, key }, i) => {
               const space = i < TOKENS.length - 1 ? " " : "";

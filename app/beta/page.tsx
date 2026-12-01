@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 
 /* ---------- Small app-like illustrations (HTML, no images) ---------- */
 
-const GOLD_BORDER = "border-[rgba(242,196,107,0.45)]";
+const GOLD_BORDER = "border-yellow/45";
 
 /** A small app "screen": the frame every step illustration sits in. */
 function Screen({ children, className = "" }: { children: React.ReactNode; className?: string }) {

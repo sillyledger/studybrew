@@ -112,7 +112,7 @@ export function KeyWordsCard({ keyWords }: { keyWords: PublicStory['key_words'] 
         {keyWords.map((k) => (
           <div key={k.word} className="text-[0.93rem] leading-[1.5]">
             <dt className="inline font-bold">{k.word}</dt>
-            <dd className="inline text-[#4a4134]"> · {k.meaning}</dd>
+            <dd className="inline text-cream-muted"> · {k.meaning}</dd>
           </div>
         ))}
       </dl>
@@ -145,13 +145,13 @@ export function StoryText({ story, canSave = true }: { story: PublicStory; canSa
         </div>
       </TappableText>
       <style>{`
-        .story-text p { color: rgba(232,232,232,0.92); font-size: 19px; line-height: 1.9; margin-bottom: 1.35em; }
+        .story-text p { color: color-mix(in srgb, var(--color-text-primary) 92%, transparent); font-size: 19px; line-height: 1.9; margin-bottom: 1.35em; }
         .story-text h2 { color: var(--color-text-primary); font-size: 22px; margin: 1.6em 0 0.6em; }
         @media (min-width: 768px) { .story-text p { font-size: 21px; line-height: 1.95; } }
         .story-text .speaker { font-weight: 600; color: var(--color-text-primary); }
         .story-text [data-w] { cursor: pointer; border-radius: 5px; transition: background-color .15s; -webkit-tap-highlight-color: transparent; }
         .story-text [data-w]:hover { background: color-mix(in srgb, var(--accent, #5DCAA5) 12%, transparent); }
-        .story-text .kw { text-decoration: underline; text-decoration-color: #F2C46B; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
+        .story-text .kw { text-decoration: underline; text-decoration-color: var(--color-yellow); text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
         .story-text .is-saved { text-decoration: underline; text-decoration-color: var(--accent, #5DCAA5); text-decoration-thickness: 3px; text-underline-offset: 6px; }
         .story-text .is-open { background: color-mix(in srgb, var(--accent, #5DCAA5) 22%, transparent); }
       `}</style>

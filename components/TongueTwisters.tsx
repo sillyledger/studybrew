@@ -82,11 +82,11 @@ const DIFFICULTY_PILL: Record<Difficulty, string> = {
   Hard: "border-coral/30 bg-coral/10 text-coral",
 };
 
-// The same pills on the cream stage, in darker inks so they read on light.
+// The same pills on the cream stage: a stronger tint with cream-ink text, so they read on light.
 const DIFFICULTY_PILL_CREAM: Record<Difficulty, string> = {
-  Easy: "bg-[#0F6E56]/10 text-[#0F6E56]",
-  Medium: "bg-[#a06a00]/10 text-[#8a5c00]",
-  Hard: "bg-[#b5502d]/10 text-[#a8441f]",
+  Easy: "bg-teal/20 text-cream-ink",
+  Medium: "bg-yellow/25 text-cream-ink",
+  Hard: "bg-coral/25 text-cream-ink",
 };
 
 export function twisterSlug(title: string) {
@@ -121,7 +121,7 @@ function Highlighted({ line, focus }: { line: string; focus: string }) {
         i % 2 === 1 ? (
           <b
             key={i}
-            className="font-bold text-[#0F6E56] underline decoration-[#0F6E56]/30 decoration-2 underline-offset-[5px]"
+            className="font-bold text-teal-dim underline decoration-teal/60 decoration-2 underline-offset-[5px]"
           >
             {part}
           </b>
@@ -375,7 +375,7 @@ export default function TongueTwisters({ twisters }: { twisters: Twister[] }) {
                 {focusSounds(twister.focus).map((s) => (
                   <span
                     key={s}
-                    className="rounded-[8px] bg-[#0F6E56]/10 px-2 py-0.5 text-[0.82rem] font-bold text-[#0F6E56]"
+                    className="rounded-[8px] bg-teal/15 px-2 py-0.5 text-[0.82rem] font-bold text-teal-dim"
                   >
                     {s}
                   </span>
@@ -390,7 +390,7 @@ export default function TongueTwisters({ twisters }: { twisters: Twister[] }) {
                   onClick={() => setLine(li)}
                   aria-current={li === line ? "true" : undefined}
                   className={`cursor-pointer text-[clamp(1.2rem,3.4vw,1.55rem)] font-medium leading-[1.45] tracking-[-0.01em] transition-colors duration-200 motion-reduce:transition-none ${
-                    li === line ? "text-cream-ink" : "text-[#a69a84]"
+                    li === line ? "text-cream-ink" : "text-cream-muted"
                   }`}
                 >
                   {li === line ? <Highlighted line={text} focus={twister.focus} /> : text}
@@ -430,7 +430,7 @@ export default function TongueTwisters({ twisters }: { twisters: Twister[] }) {
                         aria-pressed={i < reads}
                         className={`h-4 w-4 rounded-full border-2 transition-colors ${
                           i < reads
-                            ? "border-[#0F6E56] bg-[#0F6E56]"
+                            ? "border-teal-dim bg-teal"
                             : "border-cream-ink/25 hover:border-cream-ink/50"
                         }`}
                       />
@@ -442,14 +442,14 @@ export default function TongueTwisters({ twisters }: { twisters: Twister[] }) {
                 {speed}: {SPEED_HINT[speed]}
               </p>
               {done && (
-                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[14px] bg-[#0F6E56]/10 px-4 py-3">
-                  <span className="text-[0.92rem] font-semibold text-[#0F6E56]">
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[14px] bg-teal/15 px-4 py-3">
+                  <span className="text-[0.92rem] font-semibold text-teal-dim">
                     Nice! Try it faster.
                   </span>
                   <button
                     type="button"
                     onClick={() => step(1)}
-                    className="ml-auto rounded-[9px] bg-[#0F6E56] px-4 py-2 text-[0.85rem] font-semibold text-cream transition-opacity hover:opacity-90"
+                    className="ml-auto rounded-[9px] bg-teal px-4 py-2 text-[0.85rem] font-semibold text-teal-ink transition-opacity hover:opacity-90"
                   >
                     Next twister →
                   </button>

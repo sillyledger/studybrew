@@ -156,7 +156,7 @@ function CastAvatars() {
         src={`/characters/${slug}.svg`}
         alt={bySlug[slug].name}
         title={bySlug[slug].name}
-        className={`rounded-full bg-panel-2 ring-4 ring-[#161618]/70 drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)] ${cls}`}
+        className={`rounded-full bg-panel-2 ring-4 ring-background/70 drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)] ${cls}`}
       />
     ) : null;
   return (
@@ -300,7 +300,7 @@ export default async function StoryValley({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={l.ariaLabel}
-                      className="inline-flex items-center whitespace-nowrap rounded-full border border-white/[0.18] bg-transparent px-3 py-[5px] text-[13px] font-semibold leading-none text-[#F2EBDD]/85 transition-colors hover:border-[#8FCB6E] hover:bg-[#8FCB6E]/[0.08] hover:text-[#8FCB6E] focus-visible:border-[#8FCB6E] focus-visible:bg-[#8FCB6E]/[0.08] focus-visible:text-[#8FCB6E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FCB6E]"
+                      className="inline-flex items-center whitespace-nowrap rounded-full border border-white/[0.18] bg-transparent px-3 py-[5px] text-[13px] font-semibold leading-none text-cream/85 transition-colors hover:border-[#8FCB6E] hover:bg-[#8FCB6E]/[0.08] hover:text-[#8FCB6E] focus-visible:border-[#8FCB6E] focus-visible:bg-[#8FCB6E]/[0.08] focus-visible:text-[#8FCB6E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FCB6E]"
                     >
                       {l.label}
                     </a>

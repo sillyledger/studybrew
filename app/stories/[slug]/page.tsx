@@ -121,7 +121,7 @@ export default async function StoryPage({ params }: Props) {
             {!inChina && <AlsoOn show={show} />}
 
             {/* End card */}
-            <section className="mt-6 flex flex-col items-start gap-5 rounded-[20px] border border-teal/30 bg-[linear-gradient(135deg,#1f2b27,#242426_60%)] p-6 sm:flex-row sm:items-center sm:gap-6 sm:p-7">
+            <section className="mt-6 flex flex-col items-start gap-5 rounded-[20px] border border-teal/30 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-teal)_12%,var(--color-background)),var(--color-panel)_60%)] p-6 sm:flex-row sm:items-center sm:gap-6 sm:p-7">
               <svg width="88" height="80" viewBox="0 0 88 80" aria-hidden="true" className="shrink-0">
                 <path d="M30 8c-4 6 4 8 0 14M44 4c-4 6 4 8 0 14" stroke="#9a9894" strokeWidth="2.5" fill="none" strokeLinecap="round" />
                 <path d="M14 28h52v20c0 14-11 24-26 24S14 62 14 48z" fill="none" stroke="#ECEAE6" strokeWidth="3" />

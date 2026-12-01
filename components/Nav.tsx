@@ -334,7 +334,7 @@ export default function Nav() {
           <span className="whitespace-nowrap text-xl font-bold">Study Brew</span>
           <span
             title="Study Brew is in beta"
-            className="rounded-full border border-[rgba(242,196,107,0.45)] px-[6px] py-[3px] text-[10.5px] font-semibold uppercase leading-none tracking-[0.06em] text-[#F2C46B]"
+            className="rounded-full border border-yellow/45 px-[6px] py-[3px] text-[10.5px] font-semibold uppercase leading-none tracking-[0.06em] text-yellow"
           >
             Beta
           </span>

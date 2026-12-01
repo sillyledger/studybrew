@@ -70,14 +70,14 @@ export default async function LegacyStoryValley({ slug }: { slug: string }) {
       </section>
 
       <style>{`
-        .prose-story p { color: rgba(255,255,255,0.86); line-height: 1.85; margin-bottom: 1.25em; font-size: 19px; }
+        .prose-story p { color: color-mix(in srgb, var(--color-text-primary) 92%, transparent); line-height: 1.85; margin-bottom: 1.25em; font-size: 19px; }
         @media (min-width: 768px) { .prose-story p { font-size: 21px; } }
-        .prose-story h1, .prose-story h2, .prose-story h3 { color: #ffffff; font-weight: 600; margin: 1.5em 0 0.5em; }
-        .prose-story strong { color: #ffffff; }
+        .prose-story h1, .prose-story h2, .prose-story h3 { color: var(--color-text-primary); font-weight: 600; margin: 1.5em 0 0.5em; }
+        .prose-story strong { color: var(--color-text-primary); }
         .prose-story em { font-style: italic; }
-        .prose-story ul, .prose-story ol { color: rgba(255,255,255,0.86); padding-left: 22px; margin-bottom: 1.25em; font-size: 19px; }
+        .prose-story ul, .prose-story ol { color: color-mix(in srgb, var(--color-text-primary) 92%, transparent); padding-left: 22px; margin-bottom: 1.25em; font-size: 19px; }
         .prose-story li { margin-bottom: 4px; line-height: 1.85; }
-        .prose-story blockquote { border-left: 3px solid rgba(240,153,123,0.4); padding-left: 16px; color: rgba(255,255,255,0.7); margin: 1.25em 0; font-size: 19px; }
+        .prose-story blockquote { border-left: 3px solid color-mix(in srgb, var(--color-coral) 40%, transparent); padding-left: 16px; color: var(--color-text-muted); margin: 1.25em 0; font-size: 19px; }
       `}</style>
     </main>
   );
