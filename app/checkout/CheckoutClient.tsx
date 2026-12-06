@@ -162,13 +162,13 @@ export default function CheckoutClient({
         <h1 className="text-[clamp(1.8rem,4vw,2.4rem)] font-bold leading-[1.1]">Choose how to pay</h1>
         <div className="mx-auto mt-8 flex max-w-[360px] flex-col gap-3">
           <button type="button" className={BTN_PRIMARY} onClick={() => open(PADDLE_PRICE_YEARLY)}>
-            Yearly, renews each year
+            Yearly plan · ¥98, renews each year
           </button>
-          <p className="-mt-1 mb-2 text-[0.78rem] text-text-muted-2">Pay by card</p>
           <button type="button" className={BTN_GHOST} onClick={() => open(PADDLE_PRICE_ONE_YEAR)}>
-            Pay once for 1 year (Alipay)
+            1 year · ¥98, pay once, no renewal
           </button>
-          <p className="-mt-1 text-[0.78rem] text-text-muted-2">Doesn't renew</p>
+          {/* Paddle decides which payment methods appear, so the buttons only say how the plan renews. */}
+          <p className="mt-2 text-[1rem] leading-[1.6]">Pay with Alipay or card at the next step.</p>
         </div>
       </div>
     );
