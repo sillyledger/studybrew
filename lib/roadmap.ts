@@ -22,7 +22,7 @@ export type BetaMilestone = {
 };
 
 /** Shown in the page header: "Public roadmap, updated …". */
-export const ROADMAP_UPDATED = "Nov 25, 2026";
+export const ROADMAP_UPDATED = "Dec 6, 2026";
 
 /** Milestones on the road to beta. The cup fills by done / total. */
 export const BETA_MILESTONES: BetaMilestone[] = [
@@ -87,12 +87,6 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     stage: "brewing",
-    title: "Plans and pricing",
-    description:
-      "Free and Plus are live. Plus is free with a Beta code for now; paying for Plus comes later.",
-  },
-  {
-    stage: "brewing",
     title: "Made for your phone",
     description: "The app now has a phone menu. The full phone layout is next.",
   },
@@ -125,6 +119,19 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
 
   // Served, newest first
+  {
+    stage: "served",
+    title: "Pay with Alipay in mainland China",
+    description:
+      "You can now pay for Plus with Alipay in mainland China, on the yearly plan or the one-year option that doesn't renew. Card works too.",
+    date: "Dec 6",
+  },
+  {
+    stage: "served",
+    title: "Plans and pricing",
+    description: "Free and Plus are live. You can buy Plus as a yearly plan, and Beta codes still work.",
+    date: "Nov 30",
+  },
   {
     stage: "served",
     title: "A much bigger dictionary",

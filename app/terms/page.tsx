@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <LegalLayout title="Terms of Service" lastUpdated="November 30, 2026">
+    <LegalLayout title="Terms of Service" lastUpdated="December 6, 2026">
       <p className={p}>
         These Terms of Service govern your use of Study Brew, the
         language-learning application available at{" "}
@@ -67,9 +67,10 @@ export default function TermsOfServicePage() {
         account moves to Free. You keep all your notes and words.
       </p>
       <p className={p}>
-        In some places, Plus can be bought as a one-time payment for one
-        year, for example with Alipay in mainland China. This payment
-        does not renew.
+        In mainland China, Plus is also available as a one-time payment
+        for one year. This payment does not renew. In mainland China,
+        Alipay and card can be used for both the yearly subscription and
+        the one-year option.
       </p>
       <p className={p}>
         Lifetime Plus can be given through a code. It has no renewal and no
