@@ -251,9 +251,6 @@ export default async function PricingPage() {
             >
               Get Plus
             </a>
-            <p className="mt-2.5 text-center text-[0.78rem] leading-[1.45] text-text-muted-2">
-              Have a Beta code? Sign up free, then enter it in Settings → Plan.
-            </p>
             <FeatureList features={PLUS_FEATURES} />
           </div>
 
