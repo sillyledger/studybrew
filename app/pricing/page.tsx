@@ -82,7 +82,7 @@ const FAQ = [
   },
   {
     q: "How can I pay?",
-    a: "Plus is a yearly subscription. Pay with card or Apple Pay. It renews each year until you cancel, and you can cancel anytime. In mainland China you can also pay once with WeChat Pay for one year, which doesn't renew. Prices include tax.",
+    a: "Plus is a yearly subscription. Pay with card or Apple Pay. It renews each year until you cancel, and you can cancel anytime. In mainland China you can also pay once with Alipay for one year, which doesn't renew. Prices include tax.",
   },
   {
     q: "Why are all stories free?",

@@ -75,7 +75,7 @@ export default function FreeAndPlusPage() {
 
       <h2 className={H2}>Paying for Plus</h2>
       <p className={P}>
-        Plus is a yearly subscription. It renews each year until you cancel, and you can cancel anytime. With WeChat Pay in mainland China, you pay once for one year. See the prices on the{" "}
+        Plus is a yearly subscription. It renews each year until you cancel, and you can cancel anytime. With Alipay in mainland China, you pay once for one year. See the prices on the{" "}
         <Link href="/pricing" className={LINK}>
           Pricing page
         </Link>

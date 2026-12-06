@@ -2,7 +2,7 @@
 
 /** Plus, yearly subscription (everyone). */
 export const PADDLE_PRICE_YEARLY = "pri_01m8p98demnsb14mrv9yzrs1wh";
-/** Plus, pay once for 1 year, no renewal (mainland China only, WeChat Pay). */
+/** Plus, pay once for 1 year, no renewal (mainland China only, Alipay). */
 export const PADDLE_PRICE_ONE_YEAR = "pri_01m8pa2s4vmfve1t2fswt6tey8";
 
 /** Where Paddle sends the buyer after paying. */

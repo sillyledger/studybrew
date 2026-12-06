@@ -166,7 +166,7 @@ export default function CheckoutClient({
           </button>
           <p className="-mt-1 mb-2 text-[0.78rem] text-text-muted-2">Pay by card</p>
           <button type="button" className={BTN_GHOST} onClick={() => open(PADDLE_PRICE_ONE_YEAR)}>
-            Pay once for 1 year (WeChat Pay)
+            Pay once for 1 year (Alipay)
           </button>
           <p className="-mt-1 text-[0.78rem] text-text-muted-2">Doesn't renew</p>
         </div>

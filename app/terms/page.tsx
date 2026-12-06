@@ -68,7 +68,7 @@ export default function TermsOfServicePage() {
       </p>
       <p className={p}>
         In some places, Plus can be bought as a one-time payment for one
-        year, for example with WeChat Pay in mainland China. This payment
+        year, for example with Alipay in mainland China. This payment
         does not renew.
       </p>
       <p className={p}>
