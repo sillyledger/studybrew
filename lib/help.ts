@@ -127,7 +127,7 @@ export const HELP_TOPICS: HelpTopic[] = [
       title: "Free and Plus",
       description: "What each plan includes.",
       live: true,
-      keywords: ["price", "plan", "plus", "free", "limits", "pay", "subscription", "cancel", "upgrade"],
+      keywords: ["price", "plan", "plus", "free", "limits", "pay", "subscription", "cancel", "upgrade", "alipay", "china"],
     },
     {
       slug: "beta-codes",

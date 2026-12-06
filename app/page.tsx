@@ -190,7 +190,7 @@ function Steps() {
 /* ---------- Page ---------- */
 
 const HERO_POINTS = [
-  "Works in mainland China",
+  "Works in China, pay with Alipay",
   "Sign up with Gmail, QQ Mail, 163 or any email",
   "No AI, no ads",
 ];
