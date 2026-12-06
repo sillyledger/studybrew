@@ -7,12 +7,15 @@ export type AppWindowDemoProps = {
   label: string;
   /** The app screen inside the window (usually a client component). */
   children: React.ReactNode;
+  /** Small line above the window, e.g. "Preview, not live yet". */
+  note?: React.ReactNode;
 };
 
 /** A wide pretend app window: top bar with 3 dots and an address, then the demo. */
-export default function AppWindowDemo({ id, url = "app.studybrew.co", label, children }: AppWindowDemoProps) {
+export default function AppWindowDemo({ id, url = "app.studybrew.co", label, children, note }: AppWindowDemoProps) {
   return (
     <section id={id} aria-label={label} className="scroll-mt-24 pt-16 md:pt-20">
+      {note && <div className="mb-3 text-center">{note}</div>}
       <div className="overflow-hidden rounded-[22px] border border-line-strong bg-panel-2 text-left">
         <div className="relative flex h-10 items-center border-b border-line px-4" aria-hidden="true">
           <span className="flex gap-1.5">

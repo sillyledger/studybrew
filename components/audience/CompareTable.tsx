@@ -1,4 +1,5 @@
 import { H2, SECTION } from "@/components/product/styles";
+import { ACCENT, type Accent } from "@/components/product/accent";
 
 export type CompareRow = { label: string; usual: string; ours: string };
 
@@ -6,6 +7,8 @@ export type CompareTableProps = {
   title: string;
   rows: CompareRow[];
   headers?: { usual: string; ours: string };
+  /** Colour of the Study Brew column. Default teal. */
+  accent?: Accent;
 };
 
 /** Usual way vs Study Brew. A table on wide screens, one card per row on phones. */
@@ -13,7 +16,9 @@ export default function CompareTable({
   title,
   rows,
   headers = { usual: "The usual way", ours: "With Study Brew" },
+  accent = "teal",
 }: CompareTableProps) {
+  const a = ACCENT[accent];
   return (
     <section className={SECTION}>
       <h2 className={H2}>{title}</h2>
@@ -24,7 +29,7 @@ export default function CompareTable({
             <tr className="border-b border-line text-[0.74rem] font-semibold uppercase tracking-[0.1em]">
               <th className="w-[26%] px-6 py-4" aria-label="Task" />
               <th scope="col" className="px-6 py-4 text-text-muted-2">{headers.usual}</th>
-              <th scope="col" className="bg-teal/[0.06] px-6 py-4 text-teal">{headers.ours}</th>
+              <th scope="col" className={`${a.wash} px-6 py-4 ${a.text}`}>{headers.ours}</th>
             </tr>
           </thead>
           <tbody>
@@ -32,7 +37,7 @@ export default function CompareTable({
               <tr key={r.label} className="border-t border-line">
                 <th scope="row" className="px-6 py-4 font-semibold">{r.label}</th>
                 <td className="px-6 py-4 text-text-muted">{r.usual}</td>
-                <td className="bg-teal/[0.06] px-6 py-4 font-medium">{r.ours}</td>
+                <td className={`${a.wash} px-6 py-4 font-medium`}>{r.ours}</td>
               </tr>
             ))}
           </tbody>
@@ -47,8 +52,8 @@ export default function CompareTable({
               <div className="text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-text-muted-2">{headers.usual}</div>
               <div className="mt-1 text-[0.92rem] text-text-muted">{r.usual}</div>
             </div>
-            <div className="border-t border-line bg-teal/[0.06] px-5 py-3.5">
-              <div className="text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-teal">{headers.ours}</div>
+            <div className={`border-t border-line ${a.wash} px-5 py-3.5`}>
+              <div className={`text-[0.66rem] font-semibold uppercase tracking-[0.1em] ${a.text}`}>{headers.ours}</div>
               <div className="mt-1 text-[0.92rem] font-medium">{r.ours}</div>
             </div>
           </li>

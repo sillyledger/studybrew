@@ -13,6 +13,8 @@ type Props = {
   /** Small line under the form; null hides it. */
   note?: string | null;
   className?: string;
+  /** id for the email field, when a page has more than one form for the same list. */
+  inputId?: string;
 };
 
 export default function WaitlistForm({
@@ -21,7 +23,9 @@ export default function WaitlistForm({
   submitLabel = "Join waitlist",
   note = "No spam. One email, when notes are ready.",
   className = "mt-8 w-full max-w-[400px]",
+  inputId,
 }: Props = {}) {
+  const fieldId = inputId ?? `${list}-email`;
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -62,11 +66,11 @@ export default function WaitlistForm({
         onSubmit={handleSubmit}
         className={`flex rounded-full border p-[5px] ${tone === "light" ? "border-line-strong" : "border-line"}`}
       >
-        <label htmlFor={`${list}-email`} className="sr-only">
+        <label htmlFor={fieldId} className="sr-only">
           Email address
         </label>
         <input
-          id={`${list}-email`}
+          id={fieldId}
           type="email"
           required
           placeholder="you@email.com"

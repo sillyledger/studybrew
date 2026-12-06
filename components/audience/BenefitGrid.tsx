@@ -3,14 +3,26 @@ import { CARD, H2, SECTION } from "@/components/product/styles";
 
 export type Benefit = { word: string; color: Accent; title: string; body: string };
 
-export type BenefitGridProps = { title: string; items: Benefit[] };
+export type BenefitGridProps = {
+  title: string;
+  items: Benefit[];
+  /** Small label next to the heading, e.g. "Planned". */
+  label?: string;
+};
 
 /** Cards with a big coloured word, a bold title and one muted line. 3 per row on wide screens. */
-export default function BenefitGrid({ title, items }: BenefitGridProps) {
+export default function BenefitGrid({ title, items, label }: BenefitGridProps) {
   return (
     <section className={SECTION}>
-      <h2 className={H2}>{title}</h2>
-      <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <h2 className={H2}>{title}</h2>
+        {label && (
+          <span className="rounded-full border border-line-strong px-2.5 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-text-muted">
+            {label}
+          </span>
+        )}
+      </div>
+      <ul className={`mt-9 grid gap-4 sm:grid-cols-2 ${items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         {items.map((b) => (
           <li key={b.word} className={CARD}>
             <span className={`text-[1.7rem] font-bold leading-none tracking-[-0.03em] ${ACCENT[b.color].text}`}>{b.word}</span>

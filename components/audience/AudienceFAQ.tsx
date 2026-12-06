@@ -1,9 +1,37 @@
 import Link from "next/link";
 import { H2, SECTION } from "@/components/product/styles";
 
+/** If the link label appears in the answer, it is linked in place; otherwise it is added after. */
 export type FAQItem = { q: string; a: string; link?: { href: string; label: string } };
 
 export type AudienceFAQProps = { title: string; items: FAQItem[] };
+
+const LINK = "font-semibold text-teal underline-offset-4 hover:underline";
+
+function Answer({ item }: { item: FAQItem }) {
+  const { a, link } = item;
+  if (!link) return <>{a}</>;
+  const at = a.indexOf(link.label);
+  if (at >= 0) {
+    return (
+      <>
+        {a.slice(0, at)}
+        <Link href={link.href} className={LINK}>
+          {link.label}
+        </Link>
+        {a.slice(at + link.label.length)}
+      </>
+    );
+  }
+  return (
+    <>
+      {a}{" "}
+      <Link href={link.href} className={LINK}>
+        {link.label}
+      </Link>
+    </>
+  );
+}
 
 /** Accordion (first item open) plus FAQPage structured data. */
 export default function AudienceFAQ({ title, items }: AudienceFAQProps) {
@@ -31,15 +59,7 @@ export default function AudienceFAQ({ title, items }: AudienceFAQProps) {
               />
             </summary>
             <p className="max-w-[64ch] pb-5 text-[0.95rem] leading-[1.65] text-text-muted">
-              {i.a}
-              {i.link && (
-                <>
-                  {" "}
-                  <Link href={i.link.href} className="font-semibold text-teal underline-offset-4 hover:underline">
-                    {i.link.label}
-                  </Link>
-                </>
-              )}
+              <Answer item={i} />
             </p>
           </details>
         ))}
