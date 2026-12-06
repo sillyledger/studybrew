@@ -1,0 +1,139 @@
+// Small previews for the mega menu's right column, drawn with HTML and CSS
+// (no images). Keyed by the menu item's slug (lib/site-menus.ts).
+
+import { CheckIcon } from "@/components/Icons";
+
+const CHIP =
+  "inline-flex items-center rounded-full border border-line-strong px-2.5 py-1 text-[0.7rem] font-medium text-text-primary";
+
+function Checklist({ items }: { items: string[] }) {
+  return (
+    <ul className="flex flex-col gap-2 text-[0.76rem] text-text-primary">
+      {items.map((t) => (
+        <li key={t} className="flex items-center gap-2">
+          <CheckIcon className="h-3.5 w-3.5 shrink-0 text-teal" />
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function MiniPlayer({ title, sub }: { title: string; sub: string }) {
+  return (
+    <div className="flex items-center gap-3 rounded-[10px] border border-line bg-panel-2 p-3">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal text-teal-ink">
+        <svg viewBox="0 0 24 24" className="ml-0.5 h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
+          <path d="M7 4.5v15l12-7.5z" />
+        </svg>
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="truncate text-[0.76rem] font-semibold text-text-primary">{title}</div>
+        <div className="mt-0.5 text-[0.66rem] text-text-muted">{sub}</div>
+        <div className="mt-2 h-1 overflow-hidden rounded-full bg-line">
+          <div className="h-full w-[38%] rounded-full bg-teal" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const PREVIEWS: Record<string, React.ReactNode> = {
+  "tap-a-word": (
+    <div className="relative pb-1 text-[0.8rem] leading-[1.7] text-text-primary">
+      <p>
+        After school, Luna walks to the{" "}
+        <span className="rounded bg-teal/20 px-1 text-teal">hawker centre</span> for dinner.
+      </p>
+      <div className="mt-2 rounded-[10px] border border-line-strong bg-panel-2 p-2.5 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)]">
+        <div className="text-[0.72rem] leading-[1.45] text-text-primary">a place with many small food stalls</div>
+        <span className="mt-2 inline-flex rounded-md bg-teal px-2 py-0.5 text-[0.66rem] font-semibold text-teal-ink">
+          Save word
+        </span>
+      </div>
+    </div>
+  ),
+  "notes-and-import": (
+    <div className="flex flex-wrap gap-2">
+      {["Link", ".docx", ".txt", "PDF", "Paste"].map((c) => (
+        <span key={c} className={CHIP}>
+          {c}
+        </span>
+      ))}
+    </div>
+  ),
+  "words-and-review": (
+    <div className="rounded-[10px] border border-line bg-panel-2 p-3 text-center">
+      <div className="py-2 text-[1.1rem] font-bold text-text-primary">sparkle</div>
+      <div className="mt-2 grid grid-cols-3 gap-1.5 text-[0.66rem] font-semibold">
+        <span className="rounded-md bg-coral/15 py-1 text-coral">Again</span>
+        <span className="rounded-md bg-teal/15 py-1 text-teal">Good</span>
+        <span className="rounded-md bg-blue/15 py-1 text-blue">Easy</span>
+      </div>
+    </div>
+  ),
+  flashcards: (
+    <div className="grid grid-cols-2 gap-2">
+      {[
+        ["Travel", 24, "bg-teal"],
+        ["Food", 30, "bg-yellow"],
+        ["Work", 18, "bg-blue"],
+        ["My words", 42, "bg-coral"],
+      ].map(([name, n, dot]) => (
+        <div key={name as string} className="rounded-[8px] border border-line bg-panel-2 p-2">
+          <span className={`block h-1 w-5 rounded-full ${dot}`} />
+          <div className="mt-1.5 text-[0.72rem] font-semibold text-text-primary">{name}</div>
+          <div className="text-[0.64rem] text-text-muted">{n} cards</div>
+        </div>
+      ))}
+    </div>
+  ),
+  "stories-and-reads": <MiniPlayer title="Luna in Singapore" sub="Story Brew · B1–B2" />,
+  learners: (
+    <Checklist
+      items={["Stories at your level, with audio", "Tap any word to see its meaning", "Review words before you forget them"]}
+    />
+  ),
+  "mainland-china": (
+    <Checklist items={["Works without a VPN", "Pay with Alipay", "Sign up with QQ Mail or 163", "Listen on 小宇宙"]} />
+  ),
+  students: (
+    <div>
+      <div className="flex items-center gap-2 text-[0.78rem] font-semibold text-text-primary">
+        <span className="rounded bg-blue/15 px-1.5 py-0.5 text-[0.62rem] font-bold text-blue">PDF</span>
+        Import a PDF
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <span className={CHIP}>Pages 12 to 20</span>
+        <span className={CHIP}>Split by chapter</span>
+      </div>
+    </div>
+  ),
+  parents: <MiniPlayer title="Story Valley for Kids" sub="Read aloud · A1–A2" />,
+  tutors: (
+    <div className="grid grid-cols-2 gap-2">
+      <div className="rounded-[8px] border border-line bg-panel-2 p-2.5">
+        <div className="text-[0.74rem] font-semibold text-text-primary">Class 3B</div>
+        <div className="text-[0.64rem] text-text-muted">12 students</div>
+      </div>
+      <div className="rounded-[8px] border border-line bg-panel-2 p-2.5">
+        <div className="text-[0.74rem] font-semibold text-text-primary">Shared deck</div>
+        <div className="text-[0.64rem] text-text-muted">Unit 4 words</div>
+      </div>
+    </div>
+  ),
+};
+
+/** A small app window with the preview for `slug` inside. */
+export default function MenuPreview({ slug }: { slug: string }) {
+  return (
+    <div className="overflow-hidden rounded-[12px] border border-line bg-background">
+      <div className="flex gap-1.5 border-b border-line px-3 py-2" aria-hidden="true">
+        <span className="h-2 w-2 rounded-full bg-line-strong" />
+        <span className="h-2 w-2 rounded-full bg-line-strong" />
+        <span className="h-2 w-2 rounded-full bg-line-strong" />
+      </div>
+      <div className="flex min-h-[148px] flex-col justify-center p-4">{PREVIEWS[slug]}</div>
+    </div>
+  );
+}

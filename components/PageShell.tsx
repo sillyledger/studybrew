@@ -1,0 +1,29 @@
+import Nav from "@/components/Nav";
+import FinalCta from "@/components/FinalCta";
+
+/** Shared layout for the Product and "Who it's for" pages: hero, content, final CTA. */
+export default function PageShell({
+  title,
+  line,
+  children,
+}: {
+  title: string;
+  line: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <main className="flex flex-1 flex-col">
+      <Nav />
+      <div className="mx-auto w-full max-w-[1180px] px-6 lg:px-12">
+        <section className="pt-14 text-center md:pt-[92px]">
+          <h1 className="text-[clamp(2.4rem,5vw,3.8rem)] leading-[1.06] tracking-[-0.04em] [text-wrap:balance]">
+            {title}
+          </h1>
+          <p className="mx-auto mt-5 max-w-[60ch] text-[1.08rem] leading-[1.6] text-text-muted">{line}</p>
+        </section>
+        <div className="pt-12 md:pt-16">{children}</div>
+        <FinalCta />
+      </div>
+    </main>
+  );
+}

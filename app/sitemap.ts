@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase";
 import { findPublicStory } from "@/lib/public-story";
 import { characters } from "@/lib/characters";
 import { CATEGORIES } from "@/app/flashcards/english/data";
+import { PRODUCT_ITEMS, AUDIENCE_ITEMS } from "@/lib/site-menus";
 import { HELP_ARTICLES, HELP_TOPICS, helpArticleHref, helpTopicHref } from "@/lib/help";
 
 export const revalidate = 3600;
@@ -23,6 +24,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/practice`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/practice/tongue-twisters`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/practice/minimal-pairs`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${BASE_URL}/product`, changeFrequency: "monthly", priority: 0.7 },
+    ...[...PRODUCT_ITEMS, ...AUDIENCE_ITEMS].map((item) => ({
+      url: `${BASE_URL}${item.href}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     { url: `${BASE_URL}/privacy`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${BASE_URL}/terms`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${BASE_URL}/cookies`, changeFrequency: "yearly", priority: 0.2 },

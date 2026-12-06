@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import SiteLink from "@/components/SiteLink";
 import { usePathname } from "next/navigation";
+import MegaMenu, { MenuItemContent } from "@/components/MegaMenu";
 import { APP_LOGIN_URL, APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
+import { ALL_FEATURES_HREF, AUDIENCE_ITEMS, PRODUCT_ITEMS, type MenuItem } from "@/lib/site-menus";
+
+type MenuKey = "product" | "audience" | "practice";
 
 const PRACTICE_ITEMS = [
   {
@@ -128,16 +132,80 @@ function DropdownPanel({
   );
 }
 
+const navLinkClass = (active: boolean) =>
+  `border-b-2 pb-1 transition-colors ${
+    active ? "border-teal text-teal" : "border-transparent text-text-muted hover:text-text-primary"
+  }`;
+
+function Chevron({ open, className = "h-[9px] w-[9px]" }: { open: boolean; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`${className} border-b-[1.5px] border-r-[1.5px] border-current transition-transform duration-200 ease-out ${
+        open ? "-rotate-[135deg]" : "rotate-45"
+      }`}
+    />
+  );
+}
+
+/** Opens its mega menu on mouse hover, and on click for keyboard and touch. */
+function MegaTrigger({
+  label,
+  controls,
+  active,
+  open,
+  onHover,
+  onToggle,
+}: {
+  label: string;
+  controls: string;
+  active: boolean;
+  open: boolean;
+  onHover: () => void;
+  onToggle: () => void;
+}) {
+  const mouseDown = useRef(false);
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      aria-controls={controls}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") onHover();
+      }}
+      onPointerDown={(e) => {
+        mouseDown.current = e.pointerType === "mouse";
+      }}
+      onClick={() => {
+        // Hover already opened it for a mouse, so a mouse click keeps it open.
+        // Keyboard and touch toggle.
+        if (mouseDown.current) onHover();
+        else onToggle();
+        mouseDown.current = false;
+      }}
+      className={`flex items-center gap-1.5 whitespace-nowrap bg-transparent text-[0.84rem] font-medium leading-[1.5] ${navLinkClass(
+        active || open
+      )}`}
+    >
+      {label}
+      <Chevron open={open} />
+    </button>
+  );
+}
+
 function NavDropdown({
   label,
   active,
   items,
+  open,
+  setOpen,
 }: {
   label: string;
   active: boolean;
   items: DropdownItem[];
+  open: boolean;
+  setOpen: (open: boolean) => void;
 }) {
-  const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -149,30 +217,20 @@ function NavDropdown({
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [open]);
-
-  const linkClass = (isActive: boolean) =>
-    `border-b-2 pb-1 transition-colors ${
-      isActive
-        ? "border-teal text-teal"
-        : "border-transparent text-text-muted hover:text-text-primary"
-    }`;
+  }, [open, setOpen]);
 
   return (
     <div ref={triggerRef} className="relative">
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
-        className={`flex items-center gap-1.5 bg-transparent text-[0.84rem] font-medium leading-[1.5] ${linkClass(
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className={`flex items-center gap-1.5 bg-transparent text-[0.84rem] font-medium leading-[1.5] ${navLinkClass(
           active || open
         )}`}
       >
         {label}
-        <span
-          className={`h-[9px] w-[9px] border-b-[1.5px] border-r-[1.5px] border-current transition-transform duration-200 ease-out ${
-            open ? "-rotate-[135deg]" : "rotate-45"
-          }`}
-        />
+        <Chevron open={open} />
       </button>
 
       <DropdownPanel items={items} open={open} onNavigate={() => setOpen(false)} />
@@ -216,6 +274,54 @@ function MobileMenuSection({
   );
 }
 
+/** Expandable group in the mobile menu (no previews). */
+function MobileMenuGroup({
+  label,
+  items,
+  footer,
+  active,
+  onNavigate,
+}: {
+  label: string;
+  items: MenuItem[];
+  footer?: { href: string; label: string };
+  active: boolean;
+  onNavigate: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const id = `mobile-${label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+  return (
+    <div className="border-b border-line-soft">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((v) => !v)}
+        className={`flex w-full items-center justify-between py-3 text-left font-sans text-[1.35rem] font-bold ${
+          active ? "text-teal" : "text-text-primary"
+        }`}
+      >
+        {label}
+        <Chevron open={open} className="mr-1 h-[10px] w-[10px]" />
+      </button>
+      {open && (
+        <div id={id} className="flex flex-col pb-3">
+          {items.map((item) => (
+            <SiteLink key={item.href} href={item.href} onClick={onNavigate} className="flex items-start gap-3 py-2.5">
+              <MenuItemContent item={item} />
+            </SiteLink>
+          ))}
+          {footer && (
+            <SiteLink href={footer.href} onClick={onNavigate} className="py-2.5 text-[0.9rem] font-semibold text-teal">
+              {footer.label}
+            </SiteLink>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function MobileMenu({
   open,
   pathname,
@@ -237,9 +343,19 @@ function MobileMenu({
         open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
       }`}
     >
-      <SiteLink href="/" onClick={onNavigate} className={linkClass(pathname === "/")}>
-        Home
-      </SiteLink>
+      <MobileMenuGroup
+        label="Product"
+        items={PRODUCT_ITEMS}
+        footer={ALL_FEATURES_FOOTER}
+        active={pathname.startsWith("/product")}
+        onNavigate={onNavigate}
+      />
+      <MobileMenuGroup
+        label="Who it's for"
+        items={AUDIENCE_ITEMS}
+        active={pathname.startsWith("/for/")}
+        onNavigate={onNavigate}
+      />
       <SiteLink
         href="/stories"
         onClick={onNavigate}
@@ -256,9 +372,6 @@ function MobileMenu({
       <SiteLink href="/roadmap" onClick={onNavigate} className={linkClass(pathname === "/roadmap")}>
         Roadmap
       </SiteLink>
-      <SiteLink href="/about" onClick={onNavigate} className={linkClass(pathname === "/about")}>
-        About
-      </SiteLink>
       <SiteLink href="/help" onClick={onNavigate} className={linkClass(pathname.startsWith("/help"))}>
         Help
       </SiteLink>
@@ -274,18 +387,41 @@ function MobileMenu({
   );
 }
 
+const ALL_FEATURES_FOOTER = { href: ALL_FEATURES_HREF, label: "View all features →" };
+
 export default function Nav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [navHeight, setNavHeight] = useState(68);
   const navRef = useRef<HTMLElement>(null);
+  const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
+  const closeMenus = () => setOpenMenu(null);
+  const toggleMenu = (key: MenuKey) => setOpenMenu((cur) => (cur === key ? null : key));
 
   const isPractice = pathname.startsWith("/practice") || pathname.startsWith("/flashcards");
 
   // Close the menu whenever the route changes.
   useEffect(() => {
     setMenuOpen(false);
+    setOpenMenu(null);
   }, [pathname]);
+
+  // Desktop menus: Escape closes them, and so does a click outside the header.
+  useEffect(() => {
+    if (!openMenu) return;
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpenMenu(null);
+    }
+    function handleClickOutside(e: MouseEvent) {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenMenu(null);
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [openMenu]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -315,21 +451,20 @@ export default function Nav() {
     };
   }, [menuOpen]);
 
-  const linkClass = (active: boolean) =>
-    `border-b-2 pb-1 transition-colors ${
-      active
-        ? "border-teal text-teal"
-        : "border-transparent text-text-muted hover:text-text-primary"
-    }`;
+  const linkClass = navLinkClass;
+  const isMega = openMenu === "product" || openMenu === "audience";
 
   return (
     <nav
       ref={navRef}
+      onMouseLeave={() => {
+        if (isMega) closeMenus();
+      }}
       style={{ "--nav-h": `${navHeight}px` } as React.CSSProperties}
       className="sticky top-0 z-20 bg-background/90 backdrop-blur-md"
     >
-      <div className="flex items-center justify-between px-6 py-5 md:px-14">
-        <SiteLink href="/" className="flex items-center gap-3">
+      <div className="flex items-center justify-between px-6 py-5 md:px-14 lg:px-6 xl:px-14">
+        <SiteLink href="/" className="flex shrink-0 items-center gap-3">
           <img src="/studybrew-logo.svg" alt="Study Brew logo" width={26} height={26} />
           <span className="whitespace-nowrap text-xl font-bold">Study Brew</span>
           <span
@@ -340,15 +475,34 @@ export default function Nav() {
           </span>
         </SiteLink>
 
-        <div className="hidden items-center gap-5 font-medium text-[0.84rem] lg:flex lg:gap-7">
-          <SiteLink href="/" className={linkClass(pathname === "/")}>
-            Home
-          </SiteLink>
+        <div className="hidden items-center gap-5 font-medium text-[0.84rem] lg:flex lg:gap-3 xl:gap-7">
+          <MegaTrigger
+            label="Product"
+            controls="menu-product"
+            active={pathname.startsWith("/product")}
+            open={openMenu === "product"}
+            onHover={() => setOpenMenu("product")}
+            onToggle={() => toggleMenu("product")}
+          />
+          <MegaTrigger
+            label="Who it's for"
+            controls="menu-audience"
+            active={pathname.startsWith("/for/")}
+            open={openMenu === "audience"}
+            onHover={() => setOpenMenu("audience")}
+            onToggle={() => toggleMenu("audience")}
+          />
           <SiteLink href="/stories" className={linkClass(pathname.startsWith("/stories"))}>
             Stories
           </SiteLink>
 
-          <NavDropdown label="Practice" active={isPractice} items={PRACTICE_ITEMS} />
+          <NavDropdown
+            label="Practice"
+            active={isPractice}
+            items={PRACTICE_ITEMS}
+            open={openMenu === "practice"}
+            setOpen={(open) => setOpenMenu(open ? "practice" : null)}
+          />
 
           <SiteLink href="/pricing" className={linkClass(pathname === "/pricing")}>
             Pricing
@@ -356,15 +510,12 @@ export default function Nav() {
           <SiteLink href="/roadmap" className={linkClass(pathname === "/roadmap")}>
             Roadmap
           </SiteLink>
-          <SiteLink href="/about" className={linkClass(pathname === "/about")}>
-            About
-          </SiteLink>
           <SiteLink href="/help" className={linkClass(pathname.startsWith("/help"))}>
             Help
           </SiteLink>
         </div>
 
-        <NavActions className="hidden lg:flex" />
+        <NavActions className="hidden shrink-0 lg:flex [&>a]:lg:px-3 [&>a]:xl:px-4" />
 
         <button
           type="button"
@@ -391,6 +542,26 @@ export default function Nav() {
           />
         </button>
       </div>
+
+      {openMenu === "product" && (
+        <MegaMenu
+          key="product"
+          id="menu-product"
+          label="Product"
+          items={PRODUCT_ITEMS}
+          footer={ALL_FEATURES_FOOTER}
+          onNavigate={closeMenus}
+        />
+      )}
+      {openMenu === "audience" && (
+        <MegaMenu
+          key="audience"
+          id="menu-audience"
+          label="Who it's for"
+          items={AUDIENCE_ITEMS}
+          onNavigate={closeMenus}
+        />
+      )}
 
       <MobileMenu open={menuOpen} pathname={pathname} onNavigate={() => setMenuOpen(false)} />
     </nav>

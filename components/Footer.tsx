@@ -1,7 +1,15 @@
 import SiteLink from "@/components/SiteLink";
 import { APP_URL } from "@/lib/site";
+import { ALL_FEATURES_HREF, AUDIENCE_ITEMS, PRODUCT_ITEMS } from "@/lib/site-menus";
 
-const PRODUCT_LINKS = [
+const FEATURE_LINKS = [
+  ...PRODUCT_ITEMS.map((i) => ({ href: i.href, label: i.title })),
+  { href: ALL_FEATURES_HREF, label: "All features" },
+];
+
+const AUDIENCE_LINKS = AUDIENCE_ITEMS.map((i) => ({ href: i.href, label: i.title }));
+
+const EXPLORE_LINKS = [
   { href: "/flashcards", label: "Flashcards" },
   { href: "/stories", label: "Stories" },
   { href: "/practice", label: "Practice" },
@@ -22,6 +30,23 @@ const LEGAL_LINKS = [
   { href: "/cookies", label: "Cookie Policy" },
   { href: "https://app.studybrew.co/credits", label: "Credits" },
 ];
+
+function FooterLinks({ links }: { links: { href: string; label: string }[] }) {
+  return (
+    <>
+      {links.map((link) => (
+        <li key={link.href}>
+          <SiteLink
+            href={link.href}
+            className="text-[0.88rem] text-text-muted transition-colors hover:text-text-primary"
+          >
+            {link.label}
+          </SiteLink>
+        </li>
+      ))}
+    </>
+  );
+}
 
 function FooterColumn({
   heading,
@@ -44,8 +69,8 @@ export default function Footer() {
   return (
     <footer>
       <div className="mx-auto w-full max-w-[1120px] border-t border-line-soft px-6 pt-[3.2rem] md:px-14">
-        <div className="grid grid-cols-2 gap-[2.5rem] pb-[2.8rem] md:grid-cols-[1.3fr_1fr_1fr_1fr]">
-          <div className="col-span-2 flex flex-col gap-[0.9rem] sm:col-span-1">
+        <div className="grid grid-cols-2 gap-x-[2rem] gap-y-[2.5rem] pb-[2.8rem] sm:grid-cols-3 lg:grid-cols-[1.25fr_repeat(5,1fr)]">
+          <div className="col-span-2 flex flex-col gap-[0.9rem] sm:col-span-3 lg:col-span-1">
             <div className="flex items-center gap-[0.6rem]">
               <img src="/studybrew-logo.svg" alt="Study Brew logo" width={26} height={26} />
               <span className="text-xl font-bold">Study Brew</span>
@@ -57,42 +82,23 @@ export default function Footer() {
           </div>
 
           <FooterColumn heading="Product">
-            {PRODUCT_LINKS.map((link) => (
-              <li key={link.href}>
-                <SiteLink
-                  href={link.href}
-                  className="text-[0.88rem] text-text-muted transition-colors hover:text-text-primary"
-                >
-                  {link.label}
-                </SiteLink>
-              </li>
-            ))}
+            <FooterLinks links={FEATURE_LINKS} />
+          </FooterColumn>
+
+          <FooterColumn heading="Who it's for">
+            <FooterLinks links={AUDIENCE_LINKS} />
+          </FooterColumn>
+
+          <FooterColumn heading="Explore">
+            <FooterLinks links={EXPLORE_LINKS} />
           </FooterColumn>
 
           <FooterColumn heading="Company">
-            {COMPANY_LINKS.map((link) => (
-              <li key={link.href}>
-                <SiteLink
-                  href={link.href}
-                  className="text-[0.88rem] text-text-muted transition-colors hover:text-text-primary"
-                >
-                  {link.label}
-                </SiteLink>
-              </li>
-            ))}
+            <FooterLinks links={COMPANY_LINKS} />
           </FooterColumn>
 
           <FooterColumn heading="Legal">
-            {LEGAL_LINKS.map((link) => (
-              <li key={link.href}>
-                <SiteLink
-                  href={link.href}
-                  className="text-[0.88rem] text-text-muted transition-colors hover:text-text-primary"
-                >
-                  {link.label}
-                </SiteLink>
-              </li>
-            ))}
+            <FooterLinks links={LEGAL_LINKS} />
           </FooterColumn>
         </div>
       </div>

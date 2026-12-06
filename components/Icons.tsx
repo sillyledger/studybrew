@@ -149,6 +149,52 @@ export const SearchIcon = (p: IconProps) => (
   </Svg>
 );
 
+export const GlobeIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18" />
+    <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z" />
+  </Svg>
+);
+
+export const PinIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+    <circle cx="12" cy="9.5" r="2.5" />
+  </Svg>
+);
+
+export const CapIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M2 9l10-5 10 5-10 5z" />
+    <path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+  </Svg>
+);
+
+export const UsersIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+    <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" />
+    <path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8" />
+  </Svg>
+);
+
+export const CardsIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <rect x="3" y="7" width="13" height="14" rx="2" />
+    <path d="M8 3h11a2 2 0 0 1 2 2v12" />
+  </Svg>
+);
+
+export const TapIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M4 6h10M4 10h6" />
+    <path d="M13 21l-2.5-6.5L17 17l-2 1.5z" />
+    <path d="M14 13l6 6" />
+  </Svg>
+);
+
 /** Coloured square tile that holds an icon. */
 export const ICON_TILE = {
   teal: "bg-teal/15 text-teal",
