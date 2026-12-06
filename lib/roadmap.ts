@@ -141,7 +141,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     stage: "served",
-    title: "Open Beta",
+    title: "Invite-only beta",
     description: "Sign up free.",
     date: "Nov 19",
   },

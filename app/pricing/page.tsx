@@ -82,7 +82,7 @@ const FAQ = [
   },
   {
     q: "How can I pay?",
-    a: "Plus is a yearly subscription. Pay with card or Apple Pay. It renews each year until you cancel, and you can cancel anytime. In mainland China you can pay with Alipay or card, both for the yearly plan and for a one-year option that you pay once and that doesn't renew. Prices include tax.",
+    a: "Plus is a yearly subscription. Pay with card, PayPal, Apple Pay, Google Pay or Alipay. It renews each year until you cancel, and you can cancel anytime. In mainland China you can pay with Alipay or card, both for the yearly plan and for a one-year option that you pay once and that doesn't renew. Prices include tax.",
   },
   {
     q: "Why are all stories free?",
