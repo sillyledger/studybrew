@@ -6,8 +6,8 @@ import { AUDIENCE_ITEMS } from "@/lib/site-menus";
 
 export const dynamicParams = false;
 
-// /for/tutors has its own page (app/for/tutors).
-const ITEMS = AUDIENCE_ITEMS.filter((i) => i.slug !== "tutors");
+// /for/tutors and /for/learners have their own pages.
+const ITEMS = AUDIENCE_ITEMS.filter((i) => !["tutors", "learners"].includes(i.slug));
 
 export function generateStaticParams() {
   return ITEMS.map((item) => ({ slug: item.slug }));
