@@ -62,6 +62,8 @@ export default function BetaCodesPage() {
       <p className="mt-3 text-[0.8rem] text-text-muted">1 min read · Last updated Nov 2026</p>
       <hr className="mb-6 mt-6 border-line" />
 
+      <p className={P}>The beta is closed. Codes are sent by invitation only, so we can&apos;t send one on request.</p>
+
       <p className={P}>During the beta, some people get a code that turns on Plus.</p>
 
       <ol className="my-5 flex flex-col gap-4">

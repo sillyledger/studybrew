@@ -129,7 +129,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   {
     stage: "served",
     title: "Plans and pricing",
-    description: "Free and Plus are live. You can buy Plus as a yearly plan, and Beta codes still work.",
+    description: "Free and Plus are live. You can buy Plus as a yearly plan.",
     date: "Nov 30",
   },
   {
@@ -142,7 +142,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   {
     stage: "served",
     title: "Open Beta",
-    description: "Sign up free, and Beta codes for Plus.",
+    description: "Sign up free.",
     date: "Nov 19",
   },
   {
