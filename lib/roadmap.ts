@@ -89,12 +89,6 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   // Next pour
   {
     stage: "next",
-    title: "Flashcards, made over",
-    description: "Fresh flashcard decks that look and feel like the rest of Study Brew.",
-    date: "Planned",
-  },
-  {
-    stage: "next",
     title: "A daily word game",
     description: "One short word puzzle a day. Play, share, and save the words you learn.",
     date: "Planned",
