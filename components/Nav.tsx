@@ -461,6 +461,8 @@ export default function Nav() {
         if (isMega) closeMenus();
       }}
       style={{ "--nav-h": `${navHeight}px` } as React.CSSProperties}
+      // The story player's compact bar sits just below this (components/story/ListenBox.tsx).
+      data-site-nav
       className="sticky top-0 z-20 bg-background/90 backdrop-blur-md"
     >
       <div className="flex items-center justify-between px-6 py-5 md:px-14 lg:px-6 xl:px-14">

@@ -9,6 +9,13 @@ import { useEffect, useRef, useState } from "react";
 // load (preload="metadata"), not the whole file, until play is pressed. The page leaves out the Spotify/Apple URLs in
 // mainland China, so only Play here and 小宇宙 show there.
 //
+// Once Play here has been started and scrolls out of view, a compact bar
+// (play/pause, title, time, a thin progress line) is pinned to the top of the
+// screen just below the site nav, so the learner can pause without scrolling
+// back. It drives the same <audio>, so nothing restarts, and hides when the
+// player is back in view. It sits under the nav menus (z-20), the word
+// popover (z-30) and the word sheet (z-50). Not for the Spotify/Apple embeds.
+//
 // `links` are plain outline pills that open in a new tab (no iframes, nothing
 // loads from them on the page): 小宇宙 everywhere, and on Story Valley also
 // Spotify and Apple (it passes no embeds).
@@ -132,6 +139,36 @@ function Player({ src, title }: { src: string; title: string }) {
   const [duration, setDuration] = useState(0);
   const [speed, setSpeed] = useState<number>(1);
   const [failed, setFailed] = useState(false);
+  // The compact bar: shown once play was pressed, while the player is off screen.
+  const playerRef = useRef<HTMLDivElement>(null);
+  const [started, setStarted] = useState(false);
+  const [inView, setInView] = useState(true);
+  const [barTop, setBarTop] = useState(0);
+
+  useEffect(() => {
+    const player = playerRef.current;
+    if (!player) return;
+    // The top 80px don't count: the sticky site nav covers them.
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      rootMargin: "-80px 0px 0px 0px",
+    });
+    observer.observe(player);
+    return () => observer.disconnect();
+  }, []);
+
+  const showBar = started && !inView;
+
+  // Just below the sticky nav (its bottom edge; 0 if there is none).
+  useEffect(() => {
+    if (!showBar) return;
+    const measure = () => {
+      const nav = document.querySelector("[data-site-nav]");
+      setBarTop(nav ? Math.max(0, Math.round(nav.getBoundingClientRect().bottom)) : 0);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [showBar]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -187,14 +224,59 @@ function Player({ src, title }: { src: string; title: string }) {
   }
 
   const status = failed ? "Couldn't load the audio. Press play to try again." : loading ? "Loading audio…" : title;
+  const progress = duration > 0 ? Math.min(1, current / duration) : 0;
+  const playIcon = loading ? (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-[18px] w-[18px] animate-spin">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeOpacity={0.3} strokeWidth={2.5} />
+      <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
+      {playing ? <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /> : <path d="M8 4.8v14.4L19.5 12z" />}
+    </svg>
+  );
 
   return (
-    <div role="region" aria-label="Story player" className="rounded-[14px] border border-line bg-panel-2 px-3 py-2.5">
+    <div ref={playerRef} role="region" aria-label="Story player" className="rounded-[14px] border border-line bg-panel-2 px-3 py-2.5">
+      {/* Rendered in place (fixed; no ancestor is transformed), so it keeps
+          the page's --accent, e.g. Story Valley's green. */}
+      {showBar && (
+        <div
+          role="region"
+          aria-label="Story player (compact)"
+          style={{ top: barTop }}
+          className="fixed inset-x-0 z-[19] border-b border-line bg-panel shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
+        >
+          <div className="mx-auto flex max-w-[1120px] items-center gap-3 py-1.5 pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))] sm:px-6">
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={loading ? "Loading audio" : playing ? "Pause" : "Play"}
+              aria-busy={loading}
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent text-teal-ink hover:opacity-90 sm:h-9 sm:w-9"
+            >
+              {playIcon}
+            </button>
+            <span className={`min-w-0 flex-1 truncate text-[0.82rem] font-semibold ${failed ? "text-coral" : ""}`}>
+              {failed ? status : title}
+            </span>
+            <span className="shrink-0 text-[0.75rem] tabular-nums text-text-muted">
+              {time(current)} / {time(duration)}
+            </span>
+          </div>
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-panel-hover">
+            <span className="block h-full bg-accent" style={{ width: `${progress * 100}%` }} />
+          </span>
+        </div>
+      )}
       <audio
         ref={audioRef}
         src={src}
         preload="metadata"
-        onPlay={() => setPlaying(true)}
+        onPlay={() => {
+          setPlaying(true);
+          setStarted(true);
+        }}
         onPlaying={() => setLoading(false)}
         onCanPlay={(e) => !e.currentTarget.paused && setLoading(false)}
         onWaiting={() => setLoading(true)}
@@ -226,16 +308,7 @@ function Player({ src, title }: { src: string; title: string }) {
           aria-busy={loading}
           className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent text-teal-ink hover:opacity-90"
         >
-          {loading ? (
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-[18px] w-[18px] animate-spin">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeOpacity={0.3} strokeWidth={2.5} />
-              <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
-              {playing ? <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /> : <path d="M8 4.8v14.4L19.5 12z" />}
-            </svg>
-          )}
+          {playIcon}
         </button>
         <button type="button" onClick={() => skip(10)} aria-label="Forward 10 seconds" className={roundButton}>
           +10
