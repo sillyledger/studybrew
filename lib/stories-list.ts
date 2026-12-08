@@ -9,6 +9,7 @@
 import { createClient } from "./supabase";
 import { characters } from "./characters";
 import { storyValleyCast } from "./story-valley";
+import { titleSlugs } from "./public-story";
 
 export type ShowKey = "study-brew" | "story-brew" | "story-valley";
 export type LevelKey = "a1-a2" | "b1-b2";
@@ -58,6 +59,8 @@ export interface StoryListItem {
     pageHref: string | null;
   } | null;
   teaser: string;
+  /** The MP3's real length in whole minutes (the app's public API), else
+      estimated from the word count (see withRealMinutes). */
   minutes: number;
   listen: boolean;
   publishedAt: string | null;
@@ -200,10 +203,52 @@ export function toStoryItem(post: PostRow): StoryListItem {
     ...charactersOf(post, show),
     character: characterOf(post, show),
     teaser: post.seo_description?.trim() || shorten(text),
+    // An estimate; withRealMinutes() puts in the real length when known.
     minutes: Math.max(2, Math.round(words / 130)),
     listen: Boolean(post.spotify_url),
     publishedAt: post.published_at,
   };
+}
+
+/* ---------- Real lengths ---------- */
+
+const LENGTHS_URL = "https://app.studybrew.co/api/public/stories";
+
+/** App slug → the MP3's length in seconds, from the app's public API
+    (GET /api/public/stories). Empty when it can't be reached: every story
+    then keeps its estimate. Cached for 5 minutes, like the API itself. */
+async function getStoryLengths(): Promise<Map<string, number>> {
+  try {
+    const res = await fetch(LENGTHS_URL, { next: { revalidate: 300 } });
+    if (!res.ok) {
+      console.warn(`[stories-list] ${LENGTHS_URL} → ${res.status}`);
+      return new Map();
+    }
+    const data = (await res.json()) as { stories?: { slug?: unknown; audio_seconds?: unknown }[] };
+    const lengths = new Map<string, number>();
+    for (const s of Array.isArray(data?.stories) ? data.stories : []) {
+      if (typeof s.slug === "string" && typeof s.audio_seconds === "number" && s.audio_seconds > 0) {
+        lengths.set(s.slug, s.audio_seconds);
+      }
+    }
+    return lengths;
+  } catch (error) {
+    console.warn(`[stories-list] ${LENGTHS_URL} failed:`, error);
+    return new Map();
+  }
+}
+
+/** Replaces the word-count estimate with the real MP3 length where the app
+    has one: matched by slug, else by the post's title turned into a slug
+    (the same fallback as the story pages, lib/public-story.ts). */
+export async function withRealMinutes<T extends Pick<StoryListItem, "slug" | "title" | "minutes">>(items: T[]): Promise<T[]> {
+  if (items.length === 0) return items;
+  const lengths = await getStoryLengths();
+  if (lengths.size === 0) return items;
+  return items.map((item) => {
+    const seconds = lengths.get(item.slug) ?? titleSlugs(item.title).map((s) => lengths.get(s)).find((s) => s !== undefined);
+    return seconds === undefined ? item : { ...item, minutes: Math.max(1, Math.round(seconds / 60)) };
+  });
 }
 
 /** Published stories for /stories, newest first. */
@@ -216,7 +261,7 @@ export async function getStoryList(): Promise<StoryListItem[]> {
       .in("target_site", ["studybrew.co", "storyvalley.co"])
       .eq("status", "published")
       .order("published_at", { ascending: false });
-    return pickStories(((data ?? []) as PostRow[]).map(toStoryItem));
+    return pickStories(await withRealMinutes(((data ?? []) as PostRow[]).map(toStoryItem)));
   } catch {
     return [];
   }

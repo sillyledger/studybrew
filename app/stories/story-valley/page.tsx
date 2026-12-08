@@ -6,7 +6,7 @@ import { BookIcon, HeartIcon, ShieldIcon, SproutIcon } from "@/components/Icons"
 import { createClient } from "../../../lib/supabase";
 import { shows, showLinks } from "../../../lib/shows";
 import { storyValleyCast } from "../../../lib/story-valley";
-import { STORY_COLUMNS, toStoryItem, type PostRow } from "../../../lib/stories-list";
+import { STORY_COLUMNS, toStoryItem, withRealMinutes, type PostRow } from "../../../lib/stories-list";
 
 // Story Valley is for children and their parents, so this page has no
 // analytics, no cookies and no third-party embeds or scripts:
@@ -221,10 +221,12 @@ export default async function StoryValley({
     .order("published_at", { ascending: false })
     .range(from, from + PAGE_SIZE - 1);
   // Same story shape as /stories; the cover label is the character's name.
-  const episodes = ((data ?? []) as PostRow[]).map((row) => {
-    const item = toStoryItem(row);
-    return { ...item, category: item.character?.name ?? "Story Valley" };
-  });
+  const episodes = await withRealMinutes(
+    ((data ?? []) as PostRow[]).map((row) => {
+      const item = toStoryItem(row);
+      return { ...item, category: item.character?.name ?? "Story Valley" };
+    })
+  );
   const episodeTotal = count ?? filteredTotal;
 
   const pageButton =
