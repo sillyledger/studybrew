@@ -192,6 +192,7 @@ function Steps() {
 
 const HERO_POINTS = [
   "Works in China, pay with Alipay",
+  "Works on your phone, no download needed",
   "Sign up with Gmail, QQ Mail, 163 or any email",
   "No AI, no ads",
 ];
@@ -270,7 +271,7 @@ export default async function Home() {
           <div className="mt-[30px] flex justify-center">
             <SignupButton className={BTN_PRIMARY} />
           </div>
-          <ul className="mx-auto mt-5 flex w-fit max-w-[720px] flex-col items-start gap-y-2 text-left text-[0.8rem] text-text-muted sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-5">
+          <ul className="mx-auto mt-5 flex w-fit max-w-[720px] lg:max-w-none flex-col items-start gap-y-2 text-left text-[0.8rem] text-text-muted sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-5">
             {HERO_POINTS.map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <CheckIcon className="h-3.5 w-3.5 shrink-0 text-teal" />

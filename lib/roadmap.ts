@@ -22,7 +22,7 @@ export type BetaMilestone = {
 };
 
 /** Shown in the page header: "Public roadmap, updated …". */
-export const ROADMAP_UPDATED = "Dec 6, 2026";
+export const ROADMAP_UPDATED = "Dec 8, 2026";
 
 /** Milestones on the road to beta. The cup fills by done / total. */
 export const BETA_MILESTONES: BetaMilestone[] = [
@@ -85,11 +85,6 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
       "We're adding Simplified Chinese (简体) and Traditional Chinese (繁體). Tap a word and see its meaning in Chinese too, and use the app and website in your own language.",
     date: "Started Nov 19",
   },
-  {
-    stage: "brewing",
-    title: "Made for your phone",
-    description: "The app now has a phone menu. The full phone layout is next.",
-  },
 
   // Next pour
   {
@@ -119,6 +114,12 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
 
   // Served, newest first
+  {
+    stage: "served",
+    title: "Works on your phone",
+    description: "Sign up, read and listen, save words, review and write notes on any phone browser.",
+    date: "Dec 8",
+  },
   {
     stage: "served",
     title: "Pay with Alipay in mainland China",
