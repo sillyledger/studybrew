@@ -108,7 +108,7 @@ export default function DemoPlayground() {
   return (
     <>
       {/* Things to try */}
-      <section aria-label="Things to try" className="mx-auto mt-12 max-w-[920px] rounded-[18px] border border-line bg-panel-2 p-5 sm:p-6">
+      <section aria-label="Things to try" className="mx-auto mt-6 max-w-[920px] rounded-[18px] border border-line bg-panel-2 p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <h2 className="text-[1.05rem] font-bold tracking-[-0.01em]">Things to try</h2>
