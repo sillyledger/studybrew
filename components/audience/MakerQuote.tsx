@@ -16,10 +16,13 @@ export type MakerQuoteProps = {
   accent?: Accent;
 };
 
-/** A cream quote card on the left, a heading and points on the right. */
-export default function MakerQuote({ quote, byline = "Maker of Study Brew", audioSrc, title, points, accent = "teal" }: MakerQuoteProps) {
+/** The cream quote card: quote, then the maker's photo, name and byline. */
+export function MakerQuoteCard({
+  quote,
+  byline = "Maker of Study Brew",
+  audioSrc,
+}: Pick<MakerQuoteProps, "quote" | "byline" | "audioSrc">) {
   return (
-    <section className={`${SECTION} grid items-center gap-10 md:grid-cols-2 md:gap-14`}>
       <figure className="rounded-[22px] bg-cream p-7 text-cream-ink sm:p-9">
         <blockquote className="text-[1.2rem] font-medium leading-[1.55] tracking-[-0.01em] sm:text-[1.3rem]">
           &ldquo;{quote}&rdquo;
@@ -39,6 +42,14 @@ export default function MakerQuote({ quote, byline = "Maker of Study Brew", audi
         </figcaption>
         {audioSrc && <MakerAudio src={audioSrc} />}
       </figure>
+  );
+}
+
+/** A cream quote card on the left, a heading and points on the right. */
+export default function MakerQuote({ quote, byline, audioSrc, title, points, accent = "teal" }: MakerQuoteProps) {
+  return (
+    <section className={`${SECTION} grid items-center gap-10 md:grid-cols-2 md:gap-14`}>
+      <MakerQuoteCard quote={quote} byline={byline} audioSrc={audioSrc} />
       <div>
         <h2 className={H2}>{title}</h2>
         <ul className="mt-7 flex flex-col gap-5">

@@ -1,9 +1,11 @@
-import React from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import CastAvatars from "@/components/CastAvatars";
+import { MakerQuoteCard } from "@/components/audience/MakerQuote";
+import { SignupButton } from "@/components/FinalCta";
+import { BTN_GHOST, BTN_PRIMARY, CARD, H2, SECTION } from "@/components/product/styles";
 
 export const metadata: Metadata = {
   title: "About Us | Study Brew",
@@ -51,33 +53,30 @@ const personSchema = {
 const linkClass =
   "text-teal underline decoration-teal-dim underline-offset-2 hover:text-text-primary";
 
-/** Body section in the /roadmap pattern: heading on the left, content on the right. */
-function AboutSection({
-  id,
-  heading,
-  children,
-}: {
-  id: string;
-  heading: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section
-      aria-labelledby={`about-${id}`}
-      className="grid gap-6 border-t border-line py-12 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:gap-14 md:py-16"
-    >
-      <h2
-        id={`about-${id}`}
-        className="text-[clamp(1.9rem,3vw,2.4rem)] font-bold leading-[1.05]"
-      >
-        {heading}
-      </h2>
-      <div className="flex min-w-0 max-w-[60ch] flex-col gap-5 text-[1.05rem] leading-[1.65] text-text-muted">
-        {children}
-      </div>
-    </section>
-  );
-}
+const FACTS = [
+  { label: "Born in", value: "Indonesia" },
+  { label: "Raised in", value: "Belgium" },
+  { label: "Has lived in", value: "San Francisco, Shenzhen and London" },
+  { label: "Lives in", value: "Taichung" },
+];
+
+const PROMISES = [
+  { title: "The stories stay free.", line: "Every story, every read and the practice games." },
+  { title: "Every story is voiced by a person.", line: "I record them myself. No AI voices." },
+  { title: "Independent.", line: "No investors, no ads and no data to sell." },
+];
+
+const CHARACTERS = [
+  { slug: "anna", name: "Anna" },
+  { slug: "daniel", name: "Daniel" },
+  { slug: "lisa", name: "Lisa" },
+  { slug: "luna", name: "Luna" },
+  { slug: "princess-maja", name: "Princess Maja" },
+  { slug: "caspian", name: "Caspian" },
+  { slug: "sara", name: "Sara" },
+  { slug: "lucy", name: "Lucy" },
+  { slug: "tom", name: "Tom" },
+];
 
 export default function About() {
   return (
@@ -90,97 +89,142 @@ export default function About() {
       <Nav />
 
       <div className="mx-auto w-full max-w-[1180px] px-6 md:px-14">
-        {/* Hero */}
-        <section className="grid items-center gap-10 pb-14 pt-10 md:grid-cols-[1.4fr_1fr] md:pb-20 md:pt-16">
-          <div>
+        {/* 1. Hero */}
+        <section className="grid items-center gap-8 pb-4 pt-10 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-14 md:pt-16">
+          <div className="flex flex-col items-start md:order-2 md:items-center">
+            <div className="rounded-full border border-teal/40 p-1.5 md:p-2.5">
+              <Image
+                src="/pieter study brew.png"
+                alt="Pieter Borremans"
+                width={680}
+                height={680}
+                priority
+                className="h-[150px] w-[150px] rounded-full object-cover md:h-[340px] md:w-[340px]"
+              />
+            </div>
+            <p className="mt-4 rounded-full border border-line bg-panel-2 px-4 py-2 text-[0.84rem] font-semibold">
+              Pieter Borremans · Maker of Study Brew
+            </p>
+          </div>
+          <div className="md:order-1">
             <div className="mb-5 flex items-center gap-2.5 text-[0.8rem] font-medium text-teal">
               <span className="h-px w-5 shrink-0 bg-teal-dim" />
               <span>About Study Brew</span>
             </div>
-            <h1 className="text-[clamp(2.8rem,7.5vw,5.2rem)] font-bold leading-[0.95] tracking-[-0.035em]">
-              I got tired of
-              <br />
-              <span className="text-teal">switching apps.</span>
+            <h1 className="text-[clamp(2.6rem,6.2vw,4.6rem)] font-bold leading-[1] tracking-[-0.035em]">
+              One app for the words you learn.
             </h1>
-            <p className="mt-6 max-w-[52ch] text-[1.05rem] leading-[1.65] text-text-muted">
-              I&apos;m Pieter. The idea came from my own frustration learning Traditional
-              Chinese. A dictionary app to look words up, a flashcard app to review them, a
-              notes app to write things down. None of them talked to each other. Half the time
-              I&apos;d look up a word I had already saved weeks before. So I started building
-              something for myself, and it slowly turned into Study Brew.
+            <p className="mt-6 max-w-[48ch] text-[1.1rem] leading-[1.65] text-text-muted">
+              I was learning Traditional Chinese with a dictionary app, a flashcard app and a notes app.{" "}
+              <span className="text-text-primary">Study Brew puts all three in one place.</span>
             </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <SignupButton className={BTN_PRIMARY} />
+              <Link href="/stories" className={BTN_GHOST}>
+                Listen to a story
+              </Link>
+            </div>
           </div>
-          <CastAvatars />
         </section>
 
-        <AboutSection id="what" heading="What Study Brew is">
-          <p>
-            Study Brew is a language-learning app: save the words you&apos;re learning, turn
-            them into notebooks, review them as flashcards. No more losing them across five
-            different apps.
-          </p>
-        </AboutSection>
+        {/* 2. The letter */}
+        <section className={`${SECTION} grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16`}>
+          <aside className="lg:sticky lg:top-24 lg:self-start">
+            <div className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-teal">The maker</div>
+            <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-1">
+              {FACTS.map((f) => (
+                <div key={f.label}>
+                  <dt className="text-[0.74rem] text-text-muted-2">{f.label}</dt>
+                  <dd className="mt-0.5 text-[0.98rem] leading-[1.4]">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
 
-        <AboutSection id="stories" heading="It started with stories">
-          <p>
-            Study Brew started as a podcast of short English audio stories. That&apos;s still
-            part of it.
-          </p>
-        </AboutSection>
-
-        <AboutSection id="who" heading="Who it's for">
-          <p>
-            I know what it feels like to understand almost everything, but still need that
-            extra structure to make it stick. Study Brew is my attempt to close that gap, one
-            word, one story at a time.
-          </p>
-        </AboutSection>
-
-        <AboutSection id="me" heading="A bit about me">
-          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-            <Image
-              src="/pieter study brew.png"
-              alt="Pieter"
-              width={112}
-              height={112}
-              className="shrink-0 rounded-full"
-            />
+          <div className="flex max-w-[36em] min-w-0 flex-col gap-6 text-[1.1rem] leading-[1.8] text-text-muted md:text-[1.2rem]">
             <p>
-              Born in Indonesia, raised in Belgium. I&apos;ve lived in Shenzhen and London, and
-              landed in Taichung. Switching between languages is pretty much my normal.
+              I&apos;m Pieter. I live in Taichung, where I&apos;m learning Traditional Chinese, and I&apos;ve spent years
+              switching between languages.
             </p>
-          </div>
-        </AboutSection>
+            <p>
+              When I studied, I used a dictionary app to look words up, a flashcard app to review them and a notes app
+              to write things down.{" "}
+              <span className="text-text-primary">Half the time I looked up a word I had already saved weeks before.</span>
+            </p>
+            <p>
+              So I started building something for myself: tap a word while you read, save it with a meaning that fits,
+              and find it again in your notes and your review. It slowly turned into Study Brew.
+            </p>
 
-        {/* Two promises */}
-        <section
-          aria-labelledby="about-promises"
-          className="grid gap-6 border-t border-line py-12 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:gap-14 md:py-16"
-        >
-          <h2
-            id="about-promises"
-            className="text-[clamp(1.9rem,3vw,2.4rem)] font-bold leading-[1.05]"
-          >
-            Two promises
+            <div className="my-4">
+              <MakerQuoteCard quote="I know what it feels like to understand almost everything, but still need that extra structure to make it stick." />
+            </div>
+
+            <h3 className="mt-6 text-[1.6rem] font-bold leading-[1.15] tracking-[-0.02em] text-text-primary">
+              It started with stories
+            </h3>
+            <p>
+              Study Brew began as a simple podcast: slow English{" "}
+              <Link href="/stories?show=story-brew" className={linkClass}>
+                bedtime stories
+              </Link>{" "}
+              for B1-B2 learners. Over time it grew into more shows, short reads and an app.
+            </p>
+            <p>
+              I still record every story myself. I&apos;m not a native speaker, so the pace is slow and clear, the way a
+              learner speaks.
+            </p>
+            <p>You can listen, read along, and tap any word you don&apos;t know.</p>
+          </div>
+        </section>
+
+        {/* 3. What I promise */}
+        <section aria-labelledby="about-promise" className={SECTION}>
+          <h2 id="about-promise" className={H2}>
+            What I promise
           </h2>
-          <ul className="grid min-w-0 gap-3.5 sm:grid-cols-2">
-            {["The stories stay free.", "Every voice is a real one, never AI."].map((promise) => (
-              <li
-                key={promise}
-                className="flex gap-4 rounded-2xl border border-line bg-panel p-5 md:p-6"
-              >
-                <span
-                  aria-hidden="true"
-                  className="mt-[0.5rem] inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-teal"
-                />
-                <h3 className="text-[1.15rem] font-bold leading-snug">{promise}</h3>
+          <ul className="mt-9 grid gap-4 md:grid-cols-3">
+            {PROMISES.map((p) => (
+              <li key={p.title} className={CARD}>
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-teal" />
+                <h3 className="mt-4 text-[1.15rem] leading-snug">{p.title}</h3>
+                <p className="mt-1.5 text-[0.92rem] leading-[1.6] text-text-muted">{p.line}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        {/* Say hi */}
-        <section className="pb-10 pt-4">
+        {/* 4. Characters */}
+        <section aria-labelledby="about-characters" className={`${SECTION} grid items-center gap-8 md:grid-cols-2 md:gap-14`}>
+          <div>
+            <h2 id="about-characters" className={H2}>
+              The characters in the stories
+            </h2>
+            <p className="mt-5 max-w-[46ch] text-[1.05rem] leading-[1.65] text-text-muted">
+              Anna, Daniel, Lisa, Luna, Princess Maja, Caspian, Sara, Lucy and Tom. I give a voice to all of them.
+            </p>
+          </div>
+          <CastAvatars cast={CHARACTERS} compact />
+        </section>
+
+        {/* 5. Call to action */}
+        <section className={`${SECTION} pb-4`}>
+          <div className="rounded-[22px] border border-teal/40 bg-gradient-to-r from-teal/[0.08] to-blue/[0.08] p-7 text-center md:p-12">
+            <h2 className={`${H2} mx-auto`}>Try it with a story.</h2>
+            <p className="mx-auto mt-4 max-w-[48ch] text-[1.02rem] leading-[1.6] text-text-muted">
+              Free to start. Tap a word, save it, review it later.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <SignupButton className={BTN_PRIMARY} />
+              <Link href="/stories" className={BTN_GHOST}>
+                Browse stories
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Say hi (unchanged) */}
+        <section className="pb-10 pt-8">
           <div className="flex flex-col gap-6 rounded-[22px] border border-teal/40 bg-gradient-to-r from-teal/[0.08] to-blue/[0.08] p-7 md:flex-row md:items-center md:justify-between md:gap-10 md:p-10">
             <div>
               <h2 className="text-[clamp(1.7rem,3vw,2.2rem)] font-bold leading-[1.05]">
