@@ -6,7 +6,7 @@ import WaitlistForm from "@/components/WaitlistForm";
 import PricePeriod from "@/components/PricePeriod";
 import { CheckIcon } from "@/components/Icons";
 import { SIGNUPS_OPEN, APP_WELCOME_URL, APP_UPGRADE_URL } from "@/lib/site";
-import { pricingForCountry } from "@/lib/pricing";
+import { FREE_WORD_LIMIT, pricingForCountry } from "@/lib/pricing";
 
 // Prices depend on the visitor's country, so render per request (never cached
 // across countries).
@@ -22,7 +22,7 @@ type Feature = { text: string; note?: string };
 
 const FREE_FEATURES: Feature[] = [
   { text: "Every story, read and practice game" },
-  { text: "Save up to 100 words" },
+  { text: `Save up to ${FREE_WORD_LIMIT} words` },
   { text: "Daily review of your words" },
   { text: "1 notebook and 1 deck of your own" },
   { text: "3 imports a month", note: "PDFs up to 10 pages" },
@@ -50,7 +50,7 @@ type Cell = { text: string; note?: string };
 
 const COMPARE: { label: Cell; free: Cell; plus: Cell }[] = [
   { label: { text: "Stories, reads and practice" }, free: { text: "All of them" }, plus: { text: "All of them" } },
-  { label: { text: "Saved words" }, free: { text: "100" }, plus: { text: "Unlimited" } },
+  { label: { text: "Saved words" }, free: { text: String(FREE_WORD_LIMIT) }, plus: { text: "Unlimited" } },
   { label: { text: "Daily review" }, free: { text: "Yes" }, plus: { text: "Yes" } },
   { label: { text: "Notebooks" }, free: { text: "1" }, plus: { text: "Unlimited" } },
   {

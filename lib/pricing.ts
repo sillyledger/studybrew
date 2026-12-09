@@ -2,6 +2,9 @@
 // currency from the visitor's country (x-vercel-ip-country).
 // Plus is a yearly subscription; `monthly` is only the "about … a month" hint.
 
+/** Words a free account can save. Used by /pricing and /demo. */
+export const FREE_WORD_LIMIT = 100;
+
 export type CurrencyCode = "USD" | "CNY" | "TWD";
 
 export type Pricing = {

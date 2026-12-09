@@ -13,6 +13,7 @@ const EXPLORE_LINKS = [
   { href: "/flashcards", label: "Flashcards" },
   { href: "/stories", label: "Stories" },
   { href: "/practice", label: "Practice" },
+  { href: "/demo", label: "Demo" },
   { href: "/pricing", label: "Pricing" },
   { href: APP_URL, label: "App" },
 ];
