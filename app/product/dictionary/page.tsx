@@ -15,7 +15,7 @@ import SimpleAdvancedCards from "@/components/product/demos/SimpleAdvancedCards"
 export const metadata: Metadata = {
   title: "Dictionary | Study Brew",
   description:
-    "Study Brew's own dictionary, shaped by learners: a Simple and an Advanced meaning for every word, and the meanings learners pick most are shown first. No AI.",
+    "Study Brew's own dictionary, shaped by learners: a Simple and an Advanced meaning for every word, and the meanings learners pick most are shown first. Nothing is generated live.",
 };
 
 export default function DictionaryPage() {
@@ -27,7 +27,7 @@ export default function DictionaryPage() {
           accent="purple"
           eyebrow="Dictionary"
           title="A dictionary shaped by learners."
-          lead="Study Brew is building its own dictionary. The meanings are real dictionary entries, not AI, and the ones learners pick most move to the top."
+          lead="Study Brew is building its own dictionary. Meanings are never made up on the spot, and the ones learners pick most move to the top."
           secondary={{ href: "#demo", label: "Try the example" }}
           tags={["Simple and Advanced meanings", "Learners pick what comes first", "Our story words first"]}
         />
@@ -57,14 +57,14 @@ export default function DictionaryPage() {
             },
             {
               title: "Favourites move up",
-              body: "When enough learners pick the same meaning, the next learner who looks up that word sees it first. We check once a day.",
+              body: "When a meaning is picked most often, the next learner who looks up that word sees it first. We check once a day.",
             },
           ]}
         />
 
         <FeatureSplit
           title="Our own meanings come first."
-          text="Every story and read has words to know, each with a meaning written for it. You see those first, in Simple and in Advanced. Every new story adds more, and a word nobody has looked up before is found once and kept for the next learner."
+          text="Every story and read has words to know, each with one of Study Brew's own meanings. You see those first, in Simple and in Advanced. Every new story adds more, and a word nobody has looked up before is found once and kept for the next learner."
         >
           <MeaningOrder />
         </FeatureSplit>
@@ -81,8 +81,8 @@ export default function DictionaryPage() {
             { label: "Order shown", value: "Study Brew meanings, then Simple, then Advanced" },
             { label: "Change a saved word", value: "In notes, stories, reads and your word list" },
             { label: "Learner favourites", value: "Checked once a day" },
-            { label: "Our own meanings", value: "Written for the words in our stories and reads" },
-            { label: "AI", value: "None. Meanings are not generated live." },
+            { label: "Our own meanings", value: "Study Brew's own meanings, for the words in our stories and reads" },
+            { label: "Generated live", value: "Nothing. Meanings are never made up on the spot." },
           ]}
           note={
             <>

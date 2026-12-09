@@ -75,7 +75,7 @@ export default function MeaningPickDemo() {
               Your word is saved with this meaning.
             </p>
             <p className="mt-5 text-[0.9rem] leading-[1.6] text-text-muted">
-              When enough learners pick the same meaning, it is shown first to the next learner who looks up{" "}
+              When a meaning is picked most often, it is shown first to the next learner who looks up{" "}
               <b className="font-semibold text-text-primary">{WORD}</b>:
             </p>
             <ol className="mt-3 flex flex-col gap-2">

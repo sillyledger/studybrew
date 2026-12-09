@@ -1,7 +1,7 @@
 // "What you see first" panel for the Dictionary page: the order meanings are shown in.
 
 const ROWS = [
-  { name: "Study Brew", text: "Meanings written for our stories and reads, and the ones learners pick most.", first: true },
+  { name: "Study Brew", text: "Study Brew's own meanings for our stories and reads, and the ones learners pick most.", first: true },
   { name: "Simple", text: "Easier English. Skipped if you use Advanced.", first: false },
   { name: "Advanced", text: "The full dictionary.", first: false },
 ];
