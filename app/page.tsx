@@ -195,13 +195,13 @@ const HERO_POINTS = [
   "Works in China, pay with Alipay",
   "Works on your phone, no download needed",
   "Sign up with Gmail, QQ Mail, 163 or any email",
-  "No AI, no ads",
+  "Nothing generated live, no ads",
 ];
 
 const LEAVES_OUT = [
   {
-    title: "No AI.",
-    body: "Meanings come from real dictionaries. Stories are read by a person. Your notes are yours.",
+    title: "Nothing is generated live.",
+    body: "Meanings are never made up on the spot. Stories are read by a person. Your notes are yours.",
   },
   {
     title: "No ads.",
