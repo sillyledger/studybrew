@@ -3,6 +3,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import Nav from "@/components/Nav";
 import WaitlistForm from "@/components/WaitlistForm";
+import PricePeriod from "@/components/PricePeriod";
 import { CheckIcon } from "@/components/Icons";
 import { SIGNUPS_OPEN, APP_WELCOME_URL, APP_UPGRADE_URL } from "@/lib/site";
 import { pricingForCountry } from "@/lib/pricing";
@@ -206,12 +207,12 @@ export default async function PricingPage() {
             <p className="mt-3 text-[0.95rem] leading-[1.5] text-text-muted">
               For learning with our stories.
             </p>
-            <div className="mt-6 flex min-h-[4.2rem] items-baseline gap-2">
-              <span className="text-[3.4rem] font-bold leading-none tracking-[-0.04em]">
+            <div className="mt-6 flex min-h-[4.2rem] items-baseline">
+              <span className="whitespace-nowrap text-[2.6rem] font-bold sm:text-[3.4rem] lg:text-[2.6rem] xl:text-[2.8rem] leading-none tracking-[-0.04em]">
                 {price.symbol}
                 {price.free}
+                <PricePeriod period="forever" />
               </span>
-              <span className="whitespace-nowrap text-[0.86rem] text-text-muted">forever</span>
             </div>
             <p className="mt-1.5 min-h-[1.2rem] text-[0.78rem] text-text-muted-2" aria-hidden="true">
               &nbsp;
@@ -234,12 +235,12 @@ export default async function PricingPage() {
             <p className="mt-3 text-[0.95rem] leading-[1.5] text-text-muted">
               For studying with your own material.
             </p>
-            <div className="mt-6 flex min-h-[4.2rem] items-baseline gap-2">
-              <span className="text-[3.4rem] font-bold leading-none tracking-[-0.04em]">
+            <div className="mt-6 flex min-h-[4.2rem] items-baseline">
+              <span className="whitespace-nowrap text-[2.6rem] font-bold sm:text-[3.4rem] lg:text-[2.6rem] xl:text-[2.8rem] leading-none tracking-[-0.04em]">
                 {price.symbol}
                 {price.plusYearly}
+                <PricePeriod period="year" />
               </span>
-              <span className="whitespace-nowrap text-[0.86rem] text-text-muted">a year</span>
             </div>
             <p className="mt-1.5 min-h-[1.2rem] text-[0.78rem] text-text-muted-2">
               Billed yearly · about {price.symbol}

@@ -7,6 +7,7 @@ import NoteDemo from "@/components/home/NoteDemo";
 import NotebookTools from "@/components/home/NotebookTools";
 import WaitlistForm from "@/components/WaitlistForm";
 import FinalCta from "@/components/FinalCta";
+import PricePeriod from "@/components/PricePeriod";
 import { CheckIcon } from "@/components/Icons";
 import { APP_UPGRADE_URL, APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
 import { pricingForCountry } from "@/lib/pricing";
@@ -330,20 +331,20 @@ export default async function Home() {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <div className="flex flex-col rounded-[20px] border border-line bg-panel-2 p-6 sm:p-7">
               <div className="text-[0.72rem] font-semibold uppercase tracking-[0.14em]">Free</div>
-              <div className="mt-2.5 text-[1.9rem] font-bold tracking-[-0.03em]">
+              <div className="mt-2.5 whitespace-nowrap text-[1.9rem] font-bold tracking-[-0.03em]">
                 {price.symbol}
-                {price.free}{" "}
-                <small className="text-[0.8rem] font-medium tracking-normal text-text-muted">forever</small>
+                {price.free}
+                <PricePeriod period="forever" />
               </div>
               <PlanList items={FREE_PLAN} />
               <SignupButton className={`${BTN_GHOST} mt-auto w-full`} closedLabel="Sign-ups open soon" />
             </div>
             <div className="flex flex-col rounded-[20px] border border-teal-dim bg-panel-2 p-6 sm:p-7">
               <div className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-teal">Plus</div>
-              <div className="mt-2.5 text-[1.9rem] font-bold tracking-[-0.03em]">
+              <div className="mt-2.5 whitespace-nowrap text-[1.9rem] font-bold tracking-[-0.03em]">
                 {price.symbol}
-                {price.plusYearly}{" "}
-                <small className="text-[0.8rem] font-medium tracking-normal text-text-muted">a year</small>
+                {price.plusYearly}
+                <PricePeriod period="year" />
               </div>
               <PlanList items={PLUS_PLAN} />
               <a href={APP_UPGRADE_URL} className={`${BTN_PRIMARY} mt-auto w-full`}>
