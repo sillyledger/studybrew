@@ -10,7 +10,7 @@ export type SpecTableProps = {
   /** Column headings, e.g. ["", "Free", "Plus"]. Leave out for a two-column table. */
   headers?: string[];
   /** Small line under the table. */
-  note?: string;
+  note?: React.ReactNode;
 };
 
 /** A bordered two-column table of facts. */

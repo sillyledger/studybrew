@@ -53,6 +53,22 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       </div>
     </div>
   ),
+  dictionary: (
+    <div className="text-[0.76rem] text-text-primary">
+      <div className="text-[1.05rem] font-bold">bank</div>
+      <div className="mt-2 flex flex-col gap-1.5">
+        <div className="rounded-[8px] border border-purple/40 bg-purple/10 p-2 leading-[1.4]">
+          <span className="mb-1 inline-flex rounded bg-purple px-1.5 py-px text-[0.6rem] font-bold text-ink">
+            Shown first
+          </span>
+          <div>the land along the side of a river</div>
+        </div>
+        <div className="rounded-[8px] border border-line bg-panel-2 p-2 leading-[1.4] text-text-muted">
+          a place where people keep their money
+        </div>
+      </div>
+    </div>
+  ),
   "notes-and-import": (
     <div className="flex flex-wrap gap-2">
       {["Link", ".docx", ".txt", "PDF", "Paste"].map((c) => (

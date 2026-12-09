@@ -7,12 +7,12 @@ import { PRODUCT_ITEMS } from "@/lib/site-menus";
 export const metadata: Metadata = {
   title: "Features | Study Brew",
   description:
-    "Everything in Study Brew: tap a word, notes and import, words and review, flashcards, and stories and reads.",
+    "Everything in Study Brew: tap a word, the dictionary, notes and import, words and review, flashcards, and stories and reads.",
 };
 
 export default function ProductPage() {
   return (
-    <PageShell title="Everything in Study Brew" line="Five tools for reading, saving and keeping English words.">
+    <PageShell title="Everything in Study Brew" line="Six tools for reading, saving and keeping English words.">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {PRODUCT_ITEMS.map((item) => {
           const Icon = item.icon;

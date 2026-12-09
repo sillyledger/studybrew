@@ -5,6 +5,7 @@ import {
   CapIcon,
   CardsIcon,
   CupIcon,
+  DictionaryIcon,
   GlobeIcon,
   HeadphonesIcon,
   HeartIcon,
@@ -43,6 +44,18 @@ export const PRODUCT_ITEMS: MenuItem[] = [
     icon: TapIcon,
     tile: "teal",
     previewText: "The feature Study Brew is built around.",
+    previewLink: "Learn more",
+  },
+  {
+    slug: "dictionary",
+    href: "/product/dictionary",
+    title: "Dictionary",
+    line: "Simple and Advanced meanings, shaped by learners.",
+    description:
+      "Study Brew's own dictionary: a Simple and an Advanced meaning for every word, and the meanings learners pick most are shown first.",
+    icon: DictionaryIcon,
+    tile: "purple",
+    previewText: "Meanings get better as learners pick.",
     previewLink: "Learn more",
   },
   {

@@ -195,12 +195,20 @@ export const TapIcon = (p: IconProps) => (
   </Svg>
 );
 
+export const DictionaryIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <rect x="4" y="3" width="16" height="18" rx="2" />
+    <path d="M8 8h8M8 12h8M8 16h5" />
+  </Svg>
+);
+
 /** Coloured square tile that holds an icon. */
 export const ICON_TILE = {
   teal: "bg-teal/15 text-teal",
   blue: "bg-blue/15 text-blue",
   coral: "bg-coral/15 text-coral",
   yellow: "bg-yellow/15 text-yellow",
+  purple: "bg-purple/15 text-purple",
 } as const;
 
 export type TileColor = keyof typeof ICON_TILE;
