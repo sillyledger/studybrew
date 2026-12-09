@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import TongueTwisters, { type Twister } from "@/components/TongueTwisters";
+import { StoryCard } from "@/components/StoryCards";
+import { SignupButton } from "@/components/FinalCta";
+import { getStoryList } from "@/lib/stories-list";
 
 export const metadata: Metadata = {
   title: "Tongue Twisters Practice | Study Brew",
@@ -283,12 +287,51 @@ const TWISTERS: Twister[] = [
   },
 ];
 
-export default function TongueTwistersPage() {
+// Easy A1–A2 stories whose topics match the twisters (ice cream, the beach, a
+// boat). If one is ever unpublished, the newest A1–A2 stories fill the gap.
+const NEXT_STORY_SLUGS = ["sara-and-the-ice-cream", "sara-at-the-beach", "tom-builds-a-boat"];
+
+const BTN_GHOST =
+  "inline-flex items-center justify-center gap-2 rounded-[12px] border border-line-strong px-[26px] py-3.5 text-[0.92rem] font-semibold text-text-primary transition-[opacity,background-color] hover:bg-panel-hover";
+
+export default async function TongueTwistersPage() {
+  const easy = (await getStoryList()).filter((s) => s.level === "a1-a2");
+  const picked = NEXT_STORY_SLUGS.map((slug) => easy.find((s) => s.slug === slug)).filter(
+    (s): s is (typeof easy)[number] => !!s,
+  );
+  const stories = [...picked, ...easy.filter((s) => !picked.includes(s))].slice(0, 3);
+
   return (
     <main className="flex flex-1 flex-col">
       <Nav />
       <div className="mx-auto w-full max-w-[1180px] px-6 md:px-14">
         <TongueTwisters twisters={TWISTERS} />
+
+        {stories.length > 0 && (
+          <section aria-labelledby="next-stories" className="pb-10 md:pb-12">
+            <h2 id="next-stories" className="text-[clamp(1.6rem,3vw,2.1rem)] font-bold leading-tight">
+              Hear these sounds in real stories
+            </h2>
+            <p className="mt-2 max-w-[560px] text-[0.98rem] leading-[1.6] text-text-muted">
+              Short, easy stories read slowly and clearly. Listen and read along.
+            </p>
+            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {stories.map((story) => (
+                <StoryCard key={story.id} story={story} variant="full" />
+              ))}
+            </ul>
+            <div className="mt-6">
+              <Link href="/stories" className={BTN_GHOST}>
+                Browse all stories
+              </Link>
+            </div>
+          </section>
+        )}
+
+        <div className="mb-20 flex flex-col gap-4 rounded-[18px] border border-line bg-panel-2 p-6 sm:flex-row sm:items-center sm:justify-between md:mb-24">
+          <p className="text-[1rem] font-semibold">Save the words you tap and review them later.</p>
+          <SignupButton className="inline-flex shrink-0 items-center justify-center gap-2 rounded-[12px] border border-teal bg-teal px-[26px] py-3.5 text-[0.92rem] font-semibold text-teal-ink transition-[opacity,background-color] hover:opacity-90" />
+        </div>
       </div>
     </main>
   );
