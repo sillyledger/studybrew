@@ -70,15 +70,12 @@ export default function Footer() {
     <footer>
       <div className="mx-auto w-full max-w-[1120px] border-t border-line-soft px-6 pt-[3.2rem] md:px-14">
         <div className="grid grid-cols-2 gap-x-[2rem] gap-y-[2.5rem] pb-[2.8rem] sm:grid-cols-3 lg:grid-cols-[1.25fr_repeat(5,1fr)]">
-          <div className="col-span-2 flex flex-col gap-[0.9rem] sm:col-span-3 lg:col-span-1">
-            <div className="flex items-center gap-[0.6rem]">
-              <img src="/studybrew-logo.svg" alt="Study Brew logo" width={26} height={26} />
-              <span className="text-xl font-bold">Study Brew</span>
-            </div>
-            <p className="max-w-[26ch] text-[0.86rem] leading-[1.6] text-text-muted">
-              Made by a learner, for learners. Free vocabulary, stories, and
-              practice for English learners.
-            </p>
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+            {/* The container's px-6 / px-14 inset is pulled back at wide widths so the logo
+                starts at the divider line's left edge (and at the header logo on lg). */}
+            <SiteLink href="/" aria-label="Study Brew" className="inline-flex lg:-ml-8 xl:-ml-14">
+              <img src="/studybrew-logo.svg" alt="" width={26} height={26} />
+            </SiteLink>
           </div>
 
           <FooterColumn heading="Product">
