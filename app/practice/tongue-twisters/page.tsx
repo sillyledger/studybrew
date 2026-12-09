@@ -287,19 +287,25 @@ const TWISTERS: Twister[] = [
   },
 ];
 
-// Easy A1–A2 stories whose topics match the twisters (ice cream, the beach, a
-// boat). If one is ever unpublished, the newest A1–A2 stories fill the gap.
-const NEXT_STORY_SLUGS = ["sara-and-the-ice-cream", "sara-at-the-beach", "tom-builds-a-boat"];
+// The three shortest Study Brew stories (Anna, Daniel, Lisa, Chloe), newest
+// first when lengths tie. No Story Valley, bedtime or fantasy stories.
+const STUDY_BREW_CAST = ["anna", "daniel", "lisa", "chloe"];
 
 const BTN_GHOST =
   "inline-flex items-center justify-center gap-2 rounded-[12px] border border-line-strong px-[26px] py-3.5 text-[0.92rem] font-semibold text-text-primary transition-[opacity,background-color] hover:bg-panel-hover";
 
 export default async function TongueTwistersPage() {
-  const easy = (await getStoryList()).filter((s) => s.level === "a1-a2");
-  const picked = NEXT_STORY_SLUGS.map((slug) => easy.find((s) => s.slug === slug)).filter(
-    (s): s is (typeof easy)[number] => !!s,
-  );
-  const stories = [...picked, ...easy.filter((s) => !picked.includes(s))].slice(0, 3);
+  const stories = (await getStoryList())
+    .filter(
+      (s) =>
+        s.show === "study-brew" &&
+        s.categorySlug !== "fantasy" &&
+        s.level === "b1-b2" &&
+        s.character !== null &&
+        STUDY_BREW_CAST.includes(s.character.key),
+    )
+    .sort((x, y) => x.minutes - y.minutes) // stable: keeps newest first on ties
+    .slice(0, 3);
 
   return (
     <main className="flex flex-1 flex-col">
@@ -313,7 +319,7 @@ export default async function TongueTwistersPage() {
               Hear these sounds in real stories
             </h2>
             <p className="mt-2 max-w-[560px] text-[0.98rem] leading-[1.6] text-text-muted">
-              Short, easy stories read slowly and clearly. Listen and read along.
+              Slow, clear English stories. Listen and read along.
             </p>
             <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {stories.map((story) => (
