@@ -3,10 +3,10 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import { StoryCard } from "@/components/StoryCards";
 import { BookIcon, HeartIcon, ShieldIcon, SproutIcon } from "@/components/Icons";
-import { createClient } from "../../../lib/supabase";
-import { shows, showLinks } from "../../../lib/shows";
-import { storyValleyCast } from "../../../lib/story-valley";
-import { STORY_COLUMNS, toStoryItem, withRealMinutes, type PostRow } from "../../../lib/stories-list";
+import { createClient } from "../../../../lib/supabase";
+import { shows, showLinks } from "../../../../lib/shows";
+import { storyValleyCast } from "../../../../lib/story-valley";
+import { STORY_COLUMNS, toStoryItem, withRealMinutes, type PostRow } from "../../../../lib/stories-list";
 
 // Story Valley is for children and their parents, so this page has no
 // analytics, no cookies and no third-party embeds or scripts:

@@ -1,7 +1,14 @@
+"use client";
+
 // Small previews for the mega menu's right column, drawn with HTML and CSS
-// (no images). Keyed by the menu item's slug (lib/site-menus.ts).
+// (no images). Keyed by the menu item's slug (lib/site-menus.ts). The labels
+// come from the page's language; sample content (story lines, definitions,
+// deck names) stays English.
 
 import { CheckIcon } from "@/components/Icons";
+import { useLocaleText } from "@/components/LocaleProvider";
+import type { Dict } from "@/lib/i18n/en";
+import { fmt } from "@/lib/i18n/helpers";
 
 const CHIP =
   "inline-flex items-center rounded-full border border-line-strong px-2.5 py-1 text-[0.7rem] font-medium text-text-primary";
@@ -38,7 +45,8 @@ function MiniPlayer({ title, sub }: { title: string; sub: string }) {
   );
 }
 
-const PREVIEWS: Record<string, React.ReactNode> = {
+function previewFor(slug: string, p: Dict["previews"]): React.ReactNode {
+  const previews: Record<string, React.ReactNode> = {
   "tap-a-word": (
     <div className="relative pb-1 text-[0.8rem] leading-[1.7] text-text-primary">
       <p>
@@ -48,7 +56,7 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       <div className="mt-2 rounded-[10px] border border-line-strong bg-panel-2 p-2.5 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)]">
         <div className="text-[0.72rem] leading-[1.45] text-text-primary">a place with many small food stalls</div>
         <span className="mt-2 inline-flex rounded-md bg-teal px-2 py-0.5 text-[0.66rem] font-semibold text-teal-ink">
-          Save word
+          {p.saveWord}
         </span>
       </div>
     </div>
@@ -59,7 +67,7 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       <div className="mt-2 flex flex-col gap-1.5">
         <div className="rounded-[8px] border border-purple/40 bg-purple/10 p-2 leading-[1.4]">
           <span className="mb-1 inline-flex rounded bg-purple px-1.5 py-px text-[0.6rem] font-bold text-ink">
-            Shown first
+            {p.shownFirst}
           </span>
           <div>the land along the side of a river</div>
         </div>
@@ -71,7 +79,7 @@ const PREVIEWS: Record<string, React.ReactNode> = {
   ),
   "notes-and-import": (
     <div className="flex flex-wrap gap-2">
-      {["Link", ".docx", ".txt", "PDF", "Paste"].map((c) => (
+      {p.importChips.map((c) => (
         <span key={c} className={CHIP}>
           {c}
         </span>
@@ -82,9 +90,9 @@ const PREVIEWS: Record<string, React.ReactNode> = {
     <div className="rounded-[10px] border border-line bg-panel-2 p-3 text-center">
       <div className="py-2 text-[1.1rem] font-bold text-text-primary">sparkle</div>
       <div className="mt-2 grid grid-cols-3 gap-1.5 text-[0.66rem] font-semibold">
-        <span className="rounded-md bg-coral/15 py-1 text-coral">Again</span>
-        <span className="rounded-md bg-teal/15 py-1 text-teal">Good</span>
-        <span className="rounded-md bg-blue/15 py-1 text-blue">Easy</span>
+        <span className="rounded-md bg-coral/15 py-1 text-coral">{p.again}</span>
+        <span className="rounded-md bg-teal/15 py-1 text-teal">{p.good}</span>
+        <span className="rounded-md bg-blue/15 py-1 text-blue">{p.easy}</span>
       </div>
     </div>
   ),
@@ -99,49 +107,50 @@ const PREVIEWS: Record<string, React.ReactNode> = {
         <div key={name as string} className="rounded-[8px] border border-line bg-panel-2 p-2">
           <span className={`block h-1 w-5 rounded-full ${dot}`} />
           <div className="mt-1.5 text-[0.72rem] font-semibold text-text-primary">{name}</div>
-          <div className="text-[0.64rem] text-text-muted">{n} cards</div>
+          <div className="text-[0.64rem] text-text-muted">{fmt(p.cards, { n: n as number })}</div>
         </div>
       ))}
     </div>
   ),
   "stories-and-reads": <MiniPlayer title="Luna in Singapore" sub="Story Brew · B1–B2" />,
   learners: (
-    <Checklist
-      items={["Stories at your level, with audio", "Tap any word to see its meaning", "Review words before you forget them"]}
-    />
+    <Checklist items={p.learnersChecklist} />
   ),
   "mainland-china": (
-    <Checklist items={["Works without a VPN", "Pay with Alipay", "Sign up with QQ Mail or 163", "Listen on 小宇宙"]} />
+    <Checklist items={p.chinaChecklist} />
   ),
   students: (
     <div>
       <div className="flex items-center gap-2 text-[0.78rem] font-semibold text-text-primary">
         <span className="rounded bg-blue/15 px-1.5 py-0.5 text-[0.62rem] font-bold text-blue">PDF</span>
-        Import a PDF
+        {p.importPdf}
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <span className={CHIP}>Pages 12 to 20</span>
-        <span className={CHIP}>Split by chapter</span>
+        <span className={CHIP}>{p.pagesRange}</span>
+        <span className={CHIP}>{p.splitByChapter}</span>
       </div>
     </div>
   ),
-  parents: <MiniPlayer title="Story Valley for Kids" sub="Read aloud · A1–A2" />,
+  parents: <MiniPlayer title="Story Valley for Kids" sub={p.parentsSub} />,
   tutors: (
     <div className="grid grid-cols-2 gap-2">
       <div className="rounded-[8px] border border-line bg-panel-2 p-2.5">
-        <div className="text-[0.74rem] font-semibold text-text-primary">Class 3B</div>
-        <div className="text-[0.64rem] text-text-muted">12 students</div>
+        <div className="text-[0.74rem] font-semibold text-text-primary">{p.classLabel}</div>
+        <div className="text-[0.64rem] text-text-muted">{fmt(p.students, { n: 12 })}</div>
       </div>
       <div className="rounded-[8px] border border-line bg-panel-2 p-2.5">
-        <div className="text-[0.74rem] font-semibold text-text-primary">Shared deck</div>
-        <div className="text-[0.64rem] text-text-muted">Unit 4 words</div>
+        <div className="text-[0.74rem] font-semibold text-text-primary">{p.sharedDeck}</div>
+        <div className="text-[0.64rem] text-text-muted">{p.unitWords}</div>
       </div>
     </div>
   ),
-};
+  };
+  return previews[slug];
+}
 
 /** A small app window with the preview for `slug` inside. */
 export default function MenuPreview({ slug }: { slug: string }) {
+  const { previews } = useLocaleText();
   return (
     <div className="overflow-hidden rounded-[12px] border border-line bg-background">
       <div className="flex gap-1.5 border-b border-line px-3 py-2" aria-hidden="true">
@@ -149,7 +158,7 @@ export default function MenuPreview({ slug }: { slug: string }) {
         <span className="h-2 w-2 rounded-full bg-line-strong" />
         <span className="h-2 w-2 rounded-full bg-line-strong" />
       </div>
-      <div className="flex min-h-[148px] flex-col justify-center p-4">{PREVIEWS[slug]}</div>
+      <div className="flex min-h-[148px] flex-col justify-center p-4">{previewFor(slug, previews)}</div>
     </div>
   );
 }

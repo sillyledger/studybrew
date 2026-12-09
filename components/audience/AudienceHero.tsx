@@ -3,6 +3,7 @@ import { SignupButton } from "@/components/FinalCta";
 import { BTN_GHOST, BTN_PRIMARY } from "@/components/product/styles";
 import { ACCENT, type Accent } from "@/components/product/accent";
 import { SoonPill } from "@/components/MegaMenu";
+import { fmt, getDict, localizeHref, type Locale } from "@/lib/i18n";
 
 export type AudienceHeroProps = {
   /** Eyebrow after "WHO IT'S FOR /", e.g. "Learners worldwide". */
@@ -19,24 +20,29 @@ export type AudienceHeroProps = {
   soon?: boolean;
   /** Replaces the two buttons (e.g. other buttons, or a waitlist form). */
   actions?: React.ReactNode;
+  /** Language of the page's fixed text (default English). */
+  locale?: Locale;
 };
 
 export default function AudienceHero({
   eyebrow,
   title,
   lead,
-  secondary = { href: "/pricing", label: "See pricing" },
+  secondary,
   children,
   accent = "teal",
   soon = false,
   actions,
+  locale = "en",
 }: AudienceHeroProps) {
+  const t = getDict(locale);
+  const second = secondary ?? { href: localizeHref(locale, "/pricing"), label: t.common.seePricing };
   return (
     <section className="pt-14 md:pt-[92px]">
       <div className="text-center">
         <div className={`flex items-center justify-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] ${ACCENT[accent].text}`}>
-          Who it&apos;s for / {eyebrow}
-          {soon && <SoonPill />}
+          {fmt(t.audience.whoItsFor, { eyebrow })}
+          {soon && <SoonPill label={t.common.soon} />}
         </div>
         <h1 className="mx-auto mt-4 max-w-[20ch] text-[clamp(2.4rem,5.4vw,4.1rem)] leading-[1.05] tracking-[-0.04em] [text-wrap:balance]">
           {title}
@@ -44,9 +50,9 @@ export default function AudienceHero({
         <p className="mx-auto mt-[22px] max-w-[58ch] text-[1.08rem] leading-[1.6] text-text-muted">{lead}</p>
         {actions ?? (
           <div className="mt-[30px] flex flex-wrap justify-center gap-3">
-            <SignupButton className={BTN_PRIMARY} />
-            <Link href={secondary.href} className={BTN_GHOST}>
-              {secondary.label}
+            <SignupButton className={BTN_PRIMARY} label={t.common.signUpFree} closedLabel={t.common.seeRoadmap} />
+            <Link href={second.href} className={BTN_GHOST}>
+              {second.label}
             </Link>
           </div>
         )}

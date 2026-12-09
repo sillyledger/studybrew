@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import Nav from "@/components/Nav";
@@ -7,89 +6,15 @@ import PricePeriod from "@/components/PricePeriod";
 import { CheckIcon } from "@/components/Icons";
 import { SIGNUPS_OPEN, APP_WELCOME_URL, APP_UPGRADE_URL } from "@/lib/site";
 import { FREE_WORD_LIMIT, pricingForCountry } from "@/lib/pricing";
+import { fmt, getDict, type Locale } from "@/lib/i18n";
+import { breaks } from "@/lib/i18n/render";
 
-// Prices depend on the visitor's country, so render per request (never cached
-// across countries).
-export const dynamic = "force-dynamic";
-
-export const metadata: Metadata = {
-  title: "Pricing | Study Brew",
-  description:
-    "Study Brew is free to start. Plus is a yearly plan for bringing your own material: unlimited words, notebooks and decks, and more imports.",
-};
+// The pricing page body, shared by /pricing (English) and /zh/pricing (Chinese).
+// Prices depend on the visitor's country, so the route files render per request
+// (never cached across countries).
 
 type Feature = { text: string; note?: string };
-
-const FREE_FEATURES: Feature[] = [
-  { text: "Every story, read and practice game" },
-  { text: `Save up to ${FREE_WORD_LIMIT} words` },
-  { text: "Daily review of your words" },
-  { text: "1 notebook and 1 deck of your own" },
-  { text: "3 imports a month", note: "PDFs up to 10 pages" },
-  { text: "About 100 images in notes", note: "25 MB" },
-  { text: "Export your words anytime" },
-];
-
-const PLUS_FEATURES: Feature[] = [
-  { text: "Everything in Free" },
-  { text: "Unlimited saved words" },
-  { text: "Unlimited notebooks and decks" },
-  { text: "100 imports a month" },
-  { text: "Course PDFs up to 300 pages" },
-  { text: "About 10,000 images in notes", note: "2 GB" },
-];
-
-const TUTOR_FEATURES: Feature[] = [
-  { text: "A shared space for each student" },
-  { text: "Mark words during the lesson, and they go straight into your student's review" },
-  { text: "See what each student has learned and what they keep forgetting" },
-  { text: "Lesson notes and materials in one place" },
-];
-
 type Cell = { text: string; note?: string };
-
-const COMPARE: { label: Cell; free: Cell; plus: Cell }[] = [
-  { label: { text: "Stories, reads and practice" }, free: { text: "All of them" }, plus: { text: "All of them" } },
-  { label: { text: "Saved words" }, free: { text: String(FREE_WORD_LIMIT) }, plus: { text: "Unlimited" } },
-  { label: { text: "Daily review" }, free: { text: "Yes" }, plus: { text: "Yes" } },
-  { label: { text: "Notebooks" }, free: { text: "1" }, plus: { text: "Unlimited" } },
-  {
-    label: { text: "Your own decks" },
-    free: { text: "1", note: "Starter decks are always free" },
-    plus: { text: "Unlimited" },
-  },
-  {
-    label: { text: "Imports", note: "PDF, Word, text or a link" },
-    free: { text: "3 a month" },
-    plus: { text: "100 a month" },
-  },
-  { label: { text: "PDF size" }, free: { text: "Up to 10 pages" }, plus: { text: "Up to 300 pages" } },
-  {
-    label: { text: "Images in notes" },
-    free: { text: "About 100", note: "25 MB" },
-    plus: { text: "About 10,000", note: "2 GB" },
-  },
-  { label: { text: "Export your words" }, free: { text: "Yes" }, plus: { text: "Yes" } },
-];
-
-const FAQ = [
-  {
-    q: "What happens when I hit a limit?",
-    a: "You can't add new things until you upgrade or make room. Everything you already have stays: you can still read, edit and review all of it.",
-  },
-  {
-    q: "If I stop paying, do I lose my words?",
-    a: "No. You go back to Free and keep every word, note and deck. You just can't add more above the free limits.",
-  },
-  {
-    q: "How can I pay?",
-    a: "Plus is a yearly subscription. Pay with card, PayPal, Apple Pay, Google Pay or Alipay. It renews each year until you cancel, and you can cancel anytime. In mainland China you can pay with Alipay or card, both for the yearly plan and for a one-year option that you pay once and that doesn't renew. Prices include tax.",
-  },
-  {
-    q: "Why are all stories free?",
-    a: "Because stories are how you learn, and that shouldn't sit behind a paywall. You pay for the tools, not the stories.",
-  },
-];
 
 /* ---------- Small building blocks ---------- */
 
@@ -98,9 +23,11 @@ const BTN =
 
 function SignupButton({
   openLabel,
+  closedLabel,
   className,
 }: {
   openLabel: string;
+  closedLabel: string;
   className: string;
 }) {
   if (SIGNUPS_OPEN) {
@@ -112,7 +39,7 @@ function SignupButton({
   }
   return (
     <Link href="/roadmap" className={className}>
-      Sign-ups open soon
+      {closedLabel}
     </Link>
   );
 }
@@ -174,8 +101,14 @@ function CellText({ cell }: { cell: Cell }) {
 
 /* ---------- Page ---------- */
 
-export default async function PricingPage() {
+export default async function PricingPage({ locale }: { locale: Locale }) {
   const price = pricingForCountry((await headers()).get("x-vercel-ip-country"));
+  const t = getDict(locale);
+  const p = t.pricing;
+  const limit = String(FREE_WORD_LIMIT);
+  /** Fill {limit} in the dictionary's text. */
+  const fill = <T extends Feature | Cell>(x: T): T => ({ ...x, text: fmt(x.text, { limit }) });
+  const closedLabel = t.common.signupsOpenSoon;
 
   return (
     <main className="flex flex-1 flex-col">
@@ -186,106 +119,104 @@ export default async function PricingPage() {
         <section className="pb-9 pt-10 md:pb-11 md:pt-16">
           <div className="mb-5 flex items-center gap-2.5 text-[0.8rem] font-medium text-teal">
             <span className="h-px w-5 shrink-0 bg-teal-dim" />
-            <span>Pricing</span>
+            <span>{p.eyebrow}</span>
           </div>
           <h1 className="text-[clamp(3rem,8vw,5.4rem)] font-bold leading-[0.95] tracking-[-0.035em]">
-            Fair prices,
-            <br />
-            made for students.
+            {breaks(p.heroTitle, { soft: false })}
           </h1>
           <p className="mt-6 max-w-[52ch] text-[1.05rem] leading-[1.65] text-text-muted">
-            Every story is free, for everyone. Plus is for when you bring your own material:
-            course PDFs, class notes and more words than the free plan holds.
+            {p.heroLead}
           </p>
         </section>
 
         {/* Plans */}
-        <section aria-label="Plans" className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <section aria-label={p.plansAria} className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {/* Free */}
           <div className="flex flex-col rounded-[18px] border border-line bg-panel-2 p-6 md:p-8">
-            <PlanName name="Free" />
+            <PlanName name={p.free.name} />
             <p className="mt-3 text-[0.95rem] leading-[1.5] text-text-muted">
-              For learning with our stories.
+              {p.free.tagline}
             </p>
             <div className="mt-6 flex min-h-[4.2rem] items-baseline">
               <span className="whitespace-nowrap text-[2.6rem] font-bold sm:text-[3.4rem] lg:text-[2.6rem] xl:text-[2.8rem] leading-none tracking-[-0.04em]">
                 {price.symbol}
                 {price.free}
-                <PricePeriod period="forever" />
+                <PricePeriod period={p.free.period} />
               </span>
             </div>
             <p className="mt-1.5 min-h-[1.2rem] text-[0.78rem] text-text-muted-2" aria-hidden="true">
               &nbsp;
             </p>
             <SignupButton
-              openLabel="Sign up free"
+              openLabel={p.free.cta}
+              closedLabel={closedLabel}
               className={`${BTN} mt-6 w-full border border-line-strong px-4 py-3 text-[0.9rem] text-text-primary hover:bg-panel-hover hover:opacity-100`}
             />
-            <FeatureList features={FREE_FEATURES} />
+            <FeatureList features={p.free.features.map(fill)} />
           </div>
 
           {/* Plus */}
           <div className="flex flex-col rounded-[18px] border border-teal/55 bg-panel-2 bg-gradient-to-b from-teal/[0.07] to-transparent to-55% p-6 md:p-8">
             <div className="flex items-center justify-between gap-4">
-              <PlanName name="Plus" accent />
+              <PlanName name={p.plus.name} accent />
               <span className="rounded-full border border-teal/30 bg-teal/10 px-2.5 py-0.5 text-[0.72rem] font-semibold text-teal">
-                Most popular
+                {p.plus.badge}
               </span>
             </div>
             <p className="mt-3 text-[0.95rem] leading-[1.5] text-text-muted">
-              For studying with your own material.
+              {p.plus.tagline}
             </p>
             <div className="mt-6 flex min-h-[4.2rem] items-baseline">
               <span className="whitespace-nowrap text-[2.6rem] font-bold sm:text-[3.4rem] lg:text-[2.6rem] xl:text-[2.8rem] leading-none tracking-[-0.04em]">
                 {price.symbol}
                 {price.plusYearly}
-                <PricePeriod period="year" />
+                <PricePeriod period={p.plus.period} />
               </span>
             </div>
             <p className="mt-1.5 min-h-[1.2rem] text-[0.78rem] text-text-muted-2">
-              Billed yearly · about {price.symbol}
-              {price.plusMonthly} a month
+              {fmt(p.plus.billed, { price: `${price.symbol}${price.plusMonthly}` })}
             </p>
             <a
               href={APP_UPGRADE_URL}
               className={`${BTN} mt-6 w-full border border-teal bg-teal px-4 py-3 text-[0.9rem] text-teal-ink`}
             >
-              Get Plus
+              {p.plus.cta}
             </a>
-            <FeatureList features={PLUS_FEATURES} />
+            <FeatureList features={p.plus.features.map(fill)} />
           </div>
 
           {/* Tutor */}
           <div className="flex flex-col rounded-[18px] border border-dashed border-line-strong bg-panel-2 p-6 md:p-8">
             <div className="flex items-center justify-between gap-4">
-              <PlanName name="Tutor" />
+              <PlanName name={p.tutor.name} />
               <span className="rounded-full border border-blue/30 bg-blue/10 px-2.5 py-0.5 text-[0.72rem] font-semibold text-blue">
-                Coming soon
+                {p.tutor.badge}
               </span>
             </div>
             <p className="mt-3 text-[0.95rem] leading-[1.5] text-text-muted">
-              For private tutors who teach 1:1.
+              {p.tutor.tagline}
             </p>
             <div className="mt-6 flex min-h-[4.2rem] items-baseline">
               <span className="text-[2rem] font-bold leading-none tracking-[-0.03em] text-text-muted">
-                Join the waitlist
+                {p.tutor.headline}
               </span>
             </div>
             <p className="mt-1.5 min-h-[1.2rem] text-[0.78rem] text-text-muted-2">
-              Early tutors get a say in how it works.
+              {p.tutor.sub}
             </p>
             <WaitlistForm
               list="tutor"
               tone="light"
-              submitLabel="Join"
+              submitLabel={p.tutor.join}
+              text={locale === "en" ? undefined : t.waitlist}
               note={null}
               className="mt-6 w-full"
             />
-            <FeatureList features={TUTOR_FEATURES} tone="blue" className="mt-6" />
+            <FeatureList features={p.tutor.features} tone="blue" className="mt-6" />
           </div>
         </section>
 
-        <p className="mt-4 text-[0.8rem] text-text-muted-2">Prices in {price.code}.</p>
+        <p className="mt-4 text-[0.8rem] text-text-muted-2">{fmt(p.pricesIn, { code: price.code })}</p>
 
         {/* Comparison */}
         <section aria-labelledby="pricing-compare" className="pt-16 md:pt-20">
@@ -293,28 +224,28 @@ export default async function PricingPage() {
             id="pricing-compare"
             className="text-[clamp(1.8rem,3.4vw,2.5rem)] font-bold leading-[1.05]"
           >
-            Free and Plus, side by side
+            {p.compare.title}
           </h2>
           <div className="mt-7 overflow-x-auto">
             <table className="w-full min-w-[520px] border-collapse text-left text-[0.92rem]">
               <thead>
                 <tr className="border-b border-line text-[0.74rem] font-semibold uppercase tracking-[0.08em]">
-                  <th className="px-3 py-4" aria-label="Feature" />
-                  <th className="px-3 py-4 font-semibold text-text-muted-2">Free</th>
-                  <th className="px-3 py-4 font-semibold text-teal">Plus</th>
+                  <th className="px-3 py-4" aria-label={p.compare.featureAria} />
+                  <th className="px-3 py-4 font-semibold text-text-muted-2">{p.compare.free}</th>
+                  <th className="px-3 py-4 font-semibold text-teal">{p.compare.plus}</th>
                 </tr>
               </thead>
               <tbody>
-                {COMPARE.map((row) => (
+                {p.compare.rows.map((row) => (
                   <tr key={row.label.text} className="border-b border-line">
                     <th scope="row" className="px-3 py-4 font-normal text-text-muted">
                       <CellText cell={row.label} />
                     </th>
                     <td className="px-3 py-4 text-text-muted">
-                      <CellText cell={row.free} />
+                      <CellText cell={fill(row.free)} />
                     </td>
                     <td className="px-3 py-4 font-medium text-text-primary">
-                      <CellText cell={row.plus} />
+                      <CellText cell={fill(row.plus)} />
                     </td>
                   </tr>
                 ))}
@@ -326,10 +257,10 @@ export default async function PricingPage() {
         {/* Good to know */}
         <section aria-labelledby="pricing-faq" className="pt-16 md:pt-20">
           <h2 id="pricing-faq" className="text-[clamp(1.8rem,3.4vw,2.5rem)] font-bold leading-[1.05]">
-            Good to know
+            {p.faq.title}
           </h2>
           <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {FAQ.map(({ q, a }) => (
+            {p.faq.items.map(({ q, a }) => (
               <div key={q} className="rounded-2xl border border-line bg-panel-2 p-6">
                 <h3 className="text-[1.05rem] font-bold leading-snug">{q}</h3>
                 <p className="mt-2 text-[0.92rem] leading-[1.6] text-text-muted">{a}</p>
@@ -343,14 +274,15 @@ export default async function PricingPage() {
           <div className="flex flex-col gap-6 rounded-[22px] border border-teal/40 bg-gradient-to-r from-teal/[0.08] to-blue/[0.08] p-7 md:flex-row md:items-center md:justify-between md:gap-10 md:p-10">
             <div>
               <h2 className="text-[clamp(1.7rem,3vw,2.2rem)] font-bold leading-[1.05]">
-                Start with the stories.
+                {p.closing.title}
               </h2>
               <p className="mt-2.5 max-w-[48ch] text-[0.98rem] leading-[1.6] text-text-muted">
-                No card needed. Upgrade when you want to bring your own material.
+                {p.closing.sub}
               </p>
             </div>
             <SignupButton
-              openLabel="Sign up free"
+              openLabel={p.closing.cta}
+              closedLabel={closedLabel}
               className={`${BTN} shrink-0 self-start bg-text-primary px-5 py-3 text-[0.9rem] text-background md:self-auto`}
             />
           </div>

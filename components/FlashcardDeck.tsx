@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Cup from "@/components/Cup";
 import { RestartIcon, ShuffleIcon } from "@/components/Icons";
-import type { FlashcardCard } from "@/app/flashcards/english/data";
+import type { FlashcardCard } from "@/app/(en)/flashcards/english/data";
 import { APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
 
 type Rating = "knew" | "learning";

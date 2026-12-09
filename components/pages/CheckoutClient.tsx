@@ -8,6 +8,37 @@ import {
   PADDLE_SUCCESS_URL,
 } from "@/lib/paddle";
 
+/** The words on the checkout page, in the page's language. */
+export type CheckoutText = {
+  closedTitle: string;
+  closedBody: string;
+  tryAgain: string;
+  backToPricing: string;
+  errorTitle: string;
+  errorBody: string;
+  chooseTitle: string;
+  yearlyPlan: string;
+  oneYear: string;
+  payNote: string;
+  openingTitle: string;
+  openingBody: string;
+};
+
+const EN_TEXT: CheckoutText = {
+  closedTitle: "Checkout closed",
+  closedBody: "You haven't been charged.",
+  tryAgain: "Try again",
+  backToPricing: "Back to pricing",
+  errorTitle: "Checkout didn't load",
+  errorBody: "Please try again in a moment.",
+  chooseTitle: "Choose how to pay",
+  yearlyPlan: "Yearly plan · ¥98, renews each year",
+  oneYear: "1 year · ¥98, pay once, no renewal",
+  payNote: "Pay with Alipay or card at the next step.",
+  openingTitle: "Opening checkout…",
+  openingBody: "This takes a few seconds.",
+};
+
 type PaddleEvent = { name?: string };
 type PaddleGlobal = {
   Initialize: (opts: { token: string; eventCallback?: (e: PaddleEvent) => void }) => void;
@@ -15,7 +46,13 @@ type PaddleGlobal = {
     open: (opts: {
       items: { priceId: string; quantity: number }[];
       customData?: Record<string, string>;
-      settings?: { displayMode?: "overlay"; successUrl?: string; theme?: "light" | "dark" };
+      settings?: {
+        displayMode?: "overlay";
+        successUrl?: string;
+        theme?: "light" | "dark";
+        /** Paddle's checkout language. Left out for English (Paddle picks it itself). */
+        locale?: string;
+      };
     }) => void;
   };
 };
@@ -64,10 +101,19 @@ export default function CheckoutClient({
   token,
   clientToken,
   mainlandChina,
+  text = EN_TEXT,
+  paddleLocale,
+  pricingHref = "/pricing",
 }: {
   token: string;
   clientToken: string;
   mainlandChina: boolean;
+  /** Page text in the page's language (default English). */
+  text?: CheckoutText;
+  /** Language of Paddle's own checkout, e.g. "zh-Hans" on /zh/checkout. */
+  paddleLocale?: string;
+  /** Where "Back to pricing" goes. */
+  pricingHref?: string;
 }) {
   const [status, setStatus] = useState<Status>("loading");
   const lastPrice = useRef(PADDLE_PRICE_YEARLY);
@@ -91,13 +137,14 @@ export default function CheckoutClient({
             displayMode: "overlay",
             successUrl: PADDLE_SUCCESS_URL,
             theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+            ...(paddleLocale ? { locale: paddleLocale } : {}),
           },
         });
       } catch {
         setStatus("error");
       }
     },
-    [clientToken, onEvent, token],
+    [clientToken, onEvent, token, paddleLocale],
   );
 
   useEffect(() => {
@@ -117,18 +164,18 @@ export default function CheckoutClient({
   if (status === "closed") {
     return (
       <div className="mt-6">
-        <h1 className="text-[clamp(1.8rem,4vw,2.4rem)] font-bold leading-[1.1]">Checkout closed</h1>
-        <p className="mt-4 text-[1rem] leading-[1.6] text-text-muted">You haven't been charged.</p>
+        <h1 className="text-[clamp(1.8rem,4vw,2.4rem)] font-bold leading-[1.1]">{text.closedTitle}</h1>
+        <p className="mt-4 text-[1rem] leading-[1.6] text-text-muted">{text.closedBody}</p>
         <div className="mx-auto mt-8 flex max-w-[320px] flex-col gap-3">
           <button
             type="button"
             className={BTN_PRIMARY}
             onClick={() => (mainlandChina ? setStatus("choose") : open(lastPrice.current))}
           >
-            Try again
+            {text.tryAgain}
           </button>
-          <a href="/pricing" className="mt-2 font-medium text-[0.85rem] text-teal hover:underline">
-            Back to pricing
+          <a href={pricingHref} className="mt-2 font-medium text-[0.85rem] text-teal hover:underline">
+            {text.backToPricing}
           </a>
         </div>
       </div>
@@ -139,17 +186,17 @@ export default function CheckoutClient({
     return (
       <div className="mt-6">
         <h1 className="text-[clamp(1.8rem,4vw,2.4rem)] font-bold leading-[1.1]">
-          Checkout didn't load
+          {text.errorTitle}
         </h1>
         <p className="mt-4 text-[1rem] leading-[1.6] text-text-muted">
-          Please try again in a moment.
+          {text.errorBody}
         </p>
         <div className="mx-auto mt-8 flex max-w-[320px] flex-col gap-3">
           <button type="button" className={BTN_PRIMARY} onClick={() => window.location.reload()}>
-            Try again
+            {text.tryAgain}
           </button>
-          <a href="/pricing" className="mt-2 font-medium text-[0.85rem] text-teal hover:underline">
-            Back to pricing
+          <a href={pricingHref} className="mt-2 font-medium text-[0.85rem] text-teal hover:underline">
+            {text.backToPricing}
           </a>
         </div>
       </div>
@@ -159,16 +206,16 @@ export default function CheckoutClient({
   if (mainlandChina && status === "choose") {
     return (
       <div className="mt-6">
-        <h1 className="text-[clamp(1.8rem,4vw,2.4rem)] font-bold leading-[1.1]">Choose how to pay</h1>
+        <h1 className="text-[clamp(1.8rem,4vw,2.4rem)] font-bold leading-[1.1]">{text.chooseTitle}</h1>
         <div className="mx-auto mt-8 flex max-w-[360px] flex-col gap-3">
           <button type="button" className={BTN_PRIMARY} onClick={() => open(PADDLE_PRICE_YEARLY)}>
-            Yearly plan · ¥98, renews each year
+            {text.yearlyPlan}
           </button>
           <button type="button" className={BTN_GHOST} onClick={() => open(PADDLE_PRICE_ONE_YEAR)}>
-            1 year · ¥98, pay once, no renewal
+            {text.oneYear}
           </button>
           {/* Paddle decides which payment methods appear, so the buttons only say how the plan renews. */}
-          <p className="mt-2 text-[1rem] leading-[1.6]">Pay with Alipay or card at the next step.</p>
+          <p className="mt-2 text-[1rem] leading-[1.6]">{text.payNote}</p>
         </div>
       </div>
     );
@@ -176,9 +223,9 @@ export default function CheckoutClient({
 
   return (
     <div className="mt-6">
-      <h1 className="text-[clamp(1.8rem,4vw,2.4rem)] font-bold leading-[1.1]">Opening checkout…</h1>
+      <h1 className="text-[clamp(1.8rem,4vw,2.4rem)] font-bold leading-[1.1]">{text.openingTitle}</h1>
       <p className="mt-4 text-[1rem] leading-[1.6] text-text-muted">
-        This takes a few seconds.
+        {text.openingBody}
       </p>
     </div>
   );

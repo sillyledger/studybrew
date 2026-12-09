@@ -5,6 +5,8 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { fmt } from "@/lib/i18n/helpers";
+import type { Dict } from "@/lib/i18n/en";
 import {
   FolderIcon,
   HeadphonesIcon,
@@ -19,27 +21,30 @@ const ROW =
   "flex items-center gap-3 border-t border-line py-3 text-[0.86rem] first:border-t-0";
 const NOTE = "ml-auto text-[0.76rem] text-text-muted-2";
 
-function NotebooksPreview() {
+type Text = Dict["home"]["notebookTools"];
+
+function NotebooksPreview({ text }: { text: Text }) {
   return (
     <div>
       {(
         [
-          ["bg-blue", "Science class", "12 notes"],
-          ["bg-coral", "IELTS reading", "8 notes"],
-          ["bg-yellow", "Work emails", "5 notes"],
+          ["bg-blue", "Science class", 12],
+          ["bg-coral", "IELTS reading", 8],
+          ["bg-yellow", "Work emails", 5],
         ] as const
       ).map(([dot, name, n]) => (
         <div key={name} className={ROW}>
           <span className={`h-2 w-2 shrink-0 rounded-[2px] ${dot}`} />
           {name}
-          <span className={NOTE}>{n}</span>
+          <span className={NOTE}>{fmt(text.notesCount, { n })}</span>
         </div>
       ))}
     </div>
   );
 }
 
-function SearchPreview() {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function SearchPreview(_props: { text: Text }) {
   return (
     <div>
       <div className="mb-2 flex items-center gap-2.5 rounded-[10px] border border-line-strong bg-panel-2 px-3 py-2.5 text-[0.86rem]">
@@ -57,14 +62,14 @@ function SearchPreview() {
   );
 }
 
-function WordsPreview() {
+function WordsPreview({ text }: { text: Text }) {
   return (
     <div className="flex flex-wrap justify-center gap-2.5">
       {(
         [
-          ["bg-blue", "New 14"],
-          ["bg-coral", "Learning 31"],
-          ["bg-teal", "Known 52"],
+          ["bg-blue", `${text.wordStates[0]} 14`],
+          ["bg-coral", `${text.wordStates[1]} 31`],
+          ["bg-teal", `${text.wordStates[2]} 52`],
         ] as const
       ).map(([dot, label]) => (
         <span
@@ -79,11 +84,11 @@ function WordsPreview() {
   );
 }
 
-function StoriesPreview() {
+function StoriesPreview({ text }: { text: Text }) {
   return (
     <Link
       href="/stories"
-      aria-label="Browse the stories"
+      aria-label={text.browseStories}
       className="flex items-center gap-3 rounded-[12px] border border-line-strong bg-panel-2 px-3.5 py-3 text-[0.8rem] text-text-muted transition-colors hover:border-text-muted-2"
     >
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-teal text-teal-ink">
@@ -100,13 +105,13 @@ function StoriesPreview() {
   );
 }
 
-function ExportPreview() {
+function ExportPreview({ text }: { text: Text }) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
       {(
         [
-          ["CSV file", "Works with Anki and Quizlet"],
-          ["Excel (.xlsx)", "Opens in Excel and Numbers"],
+          [text.exportCsv.name, text.exportCsv.sub],
+          [text.exportExcel.name, text.exportExcel.sub],
         ] as const
       ).map(([name, sub]) => (
         <div
@@ -121,45 +126,16 @@ function ExportPreview() {
   );
 }
 
+// Titles and one-line bodies are in `text.tools`, in this order.
 const TOOLS = [
-  {
-    id: "notebooks",
-    icon: FolderIcon,
-    title: "Notebooks and folders",
-    body: "One for each class, topic or goal.",
-    preview: NotebooksPreview,
-  },
-  {
-    id: "search",
-    icon: SearchIcon,
-    title: "Find anything",
-    body: "Search every note with ⌘K.",
-    preview: SearchPreview,
-  },
-  {
-    id: "words",
-    icon: ListIcon,
-    title: "Every word, one list",
-    body: "See what is new, still learning or known.",
-    preview: WordsPreview,
-  },
-  {
-    id: "stories",
-    icon: HeadphonesIcon,
-    title: "Free stories",
-    body: "Read by a fellow learner. Listen and save words.",
-    preview: StoriesPreview,
-  },
-  {
-    id: "export",
-    icon: ImportIcon,
-    title: "Export anytime",
-    body: "CSV or Excel, on every plan.",
-    preview: ExportPreview,
-  },
+  { id: "notebooks", icon: FolderIcon, preview: NotebooksPreview },
+  { id: "search", icon: SearchIcon, preview: SearchPreview },
+  { id: "words", icon: ListIcon, preview: WordsPreview },
+  { id: "stories", icon: HeadphonesIcon, preview: StoriesPreview },
+  { id: "export", icon: ImportIcon, preview: ExportPreview },
 ];
 
-export default function NotebookTools() {
+export default function NotebookTools({ text }: { text: Text }) {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const tool = TOOLS[active];
@@ -188,7 +164,7 @@ export default function NotebookTools() {
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 min-[900px]:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] min-[900px]:items-center min-[900px]:gap-14">
       <div
         role="tablist"
-        aria-label="Notebook tools"
+        aria-label={text.aria}
         aria-orientation="vertical"
         onKeyDown={onKeyDown}
         className="flex flex-col gap-1.5"
@@ -226,11 +202,11 @@ export default function NotebookTools() {
                     on ? "text-text-primary" : "text-text-muted"
                   }`}
                 >
-                  {t.title}
+                  {text.tools[i].title}
                 </span>
                 {on && (
                   <span className="mt-1 block text-[0.84rem] leading-[1.5] text-text-muted">
-                    {t.body}
+                    {text.tools[i].body}
                   </span>
                 )}
               </span>
@@ -246,7 +222,7 @@ export default function NotebookTools() {
         className="flex min-h-[240px] items-center justify-center rounded-[20px] border border-line bg-panel p-6 min-[900px]:min-h-[380px] md:p-10"
       >
         <div key={tool.id} className="home-fade w-full min-w-0 max-w-[420px]">
-          <Preview />
+          <Preview text={text} />
         </div>
       </div>
     </div>

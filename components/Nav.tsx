@@ -4,34 +4,24 @@ import { useEffect, useRef, useState } from "react";
 import SiteLink from "@/components/SiteLink";
 import { usePathname } from "next/navigation";
 import MegaMenu, { MenuItemContent } from "@/components/MegaMenu";
+import LanguageToggle from "@/components/LanguageToggle";
+import { useLocaleText } from "@/components/LocaleProvider";
 import { APP_LOGIN_URL, APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
 import { ALL_FEATURES_HREF, AUDIENCE_ITEMS, PRODUCT_ITEMS, type MenuItem } from "@/lib/site-menus";
+import { localizeHref, stripLocale } from "@/lib/i18n/config";
+import { localizeMenuItem } from "@/lib/i18n/helpers";
 
 type MenuKey = "product" | "audience" | "practice";
 
-const PRACTICE_ITEMS = [
-  {
-    href: "/flashcards",
-    label: "Flashcards",
-    sub: "Free decks to warm up",
-    tab: "bg-yellow",
-    available: true,
-  },
-  {
-    href: "/practice/tongue-twisters",
-    label: "Tongue twisters",
-    sub: "30 classic drills",
-    tab: "bg-teal",
-    available: true,
-  },
-  {
-    href: "/practice/minimal-pairs",
-    label: "Minimal pairs",
-    sub: "Hear the difference",
-    tab: "bg-blue",
-    available: true,
-  },
-];
+function usePracticeItems() {
+  const { nav } = useLocaleText();
+  const p = nav.practiceItems;
+  return [
+    { href: "/flashcards", label: p.flashcards.label, sub: p.flashcards.sub, tab: "bg-yellow", available: true },
+    { href: "/practice/tongue-twisters", label: p.tongueTwisters.label, sub: p.tongueTwisters.sub, tab: "bg-teal", available: true },
+    { href: "/practice/minimal-pairs", label: p.minimalPairs.label, sub: p.minimalPairs.sub, tab: "bg-blue", available: true },
+  ];
+}
 
 const BTN =
   "inline-flex items-center justify-center whitespace-nowrap rounded-[9px] px-4 py-2 text-[0.82rem] font-semibold transition-[opacity,background-color]";
@@ -46,14 +36,15 @@ function NavActions({
   className?: string;
   onNavigate?: () => void;
 }) {
+  const { nav } = useLocaleText();
   if (SIGNUPS_OPEN) {
     return (
       <div className={`flex items-center gap-2 ${className}`}>
         <a href={APP_LOGIN_URL} onClick={onNavigate} className={BTN_OUTLINE}>
-          Log in
+          {nav.logIn}
         </a>
         <a href={APP_WELCOME_URL} onClick={onNavigate} className={BTN_PRIMARY}>
-          Sign up free
+          {nav.signUpFree}
         </a>
       </div>
     );
@@ -61,7 +52,7 @@ function NavActions({
   return (
     <div className={`flex items-center ${className}`}>
       <SiteLink href="/roadmap" onClick={onNavigate} className={BTN_OUTLINE}>
-        Roadmap
+        {nav.roadmap}
       </SiteLink>
     </div>
   );
@@ -76,6 +67,7 @@ type DropdownItem = {
 };
 
 function DropdownItemContent({ item }: { item: DropdownItem }) {
+  const { nav } = useLocaleText();
   return (
     <>
       <span className={`h-8 w-1 shrink-0 rounded-full ${item.tab}`} />
@@ -85,7 +77,7 @@ function DropdownItemContent({ item }: { item: DropdownItem }) {
       </div>
       {!item.available && (
         <span className="ml-auto shrink-0 self-center rounded-full border border-line px-[0.55rem] py-[0.22rem] font-medium text-[0.68rem] text-text-muted-2">
-          Soon
+          {nav.soon}
         </span>
       )}
     </>
@@ -277,19 +269,22 @@ function MobileMenuSection({
 /** Expandable group in the mobile menu (no previews). */
 function MobileMenuGroup({
   label,
+  idKey,
   items,
   footer,
   active,
   onNavigate,
 }: {
   label: string;
+  /** Part of the panel's id, the same in every language. */
+  idKey: string;
   items: MenuItem[];
   footer?: { href: string; label: string };
   active: boolean;
   onNavigate: () => void;
 }) {
   const [open, setOpen] = useState(false);
-  const id = `mobile-${label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+  const id = `mobile-${idKey}`;
   return (
     <div className="border-b border-line-soft">
       <button
@@ -328,9 +323,15 @@ function MobileMenu({
   onNavigate,
 }: {
   open: boolean;
+  /** The path without the /zh prefix. */
   pathname: string;
   onNavigate: () => void;
 }) {
+  const { locale, nav, menu } = useLocaleText();
+  const practiceItems = usePracticeItems();
+  const productItems = PRODUCT_ITEMS.map((i) => localizeMenuItem(i, locale, menu));
+  const audienceItems = AUDIENCE_ITEMS.map((i) => localizeMenuItem(i, locale, menu));
+  const allFeatures = { href: localizeHref(locale, ALL_FEATURES_HREF), label: nav.viewAllFeatures };
   const linkClass = (active: boolean) =>
     `block border-b border-line-soft py-3 font-sans text-[1.35rem] font-bold ${
       active ? "text-teal" : "text-text-primary"
@@ -344,15 +345,17 @@ function MobileMenu({
       }`}
     >
       <MobileMenuGroup
-        label="Product"
-        items={PRODUCT_ITEMS}
-        footer={ALL_FEATURES_FOOTER}
+        label={nav.product}
+        idKey="product"
+        items={productItems}
+        footer={allFeatures}
         active={pathname.startsWith("/product")}
         onNavigate={onNavigate}
       />
       <MobileMenuGroup
-        label="Who it's for"
-        items={AUDIENCE_ITEMS}
+        label={nav.audience}
+        idKey="who-it-s-for"
+        items={audienceItems}
         active={pathname.startsWith("/for/")}
         onNavigate={onNavigate}
       />
@@ -361,22 +364,22 @@ function MobileMenu({
         onClick={onNavigate}
         className={linkClass(pathname.startsWith("/stories"))}
       >
-        Stories
+        {nav.stories}
       </SiteLink>
 
-      <MobileMenuSection label="Practice" items={PRACTICE_ITEMS} onNavigate={onNavigate} />
+      <MobileMenuSection label={nav.practice} items={practiceItems} onNavigate={onNavigate} />
 
-      <SiteLink href="/pricing" onClick={onNavigate} className={linkClass(pathname === "/pricing")}>
-        Pricing
+      <SiteLink href={localizeHref(locale, "/pricing")} onClick={onNavigate} className={linkClass(pathname === "/pricing")}>
+        {nav.pricing}
       </SiteLink>
       <SiteLink href="/roadmap" onClick={onNavigate} className={linkClass(pathname === "/roadmap")}>
-        Roadmap
+        {nav.roadmap}
       </SiteLink>
       <SiteLink href="/help" onClick={onNavigate} className={linkClass(pathname.startsWith("/help"))}>
-        Help
+        {nav.help}
       </SiteLink>
       <SiteLink href="/contact" onClick={onNavigate} className={linkClass(pathname === "/contact")}>
-        Contact
+        {nav.contact}
       </SiteLink>
 
       <NavActions
@@ -387,10 +390,15 @@ function MobileMenu({
   );
 }
 
-const ALL_FEATURES_FOOTER = { href: ALL_FEATURES_HREF, label: "View all features →" };
-
 export default function Nav() {
-  const pathname = usePathname();
+  const fullPathname = usePathname();
+  const { locale, nav, menu } = useLocaleText();
+  // Active states compare against the English path, so /zh/pricing counts as /pricing.
+  const pathname = stripLocale(fullPathname);
+  const practiceItems = usePracticeItems();
+  const productItems = PRODUCT_ITEMS.map((i) => localizeMenuItem(i, locale, menu));
+  const audienceItems = AUDIENCE_ITEMS.map((i) => localizeMenuItem(i, locale, menu));
+  const allFeatures = { href: localizeHref(locale, ALL_FEATURES_HREF), label: nav.viewAllFeatures };
   const [menuOpen, setMenuOpen] = useState(false);
   const [navHeight, setNavHeight] = useState(68);
   const navRef = useRef<HTMLElement>(null);
@@ -404,7 +412,7 @@ export default function Nav() {
   useEffect(() => {
     setMenuOpen(false);
     setOpenMenu(null);
-  }, [pathname]);
+  }, [fullPathname]);
 
   // Desktop menus: Escape closes them, and so does a click outside the header.
   useEffect(() => {
@@ -466,20 +474,20 @@ export default function Nav() {
       className="sticky top-0 z-20 bg-background/90 backdrop-blur-md"
     >
       <div className="flex items-center justify-between px-6 py-5 md:px-14 lg:px-6 xl:px-14">
-        <SiteLink href="/" className="flex shrink-0 items-center gap-3">
-          <img src="/studybrew-logo.svg" alt="Study Brew logo" width={26} height={26} />
+        <SiteLink href={localizeHref(locale, "/")} className="flex shrink-0 items-center gap-3">
+          <img src="/studybrew-logo.svg" alt={nav.logoAlt} width={26} height={26} />
           <span className="whitespace-nowrap text-xl font-bold">Study Brew</span>
           <span
-            title="Study Brew is in beta"
+            title={nav.betaTitle}
             className="rounded-full border border-yellow/45 px-[6px] py-[3px] text-[10.5px] font-semibold uppercase leading-none tracking-[0.06em] text-yellow"
           >
-            Beta
+            {nav.beta}
           </span>
         </SiteLink>
 
         <div className="hidden items-center gap-5 font-medium text-[0.84rem] lg:flex lg:gap-3 xl:gap-7">
           <MegaTrigger
-            label="Product"
+            label={nav.product}
             controls="menu-product"
             active={pathname.startsWith("/product")}
             open={openMenu === "product"}
@@ -487,7 +495,7 @@ export default function Nav() {
             onToggle={() => toggleMenu("product")}
           />
           <MegaTrigger
-            label="Who it's for"
+            label={nav.audience}
             controls="menu-audience"
             active={pathname.startsWith("/for/")}
             open={openMenu === "audience"}
@@ -495,63 +503,71 @@ export default function Nav() {
             onToggle={() => toggleMenu("audience")}
           />
           <SiteLink href="/stories" className={linkClass(pathname.startsWith("/stories"))}>
-            Stories
+            {nav.stories}
           </SiteLink>
 
           <NavDropdown
-            label="Practice"
+            label={nav.practice}
             active={isPractice}
-            items={PRACTICE_ITEMS}
+            items={practiceItems}
             open={openMenu === "practice"}
             setOpen={(open) => setOpenMenu(open ? "practice" : null)}
           />
 
-          <SiteLink href="/pricing" className={linkClass(pathname === "/pricing")}>
-            Pricing
+          <SiteLink href={localizeHref(locale, "/pricing")} className={linkClass(pathname === "/pricing")}>
+            {nav.pricing}
           </SiteLink>
           <SiteLink href="/roadmap" className={linkClass(pathname === "/roadmap")}>
-            Roadmap
+            {nav.roadmap}
           </SiteLink>
           <SiteLink href="/help" className={linkClass(pathname.startsWith("/help"))}>
-            Help
+            {nav.help}
           </SiteLink>
         </div>
 
-        <NavActions className="hidden shrink-0 lg:flex [&>a]:lg:px-3 [&>a]:xl:px-4" />
+        {/* Desktop: Log in / Sign up free, then the language toggle. */}
+        <div className="hidden shrink-0 items-center gap-3 lg:flex xl:gap-4">
+          <NavActions className="shrink-0 [&>a]:lg:px-3 [&>a]:xl:px-4" />
+          <LanguageToggle />
+        </div>
 
-        <button
-          type="button"
-          onClick={() => setMenuOpen((v) => !v)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          className="relative -my-1.5 -mr-2 h-10 w-10 shrink-0 text-text-primary lg:hidden"
-        >
-          <span
-            className={`absolute left-1/2 top-1/2 h-[1.5px] w-[18px] -translate-x-1/2 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
-              menuOpen ? "-translate-y-1/2 rotate-45" : "-translate-y-[6px]"
-            }`}
-          />
-          <span
-            className={`absolute left-1/2 top-1/2 h-[1.5px] w-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-current transition-opacity duration-200 ease-out motion-reduce:transition-none ${
-              menuOpen ? "opacity-0" : "opacity-100"
-            }`}
-          />
-          <span
-            className={`absolute left-1/2 top-1/2 h-[1.5px] w-[18px] -translate-x-1/2 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
-              menuOpen ? "-translate-y-1/2 -rotate-45" : "translate-y-[4.5px]"
-            }`}
-          />
-        </button>
+        {/* Phones and tablets: the language toggle sits right next to the menu button. */}
+        <div className="flex shrink-0 items-center gap-3 lg:hidden">
+          <LanguageToggle />
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? nav.closeMenu : nav.openMenu}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="relative -my-1.5 -mr-2 h-10 w-10 shrink-0 text-text-primary"
+          >
+            <span
+              className={`absolute left-1/2 top-1/2 h-[1.5px] w-[18px] -translate-x-1/2 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                menuOpen ? "-translate-y-1/2 rotate-45" : "-translate-y-[6px]"
+              }`}
+            />
+            <span
+              className={`absolute left-1/2 top-1/2 h-[1.5px] w-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-current transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+                menuOpen ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <span
+              className={`absolute left-1/2 top-1/2 h-[1.5px] w-[18px] -translate-x-1/2 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                menuOpen ? "-translate-y-1/2 -rotate-45" : "translate-y-[4.5px]"
+              }`}
+            />
+          </button>
+        </div>
       </div>
 
       {openMenu === "product" && (
         <MegaMenu
           key="product"
           id="menu-product"
-          label="Product"
-          items={PRODUCT_ITEMS}
-          footer={ALL_FEATURES_FOOTER}
+          label={nav.product}
+          items={productItems}
+          footer={allFeatures}
           onNavigate={closeMenus}
         />
       )}
@@ -559,8 +575,8 @@ export default function Nav() {
         <MegaMenu
           key="audience"
           id="menu-audience"
-          label="Who it's for"
-          items={AUDIENCE_ITEMS}
+          label={nav.audience}
+          items={audienceItems}
           onNavigate={closeMenus}
         />
       )}

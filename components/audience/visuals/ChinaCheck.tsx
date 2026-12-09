@@ -7,9 +7,20 @@ import { useEffect, useState } from "react";
 import { CheckIcon } from "@/components/Icons";
 import { useInView } from "./useInView";
 
-export type ChinaCheckProps = { title: string; rows: string[]; footnote?: string };
+export type ChinaCheckProps = {
+  title: string;
+  rows: string[];
+  footnote?: string;
+  /** The status words, in the page's language. */
+  labels?: { passed: string; checking: string };
+};
 
-export default function ChinaCheck({ title, rows, footnote }: ChinaCheckProps) {
+export default function ChinaCheck({
+  title,
+  rows,
+  footnote,
+  labels = { passed: "All passed", checking: "Checking" },
+}: ChinaCheckProps) {
   const [ref, inView] = useInView<HTMLDivElement>();
   const [done, setDone] = useState(0);
 
@@ -25,7 +36,7 @@ export default function ChinaCheck({ title, rows, footnote }: ChinaCheckProps) {
         <span className="text-[0.92rem] font-semibold">{title}</span>
         <span className="flex items-center gap-1.5 text-[0.74rem] text-text-muted">
           <span className={`h-2 w-2 rounded-full transition-colors duration-500 ${done >= rows.length ? "bg-coral" : "bg-line-strong"}`} />
-          {done >= rows.length ? "All passed" : "Checking"}
+          {done >= rows.length ? labels.passed : labels.checking}
         </span>
       </div>
       <ul>

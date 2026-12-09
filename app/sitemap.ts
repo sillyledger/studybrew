@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 import { createClient } from "@/lib/supabase";
 import { findPublicStory } from "@/lib/public-story";
 import { characters } from "@/lib/characters";
-import { CATEGORIES } from "@/app/flashcards/english/data";
+import { CATEGORIES } from "@/app/(en)/flashcards/english/data";
 import { PRODUCT_ITEMS, AUDIENCE_ITEMS } from "@/lib/site-menus";
 import { HELP_ARTICLES, HELP_TOPICS, helpArticleHref, helpTopicHref } from "@/lib/help";
+import { ZH_INDEXED_PAGES, zhPath } from "@/lib/i18n/config";
 
 export const revalidate = 3600;
 
@@ -35,6 +36,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/terms`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${BASE_URL}/cookies`, changeFrequency: "yearly", priority: 0.2 },
   ];
+
+  // Pages that also exist in Chinese: each side lists both versions (hreflang),
+  // and the /zh version gets its own entry.
+  const zhRoutes: MetadataRoute.Sitemap = [];
+  const localizedStaticRoutes = staticRoutes.map((route) => {
+    const path = route.url.slice(BASE_URL.length) || "/";
+    if (!ZH_INDEXED_PAGES.includes(path)) return route;
+    const alternates = {
+      languages: {
+        en: `${BASE_URL}${path}`,
+        "zh-CN": `${BASE_URL}${zhPath(path)}`,
+        "x-default": `${BASE_URL}${path}`,
+      },
+    };
+    zhRoutes.push({ ...route, url: `${BASE_URL}${zhPath(path)}`, alternates });
+    return { ...route, alternates };
+  });
 
   const helpRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/help`, changeFrequency: "monthly", priority: 0.5 },
@@ -106,5 +124,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // routes above rather than failing the whole sitemap.
   }
 
-  return [...staticRoutes, ...helpRoutes, ...deckRoutes, ...characterRoutes, ...storyRoutes, ...storyValleyRoutes];
+  return [...localizedStaticRoutes, ...zhRoutes, ...helpRoutes, ...deckRoutes, ...characterRoutes, ...storyRoutes, ...storyValleyRoutes];
 }

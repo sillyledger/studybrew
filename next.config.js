@@ -19,6 +19,25 @@ const nextConfig = {
       "./public/characters/*.svg",
     ],
   },
+  // The three dynamic share-image routes (app/(en)/stories/**/opengraph-image.tsx)
+  // sit inside the (en) route group, and Next adds a hash to the URL of every
+  // metadata route inside a group (e.g. opengraph-image-1b052j). The pages link
+  // to the new URL, but share previews that were cached before keep asking for
+  // the old one, so serve it too. If a group is ever renamed, the hashes change:
+  // copy the new ones from the `next build` route table.
+  async rewrites() {
+    return [
+      { source: "/stories/:slug/opengraph-image", destination: "/stories/:slug/opengraph-image-1b052j" },
+      {
+        source: "/stories/characters/:slug/opengraph-image",
+        destination: "/stories/characters/:slug/opengraph-image-18pzvv",
+      },
+      {
+        source: "/stories/story-valley/:slug/opengraph-image",
+        destination: "/stories/story-valley/:slug/opengraph-image-1xiuag",
+      },
+    ];
+  },
   async redirects() {
     return [
       // Flashcards are English-only now: the old language pages go to the deck shelf.

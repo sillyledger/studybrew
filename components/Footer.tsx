@@ -1,36 +1,8 @@
 import SiteLink from "@/components/SiteLink";
+import LanguageToggle from "@/components/LanguageToggle";
 import { APP_URL } from "@/lib/site";
 import { ALL_FEATURES_HREF, AUDIENCE_ITEMS, PRODUCT_ITEMS } from "@/lib/site-menus";
-
-const FEATURE_LINKS = [
-  ...PRODUCT_ITEMS.map((i) => ({ href: i.href, label: i.title })),
-  { href: ALL_FEATURES_HREF, label: "All features" },
-];
-
-const AUDIENCE_LINKS = AUDIENCE_ITEMS.map((i) => ({ href: i.href, label: i.title }));
-
-const EXPLORE_LINKS = [
-  { href: "/flashcards", label: "Flashcards" },
-  { href: "/stories", label: "Stories" },
-  { href: "/practice", label: "Practice" },
-  { href: "/demo", label: "Demo" },
-  { href: "/pricing", label: "Pricing" },
-  { href: APP_URL, label: "App" },
-];
-
-const COMPANY_LINKS = [
-  { href: "/about", label: "About" },
-  { href: "/roadmap", label: "Roadmap" },
-  { href: "/contact", label: "Contact" },
-  { href: "/help", label: "Help" },
-];
-
-const LEGAL_LINKS = [
-  { href: "/privacy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms of Service" },
-  { href: "/cookies", label: "Cookie Policy" },
-  { href: "https://app.studybrew.co/credits", label: "Credits" },
-];
+import { getDict, localizeHref, type Locale } from "@/lib/i18n";
 
 function FooterLinks({ links }: { links: { href: string; label: string }[] }) {
   return (
@@ -66,7 +38,37 @@ function FooterColumn({
   );
 }
 
-export default function Footer() {
+export default function Footer({ locale = "en" }: { locale?: Locale }) {
+  const t = getDict(locale);
+  const f = t.footer;
+  const link = (href: string, label: string) => ({ href: localizeHref(locale, href), label });
+
+  const featureLinks = [
+    ...PRODUCT_ITEMS.map((i) => link(i.href, t.menu[i.slug as keyof typeof t.menu].title)),
+    link(ALL_FEATURES_HREF, f.allFeatures),
+  ];
+  const audienceLinks = AUDIENCE_ITEMS.map((i) => link(i.href, t.menu[i.slug as keyof typeof t.menu].title));
+  const exploreLinks = [
+    link("/flashcards", f.flashcards),
+    link("/stories", f.stories),
+    link("/practice", f.practice),
+    link("/demo", f.demo),
+    link("/pricing", f.pricing),
+    link(APP_URL, f.app),
+  ];
+  const companyLinks = [
+    link("/about", f.about),
+    link("/roadmap", f.roadmap),
+    link("/contact", f.contact),
+    link("/help", f.help),
+  ];
+  const legalLinks = [
+    link("/privacy", f.privacy),
+    link("/terms", f.terms),
+    link("/cookies", f.cookies),
+    link("https://app.studybrew.co/credits", f.credits),
+  ];
+
   return (
     <footer>
       <div className="mx-auto w-full max-w-[1120px] border-t border-line-soft px-6 pt-[3.2rem] md:px-14">
@@ -74,29 +76,29 @@ export default function Footer() {
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             {/* The container's px-6 / px-14 inset is pulled back at wide widths so the logo
                 starts at the divider line's left edge (and at the header logo on lg). */}
-            <SiteLink href="/" aria-label="Study Brew" className="inline-flex lg:-ml-8 xl:-ml-14">
+            <SiteLink href={localizeHref(locale, "/")} aria-label="Study Brew" className="inline-flex lg:-ml-8 xl:-ml-14">
               <img src="/studybrew-logo.svg" alt="" width={26} height={26} />
             </SiteLink>
           </div>
 
-          <FooterColumn heading="Product">
-            <FooterLinks links={FEATURE_LINKS} />
+          <FooterColumn heading={f.product}>
+            <FooterLinks links={featureLinks} />
           </FooterColumn>
 
-          <FooterColumn heading="Who it's for">
-            <FooterLinks links={AUDIENCE_LINKS} />
+          <FooterColumn heading={f.audience}>
+            <FooterLinks links={audienceLinks} />
           </FooterColumn>
 
-          <FooterColumn heading="Explore">
-            <FooterLinks links={EXPLORE_LINKS} />
+          <FooterColumn heading={f.explore}>
+            <FooterLinks links={exploreLinks} />
           </FooterColumn>
 
-          <FooterColumn heading="Company">
-            <FooterLinks links={COMPANY_LINKS} />
+          <FooterColumn heading={f.company}>
+            <FooterLinks links={companyLinks} />
           </FooterColumn>
 
-          <FooterColumn heading="Legal">
-            <FooterLinks links={LEGAL_LINKS} />
+          <FooterColumn heading={f.legal}>
+            <FooterLinks links={legalLinks} />
           </FooterColumn>
         </div>
       </div>
@@ -104,12 +106,13 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-[1120px] px-6 md:px-14">
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line-soft py-[1.6rem]">
           <span className="font-medium text-[0.72rem] text-text-muted-2">
-            © 2026 Study Brew. All rights reserved.
+            {f.copyright}
           </span>
           <span className="font-medium text-[0.72rem] text-text-muted-2">
-            Made by a learner, for learners.
+            {f.tagline}
           </span>
-          <div className="flex gap-[0.9rem]">
+          <div className="flex items-center gap-[0.9rem]">
+            <LanguageToggle />
             <a
               href="https://www.pinterest.com/studybrewstories/"
               target="_blank"

@@ -16,6 +16,8 @@ import {
   SearchIcon,
 } from "@/components/Icons";
 import { APP_LOGIN_URL, SIGNUPS_OPEN } from "@/lib/site";
+import { fmt } from "@/lib/i18n/helpers";
+import type { Dict } from "@/lib/i18n/en";
 
 const DICT: Record<string, { pos: string; def: string; label?: string }> = {
   argue: { pos: "verb", def: "to disagree by talking" },
@@ -45,14 +47,16 @@ const TOKENS = TEXT.split(" ").map((tok) => {
 const START = ["argue", "theory", "tidy"];
 const CUP_FULL_AT = 12;
 
-const NAV = [
-  { icon: HomeIcon, label: "Today" },
-  { icon: HeadphonesIcon, label: "Stories" },
-  { icon: BookIcon, label: "Reads" },
-  { icon: CupIcon, label: "Review", count: "due" as const },
-  { icon: BookmarkIcon, label: "Words" },
-  { icon: SearchIcon, label: "Search", count: "⌘K" },
-];
+function sidebarNav(t: Dict["home"]["noteDemo"]["nav"]) {
+  return [
+    { icon: HomeIcon, label: t.today },
+    { icon: HeadphonesIcon, label: t.stories },
+    { icon: BookIcon, label: t.reads },
+    { icon: CupIcon, label: t.review, count: "due" as const },
+    { icon: BookmarkIcon, label: t.words },
+    { icon: SearchIcon, label: t.search, count: "⌘K" },
+  ];
+}
 
 const NOTEBOOKS = [
   { label: "Science class", dot: "bg-blue", on: true },
@@ -60,7 +64,10 @@ const NOTEBOOKS = [
   { label: "Work emails", dot: "bg-yellow" },
 ];
 
-export default function NoteDemo() {
+// The window's labels come from `text` (the page's language). The sample
+// sentence, definitions, note and notebook names are English learning content
+// and stay English on every page.
+export default function NoteDemo({ text }: { text: Dict["home"]["noteDemo"] }) {
   const [saved, setSaved] = useState<string[]>(START);
   const [fresh, setFresh] = useState<string | null>(null);
   const [showMeanings, setShowMeanings] = useState(true);
@@ -113,6 +120,7 @@ export default function NoteDemo() {
   const count = saved.length;
   const recent = [...saved].reverse().slice(0, 5);
   const sipHref = SIGNUPS_OPEN ? APP_LOGIN_URL : "/roadmap";
+  const plural = count === 1 ? "one" : "other";
 
   return (
     <div className="relative grid overflow-hidden rounded-[22px] border border-line-strong bg-panel-2 text-left min-[900px]:min-h-[640px] min-[900px]:grid-cols-[minmax(0,1fr)_270px] min-[1140px]:grid-cols-[220px_minmax(0,1fr)_290px]">
@@ -125,9 +133,9 @@ export default function NoteDemo() {
           <span className="grid h-6 w-6 place-items-center rounded-[7px] bg-teal text-[11px] text-teal-ink">
             A
           </span>
-          Anna&apos;s notes
+          {text.userNotes}
         </div>
-        {NAV.map(({ icon: Icon, label, count: c }) => (
+        {sidebarNav(text.nav).map(({ icon: Icon, label, count: c }) => (
           <div
             key={label}
             className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.8rem] text-text-muted"
@@ -142,7 +150,7 @@ export default function NoteDemo() {
           </div>
         ))}
         <div className="mx-2.5 mb-1.5 mt-[22px] text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-text-muted-2">
-          Notebooks
+          {text.notebooks}
         </div>
         {NOTEBOOKS.map((n) => (
           <div
@@ -166,12 +174,12 @@ export default function NoteDemo() {
           <button
             type="button"
             role="switch"
-            aria-label="Definitions under words"
+            aria-label={text.definitionsAria}
             aria-checked={showMeanings}
             onClick={() => setShowMeanings(!showMeanings)}
             className="flex shrink-0 items-center gap-2 rounded-md text-text-muted hover:text-text-primary"
           >
-            Definitions<span className="hidden sm:inline"> under words</span>
+            {text.definitions}<span className="hidden sm:inline">{text.underWords}</span>
             <span
               aria-hidden="true"
               className={`relative h-4 w-7 rounded-full transition-colors ${
@@ -189,7 +197,7 @@ export default function NoteDemo() {
         <div className="max-w-[720px] px-6 pb-10 pt-8 md:px-[60px] md:pb-[50px] md:pt-11">
           <span className="mb-[18px] inline-flex max-w-full items-center gap-1.5 rounded-full border border-line px-2.5 py-[3px] text-[0.7rem] text-text-muted-2">
             <ImportIcon className="h-3 w-3 shrink-0" />
-            <span className="truncate">Imported from news-site.com/why-we-sleep</span>
+            <span className="truncate">{fmt(text.importedFrom, { source: "news-site.com/why-we-sleep" })}</span>
           </span>
           <h2 className="mb-5 text-[1.9rem] leading-tight">Why we sleep</h2>
           <div
@@ -241,7 +249,7 @@ export default function NoteDemo() {
             <Cup
               id="home-demo-cup"
               fraction={Math.min(count, CUP_FULL_AT) / CUP_FULL_AT}
-              ariaLabel={`A cup with ${count} saved ${count === 1 ? "word" : "words"}`}
+              ariaLabel={fmt(text.cupAria[plural], { n: count })}
               className="home-demo-cup w-[62px] shrink-0"
             />
             <div aria-live="polite">
@@ -249,7 +257,7 @@ export default function NoteDemo() {
                 {count}
               </div>
               <div className="text-[0.72rem] text-text-muted">
-                {count === 1 ? "word" : "words"} in your cup
+                {text.inCup[plural]}
               </div>
             </div>
           </div>
@@ -257,12 +265,12 @@ export default function NoteDemo() {
             href={sipHref}
             className="hidden rounded-[10px] bg-teal p-[11px] text-center text-[0.82rem] font-semibold text-teal-ink transition-opacity hover:opacity-90 sm:block min-[900px]:hidden"
           >
-            Take a sip →
+            {text.takeASip}
           </a>
         </div>
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-text-muted-2">
-            Words in this note
+            {text.wordsInNote}
           </div>
           <ul className="mt-1">
             {recent.map((k) => (
@@ -280,7 +288,7 @@ export default function NoteDemo() {
             ))}
             {count === 0 && (
               <li className="py-2.5 text-[0.76rem] text-text-muted">
-                Tap a word in the note to save it.
+                {text.emptyHint}
               </li>
             )}
           </ul>
@@ -288,7 +296,7 @@ export default function NoteDemo() {
             href={sipHref}
             className="mt-4 block rounded-[10px] bg-teal p-[11px] text-center text-[0.82rem] font-semibold text-teal-ink transition-opacity hover:opacity-90 sm:hidden min-[900px]:mt-auto min-[900px]:block"
           >
-            Take a sip →
+            {text.takeASip}
           </a>
         </div>
       </aside>

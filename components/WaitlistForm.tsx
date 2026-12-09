@@ -4,6 +4,27 @@ import { useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
+/** The words on the form. English by default; the Chinese pages pass the zh-CN set. */
+export type WaitlistText = {
+  join: string;
+  note: string;
+  joining: string;
+  success: string;
+  emailLabel: string;
+  placeholder: string;
+  failed: string;
+};
+
+const EN_TEXT: WaitlistText = {
+  join: "Join waitlist",
+  note: "No spam. One email, when notes are ready.",
+  joining: "Joining...",
+  success: "Check your inbox to confirm your spot.",
+  emailLabel: "Email address",
+  placeholder: "you@email.com",
+  failed: "Failed to join waitlist",
+};
+
 type Props = {
   /** Which list to join. "tutor" goes to the tutor waitlist audience. */
   list?: "waitlist" | "tutor";
@@ -12,6 +33,8 @@ type Props = {
   submitLabel?: string;
   /** Small line under the form; null hides it. */
   note?: string | null;
+  /** Form text in the page's language (default English). */
+  text?: WaitlistText;
   className?: string;
   /** id for the email field, when a page has more than one form for the same list. */
   inputId?: string;
@@ -20,11 +43,14 @@ type Props = {
 export default function WaitlistForm({
   list = "waitlist",
   tone = "teal",
-  submitLabel = "Join waitlist",
-  note = "No spam. One email, when notes are ready.",
+  submitLabel,
+  note,
+  text = EN_TEXT,
   className = "mt-8 w-full max-w-[400px]",
   inputId,
 }: Props = {}) {
+  const label = submitLabel ?? text.join;
+  const noteText = note === undefined ? text.note : note;
   const fieldId = inputId ?? `${list}-email`;
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -43,11 +69,12 @@ export default function WaitlistForm({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(data.error || "Failed to join waitlist");
+        throw new Error(data.error || text.failed);
       }
       setStatus("success");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to join waitlist");
+      // The server's error messages are English, so other languages show their own.
+      setError(text !== EN_TEXT || !(err instanceof Error) ? text.failed : err.message);
       setStatus("error");
     }
   }
@@ -55,7 +82,7 @@ export default function WaitlistForm({
   if (status === "success") {
     return (
       <p className={`${className} font-medium text-[0.82rem] text-teal`}>
-        Check your inbox to confirm your spot.
+        {text.success}
       </p>
     );
   }
@@ -67,13 +94,13 @@ export default function WaitlistForm({
         className={`flex rounded-full border p-[5px] ${tone === "light" ? "border-line-strong" : "border-line"}`}
       >
         <label htmlFor={fieldId} className="sr-only">
-          Email address
+          {text.emailLabel}
         </label>
         <input
           id={fieldId}
           type="email"
           required
-          placeholder="you@email.com"
+          placeholder={text.placeholder}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="min-w-0 flex-1 border-none bg-transparent px-4 py-2.5 font-sans text-[0.88rem] text-text-primary outline-none placeholder:text-text-muted"
@@ -85,11 +112,11 @@ export default function WaitlistForm({
             tone === "light" ? "bg-text-primary text-background" : "bg-teal text-teal-ink"
           }`}
         >
-          {status === "loading" ? "Joining..." : submitLabel}
+          {status === "loading" ? text.joining : label}
         </button>
       </form>
-      {note && (
-        <p className="mt-3 font-medium text-[0.72rem] text-text-muted-2">{note}</p>
+      {noteText && (
+        <p className="mt-3 font-medium text-[0.72rem] text-text-muted-2">{noteText}</p>
       )}
       {status === "error" && (
         <p className="mt-2 font-medium text-[0.72rem] text-coral">{error}</p>

@@ -4,13 +4,14 @@ import { useState } from "react";
 import SiteLink from "@/components/SiteLink";
 import MenuPreview from "@/components/MenuPreviews";
 import { ICON_TILE } from "@/components/Icons";
+import { useLocaleText } from "@/components/LocaleProvider";
 import type { MenuItem } from "@/lib/site-menus";
 
-/** Amber "Soon" pill for items that aren't live yet. */
-export function SoonPill() {
+/** Amber "Soon" pill for items that aren't live yet. `label` is the word in the page's language. */
+export function SoonPill({ label = "Soon" }: { label?: string }) {
   return (
     <span className="shrink-0 rounded-full border border-yellow/45 px-[6px] py-[3px] text-[10px] font-semibold uppercase leading-none tracking-[0.06em] text-yellow">
-      Soon
+      {label}
     </span>
   );
 }
@@ -18,6 +19,7 @@ export function SoonPill() {
 /** Icon tile + bold title + one muted line. Used by the mega menu and the mobile menu. */
 export function MenuItemContent({ item }: { item: MenuItem }) {
   const Icon = item.icon;
+  const { nav } = useLocaleText();
   return (
     <>
       <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] ${ICON_TILE[item.tile]}`}>
@@ -26,7 +28,7 @@ export function MenuItemContent({ item }: { item: MenuItem }) {
       <span className="min-w-0">
         <span className="flex items-center gap-2 text-[0.92rem] font-bold text-text-primary">
           {item.title}
-          {item.soon && <SoonPill />}
+          {item.soon && <SoonPill label={nav.soon} />}
         </span>
         <span className="mt-0.5 block text-[0.78rem] leading-[1.45] text-text-muted">{item.line}</span>
       </span>
