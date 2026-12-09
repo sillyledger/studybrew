@@ -15,7 +15,7 @@ import MeaningSwitch from "@/components/product/demos/MeaningSwitch";
 export const metadata: Metadata = {
   title: "Tap a Word | Study Brew",
   description:
-    "Tap any English word to see its meaning right under it, then save it for review. Works in notes, stories and reads. Real dictionaries, no AI.",
+    "Tap any English word to see its meaning right under it, then save it for review. Works in notes, stories and reads. Meanings are never made up on the spot.",
 };
 
 export default function TapAWordPage() {
@@ -28,7 +28,7 @@ export default function TapAWordPage() {
           title="Tap a word. See what it means."
           lead="The meaning opens right under the word, so you never leave the page. One more tap saves it to your cup for review."
           secondary={{ href: "#demo", label: "Try it below" }}
-          tags={["Works in notes, stories and reads", "Simple or Advanced meanings", "Real dictionaries, no AI"]}
+          tags={["Works in notes, stories and reads", "Simple or Advanced meanings", "Meanings never made up on the spot"]}
         />
 
         <AppWindowDemo id="demo" label="Try tapping a word">

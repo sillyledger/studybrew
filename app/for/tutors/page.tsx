@@ -48,7 +48,6 @@ export default function TutorsPage() {
 
         <MakerQuote
           quote="As a learner, my best lessons came from tutors who knew which words I kept forgetting. The tutor plan is built so those words don't stay in the lesson."
-          byline="The maker of Study Brew"
           title="Built with tutors, not just for them."
           points={[
             { lead: "A shared space.", rest: "One place for you and your students." },

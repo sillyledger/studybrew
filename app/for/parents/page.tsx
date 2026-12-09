@@ -48,7 +48,6 @@ export default function ParentsPage() {
         <MakerQuote
           accent="yellow"
           quote="Kids learn a language by hearing it again and again. These stories are short, slow and kind, so a parent can press play and know exactly what their child is hearing."
-          byline="The maker of Study Brew"
           title="Stories you can trust at bedtime."
           points={[
             { lead: "Read by a person.", rest: "A calm, clear voice. No AI voice." },

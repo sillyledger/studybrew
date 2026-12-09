@@ -43,7 +43,6 @@ export default function MainlandChinaPage() {
         <MakerQuote
           accent="coral"
           quote="Too many learning apps don't open in China, or can't take your payment. I wanted Study Brew to work there from day one, so it was tested in mainland China with QQ Mail and Alipay before launch."
-          byline="The maker of Study Brew"
           title="Made to work behind the firewall."
           points={[
             { lead: "No VPN needed.", rest: "The site, the app and the audio load directly." },

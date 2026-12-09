@@ -43,12 +43,11 @@ export default function LearnersPage() {
         </AudienceHero>
 
         <MakerQuote
-          quote="I learned English as a second language. I had a dictionary app, a notes app and a flashcard app, and I still forgot most new words within a week. So I built the tool I wanted back then."
-          byline="The maker of Study Brew"
+          quote="I learned English as a second language. I had a dictionary app, a notes app and a flashcard app, and I still forgot most new words within a week. So I put all three in one app."
           title="Built by a learner, not a language school."
           points={[
             { lead: "Every story is recorded by a non-native speaker.", rest: "The pace is slow and clear, the way a learner speaks." },
-            { lead: "No AI voices and no AI meanings.", rest: "Meanings come from real dictionaries." },
+            { lead: "Real voices, nothing generated live.", rest: "Every story is recorded by a person, and meanings are never made up on the spot." },
             { lead: "Independent, no investors.", rest: "No ads to show you and no data to sell." },
           ]}
         />
@@ -98,7 +97,7 @@ export default function LearnersPage() {
             },
             {
               q: "Is there AI in the app?",
-              a: "No. Meanings come from real dictionaries, and every story is recorded by a person.",
+              a: "Every story is recorded by a person, not an AI voice. Meanings are never made up on the spot.",
             },
           ]}
         />

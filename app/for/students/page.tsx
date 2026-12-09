@@ -33,7 +33,6 @@ export default function StudentsPage() {
         <MakerQuote
           accent="blue"
           quote="When I studied, my textbooks were full of words I didn't know. I looked them up, wrote them down and forgot them before the exam. Study Brew is the notebook I needed in class."
-          byline="The maker of Study Brew"
           title="Built for the night before the test, and every night before that."
           points={[
             { lead: "Your own course material.", rest: "PDFs, Word files and pasted text become notes." },
