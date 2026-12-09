@@ -245,12 +245,8 @@ export default function About() {
 
         <p className="pb-20 text-[0.85rem] text-text-muted-2 md:pb-24">
           Study Brew is part of{" "}
-          <a className={linkClass} href="https://www.onpointvc.com" target="_blank" rel="noopener noreferrer">
-            OnPoint VC
-          </a>{" "}
-          and{" "}
-          <a className={linkClass} href="https://www.ryokagroup.com" target="_blank" rel="noopener noreferrer">
-            Ryoka Group
+          <a className={linkClass} href="https://point7.be" target="_blank" rel="noopener noreferrer">
+            Point7
           </a>
           .
         </p>
