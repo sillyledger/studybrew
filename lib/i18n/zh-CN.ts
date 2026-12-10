@@ -1799,4 +1799,142 @@ export const zhCN: Dict = {
       "kindWord": "单词"
     }
   },
+
+  "practice": {
+    "hub": {
+      "metaTitle": "练习 | Study Brew",
+      "metaDescription": "练耳朵、练发音的小练习。随便看看，不用注册。",
+      "title": "练习",
+      "intro": "练耳朵、练发音的小练习。随便看看，不用注册。",
+      "drills": {
+        "tongue-twisters": {
+          "name": "绕口令",
+          "description": "经典的英语绕口令，练清楚发音。",
+          "count": "6 个经典练习"
+        },
+        "minimal-pairs": {
+          "name": "相近发音",
+          "description": "只差一个音的两组词，听出那一点点不同。",
+          "count": "5 组对比，共 25 对词"
+        }
+      }
+    },
+    "minimalPairs": {
+      "metaTitle": "相近发音练习 | Study Brew",
+      "metaDescription": "只差一个音的两组词。练一练耳朵，听清英语里容易混的那些音。",
+      "eyebrow": "练习 \u00b7 练耳朵",
+      "titleLine1": "听出那一点",
+      "titleLine2": "不同。",
+      "intro": "两组词，听起来几乎一样，只差一个音。先各听一遍，再自己读一遍，然后考考耳朵。",
+      "groupsAria": "发音组",
+      "playWord": "播放 {word}",
+      "vs": "对",
+      "groups": {
+        "Short/Long Vowels": {
+          "label": "ship / sheep",
+          "tip": "短音 I 和长音 EE：短的快而松，长的要拖住。"
+        },
+        "L vs R": {
+          "label": "L 和 R",
+          "tip": "发 L 时，舌尖顶住上牙后面；发 R 时哪里都别碰，舌头稍微往回卷。"
+        },
+        "TH Sounds": {
+          "label": "TH 音",
+          "tip": "发 TH 时，舌尖放在上下牙之间，轻轻吹气。S 和 F 都不用把舌头伸出来。"
+        },
+        "V vs W": {
+          "label": "V 和 W",
+          "tip": "发 V 时，上牙碰下唇，有声带振动；发 W 时，嘴唇收圆，牙齿不参与。"
+        },
+        "Final Consonant Voicing": {
+          "label": "词尾音",
+          "tip": "最后一个音会改变这个词。要读清楚：P、T、K、S 短促收住，B、D、G、Z 带振动。"
+        }
+      },
+      "quiz": {
+        "heading": "你听得出吗？",
+        "question": "你听到的是哪个词？",
+        "press": "点播放，再选一个词。",
+        "playAria": "播放这个词",
+        "playAgain": "再听一遍",
+        "right": "对了。",
+        "wrong": "还差一点。刚才读的是 {word}。",
+        "round": "第 {n} / {total} 题",
+        "done": "10 题里你听对了 {score} 题。",
+        "perfect": "耳朵很准。",
+        "tryAgain": "再来一轮，或者换一组音试试。",
+        "again": "再来一轮",
+        "note": "用的是你设备自带的语音，所以每台手机听起来会有点不一样。"
+      },
+      "noSpeech": {
+        "heading": "你听得出吗？",
+        "body": "这个浏览器没法把单词读出来，所以听力小测暂时关掉了。你还是可以把每一对词自己读一遍，感受一下区别。"
+      }
+    },
+    "tongueTwisters": {
+      "metaTitle": "绕口令练习 | Study Brew",
+      "metaDescription": "经典英语绕口令，一个音一个音地把发音练清楚。",
+      "eyebrow": "练习 \u00b7 大声读出来",
+      "titleLine1": "让舌头",
+      "titleLine2": "打个结。",
+      "intro": "30 条经典英语绕口令，都是母语者小时候念到打结的那些。先慢一点，读三遍，再加速。",
+      "filterLabel": "按难度筛选",
+      "filters": { "all": "全部", "easy": "简单", "medium": "中等", "hard": "较难" },
+      "difficulty": { "Easy": "简单", "Medium": "中等", "Hard": "较难" },
+      "listAria": "绕口令",
+      "focusPrefix": "重点音：",
+      "focusSounds": "重点音",
+      "speedLabel": "速度",
+      "colon": "：",
+      "speeds": { "Slow": "慢", "Normal": "正常", "Fast": "快" },
+      "speedHints": {
+        "Slow": "一个词一个词地读。",
+        "Normal": "像跟朋友聊天那样。",
+        "Fast": "能多快就多快，别打结。"
+      },
+      "nextLine": "下一句 \u2192",
+      "readTimes": "读三遍",
+      "readAria": "读第 {n} / {total} 遍",
+      "doneTitle": "不错！再快一点试试。",
+      "nextTwister": "下一条 \u2192",
+      "tipPrefix": "{focus} 小提示：",
+      "keyboard": "回车或空格：下一句 \u00b7 \u2191 \u2193：上一条或下一条",
+      "notes": {
+        "fiveTimesFast": "连读五遍，越快越好。",
+        "keepGoing": "能撑多久就撑多久。",
+        "repeatMany": "一直重复，直到打结为止。"
+      },
+      "tips": {
+        "S / SH": "发 S 时，舌尖就在上牙后面，嘴唇放松；发 SH 时，嘴唇稍微收圆，舌头往回拉。",
+        "P": "先闭上嘴唇，再放出一小股气。把手放在嘴前，每个 P 都该感觉得到。",
+        "W / CH": "发 W 时，嘴唇收成一个小小的 O；发 CH 时，舌尖先抵住上颚，再短促地放出来。",
+        "F / W": "发 F 时，上牙轻轻碰下唇；发 W 时，牙齿不碰任何地方，只把嘴唇收圆。",
+        "SL": "先发 S，再让舌尖抬起来发 L。S 要短。",
+        "R / L": "发 L 时，舌尖顶住上牙后面；发 R 时舌头不碰任何地方，稍微往回卷。",
+        "SH / S / CH": "发 S 时，嘴角微微拉开，舌头留在牙齿后面；发 SH 时，嘴唇收圆；发 CH 时，先像发 T 一样起头，再滑到 SH。",
+        "SH / EE": "先收圆嘴唇发 SH，再把嘴唇拉成一个大大的笑，发长音 EE。",
+        "S / CR": "S 要短。发 CR 时，先在口腔后部起 K，再把舌头往回卷发 R。",
+        "F / T / D": "发 F 时，上牙碰下唇；T 和 D 都点上牙后面同一个位置，区别只是 D 要出声。",
+        "F": "上牙轻轻放在下唇上，然后吹气。嘴唇一闭上，就变成 P 了。",
+        "K": "把舌根抬到上颚，再放出一小股气。",
+        "T": "舌尖轻轻点一下上牙后面，又快又轻。",
+        "B": "闭上嘴唇，同时出声。B 就像 P，只是更软一些。",
+        "N / Y": "发 N 时，舌尖顶住上牙后面。“Unique”和“you”开头都是 Y 音，像一个很快的 EE。",
+        "B / T": "发 B 时闭上嘴唇。T 在词中间要轻：butter、better、bitter。",
+        "P / K": "P 用嘴唇，K 在口腔后部。前后切换要干净。",
+        "F / SH": "发 F 时，上牙碰下唇；发 SH 时，嘴唇收圆，舌头往回拉。",
+        "L": "每一个 L 都要用舌尖点上牙后面，词尾的 L 也一样。",
+        "CL / CR": "两个都从口腔后部的 K 开始。发 L 时舌尖顶住牙后；发 R 时哪里都别碰。",
+        "T / B": "在舌头（T）和嘴唇（B）之间切换。OY 这个音要保持圆、要清楚。",
+        "R / W / ST": "发 W 时嘴唇收圆；发 R 时舌头往回卷、不碰任何地方。“wristwatch”里的 ST 别漏掉。",
+        "L / W / TH": "L：舌尖顶住上牙后面。W：嘴唇收圆。TH：舌尖放在上下牙之间。",
+        "TH": "舌尖轻轻放在上下牙之间吹气。听起来不该像 S、F 或 T。",
+        "R / L / W": "三个口型：L 顶住牙后，R 往回卷不碰，W 把嘴唇收圆。"
+      },
+      "storiesHeading": "在真实故事里听这些音",
+      "storiesSub": "语速慢、读得清楚的英语故事。一边听一边看。",
+      "browseAll": "看全部故事",
+      "saveWords": "点过的单词可以存下来，以后再复习。"
+    }
+  },
 };

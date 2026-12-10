@@ -119,11 +119,11 @@ Delete this file before merging.
 - `/flashcards/english/idioms`
 - `/flashcards/english/verbs`
 
-### Practice (3)
+### Practice (3) — done
 
-- `/practice`
-- `/practice/minimal-pairs`
-- `/practice/tongue-twisters`
+- `/practice` (hub, `components/pages/PracticePage.tsx`)
+- `/practice/minimal-pairs` (`components/MinimalPairs.tsx`, pair data in `lib/minimal-pairs.ts`; words and respellings stay English)
+- `/practice/tongue-twisters` (`components/pages/TongueTwistersPage.tsx` + `components/TongueTwisters.tsx`; twister titles and lines stay English, difficulty/notes/tips translated)
 
 ### Stories (118) — done
 

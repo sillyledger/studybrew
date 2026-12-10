@@ -1792,6 +1792,144 @@ export const en = {
       "kindWord": "Word"
     }
   },
+
+  "practice": {
+    "hub": {
+      "metaTitle": "Practice | Study Brew",
+      "metaDescription": "Drills and exercises to sharpen your ear and pronunciation. Free to browse. No account needed.",
+      "title": "Practice",
+      "intro": "Drills and exercises to sharpen your ear and pronunciation. Free to browse. No account needed.",
+      "drills": {
+        "tongue-twisters": {
+          "name": "Tongue Twisters",
+          "description": "Classic English tongue twisters to sharpen pronunciation.",
+          "count": "6 classic drills"
+        },
+        "minimal-pairs": {
+          "name": "Minimal Pairs",
+          "description": "Word pairs that sound almost identical, except for one sound.",
+          "count": "25 pairs across 5 sound contrasts"
+        }
+      }
+    },
+    "minimalPairs": {
+      "metaTitle": "Minimal Pairs Practice | Study Brew",
+      "metaDescription": "Word pairs that sound almost identical except for one sound. Sharpen your ear for tricky English contrasts.",
+      "eyebrow": "Practice \u00b7 train your ear",
+      "titleLine1": "Hear the",
+      "titleLine2": "difference.",
+      "intro": "Pairs of words that sound almost the same except for one sound. Listen to both, say both, then test your ear.",
+      "groupsAria": "Sound groups",
+      "playWord": "Play {word}",
+      "vs": "vs",
+      "groups": {
+        "Short/Long Vowels": {
+          "label": "Ship / sheep",
+          "tip": "Short I vs long EE: keep the short one quick and relaxed, and stretch the long one."
+        },
+        "L vs R": {
+          "label": "L vs R",
+          "tip": "For L, touch the tongue tip behind your top teeth. For R, don't touch anything and curl the tongue back a little."
+        },
+        "TH Sounds": {
+          "label": "TH sounds",
+          "tip": "For TH, put the tip of your tongue between your teeth and blow gently. S and F never need your tongue out."
+        },
+        "V vs W": {
+          "label": "V vs W",
+          "tip": "For V, your top teeth touch your bottom lip and buzz. For W, round your lips and don't use your teeth."
+        },
+        "Final Consonant Voicing": {
+          "label": "Final sounds",
+          "tip": "The last sound changes the word. Make it clear: a short stop for P/T/K/S, a voiced buzz for B/D/G/Z."
+        }
+      },
+      "quiz": {
+        "heading": "Can you hear it?",
+        "question": "Which word did you hear?",
+        "press": "Press play, then pick the word.",
+        "playAria": "Play the word",
+        "playAgain": "Play again",
+        "right": "Right.",
+        "wrong": "Not quite. It was {word}.",
+        "round": "Round {n} of {total}",
+        "done": "You heard {score} of {total}.",
+        "perfect": "Perfect ears.",
+        "tryAgain": "Have another go, or try a different sound.",
+        "again": "Play again",
+        "note": "Uses your device's voice, so it may sound a little different on each phone."
+      },
+      "noSpeech": {
+        "heading": "Can you hear it?",
+        "body": "Your browser can't play words out loud, so the listening quiz is turned off. You can still read each pair out loud and feel the difference."
+      }
+    },
+    "tongueTwisters": {
+      "metaTitle": "Tongue Twisters Practice | Study Brew",
+      "metaDescription": "Classic English tongue twisters to sharpen your pronunciation, sound by sound.",
+      "eyebrow": "Practice \u00b7 say it out loud",
+      "titleLine1": "Twist your",
+      "titleLine2": "tongue.",
+      "intro": "30 classic English tongue twisters, the ones native speakers grew up tripping over. Start slow, read it three times, then speed up.",
+      "filterLabel": "Filter by difficulty",
+      "filters": { "all": "All", "easy": "Easy", "medium": "Medium", "hard": "Hard" },
+      "difficulty": { "Easy": "Easy", "Medium": "Medium", "Hard": "Hard" },
+      "listAria": "Tongue twisters",
+      "focusPrefix": "Focus: ",
+      "focusSounds": "Focus sounds",
+      "speedLabel": "Speed",
+      "colon": ": ",
+      "speeds": { "Slow": "Slow", "Normal": "Normal", "Fast": "Fast" },
+      "speedHints": {
+        "Slow": "One word at a time.",
+        "Normal": "Like you're talking to a friend.",
+        "Fast": "As fast as you can, without tripping."
+      },
+      "nextLine": "Next line \u2192",
+      "readTimes": "Read it 3 times",
+      "readAria": "Read {n} of {total}",
+      "doneTitle": "Nice! Try it faster.",
+      "nextTwister": "Next twister \u2192",
+      "tipPrefix": "Tip for {focus}:",
+      "keyboard": "Enter or Space: next line \u00b7 \u2191 \u2193: previous or next twister",
+      "notes": {
+        "fiveTimesFast": "Say it five times fast.",
+        "keepGoing": "Keep going as long as you can.",
+        "repeatMany": "Repeat as many times as you can without tripping up."
+      },
+      "tips": {
+        "S / SH": "For S, your tongue sits just behind your top teeth and your lips are relaxed. For SH, round your lips a little and pull your tongue back.",
+        "P": "Close your lips, then let a small puff of air out. Hold a hand in front of your mouth: you should feel it on every P.",
+        "W / CH": "For W, round your lips like a small O. For CH, start with your tongue on the roof of your mouth, then release it with a short burst.",
+        "F / W": "For F, your top teeth gently touch your bottom lip. For W, your teeth don't touch anything: just round your lips.",
+        "SL": "Say the S first, then let your tongue tip move up for the L. Keep the S short.",
+        "R / L": "For L, your tongue tip touches just behind your top teeth. For R, your tongue doesn't touch anything: curl it back a little.",
+        "SH / S / CH": "For S, smile a little and keep your tongue behind your teeth. For SH, round your lips. For CH, start like a T, then slide into SH.",
+        "SH / EE": "Round your lips for SH, then pull them into a wide smile for the long EE.",
+        "S / CR": "Keep the S short. For CR, start with K at the back of your mouth, then curl your tongue back for the R.",
+        "F / T / D": "For F, your top teeth touch your bottom lip. T and D tap the same spot behind your top teeth; D just uses your voice.",
+        "F": "Top teeth gently on your bottom lip, then blow. If your lips close, it becomes a P.",
+        "K": "Lift the back of your tongue to the roof of your mouth, then let a small puff of air out.",
+        "T": "Tap your tongue tip just behind your top teeth, quick and light.",
+        "B": "Close your lips and use your voice. B is like P, but softer.",
+        "N / Y": "For N, your tongue tip touches behind your top teeth. \u201cUnique\u201d and \u201cyou\u201d start with a Y sound, like a quick EE.",
+        "B / T": "Close your lips for B. In the middle of a word, keep the T light: butter, better, bitter.",
+        "P / K": "P is made with your lips, K at the back of your mouth. Switch cleanly between front and back.",
+        "F / SH": "For F, your top teeth touch your bottom lip. For SH, round your lips and pull your tongue back.",
+        "L": "Touch your tongue tip just behind your top teeth for every L, also at the end of a word.",
+        "CL / CR": "Both start with K at the back of your mouth. For L, touch behind your teeth. For R, don't touch anything.",
+        "T / B": "Switch between your tongue (T) and your lips (B). Keep the OY sound round and clear.",
+        "R / W / ST": "For W, round your lips. For R, curl your tongue back without touching. In \u201cwristwatch\u201d, don't skip the ST.",
+        "L / W / TH": "L: tongue tip behind your top teeth. W: round your lips. TH: tongue tip between your teeth.",
+        "TH": "Put your tongue tip lightly between your teeth and blow. It shouldn't sound like S, F or T.",
+        "R / L / W": "Three shapes: L touches behind your teeth, R curls back without touching, W rounds your lips."
+      },
+      "storiesHeading": "Hear these sounds in real stories",
+      "storiesSub": "Slow, clear English stories. Listen and read along.",
+      "browseAll": "Browse all stories",
+      "saveWords": "Save the words you tap and review them later."
+    }
+  },
 };
 
 export type Dict = typeof en;
