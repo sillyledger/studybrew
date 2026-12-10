@@ -130,47 +130,14 @@ Delete this file before merging.
 - `/practice/minimal-pairs`
 - `/practice/tongue-twisters`
 
-### Stories (118) — 83 done, 35 remain
+### Stories (118) — 116 done, 2 remain
 
-- Done: `/stories/characters`, all 9 `/stories/characters/[slug]` pages, and the `/stories/[slug]` template covering 73 regular story URLs.
+- Done: `/stories/characters`, all 9 character-detail pages, all 73 regular story URLs via `/stories/[slug]`, and all 33 Story Valley episodes via `/stories/story-valley/[slug]`.
 
-#### Stories remaining in this group (35)
+#### Stories remaining in this group (2)
 
 - `/stories`
 - `/stories/story-valley`
-- `/stories/story-valley/lucy-and-the-ball`
-- `/stories/story-valley/lucy-and-the-big-box`
-- `/stories/story-valley/lucy-and-the-colors`
-- `/stories/story-valley/lucy-and-the-night-walk`
-- `/stories/story-valley/lucy-and-the-pond`
-- `/stories/story-valley/lucy-and-the-puddle`
-- `/stories/story-valley/lucy-and-the-windy-day`
-- `/stories/story-valley/lucy-catches-a-fish`
-- `/stories/story-valley/lucy-climbs-a-tree`
-- `/stories/story-valley/lucy-meets-sara`
-- `/stories/story-valley/lucys-big-breakfast`
-- `/stories/story-valley/sara-and-the-apple-tree`
-- `/stories/story-valley/sara-and-the-butterfly`
-- `/stories/story-valley/sara-and-the-ice-cream`
-- `/stories/story-valley/sara-and-the-little-dog`
-- `/stories/story-valley/sara-and-the-moon`
-- `/stories/story-valley/sara-and-the-rainy-day`
-- `/stories/story-valley/sara-at-the-beach`
-- `/stories/story-valley/sara-bakes-cookies`
-- `/stories/story-valley/sara-flies-a-kite`
-- `/stories/story-valley/sara-goes-to-the-park`
-- `/stories/story-valley/sara-has-a-picnic`
-- `/stories/story-valley/sara-paints-a-picture`
-- `/stories/story-valley/sara-plants-a-seed`
-- `/stories/story-valley/sara-visits-grandma`
-- `/stories/story-valley/sara-visits-the-farm`
-- `/stories/story-valley/tom-and-the-bicycle`
-- `/stories/story-valley/tom-and-the-red-toolbox`
-- `/stories/story-valley/tom-builds-a-birdhouse`
-- `/stories/story-valley/tom-builds-a-boat`
-- `/stories/story-valley/tom-fixes-a-chair`
-- `/stories/story-valley/tom-goes-to-school`
-- `/stories/story-valley/tom-plays-ball`
 
 ### Legal (stay English) (3)
 

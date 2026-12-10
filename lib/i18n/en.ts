@@ -1285,6 +1285,20 @@ export const en = {
       "metaDescription": "Meet Elowen, a dreamy girl who helps the stars at night. Calm B1–B2 English bedtime stories from Story Brew, coming in Season 2."
     }
   },
+    "storyValleyPage": {
+    "metaSuffix": "| Story Valley | Study Brew",
+    "notFound": "Story Not Found | Study Brew",
+    "defaultDescription": "A simple A1-A2 English story for kids, read aloud by a non-native speaker. No AI voices.",
+    "back": "Story Valley",
+    "grownTitle": "For grown-ups.",
+    "grownBody": "This page uses no analytics, no cookies and no ads, and children never need an account. Learning English yourself?",
+    "grownLink": "Study Brew",
+    "grownAfter": "helps you keep the words.",
+    "coffee": "Like the stories?",
+    "coffeeLink": "Buy us a coffee on Ko-fi.",
+    "more": "More from Story Valley",
+    "moreWith": "More with {name}"
+  },
 };
 
 export type Dict = typeof en;

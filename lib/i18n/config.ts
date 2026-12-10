@@ -88,10 +88,11 @@ export function zhPath(path: string): string {
 export function hasChineseVersion(path: string): boolean {
   if (ZH_PAGES.includes(path)) return true;
   if (path.startsWith("/stories/characters/")) return true;
+  if (path.startsWith("/stories/story-valley/")) return true;
   return (
     path.startsWith("/stories/") &&
     path !== "/stories/characters" &&
-    !path.startsWith("/stories/story-valley")
+    path !== "/stories/story-valley"
   );
 }
 

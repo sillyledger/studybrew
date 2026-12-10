@@ -31,3 +31,9 @@ export async function moreStories(
       avatarSrc: s.character?.avatar ?? null,
     }));
 }
+
+/** All Story Valley episode URLs. */
+export async function storyValleyStaticParams() {
+  const list = await getStoryList();
+  return list.filter((s) => s.isStoryValley).map((s) => ({ slug: s.slug }));
+}

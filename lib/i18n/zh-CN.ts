@@ -1292,4 +1292,18 @@ export const zhCN: Dict = {
       "metaDescription": "认识 Elowen，一个爱做梦的女孩，晚上帮助星星。Story Brew 的 B1–B2 睡前英语故事，第 2 季上线。"
     }
   },
+    "storyValleyPage": {
+    "metaSuffix": "| 儿童英语故事 | Study Brew",
+    "notFound": "找不到这个故事 | Study Brew",
+    "defaultDescription": "给孩子的简单 A1–A2 英语故事，由非母语者朗读，不用 AI 声音。",
+    "back": "Story Valley",
+    "grownTitle": "给家长的话。",
+    "grownBody": "这个页面不使用分析工具，不使用 Cookie，也没有广告。孩子不需要账号。你自己也在学英语吗？",
+    "grownLink": "Study Brew",
+    "grownAfter": "可以帮你留下单词。",
+    "coffee": "喜欢这些故事？",
+    "coffeeLink": "在 Ko-fi 请我们喝杯咖啡。",
+    "more": "更多 Story Valley 故事",
+    "moreWith": "更多 {name} 的故事"
+  },
 };
