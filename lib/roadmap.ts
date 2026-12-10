@@ -22,7 +22,7 @@ export type BetaMilestone = {
 };
 
 /** Shown in the page header: "Public roadmap, updated …". */
-export const ROADMAP_UPDATED = "Dec 8, 2026";
+export const ROADMAP_UPDATED = "Dec 10, 2026";
 
 /** Milestones on the road to beta. The cup fills by done / total. */
 export const BETA_MILESTONES: BetaMilestone[] = [
@@ -80,9 +80,9 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     stage: "brewing",
-    title: "Chinese for the app, site and dictionary",
+    title: "Simplified Chinese (简体)",
     description:
-      "We're adding Simplified Chinese (简体) and Traditional Chinese (繁體). Tap a word and see its meaning in Chinese too, and use the app and website in your own language.",
+      "The website first, then the app. Tap a word to see its meaning in Chinese.",
     date: "Started Nov 19",
   },
 
@@ -104,6 +104,30 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
     title: "Sign in with an email code",
     description:
       "No password needed. Type your email, get a 6-digit code, and you're in. Works with QQ Mail too.",
+    date: "Planned",
+  },
+  {
+    stage: "next",
+    title: "Traditional Chinese (繁體)",
+    description: "The same site and app for readers in Taiwan and Hong Kong.",
+    date: "Planned",
+  },
+  {
+    stage: "next",
+    title: "Dutch",
+    description: "The site and app in Dutch.",
+    date: "Planned",
+  },
+  {
+    stage: "next",
+    title: "French",
+    description: "The site and app in French.",
+    date: "Planned",
+  },
+  {
+    stage: "next",
+    title: "German",
+    description: "The site and app in German.",
     date: "Planned",
   },
 
