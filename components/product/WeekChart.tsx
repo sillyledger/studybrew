@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Section from "./Section";
+import { fmt, getDict, type Locale } from "@/lib/i18n";
 
 export type WeekChartProps = {
   title: string;
@@ -12,23 +13,22 @@ export type WeekChartProps = {
   defaultGoal?: number;
 };
 
-const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
 /** A 7-day bar chart with a streak chip and a daily goal switch. */
-export default function WeekChart({ title, days, streak, goals = [3, 5, 10], defaultGoal = 5 }: WeekChartProps) {
+export default function WeekChart({ title, days, streak, goals = [3, 5, 10], defaultGoal = 5, locale = "en" }: WeekChartProps & { locale?: Locale }) {
+  const t = getDict(locale).product.demo.week;
   const [goal, setGoal] = useState(defaultGoal);
   const max = Math.max(...days, ...goals);
   return (
     <Section title={title}>
       <div className="rounded-[20px] border border-line bg-panel-2 p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-coral">Learned this week</span>
+          <span className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-coral">{t.learnedThisWeek}</span>
           <span className="rounded-full border border-coral/30 bg-coral/10 px-3 py-1 text-[0.78rem] font-semibold text-coral">
-            {streak} day streak
+            {locale === "en" ? <>{streak} day streak</> : fmt(t.streakMany, { n: streak })}
           </span>
         </div>
 
-        <div role="img" aria-label={`Words learned each day: ${days.join(", ")}. Daily goal ${goal}.`} className="mt-6">
+        <div role="img" aria-label={fmt(t.chartAria, { days: days.join(", "), goal })} className="mt-6">
           <div className="relative flex h-[150px] items-end gap-2 sm:gap-4">
             <span
               aria-hidden="true"
@@ -48,15 +48,15 @@ export default function WeekChart({ title, days, streak, goals = [3, 5, 10], def
             {days.map((n, i) => (
               <div key={i} className="flex-1 text-center">
                 <div className="text-[0.74rem] font-semibold tabular-nums">{n}</div>
-                <div className="text-[0.66rem] text-text-muted-2">{DAY_LABELS[i]}</div>
+                <div className="text-[0.66rem] text-text-muted-2">{t.days[i]}</div>
               </div>
             ))}
           </div>
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-5 text-[0.86rem]">
-          <span className="text-text-muted">Daily goal</span>
-          <div role="radiogroup" aria-label="Daily goal" className="inline-flex rounded-[10px] border border-line bg-background p-1">
+          <span className="text-text-muted">{t.dailyGoal}</span>
+          <div role="radiogroup" aria-label={t.dailyGoal} className="inline-flex rounded-[10px] border border-line bg-background p-1">
             {goals.map((g) => (
               <button
                 key={g}
@@ -72,7 +72,7 @@ export default function WeekChart({ title, days, streak, goals = [3, 5, 10], def
               </button>
             ))}
           </div>
-          <span className="text-text-muted">words a day</span>
+          <span className="text-text-muted">{t.wordsADay}</span>
         </div>
       </div>
     </Section>

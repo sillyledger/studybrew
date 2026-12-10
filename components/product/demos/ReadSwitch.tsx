@@ -3,6 +3,7 @@
 // A read card with an A / B level switch and Mark as read.
 
 import { useState } from "react";
+import { getDict, type Locale } from "@/lib/i18n";
 
 const READS = {
   a: {
@@ -17,15 +18,16 @@ const READS = {
   },
 };
 
-export default function ReadSwitch() {
+export default function ReadSwitch({ locale = "en" }: { locale?: Locale }) {
+  const t = getDict(locale).product.demo.readSwitch;
   const [level, setLevel] = useState<"a" | "b">("a");
   const [read, setRead] = useState(false);
   const r = READS[level];
   return (
     <div className="rounded-[18px] border border-line bg-panel-2 p-6 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="rounded-full border border-teal/30 bg-teal/10 px-2.5 py-0.5 text-[0.72rem] font-semibold text-teal">Daily life</span>
-        <div role="radiogroup" aria-label="Level" className="inline-flex rounded-[10px] border border-line bg-background p-1">
+        <span className="rounded-full border border-teal/30 bg-teal/10 px-2.5 py-0.5 text-[0.72rem] font-semibold text-teal">{t.category}</span>
+        <div role="radiogroup" aria-label={t.aria} className="inline-flex rounded-[10px] border border-line bg-background p-1">
           {(["a", "b"] as const).map((l) => (
             <button
               key={l}
@@ -55,7 +57,7 @@ export default function ReadSwitch() {
           read ? "border-teal/40 bg-teal/10 text-teal" : "border-line-strong hover:bg-panel-hover"
         }`}
       >
-        {read ? "Read ✓" : "Mark as read"}
+        {read ? t.read : t.markRead}
       </button>
     </div>
   );

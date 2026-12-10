@@ -1405,4 +1405,326 @@ export const zhCN: Dict = {
       "ben": "6 岁。在面包店帮忙。"
     }
   },
+  "product": {
+    "relatedFallback": "和它一起用",
+    "hub": {
+      "metaTitle": "功能 | Study Brew",
+      "metaDescription": "Study Brew 里的全部功能：点单词、词典、笔记与导入、单词与复习、单词卡、故事与短文。",
+      "title": "Study Brew 里的全部功能",
+      "line": "六件工具，帮你读、存、记住英语单词。",
+      "learnMore": "了解更多 \u2192",
+      "ctaTitle": "从一个单词开始。",
+      "ctaSub": "可以免费开始。"
+    },
+    "dictionary": {
+      "metaTitle": "词典 | Study Brew",
+      "metaDescription": "Study Brew 自己的词典，由学习者一起塑造：每个单词都有简单和进阶两种释义，被选得最多的释义会排在前面。没有一条是临时生成的。",
+      "eyebrow": "词典",
+      "title": "由学习者一起塑造的词典。",
+      "lead": "Study Brew 正在建自己的词典。释义不会临时编出来，被选得最多的释义会排到最前面。",
+      "secondary": "看看这个例子",
+      "tags": ["简单和进阶两种释义", "学习者决定哪个排前面", "先看我们故事里的词"],
+      "demoLabel": "选一个合适的释义",
+      "demoNote": "只是例子，不是实时数据",
+      "stepsTitle": "释义是怎么往前排的。",
+      "steps": [
+        { "title": "存下一个单词", "body": "存的时候会带一个释义，简单或进阶，看你在设置里选的是哪个。" },
+        { "title": "改一下释义", "body": "不对？打开「改释义」，选一个合适的。你的单词会记住你选的那个。" },
+        { "title": "选得多的往前排", "body": "一个释义被选得最多时，下一个查这个词的人会先看到它。我们每天检查一次。" },
+      ],
+      "orderTitle": "先看我们自己的释义。",
+      "orderText": "每个故事和短文都有要认识的单词，每个都配一条 Study Brew 自己的释义。你会先看到这些，简单的和进阶的都有。新故事会不断增加，一个之前没人查过的词，查一次之后就留给下一个学习者。",
+      "simpleTitle": "简单，还是进阶。",
+      "simpleSub": "默认是简单。在设置的「释义」里可以切换。它对你新存的单词生效。",
+      "specTitle": "一眼看完。",
+      "specRows": [
+        { "label": "释义级别", "value": "简单（默认）和进阶" },
+        { "label": "在哪里切换", "value": "设置里的「释义」" },
+        { "label": "显示顺序", "value": "先 Study Brew 释义，再简单，再进阶" },
+        { "label": "改已存的单词", "value": "在笔记、故事、短文和单词列表里都能改" },
+        { "label": "学习者偏好", "value": "每天检查一次" },
+        { "label": "我们自己的释义", "value": "Study Brew 自己的释义，覆盖故事和短文里的词" },
+        { "label": "实时生成", "value": "没有。释义永远不会临时编出来。" }
+      ],
+      "specNoteBefore": "来源都列在",
+      "specNoteLink": "来源页",
+      "relatedTitle": "在哪里会看到它。",
+      "ctaTitle": "帮它把词选对。",
+      "ctaSub": "可以免费开始。选一个合适的释义。"
+    },
+    "flashcards": {
+      "metaTitle": "单词卡 | Study Brew",
+      "metaDescription": "自己做英语单词卡组，或者从现成的卡组开始。随时学一组，还能导出成 CSV 或 Excel。",
+      "eyebrow": "单词卡",
+      "title": "为现在正在学的东西做卡组。",
+      "lead": "从现成的卡组开始，也可以把你自己要记的单词做成一组，为了上课、出门旅行或者一场考试。",
+      "secondary": "试试免费卡组",
+      "tags": ["自带入门卡组", "自己的卡组", "导出成 CSV 或 Excel"],
+      "moveTitle": "点几下，把存下的单词放进卡组。",
+      "moveText": "从单词列表里挑几个词，选一个卡组，就好了。想学的时候，整组一起学。",
+      "calloutTitle": "免费卡组，不用注册。",
+      "calloutText": "先在这个网站上用免费卡组热热身。",
+      "calloutButton": "打开免费卡组",
+      "exportTitle": "卡组带到哪里都行。",
+      "exportText": "任何卡组都能导出成 CSV 或 Excel。",
+      "specTitle": "免费版和 Plus 的卡组。",
+      "specHeaders": ["", "免费", "Plus"],
+      "specRows": [
+        { "label": "自己的卡组", "values": ["1 组", "不限"] },
+        { "label": "入门卡组", "values": ["全部", "全部"] },
+        { "label": "导出", "values": ["可以", "可以"] }
+      ],
+      "ctaTitle": "今晚就做你的第一组卡。",
+      "ctaSub": "可以免费开始。"
+    },
+    "notesAndImport": {
+      "metaTitle": "笔记与导入 | Study Brew",
+      "metaDescription": "把网页、PDF、Word 文件和自己的文字变成干净的笔记，能读也能学。用笔记本和文件夹整理起来。",
+      "eyebrow": "笔记与导入",
+      "title": "把任何英语材料放进你的笔记本。",
+      "lead": "粘一个链接、放一个文件，或者自己打字。它会变成一份干净的笔记，可以一个词一个词地读。",
+      "secondary": "看看导入",
+      "tags": ["链接、PDF、Word 文件和文字", "边写边自动保存", "按 \u2318K 搜所有笔记"],
+      "demoLabel": "选一个来源，看它变成笔记",
+      "pdfTitle": "课程 PDF，只留你要的那几页。",
+      "pdfText": "选一段页码，或者按章节拆开。已经导入过的页面 Study Brew 会认出来，不会重复。",
+      "shelfTitle": "每门课、每个主题、每个目标，一个笔记本。",
+      "shelfSub": "文件夹有自己的颜色。回收站里的笔记会保留 30 天。",
+      "shelfNotebooks": [
+        { "name": "科学课", "notes": 12 },
+        { "name": "雅思阅读", "notes": 8 },
+        { "name": "工作邮件", "notes": 5 }
+      ],
+      "shelfSearchQuery": "光合",
+      "shelfSearchResults": [
+        { "title": "光合作用入门", "notebook": "科学课" },
+        { "title": "光合作用与光", "notebook": "科学课" }
+      ],
+      "specTitle": "免费版和 Plus 的笔记。",
+      "specHeaders": ["", "免费", "Plus"],
+      "specRows": [
+        { "label": "笔记本", "values": ["1 个", "不限"] },
+        { "label": "导入次数", "values": ["每月 3 次", "每月 100 次"] },
+        { "label": "每次导入的 PDF 页数", "values": ["10 页", "300 页"] },
+        { "label": "导入类型", "values": ["全部", "全部"] },
+        { "label": "回收站", "values": ["30 天", "30 天"] }
+      ],
+      "specNote": "Plus 每天最多导入 20 次。",
+      "ctaTitle": "你的阅读，都在一个地方。",
+      "ctaSub": "从一个免费笔记本开始。"
+    },
+    "wordsAndReview": {
+      "metaTitle": "单词与复习 | Study Brew",
+      "metaDescription": "存下的每个单词都在一个列表里，每天一次短复习，在你要忘之前把单词带回来。",
+      "eyebrow": "单词与复习",
+      "title": "存下的每个单词都会回来。",
+      "lead": "每天一次短复习，正好在你要忘的时候把单词带回来。杯子会一点点满起来。",
+      "secondary": "试一次复习",
+      "tags": ["新词明天回来", "再来、不错、简单", "键盘：空格、1、2、3"],
+      "demoLabel": "试一次短复习",
+      "timelineTitle": "难的词多来几次，简单的少来几次。",
+      "timelinePoints": [
+        { "when": "今天", "what": "你把它存下来" },
+        { "when": "明天", "what": "第一次复习" },
+        { "when": "之后", "what": "越来越不常出现，因为你记得越来越牢" }
+      ],
+      "timelineSub": "选「再来」，这个词会早点回来。选「简单」，它会推得更远。",
+      "listTitle": "所有单词，一个列表。",
+      "listText": "筛选、排序、搜索。改一个词的释义，把它放进卡组，或者一次删掉几个。随时导出成 CSV 或 Excel。",
+      "chartTitle": "看看这一周积累了多少。",
+      "ctaTitle": "每天五分钟就够了。",
+      "ctaSub": "免费存 100 个单词。Plus 不限量。"
+    },
+    "tapAWord": {
+      "metaTitle": "点单词 | Study Brew",
+      "metaDescription": "点一下英语单词，释义就在它下面出现，然后存下来复习。笔记、故事和短文里都能用。释义不会临时编出来。",
+      "eyebrow": "点单词",
+      "title": "点一下单词，看看它是什么意思。",
+      "lead": "释义就在单词下面打开，不用离开这一页。再点一下，就把它存进杯子，等着复习。",
+      "secondary": "在下面试试",
+      "tags": ["笔记、故事和短文里都能用", "简单或进阶释义", "释义不会临时编出来"],
+      "demoLabel": "试试点一个单词",
+      "switchTitle": "选一个合适的释义。",
+      "switchText": "每个单词都有一条用简单英语写的简单释义。想要更多细节？切到进阶。Study Brew 会记住你的选择，这个词就一直用你选的那个释义。",
+      "useTitle": "你读的任何东西都能用。",
+      "useSub": "不管英语从哪来，都是同一种点法。",
+      "useCases": [
+        { "title": "在听的故事", "body": "跟着音频读，听到没听清的地方就点一下。" },
+        { "title": "网上的一篇文章", "body": "粘一个链接，它就变成一份干净的笔记。" },
+        { "title": "课上发的 PDF", "body": "导入你要的那几页，一个词一个词地读。" },
+        { "title": "自己写的文字", "body": "粘一封邮件或一条消息，把每个词都查一遍。" }
+      ],
+      "stepsTitle": "点三下，从新词到认识的词。",
+      "steps": [
+        { "title": "点这个词", "body": "笔记、故事或短文里的任何词。" },
+        { "title": "看释义", "body": "它在单词下面打开，正文还在原来的位置。" },
+        { "title": "存下来", "body": "它进你的杯子，在每天的复习里再出现。" }
+      ],
+      "specTitle": "一眼看完。",
+      "specRows": [
+        { "label": "用在哪里", "value": "笔记、故事和短文" },
+        { "label": "释义来自", "value": "Simple Wiktionary、WordNet 和 Study Brew 自己的释义" },
+        { "label": "收录单词", "value": "约 156,000 个" },
+        { "label": "释义级别", "value": "简单和进阶" },
+        { "label": "可存单词", "value": "免费版 100 个，Plus 不限" },
+        { "label": "中国大陆", "value": "不用 VPN 也能用" },
+        { "label": "中文释义", "value": "繁体和简体", "soon": true }
+      ],
+      "ctaTitle": "下一个单词，只差一次点击。",
+      "ctaSub": "可以免费开始。没有 AI，没有广告。"
+    },
+    "storiesAndReads": {
+      "metaTitle": "故事与短文 | Study Brew",
+      "metaDescription": "免费的分级英语故事，有音频，由一位同样在学英语的人朗读，还有可以读的短篇。点任意单词，再用一个小问题检查一下。",
+      "eyebrow": "故事与短文",
+      "title": "可以听的故事，可以读的短文。",
+      "lead": "分级故事配真实音频，每个级别都有短文。每个故事都免费，每个单词都能点。",
+      "secondary": "看看故事",
+      "tags": ["由一位同样在学英语的人朗读", "不用 AI 声音", "每个故事都免费"],
+      "demoLabel": "一个故事播放器",
+      "shelfTitle": "三档节目，三种心情。",
+      "shelfShows": [
+        { "name": "Study Brew", "label": "日常生活 \u00b7 B1\u2013B2", "text": "Anna、Daniel、Lisa 和 Chloe 在工作、在家里、在城里。" },
+        { "name": "Story Brew", "label": "睡前故事 \u00b7 B1\u2013B2", "text": "Luna、Maja 公主和朋友们安静的故事。" },
+        { "name": "Story Valley", "label": "给孩子的 \u00b7 A1\u2013A2", "text": "Sara 和朋友们短短的、简单的故事。" }
+      ],
+      "shelfListenPrefix": "听 ",
+      "shelfListenSuffix": " \u2192",
+      "readsTitle": "想读一会儿，就来一篇短文。",
+      "readsText": "选一个类别和一个级别：A 是 A1\u2013A2，B 是 B1\u2013B2。点任意单词，读完标成已读。",
+      "quizTitle": "一个小问题，看看你听懂了没有。",
+      "ctaTitle": "按下播放，听你的第一个故事。",
+      "ctaSub": "听不用注册。注册后可以存单词。"
+    },
+    "demo": {
+      "ofLabel": " / ",
+      "cardsInline": " 张",
+      "cardsWord": "张",
+      "meaningPick": {
+        "yourNote": "你的笔记",
+        "changeMeaning": "改释义：哪一个合适？",
+        "empty": "点一个释义，看看接下来会发生什么。",
+        "saved": "你的单词已经用这个释义存好了。",
+        "nextLead": "被选得最多的释义，会排在下一个查",
+        "nextTail": " 的人前面：",
+        "shownFirst": "排在最前",
+        "startAgain": "重新开始"
+      },
+      "meaningOrder": {
+        "rows": [
+          { "name": "Study Brew", "text": "我们故事和短文里的 Study Brew 释义，以及被学习者选得最多的那些。" },
+          { "name": "简单", "text": "更容易的英语。用进阶的话就跳过。" },
+          { "name": "进阶", "text": "完整词典。" }
+        ]
+      },
+      "simpleAdvanced": {
+        "cards": [
+          { "name": "简单", "tag": "默认", "points": ["用更容易的英语写的释义。", "一个词没有简单释义时，你会看到进阶的那条。"] },
+          { "name": "进阶", "tag": null, "points": ["来自完整词典的释义。", "细节更多，可以选的释义也更多。"] }
+        ]
+      },
+      "deckShelf": {
+        "aria": "卡组",
+        "starter": "入门",
+        "yours": "我的",
+        "showMeaning": "看意思",
+        "cardsInline": " 张",
+        "ofOne": " \u00b7 第 1 张，共 ",
+        "decks": [
+          { "name": "旅行单词", "count": 24, "kind": "入门" },
+          { "name": "工作邮件", "count": 18, "kind": "入门" },
+          { "name": "日常动词", "count": 30, "kind": "入门" },
+          { "name": "科学课", "count": 15, "kind": "我的" },
+          { "name": "雅思第 3 周", "count": 22, "kind": "我的" }
+        ]
+      },
+      "deckMove": {
+        "deck": "雅思第 3 周",
+        "move": "移入 3 个单词",
+        "moved": "\u2713 已移入，撤销"
+      },
+      "sheet": { "word": "单词", "meaning": "释义", "deck": "卡组" },
+      "meaningSwitch": {
+        "aria": "释义级别",
+        "simple": "简单",
+        "advanced": "进阶",
+        "verb": "动词",
+        "savedSimple": "\u2713 已用这个释义保存",
+        "savedAdvanced": "\u2713 已用进阶释义保存"
+      },
+      "import": {
+        "aria": "从哪儿导入",
+        "before": "导入前",
+        "after": "导入后",
+        "pasteText": "粘贴文字",
+        "sources": ["链接", ".docx", ".txt", "PDF", "粘贴"],
+        "kinds": ["Word 文件 \u00b7 2 页", "文本文件 \u00b7 3 KB", "PDF \u00b7 4 页"]
+      },
+      "pdf": {
+        "pages": "页码",
+        "to": "到",
+        "split": "按章节拆开",
+        "skipped": "有 2 页已经导入过，已跳过"
+      },
+      "notebook": { "notes": " 条笔记" },
+      "review": {
+        "tapSpace": "点一下，或者按空格翻面",
+        "again": "再来",
+        "good": "不错",
+        "easy": "简单",
+        "cupFull": "杯子满了。明天见。",
+        "startAgain": "重新开始",
+        "reviewedToday": "今天已复习",
+        "ofTotal": "{a} / {b}",
+        "showMeaningAria": "{word}，看看意思"
+      },
+      "wordList": {
+        "search": "搜索单词",
+        "export": "导出",
+        "filters": ["全部", "新词", "在学", "已会"],
+        "word": "单词",
+        "meaning": "释义",
+        "status": "状态",
+        "ariaFilter": "筛选单词"
+      },
+      "week": {
+        "learnedThisWeek": "这一周学到",
+        "streakOne": "连续 {n} 天",
+        "streakMany": "连续 {n} 天",
+        "dailyGoal": "每日目标",
+        "wordsADay": "个单词",
+        "chartAria": "每天学到的单词：{days}。每日目标 {goal} 个。",
+        "days": ["一", "二", "三", "四", "五", "六", "日"]
+      },
+      "tapWord": {
+        "sidebarTitle": "Luna 的笔记",
+        "nav": ["今日", "故事", "短文", "复习", "单词", "笔记本"],
+        "hint": "点带虚线的单词。在 App 里，每个词都能点。",
+        "saveWord": "存下这个词",
+        "saved": "\u2713 已存",
+        "wordsInCup": "个单词在你的杯子里",
+        "yourWords": "你从这个故事里存的词",
+        "empty": "点一个单词，然后存下来。它会出现在这里，也会出现在下一次复习里。"
+      },
+      "readSwitch": {
+        "category": "日常生活",
+        "aria": "级别",
+        "markRead": "标成已读",
+        "read": "已读 \u2713"
+      },
+      "quiz": { "right": "\u2713 答对了", "wrong": "\u2717 不对" },
+      "player": {
+        "ariaPosition": "播放进度",
+        "ariaBack": "后退 10 秒",
+        "ariaForward": "前进 10 秒",
+        "ariaPlay": "播放",
+        "ariaPause": "暂停",
+        "ariaSpeed": "速度",
+        "download": "下载一次，就留在你的设备上。",
+        "ariaAlsoOn": "也可以在这里听",
+        "ariaBefore": "听之前",
+        "wordsHeading": "听之前，先认识 {n} 个单词"
+      }
+    }
+  },
 };

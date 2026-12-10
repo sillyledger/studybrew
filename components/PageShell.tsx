@@ -5,10 +5,15 @@ import FinalCta from "@/components/FinalCta";
 export default function PageShell({
   title,
   line,
+  ctaTitle,
+  ctaSub,
   children,
 }: {
   title: string;
   line: string;
+  /** Closing CTA text, when the page has a Chinese version. */
+  ctaTitle?: string;
+  ctaSub?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -22,7 +27,7 @@ export default function PageShell({
           <p className="mx-auto mt-5 max-w-[60ch] text-[1.08rem] leading-[1.6] text-text-muted">{line}</p>
         </section>
         <div className="pt-12 md:pt-16">{children}</div>
-        <FinalCta />
+        <FinalCta title={ctaTitle} sub={ctaSub} />
       </div>
     </main>
   );

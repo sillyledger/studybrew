@@ -11,6 +11,9 @@ export type ShowCard = {
   avatar: string;
   /** The show's colour (lib/stories-list.ts STORY_SHOWS). */
   color: string;
+  /** Words around the show name in the closing line ("Listen to … →"). */
+  listenPrefix?: string;
+  listenSuffix?: string;
 };
 
 export type ShowShelfProps = { title: string; shows: ShowCard[] };
@@ -34,7 +37,9 @@ export default function ShowShelf({ title, shows }: ShowShelfProps) {
               </div>
               <p className="mt-2 text-[0.9rem] leading-[1.6] text-text-muted">{s.text}</p>
               <span className="mt-auto pt-5 text-[0.86rem] font-semibold text-teal underline-offset-4 group-hover:underline">
-                Listen to {s.name} →
+                {s.listenPrefix ?? "Listen to "}
+                {s.name}
+                {s.listenSuffix ?? " →"}
               </span>
             </Link>
           </li>

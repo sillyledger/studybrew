@@ -1,28 +1,12 @@
 // Simple and Advanced side by side, for the Dictionary page.
 
-const CARDS = [
-  {
-    name: "Simple",
-    tag: "Default",
-    points: [
-      "Meanings in easier English.",
-      "If a word has no Simple meaning, you see the Advanced one.",
-    ],
-  },
-  {
-    name: "Advanced",
-    tag: null,
-    points: [
-      "Meanings from the full dictionary.",
-      "More detail, and more meanings to choose from.",
-    ],
-  },
-];
+import { getDict, type Locale } from "@/lib/i18n";
 
-export default function SimpleAdvancedCards() {
+export default function SimpleAdvancedCards({ locale = "en" }: { locale?: Locale }) {
+  const cards = getDict(locale).product.demo.simpleAdvanced.cards;
   return (
     <ul className="grid gap-4 md:grid-cols-2">
-      {CARDS.map((c) => (
+      {cards.map((c) => (
         <li key={c.name} className="flex flex-col rounded-[18px] border border-line bg-panel-2 p-6 sm:p-7">
           <div className="flex items-center gap-3">
             <h3 className="text-[1.4rem]">{c.name}</h3>

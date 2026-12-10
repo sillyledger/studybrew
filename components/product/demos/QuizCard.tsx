@@ -3,12 +3,14 @@
 // One quiz question: picking an answer shows right (teal) or wrong (coral).
 
 import { useState } from "react";
+import { getDict, type Locale } from "@/lib/i18n";
 
 const QUESTION = "Where did Luna look when the plane landed?";
 const ANSWERS = ["At the airport shop", "At the hawker centre", "At the hotel pool"];
 const RIGHT = 1;
 
-export default function QuizCard() {
+export default function QuizCard({ locale = "en" }: { locale?: Locale }) {
+  const t = getDict(locale).product.demo.quiz;
   const [picked, setPicked] = useState<number | null>(null);
   return (
     <div className="mx-auto max-w-[520px] rounded-[18px] border border-line bg-panel-2 p-6 text-left sm:p-7">
@@ -32,7 +34,7 @@ export default function QuizCard() {
                 }`}
               >
                 {a}
-                {state && <span className="text-[0.8rem] font-semibold">{state === "right" ? "✓ Right" : "✗ Wrong"}</span>}
+                {state && <span className="text-[0.8rem] font-semibold">{state === "right" ? t.right : t.wrong}</span>}
               </button>
             </li>
           );

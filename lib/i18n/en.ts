@@ -1398,6 +1398,328 @@ export const en = {
       "ben": "6 years old. Helps at the bakery."
     }
   },
+  "product": {
+    "relatedFallback": "Goes well with",
+    "hub": {
+      "metaTitle": "Features | Study Brew",
+      "metaDescription": "Everything in Study Brew: tap a word, the dictionary, notes and import, words and review, flashcards, and stories and reads.",
+      "title": "Everything in Study Brew",
+      "line": "Six tools for reading, saving and keeping English words.",
+      "learnMore": "Learn more \u2192",
+      "ctaTitle": "Start with one word.",
+      "ctaSub": "Free to start."
+    },
+    "dictionary": {
+      "metaTitle": "Dictionary | Study Brew",
+      "metaDescription": "Study Brew's own dictionary, shaped by learners: a Simple and an Advanced meaning for every word, and the meanings learners pick most are shown first. Nothing is generated live.",
+      "eyebrow": "Dictionary",
+      "title": "A dictionary shaped by learners.",
+      "lead": "Study Brew is building its own dictionary. Meanings are never made up on the spot, and the ones learners pick most move to the top.",
+      "secondary": "Try the example",
+      "tags": ["Simple and Advanced meanings", "Learners pick what comes first", "Our story words first"],
+      "demoLabel": "Pick the meaning that fits",
+      "demoNote": "Example, not live data",
+      "stepsTitle": "How a meaning moves up.",
+      "steps": [
+        { "title": "Save a word", "body": "It is saved with a meaning, Simple or Advanced, whichever you chose in Settings." },
+        { "title": "Change the meaning", "body": "Not the right one? Open Change meaning and pick the one that fits. Your word keeps your pick." },
+        { "title": "Favourites move up", "body": "When a meaning is picked most often, the next learner who looks up that word sees it first. We check once a day." }
+      ],
+      "orderTitle": "Our own meanings come first.",
+      "orderText": "Every story and read has words to know, each with one of Study Brew's own meanings. You see those first, in Simple and in Advanced. Every new story adds more, and a word nobody has looked up before is found once and kept for the next learner.",
+      "simpleTitle": "Simple or Advanced.",
+      "simpleSub": "Simple is the default. Switch in Settings, under Definitions. It applies to the new words you save.",
+      "specTitle": "At a glance.",
+      "specRows": [
+        { "label": "Meaning levels", "value": "Simple (default) and Advanced" },
+        { "label": "Switch in", "value": "Settings, under Definitions" },
+        { "label": "Order shown", "value": "Study Brew meanings, then Simple, then Advanced" },
+        { "label": "Change a saved word", "value": "In notes, stories, reads and your word list" },
+        { "label": "Learner favourites", "value": "Checked once a day" },
+        { "label": "Our own meanings", "value": "Study Brew's own meanings, for the words in our stories and reads" },
+        { "label": "Generated live", "value": "Nothing. Meanings are never made up on the spot." }
+      ],
+      "specNoteBefore": "The sources are listed on the",
+      "specNoteLink": "Credits page",
+      "relatedTitle": "Where you will see it.",
+      "ctaTitle": "Help it get the word right.",
+      "ctaSub": "Free to start. Pick the meaning that fits."
+    },
+    "flashcards": {
+      "metaTitle": "Flashcards | Study Brew",
+      "metaDescription": "Make your own English flashcard decks or start with ready-made ones. Study a deck anytime and export it to CSV or Excel.",
+      "eyebrow": "Flashcards",
+      "title": "Decks for what you're learning right now.",
+      "lead": "Start with a ready-made deck, or put your own words into a deck for a class, a trip or a test.",
+      "secondary": "Try free decks",
+      "tags": ["Starter decks included", "Your own decks", "Export to CSV or Excel"],
+      "moveTitle": "Move saved words into a deck in a few taps.",
+      "moveText": "Pick words from your list, choose a deck, done. Study the whole deck whenever you want.",
+      "calloutTitle": "Free decks, no account needed.",
+      "calloutText": "Warm up with free decks on this site.",
+      "calloutButton": "Open free decks",
+      "exportTitle": "Take your decks anywhere.",
+      "exportText": "Export any deck to CSV or Excel.",
+      "specTitle": "Decks on Free and Plus.",
+      "specHeaders": ["", "Free", "Plus"],
+      "specRows": [
+        { "label": "Own decks", "values": ["1", "Unlimited"] },
+        { "label": "Starter decks", "values": ["All", "All"] },
+        { "label": "Export", "values": ["Yes", "Yes"] }
+      ],
+      "ctaTitle": "Build your first deck tonight.",
+      "ctaSub": "Free to start."
+    },
+    "notesAndImport": {
+      "metaTitle": "Notes & Import | Study Brew",
+      "metaDescription": "Turn web pages, PDFs, Word files and your own text into clean notes you can read and learn from. Organise them in notebooks and folders.",
+      "eyebrow": "Notes & import",
+      "title": "Bring any English text into your notebook.",
+      "lead": "Paste a link, drop in a file or type your own text. It becomes a clean note, ready to read word by word.",
+      "secondary": "See the import",
+      "tags": ["Links, PDFs, Word files and text", "Autosaves as you go", "Search every note with \u2318K"],
+      "demoLabel": "Pick a source to see it become a note",
+      "pdfTitle": "Course PDFs, cut to the part you need.",
+      "pdfText": "Pick a page range or split a book by chapter. Study Brew spots pages you already imported, so nothing ends up twice.",
+      "shelfTitle": "A notebook for each class, topic or goal.",
+      "shelfSub": "Folders with their own colour. A Trash that keeps deleted notes for 30 days.",
+      "shelfNotebooks": [
+        { "name": "Science class", "notes": 12 },
+        { "name": "IELTS reading", "notes": 8 },
+        { "name": "Work emails", "notes": 5 }
+      ],
+      "shelfSearchQuery": "photosynth",
+      "shelfSearchResults": [
+        { "title": "Photosynthesis basics", "notebook": "Science class" },
+        { "title": "Photosynthesis and light", "notebook": "Science class" }
+      ],
+      "specTitle": "Notes on Free and Plus.",
+      "specHeaders": ["", "Free", "Plus"],
+      "specRows": [
+        { "label": "Notebooks", "values": ["1", "Unlimited"] },
+        { "label": "Imports", "values": ["3 a month", "100 a month"] },
+        { "label": "PDF pages per import", "values": ["10", "300"] },
+        { "label": "Import types", "values": ["All", "All"] },
+        { "label": "Trash", "values": ["30 days", "30 days"] }
+      ],
+      "specNote": "Plus has a cap of 20 imports a day.",
+      "ctaTitle": "Your reading, all in one place.",
+      "ctaSub": "Start with one free notebook."
+    },
+    "wordsAndReview": {
+      "metaTitle": "Words & Review | Study Brew",
+      "metaDescription": "Every word you save in one list, and a short daily review that brings words back before you forget them.",
+      "eyebrow": "Words & review",
+      "title": "Every word you save comes back.",
+      "lead": "A short review each day brings your words back right before you forget them. Your cup fills as you go.",
+      "secondary": "Try a review",
+      "tags": ["New words come back tomorrow", "Again, Good or Easy", "Keyboard: Space, 1, 2, 3"],
+      "demoLabel": "Try a short review",
+      "timelineTitle": "Hard words more often. Easy words less.",
+      "timelinePoints": [
+        { "when": "Today", "what": "You save it" },
+        { "when": "Tomorrow", "what": "First review" },
+        { "when": "Later", "what": "Less and less often, as you know it better" }
+      ],
+      "timelineSub": "Again brings a word back sooner. Easy pushes it further out.",
+      "listTitle": "One list for every word.",
+      "listText": "Filter, sort and search. Change a word's meaning, move it to a deck, or remove a few at once. Export to CSV or Excel anytime.",
+      "chartTitle": "See your week add up.",
+      "ctaTitle": "Five minutes a day is enough.",
+      "ctaSub": "100 saved words free. Unlimited with Plus."
+    },
+    "tapAWord": {
+      "metaTitle": "Tap a Word | Study Brew",
+      "metaDescription": "Tap any English word to see its meaning right under it, then save it for review. Works in notes, stories and reads. Meanings are never made up on the spot.",
+      "eyebrow": "Tap a word",
+      "title": "Tap a word. See what it means.",
+      "lead": "The meaning opens right under the word, so you never leave the page. One more tap saves it to your cup for review.",
+      "secondary": "Try it below",
+      "tags": ["Works in notes, stories and reads", "Simple or Advanced meanings", "Meanings never made up on the spot"],
+      "demoLabel": "Try tapping a word",
+      "switchTitle": "Pick the meaning that fits.",
+      "switchText": "Every word has a Simple meaning in plain English. Want more detail? Switch to Advanced. Study Brew remembers your pick, so the word keeps the meaning you chose.",
+      "useTitle": "Works on anything you read.",
+      "useSub": "The same tap, wherever the English comes from.",
+      "useCases": [
+        { "title": "A story you listen to", "body": "Read along with the audio and tap the words you miss." },
+        { "title": "An article from the web", "body": "Paste a link and it becomes a clean note to read." },
+        { "title": "A PDF from class", "body": "Import the pages you need and read them word by word." },
+        { "title": "Your own text", "body": "Paste an email or a message and check every word." }
+      ],
+      "stepsTitle": "Three taps from new word to known word.",
+      "steps": [
+        { "title": "Tap the word", "body": "Any word in a note, story or read." },
+        { "title": "Read the meaning", "body": "It opens under the word. The text stays where it is." },
+        { "title": "Save it", "body": "It goes in your cup and comes back in your daily review." }
+      ],
+      "specTitle": "At a glance.",
+      "specRows": [
+        { "label": "Works in", "value": "Notes, stories and reads" },
+        { "label": "Meanings from", "value": "Simple Wiktionary, WordNet and Study Brew's own meanings" },
+        { "label": "Words covered", "value": "About 156,000" },
+        { "label": "Meaning levels", "value": "Simple and Advanced" },
+        { "label": "Saved words", "value": "100 on Free, unlimited on Plus" },
+        { "label": "Mainland China", "value": "Works without a VPN" },
+        { "label": "Chinese meanings", "value": "Traditional and Simplified", "soon": true }
+      ],
+      "ctaTitle": "Your next word is one tap away.",
+      "ctaSub": "Free to start. No AI, no ads."
+    },
+    "storiesAndReads": {
+      "metaTitle": "Stories & Reads | Study Brew",
+      "metaDescription": "Free graded English stories with audio, recorded by a fellow learner, plus short texts to read. Tap any word, then check yourself with a quick quiz.",
+      "eyebrow": "Stories & Reads",
+      "title": "Stories to listen to. Texts to read.",
+      "lead": "Graded stories with real audio and short reads for every level. Every story is free, and every word can be tapped.",
+      "secondary": "Browse stories",
+      "tags": ["Recorded by a fellow learner", "No AI voice", "Every story is free"],
+      "demoLabel": "A story player",
+      "shelfTitle": "Three shows, three moods.",
+      "shelfShows": [
+        { "name": "Study Brew", "label": "Daily life \u00b7 B1\u2013B2", "text": "Anna, Daniel, Lisa and Chloe at work, at home and out in town." },
+        { "name": "Story Brew", "label": "Bedtime stories \u00b7 B1\u2013B2", "text": "Calm stories with Luna, Princess Maja and friends." },
+        { "name": "Story Valley", "label": "For kids \u00b7 A1\u2013A2", "text": "Short, simple stories with Sara and friends." }
+      ],
+      "shelfListenPrefix": "Listen to ",
+      "shelfListenSuffix": " \u2192",
+      "readsTitle": "Short reads for a quick session.",
+      "readsText": "Pick a category and a level: A for A1\u2013A2, B for B1\u2013B2. Tap any word, then mark it as read.",
+      "quizTitle": "One question to check you got it.",
+      "ctaTitle": "Press play on your first story.",
+      "ctaSub": "No sign-up needed to listen. Sign up to save words."
+    },
+    "demo": {
+      "ofLabel": " of ",
+      "cardsInline": " cards",
+      "cardsWord": "cards",
+      "meaningPick": {
+        "yourNote": "Your note",
+        "changeMeaning": "Change meaning: which one fits?",
+        "empty": "Tap a meaning. We'll show what happens to it next.",
+        "saved": "Your word is saved with this meaning.",
+        "nextLead": "When a meaning is picked most often, it is shown first to the next learner who looks up",
+        "nextTail": ":",
+        "shownFirst": "Shown first",
+        "startAgain": "Start again"
+      },
+      "meaningOrder": {
+        "rows": [
+          { "name": "Study Brew", "text": "Study Brew's own meanings for our stories and reads, and the ones learners pick most." },
+          { "name": "Simple", "text": "Easier English. Skipped if you use Advanced." },
+          { "name": "Advanced", "text": "The full dictionary." }
+        ]
+      },
+      "simpleAdvanced": {
+        "cards": [
+          { "name": "Simple", "tag": "Default", "points": ["Meanings in easier English.", "If a word has no Simple meaning, you see the Advanced one."] },
+          { "name": "Advanced", "tag": null, "points": ["Meanings from the full dictionary.", "More detail, and more meanings to choose from."] }
+        ]
+      },
+      "deckShelf": {
+        "aria": "Decks",
+        "starter": "Starter",
+        "yours": "Yours",
+        "showMeaning": "Show meaning",
+        "cardsInline": " cards",
+        "ofOne": " \u00b7 1 of ",
+        "decks": [
+          { "name": "Travel words", "count": 24, "kind": "Starter" },
+          { "name": "Work email", "count": 18, "kind": "Starter" },
+          { "name": "Everyday verbs", "count": 30, "kind": "Starter" },
+          { "name": "Science class", "count": 15, "kind": "Yours" },
+          { "name": "IELTS week 3", "count": 22, "kind": "Yours" }
+        ]
+      },
+      "deckMove": {
+        "deck": "IELTS week 3",
+        "move": "Move 3 words",
+        "moved": "\u2713 Moved. Undo"
+      },
+      "sheet": { "word": "Word", "meaning": "Meaning", "deck": "Deck" },
+      "meaningSwitch": {
+        "aria": "Meaning level",
+        "simple": "simple",
+        "advanced": "advanced",
+        "verb": "verb",
+        "savedSimple": "\u2713 Saved with this meaning",
+        "savedAdvanced": "\u2713 Saved with the Advanced meaning"
+      },
+      "import": {
+        "aria": "Import from",
+        "before": "Before",
+        "after": "After",
+        "pasteText": "Paste text",
+        "sources": ["Link", ".docx", ".txt", "PDF", "Paste"],
+        "kinds": ["Word file \u00b7 2 pages", "Text file \u00b7 3 KB", "PDF \u00b7 4 pages"]
+      },
+      "pdf": {
+        "pages": "Pages",
+        "to": "to",
+        "split": "Split by chapter",
+        "skipped": "2 pages already imported, skipped"
+      },
+      "notebook": { "notes": " notes" },
+      "review": {
+        "tapSpace": "Tap or press Space to flip",
+        "again": "Again",
+        "good": "Good",
+        "easy": "Easy",
+        "cupFull": "Cup full. See you tomorrow.",
+        "startAgain": "Start again",
+        "reviewedToday": "reviewed today",
+        "ofTotal": "{a} of {b}",
+        "showMeaningAria": "{word}. Show the meaning"
+      },
+      "wordList": {
+        "search": "Search words",
+        "export": "Export",
+        "filters": ["All", "New", "Learning", "Known"],
+        "word": "Word",
+        "meaning": "Meaning",
+        "status": "Status",
+        "ariaFilter": "Filter words"
+      },
+      "week": {
+        "learnedThisWeek": "Learned this week",
+        "streakOne": "{n} day streak",
+        "streakMany": "{n} day streak",
+        "dailyGoal": "Daily goal",
+        "wordsADay": "words a day",
+        "chartAria": "Words learned each day: {days}. Daily goal {goal}.",
+        "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+      },
+      "tapWord": {
+        "sidebarTitle": "Luna's notes",
+        "nav": ["Today", "Stories", "Reads", "Review", "Words", "Notebooks"],
+        "hint": "Tap a dotted word. In the app, every word works.",
+        "saveWord": "Save word",
+        "saved": "\u2713 Saved",
+        "wordsInCup": "words in your cup",
+        "yourWords": "Your words from this story",
+        "empty": "Tap a word, then save it. It shows up here and in your next review."
+      },
+      "readSwitch": {
+        "category": "Daily life",
+        "aria": "Level",
+        "markRead": "Mark as read",
+        "read": "Read \u2713"
+      },
+      "quiz": { "right": "\u2713 Right", "wrong": "\u2717 Wrong" },
+      "player": {
+        "ariaPosition": "Position",
+        "ariaBack": "Back 10 seconds",
+        "ariaForward": "Forward 10 seconds",
+        "ariaPlay": "Play",
+        "ariaPause": "Pause",
+        "ariaSpeed": "Speed",
+        "download": "Download once, keep it on your device.",
+        "ariaAlsoOn": "Also on",
+        "ariaBefore": "Before you listen",
+        "wordsHeading": "Before you listen: {n} words to know"
+      }
+    }
+  },
 };
 
 export type Dict = typeof en;

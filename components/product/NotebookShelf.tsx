@@ -1,5 +1,6 @@
 import { SearchIcon } from "@/components/Icons";
 import Section from "./Section";
+import { getDict, type Locale } from "@/lib/i18n";
 
 export type Notebook = { name: string; notes: number; tab: string };
 
@@ -11,10 +12,13 @@ export type NotebookShelfProps = {
   search: { query: string; results: { title: string; notebook: string }[] };
   /** Text colour class for the search highlight. */
   highlight?: string;
+  /** Language of the "notes" label (default English). */
+  locale?: Locale;
 };
 
 /** Notebooks with coloured folder tabs, under a ⌘K search bar. */
-export default function NotebookShelf({ title, sub, notebooks, search, highlight = "text-blue" }: NotebookShelfProps) {
+export default function NotebookShelf({ title, sub, notebooks, search, highlight = "text-blue", locale = "en" }: NotebookShelfProps) {
+  const t = getDict(locale).product.demo.notebook;
   return (
     <Section title={title} sub={sub}>
       <div className="rounded-[20px] border border-line bg-panel-2 p-5 sm:p-7">
@@ -46,7 +50,7 @@ export default function NotebookShelf({ title, sub, notebooks, search, highlight
               <span className={`absolute left-4 top-0 h-4 w-16 rounded-t-[8px] ${n.tab}`} aria-hidden="true" />
               <div className="relative rounded-[14px] border border-line bg-panel p-5">
                 <div className="text-[1rem] font-bold">{n.name}</div>
-                <div className="mt-1 text-[0.82rem] text-text-muted">{n.notes} notes</div>
+                <div className="mt-1 text-[0.82rem] text-text-muted">{n.notes}{t.notes}</div>
               </div>
             </li>
           ))}

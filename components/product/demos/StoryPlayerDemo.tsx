@@ -4,6 +4,7 @@
 // moves the bar on a timer (no audio file), with -10 / +10 and a speed switch.
 
 import { useEffect, useState } from "react";
+import { fmt, getDict, type Locale } from "@/lib/i18n";
 
 const LENGTH = 372; // 6:12
 const SPEEDS = [0.75, 1, 1.25];
@@ -15,7 +16,8 @@ const KEY_WORDS = [
 
 const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-export default function StoryPlayerDemo() {
+export default function StoryPlayerDemo({ locale = "en" }: { locale?: Locale }) {
+  const t = getDict(locale).product.demo.player;
   const [playing, setPlaying] = useState(false);
   const [pos, setPos] = useState(48);
   const [speed, setSpeed] = useState(1);
@@ -52,7 +54,7 @@ export default function StoryPlayerDemo() {
           <div
             className="h-1.5 cursor-pointer overflow-hidden rounded-full bg-line"
             role="slider"
-            aria-label="Position"
+            aria-label={t.ariaPosition}
             aria-valuemin={0}
             aria-valuemax={LENGTH}
             aria-valuenow={Math.round(pos)}
@@ -75,7 +77,7 @@ export default function StoryPlayerDemo() {
           </div>
 
           <div className="mt-3 flex items-center justify-center gap-4">
-            <button type="button" onClick={() => skip(-10)} aria-label="Back 10 seconds" className="rounded-full px-2.5 py-1.5 text-[0.82rem] font-semibold text-text-muted hover:text-text-primary">
+            <button type="button" onClick={() => skip(-10)} aria-label={t.ariaBack} className="rounded-full px-2.5 py-1.5 text-[0.82rem] font-semibold text-text-muted hover:text-text-primary">
               −10
             </button>
             <button
@@ -84,7 +86,7 @@ export default function StoryPlayerDemo() {
                 if (pos >= LENGTH) setPos(0);
                 setPlaying(!playing);
               }}
-              aria-label={playing ? "Pause" : "Play"}
+              aria-label={playing ? t.ariaPause : t.ariaPlay}
               className="flex h-12 w-12 items-center justify-center rounded-full bg-teal text-teal-ink transition-opacity hover:opacity-90"
             >
               {playing ? (
@@ -98,12 +100,12 @@ export default function StoryPlayerDemo() {
                 </svg>
               )}
             </button>
-            <button type="button" onClick={() => skip(10)} aria-label="Forward 10 seconds" className="rounded-full px-2.5 py-1.5 text-[0.82rem] font-semibold text-text-muted hover:text-text-primary">
+            <button type="button" onClick={() => skip(10)} aria-label={t.ariaForward} className="rounded-full px-2.5 py-1.5 text-[0.82rem] font-semibold text-text-muted hover:text-text-primary">
               +10
             </button>
           </div>
 
-          <div role="radiogroup" aria-label="Speed" className="mx-auto mt-3 flex w-fit rounded-[9px] border border-line bg-background p-1">
+          <div role="radiogroup" aria-label={t.ariaSpeed} className="mx-auto mt-3 flex w-fit rounded-[9px] border border-line bg-background p-1">
             {SPEEDS.map((s) => (
               <button
                 key={s}
@@ -121,8 +123,8 @@ export default function StoryPlayerDemo() {
           </div>
         </div>
 
-        <p className="mt-4 text-[0.8rem] text-text-muted">Download once, keep it on your device.</p>
-        <ul className="mt-2.5 flex flex-wrap gap-2" aria-label="Also on">
+        <p className="mt-4 text-[0.8rem] text-text-muted">{t.download}</p>
+        <ul className="mt-2.5 flex flex-wrap gap-2" aria-label={t.ariaAlsoOn}>
           {["Spotify", "Apple", "小宇宙"].map((c) => (
             <li key={c} className="rounded-full border border-line-strong px-3 py-1 text-[0.74rem] font-medium">
               {c}
@@ -131,8 +133,8 @@ export default function StoryPlayerDemo() {
         </ul>
       </div>
 
-      <section aria-label="Before you listen" className="self-start rounded-[20px] bg-cream p-5 text-cream-ink sm:p-6">
-        <h4 className="text-[1rem] font-bold tracking-[-0.02em]">Before you listen: 3 words to know</h4>
+      <section aria-label={t.ariaBefore} className="self-start rounded-[20px] bg-cream p-5 text-cream-ink sm:p-6">
+        <h4 className="text-[1rem] font-bold tracking-[-0.02em]">{fmt(t.wordsHeading, { n: KEY_WORDS.length })}</h4>
         <dl className="mt-3.5 flex flex-col gap-2.5">
           {KEY_WORDS.map((k) => (
             <div key={k.word} className="text-[0.93rem] leading-[1.5]">

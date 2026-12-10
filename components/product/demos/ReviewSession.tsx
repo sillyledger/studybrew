@@ -5,6 +5,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Cup from "@/components/Cup";
+import { fmt, getDict, type Locale } from "@/lib/i18n";
 
 const CARDS = [
   { word: "hawker centre", pos: "noun", def: "a place with many small food stalls", example: "Luna looked out at the busy hawker centre." },
@@ -13,13 +14,15 @@ const CARDS = [
   { word: "landed", pos: "verb", def: "came down to the ground after flying", example: "The plane landed softly." },
 ];
 
-const RATINGS = [
-  { label: "Again", key: "1", className: "border-coral/40 text-coral hover:bg-coral/10" },
-  { label: "Good", key: "2", className: "border-line-strong text-text-primary hover:bg-panel-hover" },
-  { label: "Easy", key: "3", className: "border-line-strong text-text-primary hover:bg-panel-hover" },
+const RATING_KEYS = [
+  { key: "1", className: "border-coral/40 text-coral hover:bg-coral/10" },
+  { key: "2", className: "border-line-strong text-text-primary hover:bg-panel-hover" },
+  { key: "3", className: "border-line-strong text-text-primary hover:bg-panel-hover" },
 ];
 
-export default function ReviewSession() {
+export default function ReviewSession({ locale = "en" }: { locale?: Locale }) {
+  const t = getDict(locale).product.demo.review;
+  const RATINGS = RATING_KEYS.map((r, i) => ({ ...r, label: [t.again, t.good, t.easy][i] }));
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -73,15 +76,17 @@ export default function ReviewSession() {
             <div className="h-full rounded-full bg-coral transition-[width] duration-300" style={{ width: `${(i / CARDS.length) * 100}%` }} />
           </div>
           <span aria-live="polite" className="shrink-0 tabular-nums">
-            {done ? `${CARDS.length} of ${CARDS.length}` : `${progress} of ${CARDS.length}`}
+            {done
+              ? fmt(t.ofTotal, { a: CARDS.length, b: CARDS.length })
+              : fmt(t.ofTotal, { a: progress, b: CARDS.length })}
           </span>
         </div>
 
         {done ? (
           <div className="home-pop flex min-h-[300px] flex-col items-center justify-center text-center">
-            <p className="text-[1.5rem] font-bold tracking-[-0.02em]">Cup full. See you tomorrow.</p>
+            <p className="text-[1.5rem] font-bold tracking-[-0.02em]">{t.cupFull}</p>
             <button type="button" onClick={restart} className="mt-3 text-[0.9rem] font-semibold text-teal underline-offset-4 hover:underline">
-              Start again
+              {t.startAgain}
             </button>
           </div>
         ) : (
@@ -90,7 +95,7 @@ export default function ReviewSession() {
               key={`${i}-${flipped}`}
               type="button"
               onClick={() => setFlipped(true)}
-              aria-label={flipped ? `${card.word}: ${card.def}` : `${card.word}. Show the meaning`}
+              aria-label={flipped ? `${card.word}: ${card.def}` : fmt(t.showMeaningAria, { word: card.word })}
               className="home-pop mt-6 flex min-h-[230px] w-full flex-col items-center justify-center rounded-[18px] border border-line-strong bg-panel px-6 py-8 text-center"
             >
               <span className="text-[clamp(1.8rem,4vw,2.4rem)] font-bold tracking-[-0.03em]">{card.word}</span>
@@ -101,7 +106,7 @@ export default function ReviewSession() {
                   <span className="mt-3 max-w-[40ch] text-[0.9rem] italic leading-[1.5] text-text-muted">{card.example}</span>
                 </>
               ) : (
-                <span className="mt-4 text-[0.8rem] text-text-muted-2">Tap or press Space to flip</span>
+                <span className="mt-4 text-[0.8rem] text-text-muted-2">{t.tapSpace}</span>
               )}
             </button>
 
@@ -132,7 +137,7 @@ export default function ReviewSession() {
         />
         <div className="md:text-center">
           <div className="text-[1.4rem] font-bold leading-tight">{i} / {CARDS.length}</div>
-          <div className="text-[0.76rem] text-text-muted">reviewed today</div>
+          <div className="text-[0.76rem] text-text-muted">{t.reviewedToday}</div>
         </div>
       </aside>
     </div>

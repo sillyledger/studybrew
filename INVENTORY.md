@@ -73,15 +73,9 @@ Delete this file before merging.
 - `/roadmap`
 - `/contact`
 
-### Product (7)
+### Product (7) — done
 
-- `/product`
-- `/product/dictionary`
-- `/product/flashcards`
-- `/product/notes-and-import`
-- `/product/stories-and-reads`
-- `/product/tap-a-word`
-- `/product/words-and-review`
+- All 7 pages share one component each in `components/pages/product/`, with the demo panels in `components/product/demos/` taking a `locale`.
 
 ### Who it's for (5)
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SignupButton } from "@/components/FinalCta";
 import { BTN_GHOST, BTN_PRIMARY } from "./styles";
 import { ACCENT, type Accent } from "./accent";
+import { getDict, localizeHref, type Locale } from "@/lib/i18n";
 
 export type FeatureHeroProps = {
   /** Eyebrow after "PRODUCT /", e.g. "Tap a word". */
@@ -14,14 +15,25 @@ export type FeatureHeroProps = {
   tags?: string[];
   /** Colour of the eyebrow and the tag dots. Default teal. */
   accent?: Accent;
+  /** Language of the fixed text (the "Product /" crumb and the buttons). */
+  locale?: Locale;
 };
 
-export default function FeatureHero({ eyebrow, title, lead, secondary, tags = [], accent = "teal" }: FeatureHeroProps) {
+export default function FeatureHero({
+  eyebrow,
+  title,
+  lead,
+  secondary,
+  tags = [],
+  accent = "teal",
+  locale = "en",
+}: FeatureHeroProps) {
+  const dict = getDict(locale);
   return (
     <section className="pt-14 text-center md:pt-[92px]">
       <div className={`text-[0.7rem] font-semibold uppercase tracking-[0.16em] ${ACCENT[accent].text}`}>
-        <Link href="/product" className="underline-offset-4 hover:underline">
-          Product
+        <Link href={localizeHref(locale, "/product")} className="underline-offset-4 hover:underline">
+          {dict.nav.product}
         </Link>{" "}
         / {eyebrow}
       </div>
@@ -30,7 +42,12 @@ export default function FeatureHero({ eyebrow, title, lead, secondary, tags = []
       </h1>
       <p className="mx-auto mt-[22px] max-w-[58ch] text-[1.08rem] leading-[1.6] text-text-muted">{lead}</p>
       <div className="mt-[30px] flex flex-wrap justify-center gap-3">
-        <SignupButton className={BTN_PRIMARY} />
+        <SignupButton
+          className={BTN_PRIMARY}
+          label={dict.common.signUpFree}
+          closedLabel={dict.common.seeRoadmap}
+          roadmapHref={localizeHref(locale, "/roadmap")}
+        />
         {secondary && (
           <a href={secondary.href} className={BTN_GHOST}>
             {secondary.label}
