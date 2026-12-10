@@ -334,7 +334,7 @@ function Player({ src, title, locale }: { src: string; title: string; locale: Lo
                 if (audioRef.current) audioRef.current.currentTime = Number(e.target.value);
               }}
               aria-label={t.progress}
-              aria-valuetext={`${time(current)} / ${time(duration)}`}
+              aria-valuetext={locale === "en" ? `${time(current)} of ${time(duration)}` : `${time(current)} / ${time(duration)}`}
               className="h-1 min-w-0 flex-1 cursor-pointer accent-[var(--accent,#5DCAA5)]"
             />
             <span>{time(duration)}</span>

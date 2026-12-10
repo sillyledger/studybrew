@@ -97,7 +97,12 @@ export function StoryHeader({
               <span className="font-semibold text-accent">{showName}</span>
               {category && <> · {category}</>}
             </span>
-            {minutes > 0 && <span>· {fmt(t.min, { n: minutes })}</span>}
+            {minutes > 0 &&
+              (locale === "en" ? (
+                <span>· {minutes} min</span>
+              ) : (
+                <span>· {fmt(t.min, { n: minutes })}</span>
+              ))}
           </div>
         </div>
       </header>
@@ -112,7 +117,13 @@ export function KeyWordsCard({ keyWords, locale = 'en' }: { keyWords: PublicStor
   return (
     <section aria-labelledby="before-you-listen" className="mt-5 rounded-[20px] bg-cream p-5 text-cream-ink sm:p-6">
       <h2 id="before-you-listen" className="text-[1rem] font-bold tracking-[-0.02em]">
-        {fmt(t.wordsHeading, { n: keyWords.length, label: keyWords.length === 1 ? t.wordOne : t.wordOther })}
+        {locale === "en" ? (
+          <>
+            Before you listen: {keyWords.length} {keyWords.length === 1 ? "word" : "words"} to know
+          </>
+        ) : (
+          fmt(t.wordsHeading, { n: keyWords.length, label: keyWords.length === 1 ? t.wordOne : t.wordOther })
+        )}
       </h2>
       <dl className="mt-3.5 flex flex-col gap-2.5">
         {keyWords.map((k) => (
@@ -212,7 +223,15 @@ export function MoreStories({ heading, items, locale = 'en' }: { heading: string
                 </span>
                 <span className="mt-0.5 block text-[0.88rem] font-semibold leading-[1.35]">{s.title}</span>
                 <span className="mt-0.5 block text-[0.74rem] text-text-muted">
-                  {s.level} · {fmt(getDict(locale).storyPage.min, { n: s.minutes })}
+                  {locale === "en" ? (
+                    <>
+                      {s.level} · {s.minutes} min
+                    </>
+                  ) : (
+                    <>
+                      {s.level} · {fmt(getDict(locale).storyPage.min, { n: s.minutes })}
+                    </>
+                  )}
                 </span>
               </span>
             </a>
