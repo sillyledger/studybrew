@@ -42,7 +42,11 @@ export const ZH_PAGES: readonly string[] = [
   "/about",
   "/checkout",
   "/contact",
+  "/for/learners",
   "/for/mainland-china",
+  "/for/parents",
+  "/for/students",
+  "/for/tutors",
   "/pricing",
   "/roadmap",
 ];
@@ -52,7 +56,11 @@ export const ZH_INDEXED_PAGES: readonly string[] = [
   "/",
   "/about",
   "/contact",
+  "/for/learners",
   "/for/mainland-china",
+  "/for/parents",
+  "/for/students",
+  "/for/tutors",
   "/pricing",
   "/roadmap",
 ];

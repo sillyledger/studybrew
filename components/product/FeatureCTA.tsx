@@ -23,7 +23,12 @@ export default function FeatureCTA({ title, sub, secondary, locale = "en" }: Fea
       </h2>
       <p className="mx-auto mt-3.5 text-[1rem] text-text-muted max-sm:mt-2.5">{sub}</p>
       <div className="mt-[30px] flex flex-wrap justify-center gap-3">
-        <SignupButton className={BTN_PRIMARY} label={t.common.signUpFree} closedLabel={t.common.seeRoadmap} />
+        <SignupButton
+          className={BTN_PRIMARY}
+          label={t.common.signUpFree}
+          closedLabel={t.common.seeRoadmap}
+          roadmapHref={localizeHref(locale, "/roadmap")}
+        />
         <Link href={second.href} className={BTN_GHOST}>
           {second.label}
         </Link>

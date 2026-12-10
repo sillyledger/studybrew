@@ -50,7 +50,12 @@ export default function AudienceHero({
         <p className="mx-auto mt-[22px] max-w-[58ch] text-[1.08rem] leading-[1.6] text-text-muted">{lead}</p>
         {actions ?? (
           <div className="mt-[30px] flex flex-wrap justify-center gap-3">
-            <SignupButton className={BTN_PRIMARY} label={t.common.signUpFree} closedLabel={t.common.seeRoadmap} />
+            <SignupButton
+              className={BTN_PRIMARY}
+              label={t.common.signUpFree}
+              closedLabel={t.common.seeRoadmap}
+              roadmapHref={localizeHref(locale, "/roadmap")}
+            />
             <Link href={second.href} className={BTN_GHOST}>
               {second.label}
             </Link>

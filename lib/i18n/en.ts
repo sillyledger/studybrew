@@ -601,6 +601,484 @@ export const en = {
     emailLabel: "Email",
     emailNote: "Questions, feedback, or just want to say hi: this inbox is read by a real person.",
   },
+    audiencePages: {
+    "learners": {
+      "metaTitle": "For English Learners | Study Brew",
+      "metaDescription": "Stop switching between a dictionary, notes, flashcards and podcasts. Study Brew puts reading, meanings, saved words and review in one place. Built by a learner.",
+      "mergeApps": "Four apps",
+      "mergeNotebook": "One notebook",
+      "eyebrow": "Learners worldwide",
+      "title": "Stop switching apps to learn English.",
+      "lead": "A dictionary here, notes there, flashcards somewhere else. Study Brew puts reading, meanings, saved words and review in one place.",
+      "apps": [
+        {
+          "name": "Dictionary app",
+          "line": "Copy, switch, paste, look up"
+        },
+        {
+          "name": "Notes app",
+          "line": "A word list you never open"
+        },
+        {
+          "name": "Flashcard app",
+          "line": "Type every card by hand"
+        },
+        {
+          "name": "Podcast app",
+          "line": "Audio with no text to check"
+        }
+      ],
+      "rows": [
+        {
+          "text": "Tap a word, the meaning shows under it",
+          "tag": "no switching"
+        },
+        {
+          "text": "Save it with one more tap",
+          "tag": "no copying"
+        },
+        {
+          "text": "Its flashcard is made for you",
+          "tag": "no typing"
+        },
+        {
+          "text": "Stories with audio and text together",
+          "tag": "no guessing"
+        }
+      ],
+      "quote": "I learned English as a second language. I had a dictionary app, a notes app and a flashcard app, and I still forgot most new words within a week. So I put all three in one app.",
+      "quoteTitle": "Built by a learner, not a language school.",
+      "points": [
+        {
+          "lead": "Every story is recorded by a non-native speaker.",
+          "rest": "The pace is slow and clear, the way a learner speaks."
+        },
+        {
+          "lead": "Real voices, nothing generated live.",
+          "rest": "Every story is recorded by a person, and meanings are never made up on the spot."
+        },
+        {
+          "lead": "Independent, no investors.",
+          "rest": "No ads to show you and no data to sell."
+        }
+      ],
+      "benefitsTitle": "What you get out of it.",
+      "benefits": [
+        {
+          "word": "Less time",
+          "title": "Look up words without leaving the text",
+          "body": "No more copying a word into another app and losing your place."
+        },
+        {
+          "word": "More words",
+          "title": "Keep what you look up",
+          "body": "Saved words come back in a short daily review, right before you forget them."
+        },
+        {
+          "word": "Your texts",
+          "title": "Learn from what you already read",
+          "body": "Bring in articles, PDFs and emails. Your own reading becomes your lesson."
+        },
+        {
+          "word": "One price",
+          "title": "$19 a year for Plus",
+          "body": "About $1.60 a month for everything. Free to start, no card needed."
+        },
+        {
+          "word": "Any email",
+          "title": "Sign up from anywhere",
+          "body": "Gmail, Outlook, QQ Mail, 163 or your own domain."
+        },
+        {
+          "word": "Any way to pay",
+          "title": "Pay the way you already do",
+          "body": "Card, PayPal, Apple Pay, Google Pay or Alipay."
+        }
+      ],
+      "compareTitle": "Four apps, or one.",
+      "compareRows": [
+        {
+          "label": "Look up a word",
+          "usual": "Copy it, open a dictionary app, paste",
+          "ours": "Tap it"
+        },
+        {
+          "label": "Keep the word",
+          "usual": "Write it in a notes app",
+          "ours": "Tap Save"
+        },
+        {
+          "label": "Make a flashcard",
+          "usual": "Type the word and meaning again",
+          "ours": "Already done"
+        },
+        {
+          "label": "Practise listening",
+          "usual": "A podcast with no text",
+          "ours": "Stories with audio and tappable text"
+        },
+        {
+          "label": "Review",
+          "usual": "When you remember to",
+          "ours": "A few minutes a day, planned for you"
+        }
+      ],
+      "faqTitle": "Questions learners ask.",
+      "faq": [
+        {
+          "q": "Who makes Study Brew?",
+          "a": "A solo maker who learned English as a second language, and who also records the stories. No language school, no investors."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes. Every story is free, and you can save up to 100 words. Plus adds unlimited words, notebooks and decks for $19 a year.",
+          "link": {
+            "href": "/pricing",
+            "label": "Compare plans"
+          }
+        },
+        {
+          "q": "Can it replace my dictionary and flashcard apps?",
+          "a": "For English, yes. You look up, save and review in the same place, and you can export your words to CSV or Excel anytime."
+        },
+        {
+          "q": "What level is it for?",
+          "a": "Stories are mostly B1–B2, with some A1–A2. Notes and import work at any level, since you bring your own texts."
+        },
+        {
+          "q": "Is there AI in the app?",
+          "a": "Every story is recorded by a person, not an AI voice. Meanings are never made up on the spot."
+        }
+      ],
+      "ctaTitle": "One app for the English you meet.",
+      "ctaSub": "Free to start, from anywhere."
+    },
+    "parents": {
+      "metaTitle": "English Stories for Kids | Study Brew",
+      "metaDescription": "Short, slow English stories for kids at A1–A2 level, with audio. No ads and no autoplay. Free to listen.",
+      "eyebrow": "Parents",
+      "title": "Short English stories for little listeners.",
+      "lead": "Calm stories in simple English, read slowly and clearly. Press play at bedtime, in the car or over breakfast.",
+      "listen": "Listen to a story",
+      "player": {
+        "title": "Lucy and the Windy Day",
+        "meta": "A1–A2 · about 4 min",
+        "chips": [
+          "No ads",
+          "No autoplay",
+          "Audio only"
+        ]
+      },
+      "quote": "Kids learn a language by hearing it again and again. These stories are short, slow and kind, so a parent can press play and know exactly what their child is hearing.",
+      "quoteTitle": "Stories you can trust at bedtime.",
+      "points": [
+        {
+          "lead": "Read by a person.",
+          "rest": "A calm, clear voice. No AI voice."
+        },
+        {
+          "lead": "Simple English.",
+          "rest": "A1–A2 words and short sentences."
+        },
+        {
+          "lead": "Nothing in between.",
+          "rest": "No ads, no autoplay, no next video."
+        }
+      ],
+      "benefitsTitle": "Why parents press play.",
+      "benefits": [
+        {
+          "word": "4 minutes",
+          "title": "Short enough for bedtime",
+          "body": "One story, then lights out."
+        },
+        {
+          "word": "A1–A2",
+          "title": "Easy to follow",
+          "body": "Simple words kids can catch."
+        },
+        {
+          "word": "Same friends",
+          "title": "Characters kids know",
+          "body": "Sara, Lucy, Tom and Ben come back in every story."
+        },
+        {
+          "word": "No screen",
+          "title": "Audio first",
+          "body": "Listen without a video to stare at."
+        },
+        {
+          "word": "Free",
+          "title": "Every story",
+          "body": "No account needed to listen."
+        },
+        {
+          "word": "Anywhere",
+          "title": "Your podcast app",
+          "body": "Also on Spotify, Apple and 小宇宙."
+        }
+      ],
+      "compareTitle": "Kids' videos vs a Study Brew story.",
+      "compareHeaders": {
+        "usual": "Many kids' videos",
+        "ours": "Study Brew"
+      },
+      "compareRows": [
+        {
+          "label": "In between",
+          "usual": "Ads",
+          "ours": "Nothing"
+        },
+        {
+          "label": "When it ends",
+          "usual": "The next video starts",
+          "ours": "It stops"
+        },
+        {
+          "label": "Speed",
+          "usual": "Fast and loud",
+          "ours": "Slow and clear"
+        },
+        {
+          "label": "Screen",
+          "usual": "Needed",
+          "ours": "Not needed"
+        }
+      ],
+      "faqTitle": "Questions parents ask.",
+      "faq": [
+        {
+          "q": "What age are the stories for?",
+          "a": "They're written at A1–A2 level, for kids starting English and for parents learning with them."
+        },
+        {
+          "q": "Are the stories free?",
+          "a": "Yes, every story is free."
+        },
+        {
+          "q": "Who reads the stories?",
+          "a": "A real person, not an AI voice. The pace is slow on purpose."
+        },
+        {
+          "q": "Where can we listen?",
+          "a": "On this site, and on Spotify, Apple and 小宇宙."
+        },
+        {
+          "q": "Can I learn English with my child?",
+          "a": "Yes. Tap any word in the story text to see what it means."
+        }
+      ],
+      "ctaTitle": "Tonight's story is ready.",
+      "ctaSub": "Free, calm and short."
+    },
+    "students": {
+      "metaTitle": "English Vocabulary App for Students | Study Brew",
+      "metaDescription": "Import your course PDFs and class texts, tap the words you don't know, and review them before the test. One notebook per class.",
+      "eyebrow": "Students",
+      "title": "Your course texts, finally readable.",
+      "lead": "Import the PDF your teacher sent, tap the words you don't know, and walk into the test already knowing them.",
+      "secondary": {
+        "href": "/product/notes-and-import",
+        "label": "How import works"
+      },
+      "quote": "When I studied, my textbooks were full of words I didn't know. I looked them up, wrote them down and forgot them before the exam. Study Brew is the notebook I needed in class.",
+      "quoteTitle": "Built for the night before the test, and every night before that.",
+      "points": [
+        {
+          "lead": "Your own course material.",
+          "rest": "PDFs, Word files and pasted text become notes."
+        },
+        {
+          "lead": "One notebook per class.",
+          "rest": "Folders with colours, and ⌘K to find anything."
+        },
+        {
+          "lead": "Words that stick.",
+          "rest": "A few minutes of review a day beats one long night."
+        }
+      ],
+      "benefitsTitle": "Why students use it.",
+      "benefits": [
+        {
+          "word": "300 pages",
+          "title": "Big course PDFs",
+          "body": "Plus imports PDFs up to 300 pages. Pick a page range or split by chapter."
+        },
+        {
+          "word": "Per class",
+          "title": "Notebooks for each subject",
+          "body": "Keep science, history and reading apart."
+        },
+        {
+          "word": "Less cramming",
+          "title": "Short daily review",
+          "body": "Words come back right before you'd forget them."
+        },
+        {
+          "word": "Export",
+          "title": "Word lists to share",
+          "body": "Export to CSV or Excel for a study group or a printout."
+        },
+        {
+          "word": "⌘K",
+          "title": "Find any note",
+          "body": "Search every notebook in seconds."
+        },
+        {
+          "word": "$19",
+          "title": "A year of Plus",
+          "body": "Or stay on Free with 1 notebook and 100 words."
+        }
+      ],
+      "compareTitle": "Studying the old way vs with Study Brew.",
+      "compareHeaders": {
+        "usual": "The old way",
+        "ours": "With Study Brew"
+      },
+      "compareRows": [
+        {
+          "label": "Hard word in a PDF",
+          "usual": "Highlight it and move on",
+          "ours": "Tap it, read the meaning, save it"
+        },
+        {
+          "label": "Vocabulary list",
+          "usual": "A page in your notebook",
+          "ours": "A list per class, built as you read"
+        },
+        {
+          "label": "Before the test",
+          "usual": "Cram the night before",
+          "ours": "A few minutes a day, all term"
+        },
+        {
+          "label": "Finding old notes",
+          "usual": "Scroll through folders",
+          "ours": "⌘K and type"
+        }
+      ],
+      "faqTitle": "Questions students ask.",
+      "faq": [
+        {
+          "q": "Can I import my course PDFs?",
+          "a": "Yes. Free imports up to 10 pages at a time, Plus up to 300. You can pick a page range or split by chapter."
+        },
+        {
+          "q": "Does it help with IELTS or TOEFL reading?",
+          "a": "You can import practice texts and learn their words. Study Brew isn't an official test course."
+        },
+        {
+          "q": "Can I share my words with classmates?",
+          "a": "Export your words to CSV or Excel and share the file."
+        },
+        {
+          "q": "How many imports do I get?",
+          "a": "3 a month on Free, 100 a month on Plus."
+        },
+        {
+          "q": "Will my notes stay private?",
+          "a": "Yes. Your notes are only visible to you."
+        }
+      ],
+      "ctaTitle": "Read the chapter. Keep the words.",
+      "ctaSub": "Free for one notebook. Plus for the whole term."
+    },
+    "tutors": {
+      "metaTitle": "English Tutor Tools | Study Brew",
+      "metaDescription": "A tutor plan is coming to Study Brew: a shared space for your students and lesson words sent straight to their review. Join the waitlist.",
+      "eyebrow": "Tutors",
+      "title": "Your lesson words, in every student's review.",
+      "lead": "The tutor plan is on its way. Share stories and decks with your students, and send the words from each lesson straight into their review.",
+      "joinWaitlist": "Join the waitlist",
+      "previewLabel": "Preview of the tutor plan",
+      "previewNote": "Preview, not live yet",
+      "quote": "As a learner, my best lessons came from tutors who knew which words I kept forgetting. The tutor plan is built so those words don't stay in the lesson.",
+      "quoteTitle": "Built with tutors, not just for them.",
+      "points": [
+        {
+          "lead": "A shared space.",
+          "rest": "One place for you and your students."
+        },
+        {
+          "lead": "Lesson words to review.",
+          "rest": "Send the words from class into each student's daily review."
+        },
+        {
+          "lead": "Early access.",
+          "rest": "Waitlist members try it first and help shape it."
+        }
+      ],
+      "benefitsTitle": "What the tutor plan brings.",
+      "benefitsLabel": "Planned",
+      "benefits": [
+        {
+          "word": "Shared",
+          "title": "A space for your students",
+          "body": "Stories, decks and words in one place."
+        },
+        {
+          "word": "Lesson words",
+          "title": "Straight into their review",
+          "body": "No more word lists sent by chat."
+        },
+        {
+          "word": "Decks",
+          "title": "Share a deck with a class",
+          "body": "Everyone studies the same words."
+        },
+        {
+          "word": "Free stories",
+          "title": "Ready-made material",
+          "body": "Use any Study Brew story in a lesson, free."
+        }
+      ],
+      "compareTitle": "After the lesson, today vs soon.",
+      "compareHeaders": {
+        "usual": "Today",
+        "ours": "With the tutor plan"
+      },
+      "compareRows": [
+        {
+          "label": "Sharing words",
+          "usual": "A list sent by chat",
+          "ours": "Sent to each student's review"
+        },
+        {
+          "label": "Shared material",
+          "usual": "Links in a group chat",
+          "ours": "One space for the class"
+        },
+        {
+          "label": "Practice between lessons",
+          "usual": "Up to the student",
+          "ours": "A short daily review"
+        }
+      ],
+      "faqTitle": "Questions tutors ask.",
+      "faq": [
+        {
+          "q": "When does the tutor plan open?",
+          "a": "It's being built now. Waitlist members hear first."
+        },
+        {
+          "q": "How much will it cost?",
+          "a": "The price isn't set yet."
+        },
+        {
+          "q": "Can my students use Study Brew now?",
+          "a": "Yes. They can sign up free today, and every story is free."
+        },
+        {
+          "q": "Can I use the stories in class?",
+          "a": "Yes. Every story is free to play in a lesson."
+        }
+      ],
+      "bottomTitle": "Be first in line.",
+      "bottomText": "One email when it opens. Nothing else.",
+      "ctaTitle": "Teach the words. Let them stick.",
+      "ctaSub": "Your students can start free today."
+    }
+  },
 };
 
 export type Dict = typeof en;
