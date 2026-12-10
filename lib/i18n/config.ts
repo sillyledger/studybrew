@@ -51,6 +51,7 @@ export const ZH_PAGES: readonly string[] = [
   "/practice",
   "/practice/minimal-pairs",
   "/practice/tongue-twisters",
+  "/help",
   "/pricing",
   "/product",
   "/product/dictionary",
@@ -79,6 +80,7 @@ export const ZH_INDEXED_PAGES: readonly string[] = [
   "/practice",
   "/practice/minimal-pairs",
   "/practice/tongue-twisters",
+  "/help",
   "/pricing",
   "/product",
   "/product/dictionary",
@@ -115,6 +117,8 @@ export function hasChineseVersion(path: string): boolean {
   if (ZH_PAGES.includes(path)) return true;
   // Free English decks: one route each, generated for both locales.
   if (path.startsWith("/flashcards/english/")) return true;
+  // Help articles and topic pages: one route each, generated for both locales.
+  if (path.startsWith("/help/")) return true;
   // Story and character detail pages: one route each, generated for both locales.
   if (path.startsWith("/stories/characters/")) return true;
   if (path.startsWith("/stories/story-valley/")) return true;

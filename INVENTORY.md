@@ -85,9 +85,11 @@ Delete this file before merging.
 - `/for/students`
 - `/for/tutors`
 
-### Help (22)
+### Help (22) — done
 
-- `/help`
+- Shared shell: `components/help/HelpArticle.tsx` (eyebrow + title + read time + prev/next + feedback), `HelpTopicPage.tsx`, `HelpSidebar.tsx`, `HelpPrevNext.tsx`, `HelpFeedback.tsx`, `HelpTip.tsx`, `SoonTag.tsx`, `HelpSearch.tsx`, `Rich.tsx` (inline `<b>`/`<Link>` inside dictionary sentences).
+- Page bodies: `components/pages/HelpHubPage.tsx` + `components/pages/help/*.tsx` (15 articles); demos moved to `components/help/ImportPreview.tsx`, `TapWordPreview.tsx`, `ReviewPreview.tsx`.
+- `/help` (hub, `components/pages/HelpHubPage.tsx`)
 - `/help/account-plans`
 - `/help/account-plans/beta-codes`
 - `/help/account-plans/free-and-plus`
@@ -109,6 +111,8 @@ Delete this file before merging.
 - `/help/words-review/export-your-words`
 - `/help/words-review/how-reviewing-works`
 - `/help/words-review/tap-a-word-save-it`
+
+- Sample words, note titles and screenshot copy inside the demos stay English; only the surrounding copy is translated.
 
 ### Flashcards (5) — done
 

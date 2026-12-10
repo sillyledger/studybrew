@@ -1800,6 +1800,620 @@ export const zhCN: Dict = {
     }
   },
 
+  "help": {
+    "chrome": {
+      "helpCenter": "帮助中心",
+      "titleSuffix": " | Study Brew 帮助",
+      "backToHelp": "\u2190 帮助中心",
+      "navAria": "帮助文章",
+      "soon": "即将上线",
+      "previous": "\u2190 上一篇",
+      "next": "下一篇 \u2192",
+      "moreAria": "更多帮助文章",
+      "feedbackQuestion": "这篇有帮助吗？",
+      "yes": "有帮助",
+      "no": "没帮助",
+      "thanks": "谢谢你的反馈。",
+      "searchPlaceholder": "搜索你想问的问题\u2026",
+      "searchAria": "搜索帮助文章",
+      "resultsAria": "帮助文章",
+      "noResults": "没找到相关文章。换个词试试，或者{contact}。",
+      "contactLink": "联系我们",
+      "tipLabel": "小提示：",
+      "noteLabel": "注意：",
+      "articleCountOne": "{n} 篇文章",
+      "articleCountMany": "{n} 篇文章"
+    },
+    "hub": {
+      "metaTitle": "帮助 | Study Brew",
+      "metaDescription": "关于笔记、单词、复习、故事和账号的简短说明，每一条都告诉你它在 App 的哪里。",
+      "heroEyebrow": "帮助中心",
+      "heroTitle1": "有什么我们可以",
+      "heroTitle2": "帮你弄明白的？",
+      "heroIntro": "选一个话题，答案就摆在上下文里，还配了小预览，告诉你这件事在 App 的哪里发生。",
+      "chips": {
+        "import": "导入笔记",
+        "definitions": "释义",
+        "cup": "杯子",
+        "beta": "内测码"
+      },
+      "newHere": "第一次来？",
+      "noteCrumb": "我的笔记本 / 我们为什么睡觉",
+      "tourCta": "2 分钟导览 \u2192",
+      "topicsLabel": "话题",
+      "startLabel": "从这里开始",
+      "rail": {
+        "notes-notebooks": "笔记和笔记本",
+        "words-review": "单词和复习",
+        "stories-audio": "故事和音频",
+        "account-plans": "账号和套餐",
+        "privacy-data": "隐私和数据"
+      },
+      "stillStuck": "还是没解决？",
+      "stillStuckBody": "真实的问题，会决定我们下一步先修什么。",
+      "contactCta": "联系我们 \u2192",
+      "startHeading": "先看这几篇",
+      "startSub": "第一周最值得知道的三件事。",
+      "guides": [
+        { "title": "5 分钟上手", "body": "读一篇短故事，点一个单词，存下来。不用注册。" },
+        { "title": "把你自己读的东西带进来", "body": "把网页、PDF、Word 文件或粘贴的文字，导入成一篇笔记。" },
+        { "title": "复习是怎么进行的", "body": "为什么存下的词明天还会回来，杯子是什么意思，连续天数怎么算。" }
+      ],
+      "pickHeading": "选一个话题",
+      "pickSub": "每张卡片都会告诉你，答案在 App 的哪里。",
+      "topicCards": {
+        "getting-started": { "body": "头五分钟、游客模式、注册账号。" },
+        "notes-notebooks": { "body": "导入链接和文件、文件夹、搜索和回收站。" },
+        "words-review": { "body": "释义、状态、卡组、导出，还有那只杯子。" },
+        "stories-audio": { "body": "对着原文听、难度、收藏的单词。" },
+        "account-plans": { "body": "内测码、Plus、个人资料和删除数据。" },
+        "privacy-data": { "body": "Study Brew 会存什么，怎么导出或删除。" }
+      },
+      "articlesCount": "{n} 篇文章 \u2192",
+      "demo": {
+        "importTitle": "导入到笔记里",
+        "importSub": "网页 \u00b7 PDF \u00b7 Word \u00b7 文字",
+        "savedWord": "已收藏",
+        "free": "免费版",
+        "plusBeta": "PLUS \u00b7 内测",
+        "privacyBold": "你的单词只属于你",
+        "privacyRest": " \u00b7 随时导出或删除"
+      },
+      "faqHeading": "顺带知道",
+      "faq": [
+        {
+          "q": "试用需要注册吗？",
+          "a": "不用。任何一篇公开故事都能读，也能当游客收藏单词。注册之后，你回来时笔记、单词和连续天数都还在。"
+        },
+        {
+          "q": "Study Brew 用 AI 生成释义吗？",
+          "a": "不用。释义来自导进 App 的免费词典，再加上学习者自己保存下来的意思。没有 AI 写你的笔记，也没有 AI 读故事。"
+        },
+        {
+          "q": "故事音频是从哪里加载的？",
+          "a": "直接从 Study Brew 加载。听故事不需要再注册别的账号，也不用装别的 App，在故事旁边点播放就行。"
+        },
+        {
+          "q": "收藏的单词什么时候会回来？",
+          "a": "收藏的词第二天到期，之后就按间隔重复的节奏回来。「今日」页面上的杯子会显示有多少词在等。"
+        },
+        {
+          "q": "有手机 App 吗？",
+          "a": "在手机浏览器里就能用，有手机版菜单。iPad、iPhone 和 Mac 的原生 App 已经在路线图上了。"
+        }
+      ]
+    },
+    "topics": {
+      "getting-started": {
+        "title": "新手入门",
+        "intro": "头五分钟、游客模式、注册账号。",
+        "metaDescription": "怎么开始用 Study Brew：一分钟存下第一个单词、不注册先当游客试、以及在手机上使用。",
+        "articles": {
+          "get-started-in-5-minutes": {
+            "title": "5 分钟上手",
+            "description": "大约一分钟就能存下第一个单词，不用注册。"
+          },
+          "trying-without-an-account": {
+            "title": "不注册也能先试",
+            "description": "当游客能做什么，以及怎么留住你的单词。"
+          },
+          "using-on-your-phone": {
+            "title": "在手机上使用",
+            "description": "用手机浏览器就能用 Study Brew。"
+          }
+        }
+      },
+      "notes-notebooks": {
+        "title": "笔记和笔记本",
+        "intro": "导入、笔记本和文件夹、搜索和回收站。",
+        "metaDescription": "怎么把网页、PDF、Word 文件和文字导入成笔记，用笔记本和文件夹整理，以及搜索和找回它们。",
+        "articles": {
+          "import-into-a-note": {
+            "title": "导入到笔记里",
+            "description": "网页、PDF、Word 文件或文字都能导进来。"
+          },
+          "notebooks-and-folders": {
+            "title": "笔记本和文件夹",
+            "description": "用笔记本和彩色文件夹整理笔记。"
+          },
+          "search-and-trash": {
+            "title": "搜索和回收站",
+            "description": "快速找到任何一篇笔记，删掉的也能找回来。"
+          }
+        }
+      },
+      "words-review": {
+        "title": "单词和复习",
+        "intro": "收藏单词、复习单词、导出单词。",
+        "metaDescription": "怎么点单词看意思并收藏、每天复习自己的单词，以及导出成 CSV 或 Excel。",
+        "articles": {
+          "tap-a-word-save-it": {
+            "title": "点一下单词，存下来",
+            "description": "看单词是什么意思，然后收藏。"
+          },
+          "how-reviewing-works": {
+            "title": "复习是怎么进行的",
+            "description": "翻面、打分，每天把杯子清空。"
+          },
+          "export-your-words": {
+            "title": "导出你的单词",
+            "description": "把单词下载成 CSV 或 Excel。"
+          }
+        }
+      },
+      "stories-audio": {
+        "title": "故事和音频",
+        "intro": "听故事，也从故事里收藏单词。",
+        "metaDescription": "怎么在这里、Spotify 或 Apple Podcasts 上听 Study Brew 的故事，以及一边读一边听时怎么收藏生词。",
+        "articles": {
+          "listening-to-stories": {
+            "title": "听故事",
+            "description": "在这里、Spotify 或 Apple Podcasts 上播放故事。"
+          },
+          "saving-words-from-stories": {
+            "title": "从故事里收藏单词",
+            "description": "一边读一边听，顺手把单词存下来。"
+          }
+        }
+      },
+      "account-plans": {
+        "title": "账号和套餐",
+        "intro": "免费版和 Plus，还有内测码。",
+        "metaDescription": "免费版和 Plus 各自包含什么，以及怎么用内测码开启 Plus。",
+        "articles": {
+          "free-and-plus": {
+            "title": "免费版和 Plus",
+            "description": "两个套餐各自包含什么。"
+          },
+          "beta-codes": {
+            "title": "内测码",
+            "description": "用内测码开启 Plus。"
+          }
+        }
+      },
+      "privacy-data": {
+        "title": "隐私和数据",
+        "intro": "Study Brew 会存什么，怎么导出或删除。",
+        "metaDescription": "Study Brew 会存什么、绝不会拿你的数据做什么，以及怎么下载你的单词或删除账号。",
+        "articles": {
+          "what-study-brew-stores": {
+            "title": "Study Brew 会存什么",
+            "description": "我们存什么，以及我们绝不会做的事。"
+          },
+          "export-or-delete-your-data": {
+            "title": "导出或删除你的数据",
+            "description": "下载你的单词，或者删除账号。"
+          }
+        }
+      }
+    },
+    "articles": {
+      "get-started-in-5-minutes": {
+        "readTime": "2 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "5 分钟上手 | Study Brew",
+        "metaDescription": "大约一分钟就能存下第一个英文单词，不用注册。第一天用 Study Brew，是这样用的。",
+        "intro": "大约一分钟就能存下第一个英文单词。开始的时候不用注册。",
+        "previewLabel": "预览",
+        "previewWhere": "在哪里发生",
+        "flow": ["读故事", "点单词", "存下来", "复习"],
+        "stepsHeading": "头五分钟",
+        "steps": [
+          { "title": "点「开始」。", "body": "打开 {app}，点{start}。不用邮箱，也不用密码。" },
+          { "title": "选一个话题。", "body": "选你想读的话题，比如旅行、吃饭、健康。会给你一篇短短的、简单的小故事。拿不定主意？点{surprise}。" },
+          { "title": "点一个单词。", "body": "不认识的词，点一下，意思就显示在它下面。" },
+          { "title": "存下来。", "body": "点{save}。想存多少就存多少，然后点{next}。" },
+          { "title": "见到你的第一个单词。", "body": "你会看到第一张单词卡，上面有意思，还有一个例句。" }
+        ],
+        "start": "开始",
+        "surprise": "随便来一篇",
+        "save": "收藏",
+        "next": "下一个",
+        "backHeading": "单词什么时候会回来",
+        "backBody": "存下的单词会再回来，这样你就不会忘。每复习一次，就是喝一小口。",
+        "sips": [
+          { "when": "明天", "sip": "第一口" },
+          { "when": "3 天后", "sip": "第二口" },
+          { "when": "一周后", "sip": "第三口" }
+        ],
+        "cupBody": "{today}页面上的杯子，会显示有多少个单词在等你。",
+        "today": "今日",
+        "keepHeading": "把单词留住",
+        "keepBody": "点{keep}，填上你的邮箱，然后点 Study Brew 邮件里的链接。单词会搬到你的账号里，换手机、换电脑都能用。",
+        "keep": "留住我的单词",
+        "tipEmail": "QQ 邮箱、163、Gmail、Outlook 都能用。",
+        "noteDevice": "不注册的话，单词只存在这台设备上。"
+      },
+      "trying-without-an-account": {
+        "readTime": "1 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "不注册也能先试 | Study Brew",
+        "metaDescription": "当游客能做什么，以及怎么留住你的单词。",
+        "intro": "不用注册就能直接用 Study Brew。不用邮箱，也不用密码。",
+        "guestHeading": "当游客能做什么",
+        "guest": ["读每一篇故事和短文", "点单词并收藏", "每天复习你的单词", "把文字粘贴进笔记"],
+        "accountHeading": "哪些需要免费账号",
+        "account": ["导入链接和文件", "使用内测码", "在另一台手机或电脑上用你的单词"],
+        "makeHeading": "注册账号",
+        "steps": [
+          { "title": "点「注册账号」。", "body": "它在{today}页面最上面。" },
+          { "title": "填上你的邮箱。", "body": "QQ 邮箱、163、Gmail、Outlook 都能用。" },
+          { "title": "点邮件里的链接", "body": "就在 Study Brew 发给你的那封邮件里。" }
+        ],
+        "today": "今日",
+        "makeAccount": "注册账号",
+        "stays": "当游客时存下的东西，都会跟着你。",
+        "note": "当游客时，单词只存在这台设备上。很久不用的游客账号可能会被删除。"
+      },
+      "using-on-your-phone": {
+        "readTime": "1 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "在手机上使用 | Study Brew",
+        "metaDescription": "用手机浏览器就能用 Study Brew。",
+        "intro": "Study Brew 在手机浏览器里就能用，不用装任何东西。",
+        "steps": [
+          { "title": "打开 {app}", "body": "Safari、Chrome 或者任何浏览器都行。" },
+          { "title": "登录", "body": "用你的邮箱。笔记和单词在每台设备上都是同一份。" }
+        ],
+        "aroundHeading": "怎么用",
+        "around": [
+          "点左上角的{menu}按钮，打开今日、故事、短文、复习、单词和你的笔记本。",
+          "点上面的{search}，就能找到一篇笔记。",
+          "读故事、点单词的时候，故事音频会在屏幕底部继续播。"
+        ],
+        "menu": "菜单",
+        "search": "搜索",
+        "tipHome": "把 app.studybrew.co 添加到主屏幕，一点就能打开。",
+        "noteApps": "iPhone、iPad 和 Mac 的原生 App 已经在{roadmap}上了。",
+        "roadmap": "路线图"
+      },
+      "import-into-a-note": {
+        "readTime": "3 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "导入到笔记里 | Study Brew",
+        "metaDescription": "把网页、Word 文件、PDF 或你自己写的文字导进来，变成 Study Brew 里的一篇笔记。",
+        "intro": "把网页、课上发的文件，或者你自己写的文字导进来。Study Brew 会把它变成笔记本里一篇干净的笔记，可以直接读、直接标注。里面每个词都能点开看意思。",
+        "previewLabel": "预览",
+        "previewWhere": "在哪里发生",
+        "previewTitle": "导入到笔记里",
+        "previewBadge": "新",
+        "previewAria": "导入方式",
+        "previewTabs": [
+          { "label": "粘贴链接", "box": "news-site.com/why-we-sleep", "hint": "网页" },
+          { "label": "上传文件", "box": "把 .docx、.txt 或 PDF 拖到这里", "hint": "PDF \u00b7 Word \u00b7 文字" },
+          { "label": "粘贴文字", "box": "粘贴或输入你的文字\u2026", "hint": "长度不限" }
+        ],
+        "previewCta": "导入 \u2192",
+        "waysHeading": "三种导入方式",
+        "steps": [
+          { "title": "粘贴链接。", "body": "粘贴文章或网页的地址。Study Brew 只留正文，菜单和广告都去掉。" },
+          { "title": "上传文件。", "body": "可以选 Word 文件（{docx}）、文本文件（{txt}），或者 PDF。" },
+          { "title": "粘贴文字。", "body": "粘贴或输入什么都行：课堂笔记、一封邮件、一章书。" }
+        ],
+        "docx": ".docx",
+        "txt": ".txt",
+        "afterSteps": "然后点{import}。笔记会马上打开，并存进你导入时选的那个笔记本里。",
+        "import": "导入",
+        "tipGuest": "还没注册就来试？文字可以直接粘贴。导入链接和文件需要一个免费账号。",
+        "pdfHeading": "PDF",
+        "pdfBody": "PDF 导入还在内测。PDF 是在你的浏览器里读的，不会被上传，只会发出文字内容。导入前你可以选页码范围。",
+        "limitsHeading": "额度",
+        "limitSr": "额度",
+        "free": "免费版",
+        "plus": "Plus",
+        "limits": [
+          { "label": "每月导入次数", "free": "3", "plus": "100" },
+          { "label": "每次导入的 PDF 页数", "free": "10", "plus": "300" },
+          { "label": "Word 或文本文件大小", "free": "4 MB", "plus": "4 MB" },
+          { "label": "PDF 文件大小", "free": "50 MB", "plus": "50 MB" }
+        ],
+        "noteLimits": "额度只限制新的导入。阅读、编辑、复习和导出一直都能用。"
+      },
+      "notebooks-and-folders": {
+        "readTime": "2 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "笔记本和文件夹 | Study Brew",
+        "metaDescription": "用笔记本和彩色文件夹整理你的笔记。",
+        "intro": "笔记本能把笔记理清楚。每门课、每个话题、每个目标，都可以建一个。",
+        "makeHeading": "建一个笔记本",
+        "makeBody": "打开{notebooks}，点{newNotebook}，给它起个名字。",
+        "notebooks": "笔记本",
+        "newNotebook": "新建笔记本",
+        "addHeading": "加笔记",
+        "addBody": "打开一个笔记本，点{newNote}。你也可以{import}网页、文件或文字。",
+        "newNote": "新建笔记",
+        "import": "导入",
+        "foldersHeading": "文件夹",
+        "steps": [
+          { "title": "点「新建文件夹」", "body": "在笔记本里面。" },
+          { "title": "起个名字，选一个颜色。", "body": "" },
+          { "title": "把笔记移进去", "body": "用笔记菜单里的{moveTo}。" }
+        ],
+        "moveTo": "移动到",
+        "noFolder": "没放进文件夹的笔记，会列在{label}下面。",
+        "noFolderLabel": "未分类笔记",
+        "wordsHeading": "这个笔记本里的单词",
+        "wordsBody": "每个笔记本都会列出它的笔记里存过的单词，就在{label}下面。",
+        "wordsLabel": "这个笔记本里的单词",
+        "notePlan": "免费版可以建 1 个笔记本，文件夹想建多少都行。{plus}的笔记本不限量。",
+        "plus": "Plus"
+      },
+      "search-and-trash": {
+        "readTime": "1 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "搜索和回收站 | Study Brew",
+        "metaDescription": "快速找到任何一篇笔记，删掉的也能找回来。",
+        "searchHeading": "搜索",
+        "searchBody": "按{cmd}（Windows 上是{ctrl}），或者点菜单里的{search}。输入标题或正文里的字，就能找到笔记本和笔记。",
+        "cmd": "\u2318K",
+        "ctrl": "Ctrl+K",
+        "search": "搜索",
+        "searchBody2": "还没输入的时候，会显示你最近的 5 篇笔记。用方向键选，按{enter}打开，按{esc}关掉。",
+        "enter": "回车",
+        "esc": "Esc",
+        "trashHeading": "回收站",
+        "trashBody": "删掉的笔记本和笔记会进{trash}，就在菜单里的「我的笔记」下面。",
+        "trash": "回收站",
+        "thButton": "按钮",
+        "thDoes": "作用",
+        "buttons": [
+          { "label": "恢复", "does": "放回原来的位置" },
+          { "label": "彻底删除", "does": "立刻删掉" },
+          { "label": "清空回收站", "does": "把回收站里的全删掉" }
+        ],
+        "noteTrash": "回收站里的东西，30 天后会被彻底删除。"
+      },
+      "tap-a-word-save-it": {
+        "readTime": "2 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "点一下单词，存下来 | Study Brew",
+        "metaDescription": "在 Study Brew 里点任意一个单词就能看意思，再点一下就能收藏，以后在复习里见到它。",
+        "intro": "有个词不认识？点它。意思马上出来，再点一下就能收藏。",
+        "previewLabel": "预览",
+        "previewWhere": "在哪里发生",
+        "previewSave": "收藏",
+        "previewSaved": "已收藏",
+        "storiesHeading": "在故事和短文里",
+        "steps": [
+          { "title": "点一个单词。", "body": "意思会在一个小框里打开。" },
+          { "title": "点「收藏」。", "body": "这个词在正文里出现的地方，都会加上一条青色的下划线。" }
+        ],
+        "notesHeading": "在你自己的笔记里",
+        "notesBody": "选中一个词或一句话，然后点{saveWord}。意思会显示在它下面。想把释义收起来，就把笔记顶部的{defs}关掉。",
+        "saveWord": "+ 收藏",
+        "defs": "单词下显示释义",
+        "afterHeading": "收藏之后",
+        "afterBody": "每个收藏的词都会进{words}，并且{review}。在正文旁边的单词列表里，打开一个词的菜单，可以：",
+        "words": "单词",
+        "review": "在复习里回来",
+        "menu": [
+          { "title": "改意思：", "body": "从词典里换一个释义" },
+          { "title": "移动到卡组", "body": "" },
+          { "title": "移除", "body": "" }
+        ],
+        "tipDotted": "标着{dotted}的，是这篇里要求掌握的单词。点一下就能看意思。",
+        "dotted": "黄色虚线",
+        "noteMeanings": "释义来自免费的词典，不是 AI 生成的。"
+      },
+      "how-reviewing-works": {
+        "readTime": "2 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "复习是怎么进行的 | Study Brew",
+        "metaDescription": "收藏的单词在 Study Brew 里怎么回来：翻卡片、打分，看着杯子一点点空掉。",
+        "intro": "你收藏的每个词，都会在复习里回来。每天花几分钟复习，就能把它记住。",
+        "previewLabel": "预览",
+        "previewWhere": "在哪里发生",
+        "previewFront": "把卡片翻回正面",
+        "previewBack": "翻开卡片看意思",
+        "previewHint": "点一下翻面，或者按空格",
+        "again": "重来",
+        "good": "记得",
+        "easy": "很简单",
+        "stepsHeading": "一次复习是这样走的",
+        "steps": [
+          { "title": "打开复习。", "body": "点菜单里的{review}，或者从{today}开始。" },
+          { "title": "翻卡片。", "body": "看着这个词，先想想它是什么意思，然后点一下卡片翻面。" },
+          { "title": "打个分。", "body": "忘了就点{again}，记得就点{good}，觉得特别简单就点{easy}。" }
+        ],
+        "review": "复习",
+        "today": "今日",
+        "whenHeading": "单词什么时候会回来",
+        "thYou": "你点的",
+        "thBack": "单词回来的时间",
+        "ratings": [
+          { "label": "重来", "when": "这一轮里稍后再出现" },
+          { "label": "记得", "when": "1 天后，再 3 天后，之后一次比一次久" },
+          { "label": "很简单", "when": "4 天后，之后隔得更久" }
+        ],
+        "cupHeading": "杯子",
+        "cupBody": "杯子显示还有多少单词在等你。点{good}和{easy}会喝掉一口；点{again}，这个词就留在杯子里，直到你记住它。",
+        "cupBody2": "等着的单词越多，杯子就越大：",
+        "cups": [
+          { "name": "浓缩", "size": "50 个词以内" },
+          { "name": "美式", "size": "100 个词以内" },
+          { "name": "大杯拿铁", "size": "200 个词以内" }
+        ],
+        "streakHeading": "连续复习",
+        "streakBody": "每天至少复习一个词，连续天数就会一直往下走。在复习页面里能看到，就在{learned}和{reviewed}旁边。",
+        "learned": "这周学会的",
+        "reviewed": "今天复习的",
+        "tipKeys": "在电脑上，按{space}翻面，按{one}、{two}或{three}打分。",
+        "space": "空格",
+        "one": "1",
+        "two": "2",
+        "three": "3"
+      },
+      "export-your-words": {
+        "readTime": "1 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "导出你的单词 | Study Brew",
+        "metaDescription": "把单词下载成 CSV 或 Excel。",
+        "intro": "你的单词是你的。免费版和 Plus 都能随时下载。",
+        "steps": [
+          { "title": "打开「单词」。", "body": "" },
+          { "title": "点「导出」。", "body": "" },
+          { "title": "选一种格式：", "body": "CSV 文件或 Excel（.xlsx）。" }
+        ],
+        "afterSteps": "先选中单词，就只导出选中的那些；不选就导出全部。",
+        "fileHeading": "文件里有什么",
+        "fileBody": "每个单词一行，包含这些列：",
+        "columns": [
+          "单词",
+          "词性",
+          "意思",
+          "例句",
+          "状态",
+          "来源",
+          "来自",
+          "卡组",
+          "下次复习",
+          "收藏时间"
+        ],
+        "tipCsv": "CSV 可以导入 Anki、Quizlet 和大多数 App。Excel 文件用 Excel 和 Numbers 都能打开。"
+      },
+      "listening-to-stories": {
+        "readTime": "2 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "听故事 | Study Brew",
+        "metaDescription": "在这里、Spotify 或 Apple Podcasts 上播放故事。",
+        "intro": "每篇故事都免费。可以读，可以听，也可以一边读一边听。",
+        "findHeading": "找一篇故事",
+        "findBody": "打开{stories}，按难度、节目或角色筛选。",
+        "stories": "故事",
+        "listenHeading": "听",
+        "listenBody": "在{listen}框里，选一个播放的地方：",
+        "listen": "听",
+        "places": [
+          "{playHere}Study Brew 自带的播放器",
+          "{spotify}或{apple}，如果这篇故事也上了那里"
+        ],
+        "playHere": "在这里播放：",
+        "spotify": "Spotify",
+        "apple": "Apple Podcasts",
+        "speedsBody": "自带的播放器有三档速度：{s1}、{s2}和{s3}。还可以往后退或往前跳 10 秒。",
+        "stickyBody": "往下翻的时候，播放器会留在屏幕底部，方便你一边看一边听。",
+        "tipSlow": "第一次先试 0.75\u00d7，再用 1\u00d7 听一遍。",
+        "noteReal": "每篇故事都是真人读的，不是 AI。"
+      },
+      "saving-words-from-stories": {
+        "readTime": "1 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "从故事里收藏单词 | Study Brew",
+        "metaDescription": "一边读一边听，顺手把单词存下来。",
+        "intro": "从故事里收藏单词，和短文里是一样的。",
+        "steps": [
+          { "title": "点一个单词。", "body": "意思会在一个小框里打开。" },
+          { "title": "点「收藏」。", "body": "它会加上青色下划线，连同出处一起进{words}。" }
+        ],
+        "words": "单词",
+        "knowHeading": "要求掌握的单词",
+        "knowBody": "很多故事开头有 3 个要求掌握的单词。在你收藏之前，它们在正文里标着{dotted}。",
+        "dotted": "黄色虚线",
+        "quizHeading": "小测",
+        "quizBody": "有些故事最后有一道小题，看看你读懂了多少。",
+        "tipKeep": "点单词的时候，音频可以继续播。播放器会一直留在屏幕底部。"
+      },
+      "free-and-plus": {
+        "readTime": "2 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "免费版和 Plus | Study Brew",
+        "metaDescription": "两个套餐各自包含什么。",
+        "intro": "每篇故事都免费，对所有人都一样。Plus 是给你带自己的材料进来用的。",
+        "featureSr": "功能",
+        "free": "免费版",
+        "plus": "Plus",
+        "plans": [
+          { "label": "故事、短文和练习", "free": "全部", "plus": "全部" },
+          { "label": "每日复习", "free": "有", "plus": "有" },
+          { "label": "收藏的单词", "free": "100 个", "plus": "不限" },
+          { "label": "笔记本", "free": "1 个", "plus": "不限" },
+          { "label": "自己的卡组", "free": "1 个", "plus": "不限" },
+          { "label": "导入", "free": "每月 3 次", "plus": "每月 100 次" },
+          { "label": "PDF 页数", "free": "最多 10 页", "plus": "最多 300 页" },
+          { "label": "笔记里的图片", "free": "约 100 张", "plus": "约 10,000 张" },
+          { "label": "导出单词", "free": "可以", "plus": "可以" }
+        ],
+        "limitHeading": "用满额度之后",
+        "limitBody": "超过额度就不能再往里加新东西了。已经有的都还在：照样能读、能改、能复习、能导出。",
+        "payHeading": "怎么付 Plus",
+        "payBody": "Plus 是按年订阅，每年续一次，直到你取消，随时都能取消。在中国大陆，也可以选一次性付一年、之后不续费的那种。年付和一次性付一年，都能用支付宝或银行卡。价格看{pricing}。",
+        "pricing": "价格页",
+        "noteStop": "停止付费之后，会回到免费版，单词、笔记和卡组一个都不会少。"
+      },
+      "beta-codes": {
+        "readTime": "1 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "内测码 | Study Brew",
+        "metaDescription": "用内测码开启 Plus。",
+        "intro1": "内测已经结束了。内测码只按邀请发放，所以没法应要求单独发一个。",
+        "intro2": "内测期间，有些人会拿到一个能开启 Plus 的码。",
+        "stepAccount": "先注册一个免费账号。",
+        "stepAccountBody": "内测码对游客无效。",
+        "stepSettings": "打开设置",
+        "stepSettingsBody": "，然后点{plan}。",
+        "plan": "套餐",
+        "stepCode": "填入你的内测码",
+        "stepCodeBody": "，然后点{apply}。",
+        "apply": "应用",
+        "troubleHeading": "如果没成功",
+        "trouble": [
+          { "title": "检查一下码。", "body": "大小写和空格都不影响。" },
+          { "title": "已经用完了：", "body": "这个码没有剩余次数了。" },
+          { "title": "已经是 Plus 了：", "body": "你不需要再用码。" }
+        ],
+        "noteOne": "每个账号只能用一次内测码。",
+        "stuck": "还是不行？{contact}。",
+        "contact": "联系我们"
+      },
+      "what-study-brew-stores": {
+        "readTime": "2 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "Study Brew 会存什么 | Study Brew",
+        "metaDescription": "我们存什么，以及我们绝不会做的事。",
+        "intro": "Study Brew 只保存维持你账号运行所必需的东西。",
+        "keepHeading": "我们会存",
+        "keep": [
+          "你的邮箱，以及经过安全加密的密码",
+          "你的名字，如果你填了的话",
+          "你做的内容：收藏的单词、笔记、笔记本、卡组、复习记录和设置",
+          "你导入的内容：粘贴的文字、文件和链接"
+        ],
+        "neverHeading": "我们不会做",
+        "never": ["不会卖你的数据", "不会给你看广告", "不会拿你的数据去训练 AI"],
+        "noTracking": "App 里没有跟踪，也没有统计。网站用 Google Analytics 统计访问量。",
+        "tipPdf": "PDF 是在你的浏览器里读的，不会被上传，只会发出文字内容。",
+        "policy": "详细说明都在{policy}里。",
+        "policyLink": "隐私政策"
+      },
+      "export-or-delete-your-data": {
+        "readTime": "1 分钟读完 \u00b7 2026 年 11 月更新",
+        "metaTitle": "导出或删除你的数据 | Study Brew",
+        "metaDescription": "下载你的单词，或者删除账号。",
+        "downloadHeading": "下载你的单词",
+        "downloadBody": "打开{words}，点{export}。",
+        "words": "单词",
+        "export": "导出",
+        "deleteHeading": "删除账号",
+        "stepSettings": "打开设置",
+        "stepSettingsBody": "，然后点{account}。",
+        "account": "账号",
+        "stepDelete": "点「删除我的账号」",
+        "stepDeleteBody": "，就在最下面。",
+        "afterDelete": "这会删掉你的账号、笔记本、收藏的单词、卡组和复习记录，而且没法撤销。",
+        "tipExport": "想留下这些单词，先导出再删。",
+        "elseHeading": "还有别的问题",
+        "elseBody": "{email}，我们帮你查看、修改或删除你的数据。",
+        "email": "发邮件给我们"
+      }
+    }
+  },
+
   "practice": {
     "hub": {
       "metaTitle": "练习 | Study Brew",

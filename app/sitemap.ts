@@ -54,19 +54,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return { ...route, alternates };
   });
 
-  const helpRoutes: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/help`, changeFrequency: "monthly", priority: 0.5 },
-    ...HELP_TOPICS.map((topic) => ({
-      url: `${BASE_URL}${helpTopicHref(topic.slug)}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    })),
-    ...HELP_ARTICLES.filter((a) => a.live).map((article) => ({
-      url: `${BASE_URL}${helpArticleHref(article)}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    })),
-  ];
+  const helpZhRoutes: MetadataRoute.Sitemap = [];
+  const localizedHelpRoutes: MetadataRoute.Sitemap = (
+    [
+      { url: `${BASE_URL}/help`, changeFrequency: "monthly" as const, priority: 0.5 },
+      ...HELP_TOPICS.map((topic) => ({
+        url: `${BASE_URL}${helpTopicHref(topic.slug)}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      })),
+      ...HELP_ARTICLES.filter((a) => a.live).map((article) => ({
+        url: `${BASE_URL}${helpArticleHref(article)}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      })),
+    ] satisfies MetadataRoute.Sitemap
+  ).map((route) => {
+    const path = route.url.slice(BASE_URL.length);
+    const alternates = {
+      languages: {
+        en: `${BASE_URL}${path}`,
+        "zh-CN": `${BASE_URL}${zhPath(path)}`,
+        "x-default": `${BASE_URL}${path}`,
+      },
+    };
+    helpZhRoutes.push({ ...route, url: `${BASE_URL}${zhPath(path)}`, alternates });
+    return { ...route, alternates };
+  });
 
   const deckZhRoutes: MetadataRoute.Sitemap = [];
   const localizedDeckRoutes: MetadataRoute.Sitemap = CATEGORIES.filter(
@@ -188,5 +202,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return { ...route, alternates };
   });
 
-  return [...localizedStaticRoutes, ...zhRoutes, ...helpRoutes, ...localizedDeckRoutes, ...deckZhRoutes, ...localizedCharacterRoutes, ...characterZhRoutes, ...localizedStoryRoutes, ...storyZhRoutes, ...localizedValleyRoutes, ...valleyZhRoutes];
+  return [...localizedStaticRoutes, ...zhRoutes, ...localizedHelpRoutes, ...helpZhRoutes, ...localizedDeckRoutes, ...deckZhRoutes, ...localizedCharacterRoutes, ...characterZhRoutes, ...localizedStoryRoutes, ...storyZhRoutes, ...localizedValleyRoutes, ...valleyZhRoutes];
 }

@@ -1793,6 +1793,620 @@ export const en = {
     }
   },
 
+  "help": {
+    "chrome": {
+      "helpCenter": "Help center",
+      "titleSuffix": " | Study Brew Help",
+      "backToHelp": "\u2190 Help Center",
+      "navAria": "Help articles",
+      "soon": "Soon",
+      "previous": "\u2190 Previous",
+      "next": "Next \u2192",
+      "moreAria": "More help articles",
+      "feedbackQuestion": "Was this article helpful?",
+      "yes": "Yes",
+      "no": "No",
+      "thanks": "Thanks for the feedback.",
+      "searchPlaceholder": "Search for an answer\u2026",
+      "searchAria": "Search help articles",
+      "resultsAria": "Help articles",
+      "noResults": "No articles found. Try another word, or {contact}.",
+      "contactLink": "contact us",
+      "tipLabel": "Tip:",
+      "noteLabel": "Note:",
+      "articleCountOne": "{n} article",
+      "articleCountMany": "{n} articles"
+    },
+    "hub": {
+      "metaTitle": "Help | Study Brew",
+      "metaDescription": "Short guides for notes, words, review, stories and your account, with previews of where each thing happens in the app.",
+      "heroEyebrow": "Help center",
+      "heroTitle1": "What can we help ",
+      "heroTitle2": "you figure out?",
+      "heroIntro": "Pick a topic and see the answers in context, with little previews of where each thing happens in the app.",
+      "chips": {
+        "import": "Import a note",
+        "definitions": "Definitions",
+        "cup": "The cup",
+        "beta": "Beta codes"
+      },
+      "newHere": "New here?",
+      "noteCrumb": "MY NOTEBOOK / WHY WE SLEEP",
+      "tourCta": "Take the 2-minute tour \u2192",
+      "topicsLabel": "Topics",
+      "startLabel": "Start here",
+      "rail": {
+        "notes-notebooks": "Notes & notebooks",
+        "words-review": "Words & review",
+        "stories-audio": "Stories & audio",
+        "account-plans": "Account & plans",
+        "privacy-data": "Privacy & data"
+      },
+      "stillStuck": "Still stuck?",
+      "stillStuckBody": "Real questions shape what gets fixed next.",
+      "contactCta": "Contact us \u2192",
+      "startHeading": "Start with these",
+      "startSub": "The three things worth knowing in your first week.",
+      "guides": [
+        { "title": "Get started in 5 minutes", "body": "Read a short story, tap a word and save it. No account needed." },
+        { "title": "Bring in your own text", "body": "Import a web page, PDF, Word file or pasted text as a note." },
+        { "title": "How reviewing works", "body": "Why saved words return tomorrow, what the cup means, how streaks count." }
+      ],
+      "pickHeading": "Pick a topic",
+      "pickSub": "Each card shows where the answer lives in the app.",
+      "topicCards": {
+        "getting-started": { "body": "First five minutes, guest mode, making an account." },
+        "notes-notebooks": { "body": "Importing links and files, folders, search and trash." },
+        "words-review": { "body": "Definitions, statuses, decks, exports and the cup." },
+        "stories-audio": { "body": "Listening with the transcript, levels, saved words." },
+        "account-plans": { "body": "Beta codes, Plus, details and deleting your data." },
+        "privacy-data": { "body": "What Study Brew stores, and how to export or delete it." }
+      },
+      "articlesCount": "{n} articles \u2192",
+      "demo": {
+        "importTitle": "Import into a note",
+        "importSub": "Web page \u00b7 PDF \u00b7 Word \u00b7 text",
+        "savedWord": "saved word",
+        "free": "Free",
+        "plusBeta": "PLUS \u00b7 BETA",
+        "privacyBold": "Your words stay yours",
+        "privacyRest": " \u00b7 export or delete any time"
+      },
+      "faqHeading": "Good to know",
+      "faq": [
+        {
+          "q": "Do I need an account to try it?",
+          "a": "No. Read any public story and save a word as a guest. An account keeps your notes, words and streak when you come back."
+        },
+        {
+          "q": "Does Study Brew use AI for definitions?",
+          "a": "No. Definitions come from free dictionaries imported into the app, plus meanings learners save over time. No AI writes your notes or speaks the stories."
+        },
+        {
+          "q": "Where does story audio load from?",
+          "a": "From Study Brew itself. You don't need another account or app to listen. Just press play next to the story."
+        },
+        {
+          "q": "When do saved words come back?",
+          "a": "Words you save are due the next day, then on a spaced-repetition schedule. The cup on Today shows how many are waiting."
+        },
+        {
+          "q": "Is there a phone app?",
+          "a": "The app works in the browser on your phone with a mobile menu. Native iPad, iPhone and Mac apps are on the roadmap."
+        }
+      ]
+    },
+    "topics": {
+      "getting-started": {
+        "title": "Getting started",
+        "intro": "First five minutes, guest mode, making an account.",
+        "metaDescription": "How to start with Study Brew: save your first word in a minute, try it as a guest without an account, and use it on your phone.",
+        "articles": {
+          "get-started-in-5-minutes": {
+            "title": "Get started in 5 minutes",
+            "description": "Save your first word in about a minute, no account needed."
+          },
+          "trying-without-an-account": {
+            "title": "Trying it without an account",
+            "description": "What you can do as a guest, and how to keep your words."
+          },
+          "using-on-your-phone": {
+            "title": "Using it on your phone",
+            "description": "Use Study Brew in your phone's browser."
+          }
+        }
+      },
+      "notes-notebooks": {
+        "title": "Notes & notebooks",
+        "intro": "Importing, notebooks and folders, search and trash.",
+        "metaDescription": "How to import web pages, PDFs, Word files and text into notes, keep them in notebooks and folders, and search or restore them.",
+        "articles": {
+          "import-into-a-note": {
+            "title": "Import into a note",
+            "description": "Bring in a web page, PDF, Word file or text."
+          },
+          "notebooks-and-folders": {
+            "title": "Notebooks & folders",
+            "description": "Keep your notes in notebooks and coloured folders."
+          },
+          "search-and-trash": {
+            "title": "Search and trash",
+            "description": "Find any note fast, and get deleted ones back."
+          }
+        }
+      },
+      "words-review": {
+        "title": "Words & review",
+        "intro": "Saving words, reviewing them, and exporting them.",
+        "metaDescription": "How to tap a word to see its meaning and save it, review your words each day, and export them as CSV or Excel.",
+        "articles": {
+          "tap-a-word-save-it": {
+            "title": "Tap a word, save it",
+            "description": "See what a word means and save it."
+          },
+          "how-reviewing-works": {
+            "title": "How reviewing works",
+            "description": "Flip, rate, and empty the cup each day."
+          },
+          "export-your-words": {
+            "title": "Export your words",
+            "description": "Download your words as CSV or Excel."
+          }
+        }
+      },
+      "stories-audio": {
+        "title": "Stories & audio",
+        "intro": "Listening to stories and saving words from them.",
+        "metaDescription": "How to listen to Study Brew stories here, on Spotify or on Apple Podcasts, and save new words while you read and listen.",
+        "articles": {
+          "listening-to-stories": {
+            "title": "Listening to stories",
+            "description": "Play stories here, on Spotify or Apple Podcasts."
+          },
+          "saving-words-from-stories": {
+            "title": "Saving words from stories",
+            "description": "Save words while you read and listen."
+          }
+        }
+      },
+      "account-plans": {
+        "title": "Account & plans",
+        "intro": "Free and Plus, and beta codes.",
+        "metaDescription": "What the Free and Plus plans include, and how to turn on Plus with a beta code.",
+        "articles": {
+          "free-and-plus": {
+            "title": "Free and Plus",
+            "description": "What each plan includes."
+          },
+          "beta-codes": {
+            "title": "Beta codes",
+            "description": "Turn on Plus with a beta code."
+          }
+        }
+      },
+      "privacy-data": {
+        "title": "Privacy & data",
+        "intro": "What Study Brew stores, and how to export or delete it.",
+        "metaDescription": "What Study Brew stores and never does with your data, and how to download your words or delete your account.",
+        "articles": {
+          "what-study-brew-stores": {
+            "title": "What Study Brew stores",
+            "description": "What we keep, and what we never do."
+          },
+          "export-or-delete-your-data": {
+            "title": "Export or delete your data",
+            "description": "Download your words or delete your account."
+          }
+        }
+      }
+    },
+    "articles": {
+      "get-started-in-5-minutes": {
+        "readTime": "2 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "Get started in 5 minutes | Study Brew",
+        "metaDescription": "Save your first English word in about a minute, with no account. Here is how Study Brew works on day one.",
+        "intro": "Save your first English word in about a minute. You don't need an account to start.",
+        "previewLabel": "Preview",
+        "previewWhere": "Where it happens",
+        "flow": ["Read", "Tap a word", "Save it", "Review"],
+        "stepsHeading": "Your first five minutes",
+        "steps": [
+          { "title": "Press Start.", "body": "Go to {app} and press {start}. No email or password yet." },
+          { "title": "Pick a topic.", "body": "Choose what you want to read about, like Travel, Food or Health. You get a short, easy story. Not sure? Tap {surprise}." },
+          { "title": "Tap a word.", "body": "Tap any word you don't know. Its meaning shows right under it." },
+          { "title": "Save it.", "body": "Tap {save}. Save as many as you like, then tap {next}." },
+          { "title": "Meet your first word.", "body": "You see your first word card, with its meaning and an example." }
+        ],
+        "start": "Start",
+        "surprise": "Surprise me",
+        "save": "Save word",
+        "next": "Next",
+        "backHeading": "When your words come back",
+        "backBody": "Saved words come back so you don't forget them. Each review is a sip.",
+        "sips": [
+          { "when": "Tomorrow", "sip": "1st sip" },
+          { "when": "In 3 days", "sip": "2nd sip" },
+          { "when": "In a week", "sip": "3rd sip" }
+        ],
+        "cupBody": "The cup on {today} shows how many words are waiting.",
+        "today": "Today",
+        "keepHeading": "Keep your words",
+        "keepBody": "Tap {keep} and type your email. Then tap the link in the email from Study Brew. Your words move to your account, so you can use them on any phone or computer.",
+        "keep": "Keep my words",
+        "tipEmail": "All email works, including QQ, 163, Gmail and Outlook.",
+        "noteDevice": "Without an account, your words are on this device only."
+      },
+      "trying-without-an-account": {
+        "readTime": "1 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "Trying it without an account | Study Brew",
+        "metaDescription": "What you can do as a guest, and how to keep your words.",
+        "intro": "You can use Study Brew right away as a guest. No email, no password.",
+        "guestHeading": "What you can do as a guest",
+        "guest": ["Read every story and read", "Tap words and save them", "Review your words every day", "Paste text into a note"],
+        "accountHeading": "What needs a free account",
+        "account": ["Importing links and files", "Using a beta code", "Your words on another phone or computer"],
+        "makeHeading": "Make your account",
+        "steps": [
+          { "title": "Tap Make an account.", "body": "You find it at the top of {today}." },
+          { "title": "Type your email.", "body": "All email works, including QQ, 163, Gmail and Outlook." },
+          { "title": "Tap the link", "body": "in the email from Study Brew." }
+        ],
+        "today": "Today",
+        "makeAccount": "Make an account",
+        "stays": "Everything you saved as a guest stays with you.",
+        "note": "As a guest, your words are on this device only. Guest accounts that are not used for a long time may be deleted."
+      },
+      "using-on-your-phone": {
+        "readTime": "1 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "Using it on your phone | Study Brew",
+        "metaDescription": "Use Study Brew in your phone's browser.",
+        "intro": "Study Brew works in the browser on your phone. There is nothing to install.",
+        "steps": [
+          { "title": "Open {app}", "body": "in Safari, Chrome or any browser." },
+          { "title": "Sign in", "body": "with your email. Your notes and words are the same on every device." }
+        ],
+        "aroundHeading": "Getting around",
+        "around": [
+          "Tap the {menu} button at the top left to open Today, Stories, Reads, Review, Words and your notebooks.",
+          "Tap {search} at the top to find a note.",
+          "Story audio keeps playing at the bottom of the screen while you read and tap words."
+        ],
+        "menu": "menu",
+        "search": "Search",
+        "tipHome": "Add app.studybrew.co to your home screen to open it in one tap.",
+        "noteApps": "Apps for iPhone, iPad and Mac are on the {roadmap}.",
+        "roadmap": "roadmap"
+      },
+      "import-into-a-note": {
+        "readTime": "3 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "Import into a note | Study Brew",
+        "metaDescription": "Bring in a web page, a Word file, a PDF or your own text as a note in Study Brew.",
+        "intro": "Bring in a web page, a class file or your own text. Study Brew turns it into a clean note in your notebook, ready to read and mark up. Every word in it can be tapped for its meaning.",
+        "previewLabel": "Preview",
+        "previewWhere": "Where it happens",
+        "previewTitle": "Import into a note",
+        "previewBadge": "NEW",
+        "previewAria": "Import type",
+        "previewTabs": [
+          { "label": "Paste a link", "box": "news-site.com/why-we-sleep", "hint": "Web page" },
+          { "label": "Upload a file", "box": "Drop a .docx, .txt or PDF here", "hint": "PDF \u00b7 Word \u00b7 text" },
+          { "label": "Paste text", "box": "Paste or type your text\u2026", "hint": "Any length" }
+        ],
+        "previewCta": "Import \u2192",
+        "waysHeading": "Three ways in",
+        "steps": [
+          { "title": "Paste a link.", "body": "Paste the address of an article or web page. Study Brew keeps the text and leaves out menus and ads." },
+          { "title": "Upload a file.", "body": "Choose a Word file ({docx}), a text file ({txt}) or a PDF." },
+          { "title": "Paste text.", "body": "Paste or type anything: class notes, an email, a chapter." }
+        ],
+        "docx": ".docx",
+        "txt": ".txt",
+        "afterSteps": "Then press {import}. The note opens straight away and is saved in the notebook you imported it into.",
+        "import": "Import",
+        "tipGuest": "Trying Study Brew without an account? You can paste text right away. Importing links and files needs a free account.",
+        "pdfHeading": "PDFs",
+        "pdfBody": "PDF import is in beta. Your PDF is read in your browser and never uploaded. Only its text is sent. You can pick a page range before you import.",
+        "limitsHeading": "Limits",
+        "limitSr": "Limit",
+        "free": "Free",
+        "plus": "Plus",
+        "limits": [
+          { "label": "Imports per month", "free": "3", "plus": "100" },
+          { "label": "PDF pages per import", "free": "10", "plus": "300" },
+          { "label": "Word or text file size", "free": "4 MB", "plus": "4 MB" },
+          { "label": "PDF file size", "free": "50 MB", "plus": "50 MB" }
+        ],
+        "noteLimits": "Limits only stop new imports. Reading, editing, review and export always work."
+      },
+      "notebooks-and-folders": {
+        "readTime": "2 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "Notebooks & folders | Study Brew",
+        "metaDescription": "Keep your notes in notebooks and coloured folders.",
+        "intro": "Notebooks keep your notes in order. Make one for each class, topic or goal.",
+        "makeHeading": "Make a notebook",
+        "makeBody": "Go to {notebooks} and tap {newNotebook}. Give it a name.",
+        "notebooks": "Notebooks",
+        "newNotebook": "New notebook",
+        "addHeading": "Add notes",
+        "addBody": "Open a notebook and tap {newNote}. You can also {import} a web page, a file or text.",
+        "newNote": "New note",
+        "import": "import",
+        "foldersHeading": "Folders",
+        "steps": [
+          { "title": "Tap New folder", "body": "inside a notebook." },
+          { "title": "Name it and pick a colour.", "body": "" },
+          { "title": "Move notes in", "body": "with {moveTo} in a note's menu." }
+        ],
+        "moveTo": "Move to",
+        "noFolder": "Notes that are not in a folder are listed under {label}.",
+        "noFolderLabel": "Notes not in a folder",
+        "wordsHeading": "Words in this notebook",
+        "wordsBody": "Each notebook lists the words you saved in its notes, under {label}.",
+        "wordsLabel": "Words in this notebook",
+        "notePlan": "Free includes 1 notebook with as many folders as you like. {plus} has unlimited notebooks.",
+        "plus": "Plus"
+      },
+      "search-and-trash": {
+        "readTime": "1 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "Search and trash | Study Brew",
+        "metaDescription": "Find any note fast, and get deleted ones back.",
+        "searchHeading": "Search",
+        "searchBody": "Press {cmd} ({ctrl} on Windows), or tap {search} in the menu. Type to find notebooks and notes by title or text.",
+        "cmd": "\u2318K",
+        "ctrl": "Ctrl+K",
+        "search": "Search",
+        "searchBody2": "Before you type, you see your 5 latest notes. Use the arrow keys and {enter} to open one, and {esc} to close.",
+        "enter": "Enter",
+        "esc": "Esc",
+        "trashHeading": "Trash",
+        "trashBody": "Deleted notebooks and notes go to {trash}, in the menu under My notes.",
+        "trash": "Trash",
+        "thButton": "Button",
+        "thDoes": "What it does",
+        "buttons": [
+          { "label": "Restore", "does": "Puts it back where it was" },
+          { "label": "Delete forever", "does": "Removes it now" },
+          { "label": "Empty trash", "does": "Removes everything in Trash" }
+        ],
+        "noteTrash": "Items in Trash are deleted for good after 30 days."
+      },
+      "tap-a-word-save-it": {
+        "readTime": "2 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "Tap a word, save it | Study Brew",
+        "metaDescription": "Tap any word in Study Brew to see what it means, then save it so it comes back in Review.",
+        "intro": "Don't know a word? Tap it. You see what it means right away, and you can save it with one more tap.",
+        "previewLabel": "Preview",
+        "previewWhere": "Where it happens",
+        "previewSave": "Save word",
+        "previewSaved": "Saved",
+        "storiesHeading": "In stories and reads",
+        "steps": [
+          { "title": "Tap a word.", "body": "Its meaning opens in a small box." },
+          { "title": "Tap Save word.", "body": "The word gets a teal underline everywhere it appears in the text." }
+        ],
+        "notesHeading": "In your own notes",
+        "notesBody": "Select a word or a phrase, then tap {saveWord}. Its meaning shows right under it in your note. To hide the meanings, turn off {defs} at the top of the note.",
+        "saveWord": "+ Save word",
+        "defs": "Definitions under words",
+        "afterHeading": "After you save",
+        "afterBody": "Every saved word goes to {words} and {review}. In the word list next to your text, open a word's menu to:",
+        "words": "Words",
+        "review": "comes back in Review",
+        "menu": [
+          { "title": "Change meaning:", "body": "pick another meaning from the dictionary" },
+          { "title": "Move to a deck", "body": "" },
+          { "title": "Remove", "body": "" }
+        ],
+        "tipDotted": "A {dotted} marks a word to know for that text. Tap it to see what it means.",
+        "dotted": "dotted yellow line",
+        "noteMeanings": "Meanings come from free dictionaries, not AI."
+      },
+      "how-reviewing-works": {
+        "readTime": "2 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "How reviewing works | Study Brew",
+        "metaDescription": "How saved words come back in Study Brew: flip the card, rate it, and watch the cup empty.",
+        "intro": "Every word you save comes back in Review. A short review each day helps you keep it.",
+        "previewLabel": "Preview",
+        "previewWhere": "Where it happens",
+        "previewFront": "Flip card to the front",
+        "previewBack": "Flip card to see the meaning",
+        "previewHint": "Click to flip, or press space",
+        "again": "Again",
+        "good": "Good",
+        "easy": "Easy",
+        "stepsHeading": "A review, step by step",
+        "steps": [
+          { "title": "Open Review.", "body": "Tap {review} in the menu, or start it from {today}." },
+          { "title": "Flip the card.", "body": "Look at the word and try to remember what it means. Then tap the card to flip it." },
+          { "title": "Rate it.", "body": "Tap {again} if you forgot, {good} if you knew it, or {easy} if it was very easy." }
+        ],
+        "review": "Review",
+        "today": "Today",
+        "whenHeading": "When words come back",
+        "thYou": "You tap",
+        "thBack": "The word comes back",
+        "ratings": [
+          { "label": "Again", "when": "Later in the same review" },
+          { "label": "Good", "when": "In 1 day, then 3 days, then a little longer each time" },
+          { "label": "Easy", "when": "In 4 days, then much later" }
+        ],
+        "cupHeading": "The cup",
+        "cupBody": "The cup shows how many words are waiting. {good} and {easy} take a sip. {again} keeps the word in the cup until you get it.",
+        "cupBody2": "The more words are waiting, the bigger the cup:",
+        "cups": [
+          { "name": "Espresso", "size": "Up to 50 words" },
+          { "name": "Americano", "size": "Up to 100" },
+          { "name": "Large latte", "size": "Up to 200" }
+        ],
+        "streakHeading": "Your streak",
+        "streakBody": "Review at least one word each day to keep your streak going. You can see it in Review, next to {learned} and {reviewed}.",
+        "learned": "Learned this week",
+        "reviewed": "Reviewed today",
+        "tipKeys": "On a computer, press {space} to flip the card and {one}, {two} or {three} to rate it.",
+        "space": "Space",
+        "one": "1",
+        "two": "2",
+        "three": "3"
+      },
+      "export-your-words": {
+        "readTime": "1 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "Export your words | Study Brew",
+        "metaDescription": "Download your words as CSV or Excel.",
+        "intro": "Your words are yours. Download them any time, on Free or Plus.",
+        "steps": [
+          { "title": "Go to Words.", "body": "" },
+          { "title": "Tap Export.", "body": "" },
+          { "title": "Choose a format:", "body": "CSV file or Excel (.xlsx)." }
+        ],
+        "afterSteps": "Select words first to export only those. Otherwise you get all your words.",
+        "fileHeading": "What's in the file",
+        "fileBody": "One row per word, with these columns:",
+        "columns": [
+          "Word",
+          "Part of speech",
+          "Meaning",
+          "Example",
+          "Status",
+          "Source",
+          "From",
+          "Deck",
+          "Next review",
+          "Saved on"
+        ],
+        "tipCsv": "CSV works with Anki, Quizlet and most apps. Excel opens in Excel and Numbers."
+      },
+      "listening-to-stories": {
+        "readTime": "2 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "Listening to stories | Study Brew",
+        "metaDescription": "Play stories here, on Spotify or Apple Podcasts.",
+        "intro": "Every story is free. Read it, listen to it, or both at once.",
+        "findHeading": "Find a story",
+        "findBody": "Go to {stories}. Filter by level, show or character.",
+        "stories": "Stories",
+        "listenHeading": "Listen",
+        "listenBody": "In the {listen} box, choose where to play:",
+        "listen": "Listen",
+        "places": [
+          "{playHere} the Study Brew player",
+          "{spotify} or {apple}, when the story is there"
+        ],
+        "playHere": "Play here:",
+        "spotify": "Spotify",
+        "apple": "Apple Podcasts",
+        "speedsBody": "The Play here player has three speeds: {s1}, {s2} and {s3}. You can also jump back or forward 10 seconds.",
+        "stickyBody": "When you scroll down, the player stays at the bottom of the screen, so you can read along.",
+        "tipSlow": "Try 0.75\u00d7 the first time, then listen again at 1\u00d7.",
+        "noteReal": "Every story is read by a real person, not AI."
+      },
+      "saving-words-from-stories": {
+        "readTime": "1 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "Saving words from stories | Study Brew",
+        "metaDescription": "Save words while you read and listen.",
+        "intro": "Save words from a story the same way as in reads.",
+        "steps": [
+          { "title": "Tap a word.", "body": "Its meaning opens in a small box." },
+          { "title": "Tap Save word.", "body": "It gets a teal underline and goes to {words}, with the story it came from." }
+        ],
+        "words": "Words",
+        "knowHeading": "Words to know",
+        "knowBody": "Many stories start with 3 words to know. They have a {dotted} in the text until you save them.",
+        "dotted": "dotted yellow line",
+        "quizHeading": "Quiz",
+        "quizBody": "Some stories end with one short question, to check what you understood.",
+        "tipKeep": "Keep the audio playing while you tap words. The player stays at the bottom of the screen."
+      },
+      "free-and-plus": {
+        "readTime": "2 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "Free and Plus | Study Brew",
+        "metaDescription": "What each plan includes.",
+        "intro": "Every story is free, for everyone. Plus is for when you bring your own material.",
+        "featureSr": "Feature",
+        "free": "Free",
+        "plus": "Plus",
+        "plans": [
+          { "label": "Stories, reads and practice", "free": "All", "plus": "All" },
+          { "label": "Daily review", "free": "Yes", "plus": "Yes" },
+          { "label": "Saved words", "free": "100", "plus": "Unlimited" },
+          { "label": "Notebooks", "free": "1", "plus": "Unlimited" },
+          { "label": "Your own decks", "free": "1", "plus": "Unlimited" },
+          { "label": "Imports", "free": "3 a month", "plus": "100 a month" },
+          { "label": "PDF size", "free": "Up to 10 pages", "plus": "Up to 300 pages" },
+          { "label": "Images in notes", "free": "About 100", "plus": "About 10,000" },
+          { "label": "Export your words", "free": "Yes", "plus": "Yes" }
+        ],
+        "limitHeading": "When you hit a limit",
+        "limitBody": "You can't add new things above the limit. Everything you already have stays: you can still read, edit, review and export it.",
+        "payHeading": "Paying for Plus",
+        "payBody": "Plus is a yearly subscription. It renews each year until you cancel, and you can cancel anytime. In mainland China you can also choose one year that you pay once and that doesn't renew. Alipay and card work for both the yearly plan and the one-year option there. See the prices on the {pricing}.",
+        "pricing": "Pricing page",
+        "noteStop": "If you stop paying, you go back to Free and keep every word, note and deck."
+      },
+      "beta-codes": {
+        "readTime": "1 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "Beta codes | Study Brew",
+        "metaDescription": "Turn on Plus with a beta code.",
+        "intro1": "The beta is closed. Codes are sent by invitation only, so we can't send one on request.",
+        "intro2": "During the beta, some people get a code that turns on Plus.",
+        "stepAccount": "Make a free account.",
+        "stepAccountBody": " Codes don't work for guests.",
+        "stepSettings": "Open Settings",
+        "stepSettingsBody": ", then {plan}.",
+        "plan": "Plan",
+        "stepCode": "Enter your code",
+        "stepCodeBody": " and tap {apply}.",
+        "apply": "Apply",
+        "troubleHeading": "If it doesn't work",
+        "trouble": [
+          { "title": "Check the code.", "body": "Capitals and spaces don't matter." },
+          { "title": "Used up:", "body": "the code has no uses left." },
+          { "title": "Already on Plus:", "body": "you don't need a code." }
+        ],
+        "noteOne": "Each account can use one code.",
+        "stuck": "Still stuck? {contact}.",
+        "contact": "Contact us"
+      },
+      "what-study-brew-stores": {
+        "readTime": "2 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "What Study Brew stores | Study Brew",
+        "metaDescription": "What we keep, and what we never do.",
+        "intro": "Study Brew keeps only what it needs to run your account.",
+        "keepHeading": "What we keep",
+        "keep": [
+          "Your email, and your password in a safe, scrambled form",
+          "Your name, if you add one",
+          "What you make: saved words, notes, notebooks, decks, review history and settings",
+          "What you import: pasted text, files and links"
+        ],
+        "neverHeading": "What we don't do",
+        "never": ["We don't sell your data", "We don't show ads", "We don't use your data to train AI"],
+        "noTracking": "The app has no tracking or analytics. The website uses Google Analytics to count visits.",
+        "tipPdf": "PDFs are read in your browser and never uploaded. Only their text is sent.",
+        "policy": "All the details are in the {policy}.",
+        "policyLink": "Privacy Policy"
+      },
+      "export-or-delete-your-data": {
+        "readTime": "1 min read \u00b7 Last updated Nov 2026",
+        "metaTitle": "Export or delete your data | Study Brew",
+        "metaDescription": "Download your words or delete your account.",
+        "downloadHeading": "Download your words",
+        "downloadBody": "Go to {words} and tap {export}.",
+        "words": "Words",
+        "export": "Export",
+        "deleteHeading": "Delete your account",
+        "stepSettings": "Open Settings",
+        "stepSettingsBody": ", then {account}.",
+        "account": "Account",
+        "stepDelete": "Tap Delete my account",
+        "stepDeleteBody": " at the bottom.",
+        "afterDelete": "This deletes your account, notebooks, saved words, decks and review history. You can't undo it.",
+        "tipExport": "Export your words first if you want to keep them.",
+        "elseHeading": "Anything else",
+        "elseBody": "{email} and we'll help you see, fix or delete your data.",
+        "email": "Email us"
+      }
+    }
+  },
+
   "practice": {
     "hub": {
       "metaTitle": "Practice | Study Brew",
