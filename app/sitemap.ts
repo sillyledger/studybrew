@@ -76,11 +76,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  const characterRoutes: MetadataRoute.Sitemap = characters.map((char) => ({
-    url: `${BASE_URL}/stories/characters/${char.slug}`,
-    changeFrequency: "monthly",
-    priority: 0.4,
-  }));
+  const characterZhRoutes: MetadataRoute.Sitemap = [];
+  const localizedCharacterRoutes = characters.map((char) => {
+    const path = `/stories/characters/${char.slug}`;
+    const alternates = {
+      languages: {
+        en: `${BASE_URL}${path}`,
+        "zh-CN": `${BASE_URL}${zhPath(path)}`,
+        "x-default": `${BASE_URL}${path}`,
+      },
+    };
+    characterZhRoutes.push({
+      url: `${BASE_URL}${zhPath(path)}`,
+      changeFrequency: "monthly",
+      priority: 0.4,
+      alternates,
+    });
+    return {
+      url: `${BASE_URL}${path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.4,
+      alternates,
+    };
+  });
 
   let storyRoutes: MetadataRoute.Sitemap = [];
   let storyValleyRoutes: MetadataRoute.Sitemap = [];
@@ -138,5 +156,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return { ...route, alternates };
   });
 
-  return [...localizedStaticRoutes, ...zhRoutes, ...helpRoutes, ...deckRoutes, ...characterRoutes, ...localizedStoryRoutes, ...storyZhRoutes, ...storyValleyRoutes];
+  return [...localizedStaticRoutes, ...zhRoutes, ...helpRoutes, ...deckRoutes, ...localizedCharacterRoutes, ...characterZhRoutes, ...localizedStoryRoutes, ...storyZhRoutes, ...storyValleyRoutes];
 }

@@ -130,22 +130,13 @@ Delete this file before merging.
 - `/practice/minimal-pairs`
 - `/practice/tongue-twisters`
 
-### Stories (118) — 74 done, 44 remain
+### Stories (118) — 83 done, 35 remain
 
-- Done: `/stories/characters` and the `/stories/[slug]` template, which covers all 73 regular story URLs.
+- Done: `/stories/characters`, all 9 `/stories/characters/[slug]` pages, and the `/stories/[slug]` template covering 73 regular story URLs.
 
-#### Stories remaining in this group (44)
+#### Stories remaining in this group (35)
 
 - `/stories`
-- `/stories/characters/anna`
-- `/stories/characters/caspian`
-- `/stories/characters/chloe`
-- `/stories/characters/daniel`
-- `/stories/characters/elowen`
-- `/stories/characters/lisa`
-- `/stories/characters/luna`
-- `/stories/characters/marco`
-- `/stories/characters/princess-maja`
 - `/stories/story-valley`
 - `/stories/story-valley/lucy-and-the-ball`
 - `/stories/story-valley/lucy-and-the-big-box`

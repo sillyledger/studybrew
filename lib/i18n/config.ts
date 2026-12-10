@@ -87,9 +87,10 @@ export function zhPath(path: string): string {
 /** True when this English path has a /zh twin, including story detail pages. */
 export function hasChineseVersion(path: string): boolean {
   if (ZH_PAGES.includes(path)) return true;
+  if (path.startsWith("/stories/characters/")) return true;
   return (
     path.startsWith("/stories/") &&
-    !path.startsWith("/stories/characters") &&
+    path !== "/stories/characters" &&
     !path.startsWith("/stories/story-valley")
   );
 }

@@ -1168,6 +1168,123 @@ export const en = {
     "storyLabel": "Story",
     "listenLabel": "🎧 Listen"
   },
+    "characterPage": {
+    "back": "← All characters",
+    "startHere": "Start here · Episode 1",
+  "startHereSection": "Start here",
+    "listenRead": "▶ Listen & read",
+    "readAlongTitle": "Read along with {name}.",
+    "readAlongBody": "Every story has its full text and 3 words to know. In the app, every word you tap goes to your notes.",
+    "moreCharacters": "More {show} characters",
+    "allCharacters": "All characters →",
+    "browseAll": "Browse all stories",
+    "startWith": "▶ Start with {possessive} first story",
+    "story": "story",
+    "stories": "stories",
+    "level": "level",
+    "minEach": "min each",
+    "sort": "Sort stories",
+    "newest": "Newest",
+    "fromStart": "From the start",
+    "allWith": "All stories with {name}",
+    "comingSoon": "Coming soon",
+    "soon": "Soon",
+    "season": "Season {n}"
+  },
+    "characterDetails": {
+    "anna": {
+      "role": "The Curious Traveller",
+      "bio": "Anna is a 28-year-old freelance photographer who is always exploring new places. She notices small details other people miss, and she is never afraid to ask questions or start a conversation with a stranger.",
+      "tags": [
+        "28 years old",
+        "Freelance photographer",
+        "Curious"
+      ]
+    },
+    "daniel": {
+      "role": "The Quiet Problem-Solver",
+      "bio": "Daniel is a 31-year-old developer who works from home with his cat Biscuit. He thinks before he speaks, likes routine, and finds calm, practical solutions to everyday problems.",
+      "tags": [
+        "31 years old",
+        "Developer",
+        "Works from home"
+      ]
+    },
+    "lisa": {
+      "role": "The New Starter",
+      "bio": "Lisa is a 26-year-old marketing assistant who has just started at a small design studio. Before that, she worked in a bookshop for three years. She gets nervous before big moments, but she asks questions, learns fast and always finds her feet.",
+      "tags": [
+        "26 years old",
+        "Marketing assistant",
+        "New starter"
+      ]
+    },
+    "chloe": {
+      "role": "The Student Abroad",
+      "bio": "Chloe is 23 and comes from Japan. She has just moved abroad to study for a year, and everything is new: the buses, the supermarket, the way people make small talk. She's quiet at first, but very curious. Her phone is full of photos of signs and menus she wants to understand. Her stories are about the small, brave moments of life in a new country: opening a bank account, finding a flatmate, and saying yes to a party when she'd rather stay home.",
+      "tags": [
+        "23 years old",
+        "Year abroad",
+        "From Japan"
+      ],
+      "comingSoonLabel": "Joins in season 2, January 2027"
+    },
+    "marco": {
+      "role": "The Friendly Neighbour",
+      "bio": "Marco is a 28-year-old community worker who is always cooking for others. He knows everyone on his street by name, and his door is never really closed.",
+      "tags": [
+        "28 years old",
+        "Community worker",
+        "Always cooking"
+      ],
+      "comingSoonLabel": "Joins in season 2, January 2027"
+    },
+    "luna": {
+      "role": "The Wandering Cat",
+      "bio": "Luna is a cat who travels with a worn notebook and her favourite scarf. She turns up in the most unexpected places, and somehow always finds her way into someone else's story.",
+      "tags": [
+        "Wandering",
+        "Notebook",
+        "Favourite scarf"
+      ]
+    },
+    "princess-maja": {
+      "role": "The Hopeful Princess",
+      "bio": "Princess Maja lives in a world of wooden furniture and old stone walls, but her heart is set on something bigger than the life she was born into. She writes, she waits, and she is braver than she looks.",
+      "tags": [
+        "Princess",
+        "Bedtime Stories",
+        "Hopeful"
+      ]
+    },
+    "caspian": {
+      "role": "The Young Wizard",
+      "bio": "Caspian is a young wizard in a green coat. He lives in a tall tower above a quiet village. He is curious and kind, and he loves to help. His magic is strong, but he is still learning, and sometimes a spell goes a little wrong. At night, he helps anyone who needs him, from a lost cloud to a little dragon who is afraid of the dark. His tower is the closest place to the sky, so he often meets Elowen, the Star Helper.",
+      "tags": [
+        "Curiosity",
+        "Kindness",
+        "Learning magic",
+        "Helping others",
+        "Small discoveries"
+      ],
+      "metaDescription": "Meet Caspian, a kind young wizard who is still learning his magic. Calm B1–B2 English bedtime stories from Story Brew."
+    },
+    "elowen": {
+      "role": "The Star Helper",
+      "bio": "Elowen is a girl who could not sleep. One night, a little gold star came to her window and took her to a quiet meadow in the sky, where the stars live. Now she is a Star Helper. When a star needs her, the little star comes to her window again. She lives in a magic valley, and she often crosses paths with Caspian, the young wizard in the tower. Her stories are calm night adventures about kindness, small wishes and happy memories.",
+      "tags": [
+        "Night sky",
+        "Kindness",
+        "Quiet courage",
+        "Small wishes",
+        "Happy memories"
+      ],
+      "comingSoonLabel": "Joins in season 2, January 2027",
+      "heroBadge": "Season 2 · January 2027",
+      "seasonNote": "New Elowen stories start in Season 2, January 2027.",
+      "metaDescription": "Meet Elowen, a dreamy girl who helps the stars at night. Calm B1–B2 English bedtime stories from Story Brew, coming in Season 2."
+    }
+  },
 };
 
 export type Dict = typeof en;

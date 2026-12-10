@@ -1,6 +1,8 @@
 // Story cards and their small pieces, shared by /stories and the character pages.
 import Link from "next/link";
 import { STORY_SHOWS, type LevelKey, type StoryListItem } from "@/lib/stories-list";
+import { fmt, getDict } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n/config";
 
 export const levelLabel = (l: LevelKey) => (l === "a1-a2" ? "A1–A2" : "B1–B2");
 
@@ -95,10 +97,13 @@ export function LevelPill({ level }: { level: LevelKey }) {
 export function StoryCard({
   story,
   variant = "browse",
+  locale = "en",
 }: {
   story: StoryListItem;
   variant?: "browse" | "character" | "full";
+  locale?: Locale;
 }) {
+  const t = getDict(locale).storyPage;
   const show = STORY_SHOWS[story.show];
   return (
     <li>
@@ -112,7 +117,7 @@ export function StoryCard({
             <>
               <div className="mb-2 flex min-w-0 items-center gap-2 text-[0.8rem] text-text-muted">
                 <Avatar story={story} size={20} />
-                <span className="truncate">{story.character?.name ?? "Story"}</span>
+                <span className="truncate">{story.character?.name ?? t.storyLabel}</span>
               </div>
               <div className="mb-1 text-[0.74rem] font-semibold" style={{ color: show.color }}>
                 {show.name}
@@ -127,8 +132,8 @@ export function StoryCard({
           )}
           <div className="mt-auto flex items-center gap-2.5 pt-4 text-[0.76rem] text-text-muted-2">
             <LevelPill level={story.level} />
-            <span>{story.minutes} min</span>
-            {story.listen && <span className="ml-auto text-text-muted">🎧 Listen</span>}
+            {locale === "en" ? <span>{story.minutes} min</span> : <span>{fmt(t.min, { n: story.minutes })}</span>}
+            {story.listen && <span className="ml-auto text-text-muted">{t.listenLabel}</span>}
           </div>
         </div>
       </StoryLink>
