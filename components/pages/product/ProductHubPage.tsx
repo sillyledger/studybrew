@@ -7,10 +7,18 @@ import type { Locale } from "@/lib/i18n/config";
 
 /** Shared by app/(en)/product and app/(zh)/zh/product. */
 export default function ProductHubPage({ locale }: { locale: Locale }) {
-  const t = getDict(locale).product.hub;
-  const menu = getDict(locale).menu as Record<string, { title: string; line: string }>;
+  const dict = getDict(locale);
+  const t = dict.product.hub;
+  const menu = dict.menu as Record<string, { title: string; line: string }>;
   return (
-    <PageShell title={t.title} line={t.line} ctaTitle={t.ctaTitle} ctaSub={t.ctaSub}>
+    <PageShell
+      title={t.title}
+      line={t.line}
+      ctaTitle={t.ctaTitle}
+      ctaSub={t.ctaSub}
+      signupLabel={dict.common.signUpFree}
+      closedLabel={dict.common.seeRoadmap}
+    >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {PRODUCT_ITEMS.map((item) => {
           const Icon = item.icon;

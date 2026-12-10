@@ -58,6 +58,9 @@ export type DemoPlaygroundText = {
   showMeaningAria: string;
   meaningsAria: string;
   cardAria: string;
+  signUpFree: string;
+  seeRoadmap: string;
+  roadmapHref: string;
 };
 
 const NO_STEPS: Steps = { tap: false, save: false, change: false, review: false };
@@ -351,7 +354,12 @@ export default function DemoPlayground({ locale, text }: { locale: Locale; text:
       {allDone && (
         <div className="home-pop mx-auto mt-6 flex max-w-[920px] flex-col items-start justify-between gap-4 rounded-[18px] border border-teal/40 bg-teal-tint p-5 sm:flex-row sm:items-center sm:p-6">
           <p className="text-[1rem] font-semibold leading-[1.45]">{text.allDoneNote}</p>
-          <SignupButton className={`${BTN_PRIMARY} shrink-0`} />
+          <SignupButton
+            className={`${BTN_PRIMARY} shrink-0`}
+            label={text.signUpFree}
+            closedLabel={text.seeRoadmap}
+            roadmapHref={text.roadmapHref}
+          />
         </div>
       )}
     </>
@@ -589,7 +597,12 @@ function ReviewView({
             )}
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-            <SignupButton className={BTN_PRIMARY} />
+            <SignupButton
+              className={BTN_PRIMARY}
+              label={text.signUpFree}
+              closedLabel={text.seeRoadmap}
+              roadmapHref={text.roadmapHref}
+            />
             <button type="button" onClick={onAgain} className={`${SMALL_BTN} text-teal hover:underline`}>
               {text.reviewAgain}
             </button>

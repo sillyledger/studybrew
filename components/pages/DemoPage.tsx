@@ -9,7 +9,8 @@ import { localizeHref, type Locale } from "@/lib/i18n/config";
 
 /** The /demo page: intro, the interactive playground and a sign-up nudge. */
 export default function DemoPage({ locale }: { locale: Locale }) {
-  const t = getDict(locale).demo;
+  const dict = getDict(locale);
+  const t = dict.demo;
   const en = locale === "en";
 
   return (
@@ -29,7 +30,15 @@ export default function DemoPage({ locale }: { locale: Locale }) {
           </p>
         </section>
 
-        <DemoPlayground locale={locale} text={t.playground} />
+        <DemoPlayground
+          locale={locale}
+          text={{
+            ...t.playground,
+            signUpFree: dict.common.signUpFree,
+            seeRoadmap: dict.common.seeRoadmap,
+            roadmapHref: localizeHref(locale, "/roadmap"),
+          }}
+        />
 
         <section className="pb-24 pt-24 text-center max-sm:pb-16 max-sm:pt-16 md:pb-[130px] md:pt-[130px]">
           <h2 className={`${H2} mx-auto max-w-[20ch] max-sm:text-[1.85rem]`}>{t.ctaHeading}</h2>
@@ -43,7 +52,12 @@ export default function DemoPage({ locale }: { locale: Locale }) {
             )}
           </p>
           <div className="mt-[30px] flex flex-wrap justify-center gap-3">
-            <SignupButton className={BTN_PRIMARY} />
+            <SignupButton
+              className={BTN_PRIMARY}
+              label={dict.common.signUpFree}
+              closedLabel={dict.common.seeRoadmap}
+              roadmapHref={localizeHref(locale, "/roadmap")}
+            />
             <Link href={localizeHref(locale, "/pricing")} className={BTN_GHOST}>
               {t.ctaPricing}
             </Link>

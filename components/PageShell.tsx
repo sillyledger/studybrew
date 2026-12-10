@@ -7,6 +7,8 @@ export default function PageShell({
   line,
   ctaTitle,
   ctaSub,
+  signupLabel,
+  closedLabel,
   children,
 }: {
   title: string;
@@ -14,6 +16,9 @@ export default function PageShell({
   /** Closing CTA text, when the page has a Chinese version. */
   ctaTitle?: string;
   ctaSub?: string;
+  /** Button text, when the page has a Chinese version. */
+  signupLabel?: string;
+  closedLabel?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -27,7 +32,7 @@ export default function PageShell({
           <p className="mx-auto mt-5 max-w-[60ch] text-[1.08rem] leading-[1.6] text-text-muted">{line}</p>
         </section>
         <div className="pt-12 md:pt-16">{children}</div>
-        <FinalCta title={ctaTitle} sub={ctaSub} />
+        <FinalCta title={ctaTitle} sub={ctaSub} signupLabel={signupLabel} closedLabel={closedLabel} />
       </div>
     </main>
   );
