@@ -73,7 +73,13 @@ function BetaCup({ locale }: { locale: Locale }) {
         ariaLabel={fmt(labels.cupAria, { done, total })}
       />
       <figcaption className="mt-3 text-[0.86rem] font-medium text-text-muted">
-        {fmt(labels.cupCaption, { done, total })}
+        {locale === "en" ? (
+          <>
+            {done} of {total} beta milestones done
+          </>
+        ) : (
+          <>{fmt(labels.cupCaption, { done, total })}</>
+        )}
       </figcaption>
     </figure>
   );
@@ -189,7 +195,13 @@ export default function RoadmapPage({ locale }: { locale: Locale }) {
           <div>
             <div className="mb-5 flex items-center gap-2.5 text-[0.8rem] font-medium text-teal">
               <span className="h-px w-5 shrink-0 bg-teal-dim" />
-              <span>{fmt(t.updated, { date: updated })}</span>
+              <span>
+                {locale === "en" ? (
+                  <>Public roadmap, updated {updated}</>
+                ) : (
+                  <>{fmt(t.updated, { date: updated })}</>
+                )}
+              </span>
             </div>
             <h1 className="text-[clamp(3rem,8vw,5.4rem)] font-bold leading-[0.95] tracking-[-0.035em]">
               {t.title1}

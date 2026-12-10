@@ -29,7 +29,22 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-export default function CopyCode({ code, className = "" }: { code: string; className?: string }) {
+export type CopyCodeText = {
+  copy: string;
+  copied: string;
+  copyAria: string;
+  copiedAria: string;
+};
+
+export default function CopyCode({
+  code,
+  text,
+  className = "",
+}: {
+  code: string;
+  text: CopyCodeText;
+  className?: string;
+}) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -48,14 +63,14 @@ export default function CopyCode({ code, className = "" }: { code: string; class
     <button
       type="button"
       onClick={onClick}
-      aria-label={copied ? "Code copied" : `Copy code ${code}`}
+      aria-label={copied ? text.copiedAria : text.copyAria.replace("{code}", code)}
       className={`inline-flex min-w-[92px] items-center justify-center rounded-[10px] px-4 py-2.5 text-[0.88rem] font-semibold transition-colors ${
         copied
           ? "bg-teal-tint text-teal"
           : "border border-line-strong text-text-primary hover:bg-panel-hover"
       } ${className}`}
     >
-      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      <span aria-live="polite">{copied ? text.copied : text.copy}</span>
     </button>
   );
 }

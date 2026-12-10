@@ -40,8 +40,10 @@ export const ZH_PREFIX = "/zh";
 export const ZH_PAGES: readonly string[] = [
   "/",
   "/about",
+  "/beta",
   "/checkout",
   "/contact",
+  "/demo",
   "/flashcards",
   "/for/learners",
   "/for/mainland-china",
@@ -64,6 +66,7 @@ export const ZH_PAGES: readonly string[] = [
   "/stories",
   "/stories/characters",
   "/stories/story-valley",
+  "/waitlist/confirm",
 ];
 
 /** Paths that are indexed and get hreflang links and sitemap alternates. */
@@ -71,6 +74,7 @@ export const ZH_INDEXED_PAGES: readonly string[] = [
   "/",
   "/about",
   "/contact",
+  "/demo",
   "/flashcards",
   "/for/learners",
   "/for/mainland-china",

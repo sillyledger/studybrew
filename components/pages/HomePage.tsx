@@ -326,6 +326,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
                 tone="light"
                 submitLabel={h.pricing.tutor.join}
                 text={locale === "en" ? undefined : t.waitlist}
+                locale={locale}
                 note={null}
                 className="mt-auto w-full"
               />

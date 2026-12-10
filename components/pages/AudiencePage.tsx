@@ -115,6 +115,7 @@ export default function AudiencePage({ locale, slug }: { locale: Locale; slug: A
         inputId="tutor-email-hero"
         className="mx-auto mt-8 w-full max-w-[440px] text-left"
         text={dict.waitlist}
+        locale={locale}
       />
     );
   }
@@ -181,6 +182,7 @@ export default function AudiencePage({ locale, slug }: { locale: Locale; slug: A
               inputId="tutor-email-bottom"
               className="mx-auto mt-7 w-full max-w-[440px] text-left"
               text={dict.waitlist}
+              locale={locale}
             />
           </section>
         )}

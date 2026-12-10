@@ -6,11 +6,13 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
-  const redirectTo = (status: "success" | "invalid") =>
-    NextResponse.redirect(new URL(`/waitlist/confirm?status=${status}`, url));
-
   const token = url.searchParams.get("token") ?? "";
-  const { valid, email, list } = verifyConfirmToken(token);
+  const { valid, email, list, locale } = verifyConfirmToken(token);
+  // A signup made on the Chinese site lands on the Chinese confirmation page.
+  const path = locale === "zh-CN" ? "/zh/waitlist/confirm" : "/waitlist/confirm";
+  const redirectTo = (status: "success" | "invalid") =>
+    NextResponse.redirect(new URL(`${path}?status=${status}`, url));
+
   if (!valid || !email) return redirectTo("invalid");
 
   try {

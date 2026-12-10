@@ -147,10 +147,12 @@ Delete this file before merging.
 - `/zh/for/mainland-china`
 - `/zh/pricing`
 
-### Other (2)
+### Other (4) — done
 
-- `/demo`
-- `/pricing`
+- `/demo` (`components/pages/DemoPage.tsx` + `components/demo/DemoPlayground.tsx`; the sample story, words and meanings stay English)
+- `/beta` (`components/pages/BetaPage.tsx` + `components/beta/CopyCode.tsx`; the little app screenshots keep English app labels)
+- `/waitlist/confirm` (`components/pages/WaitlistConfirmPage.tsx`; the confirm email and the redirect follow the signup's language)
+- `/pricing` — already Chinese under Existing Chinese
 
 ## Notes
 
