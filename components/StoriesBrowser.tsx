@@ -10,7 +10,9 @@ import {
   type StoryListItem,
 } from "@/lib/stories-list";
 import { APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
-import { Cover, LevelPill, StoryCard, StoryLink } from "@/components/StoryCards";
+import { Cover, LevelPill, StoryCard, StoryLink, categoryLabel } from "@/components/StoryCards";
+import { fmt, getDict, localizeHref } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n/config";
 
 const PAGE_SIZE = 15;
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
@@ -124,7 +126,16 @@ function CastAvatars({ cast }: { cast: ShowCard["cast"] }) {
   );
 }
 
-function ShowCards({ cards, onSee }: { cards: ShowCard[]; onSee: (show: ShowKey) => void }) {
+function ShowCards({
+  cards,
+  onSee,
+  locale,
+}: {
+  cards: ShowCard[];
+  onSee: (show: ShowKey) => void;
+  locale: Locale;
+}) {
+  const t = getDict(locale).storiesHub;
   return (
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 min-[1250px]:grid-cols-4">
       {cards.map((card) => {
@@ -159,7 +170,7 @@ function ShowCards({ cards, onSee }: { cards: ShowCard[]; onSee: (show: ShowKey)
             <div className="mt-auto pt-5">
               {card.links && (
                 <p className="text-[0.74rem] leading-[1.7] text-text-muted-2">
-                  Also on{" "}
+                  {t.alsoOn}{" "}
                   {card.links.map((l, i) => (
                     <span key={l.href}>
                       {i > 0 && " · "}
@@ -182,8 +193,11 @@ function ShowCards({ cards, onSee }: { cards: ShowCard[]; onSee: (show: ShowKey)
                   <span className="text-text-muted">{card.comingSoon}</span>
                 ) : card.key === "story-valley" ? (
                   // Whole card clickable: the link's ::after covers the card.
-                  <a href="/stories/story-valley" className="after:absolute after:inset-0 after:content-['']">
-                    Visit Story Valley →
+                  <a
+                    href={localizeHref(locale, "/stories/story-valley")}
+                    className="after:absolute after:inset-0 after:content-['']"
+                  >
+                    {t.visitValley}
                   </a>
                 ) : (
                   <button
@@ -191,7 +205,7 @@ function ShowCards({ cards, onSee }: { cards: ShowCard[]; onSee: (show: ShowKey)
                     onClick={() => onSee(card.key as ShowKey)}
                     className="text-left after:absolute after:inset-0 after:content-['']"
                   >
-                    See stories ↓
+                    {t.seeStories}
                   </button>
                 )}
               </div>
@@ -209,25 +223,29 @@ function Featured({
   story,
   now,
   onCharacter,
+  locale,
 }: {
   story: StoryListItem;
   now: number;
   onCharacter: (key: string) => void;
+  locale: Locale;
 }) {
+  const t = getDict(locale).storiesHub;
+  const storyText = getDict(locale).storyPage;
   const isNew = story.publishedAt && now - new Date(story.publishedAt).getTime() < WEEK_MS;
   const show = STORY_SHOWS[story.show];
-  const firstName = story.character?.name.split(",")[0].trim();
+  const firstName = story.character?.name.split(",")[0].trim() ?? "";
   return (
     <article className="grid overflow-hidden rounded-[22px] border border-line bg-panel-2 md:grid-cols-2">
-      <StoryLink story={story} className="block" >
-        <Cover story={story} height="h-[230px] md:h-full md:min-h-[320px]" avatar={150} />
+      <StoryLink story={story} className="block" locale={locale}>
+        <Cover story={story} height="h-[230px] md:h-full md:min-h-[320px]" avatar={150} locale={locale} />
       </StoryLink>
       <div className="flex flex-col p-6 md:p-9">
         <span className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-yellow">
-          {isNew ? "New this week" : "Latest story"}
+          {isNew ? t.newThisWeek : t.latestStory}
         </span>
         <h3 className="mt-3 text-[clamp(1.7rem,3.4vw,2.4rem)] font-bold leading-[1.05] tracking-[-0.03em]">
-          <StoryLink story={story} className="transition-colors hover:text-teal">
+          <StoryLink story={story} className="transition-colors hover:text-teal" locale={locale}>
             {story.title}
           </StoryLink>
         </h3>
@@ -237,23 +255,24 @@ function Featured({
           <span className="font-medium" style={{ color: show.color }}>
             {show.name}
           </span>
-          <span>{story.minutes} min</span>
+          <span>{locale === "en" ? <>{story.minutes} min</> : fmt(storyText.min, { n: story.minutes })}</span>
         </div>
         <p className="mt-4 text-[0.98rem] leading-[1.65] text-text-muted">{story.teaser}</p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-auto md:pt-7 [&>*]:whitespace-nowrap">
           <StoryLink
             story={story}
+            locale={locale}
             className="inline-flex items-center justify-center rounded-[10px] bg-teal px-5 py-3 text-[0.92rem] font-semibold text-teal-ink transition-opacity hover:opacity-90"
           >
-            ▶ Listen &amp; read
+            {t.listenRead}
           </StoryLink>
           {story.character &&
             (story.character.pageHref ? (
               <Link
-                href={story.character.pageHref}
+                href={localizeHref(locale, story.character.pageHref)}
                 className="inline-flex items-center justify-center rounded-[10px] border border-line-strong px-5 py-3 text-[0.92rem] font-semibold transition-colors hover:bg-panel-hover"
               >
-                More with {firstName}
+                {locale === "en" ? <>More with {firstName}</> : fmt(t.moreWith, { name: firstName })}
               </Link>
             ) : (
               <button
@@ -261,7 +280,7 @@ function Featured({
                 onClick={() => onCharacter(story.character!.key)}
                 className="inline-flex items-center justify-center rounded-[10px] border border-line-strong px-5 py-3 text-[0.92rem] font-semibold transition-colors hover:bg-panel-hover"
               >
-                More with {firstName}
+                {locale === "en" ? <>More with {firstName}</> : fmt(t.moreWith, { name: firstName })}
               </button>
             ))}
         </div>
@@ -276,11 +295,14 @@ export default function StoriesBrowser({
   stories,
   showCards,
   now,
+  locale = "en",
 }: {
   stories: StoryListItem[];
   showCards: ShowCard[];
   now: number;
+  locale?: Locale;
 }) {
+  const t = getDict(locale).storiesHub;
   const [f, setF] = useState<Filters>(EMPTY);
   const [visible, setVisible] = useState(PAGE_SIZE);
 
@@ -307,16 +329,16 @@ export default function StoriesBrowser({
       {/* Four shows */}
       <section aria-labelledby="shows-heading" className="pb-14 md:pb-20">
         <h2 id="shows-heading" className="mb-6 text-[clamp(1.7rem,3vw,2.2rem)] font-bold leading-tight">
-          Four shows
+          {t.showsHeading}
         </h2>
-        <ShowCards cards={showCards} onSee={(show) => update({ ...EMPTY, show }, true)} />
+        <ShowCards cards={showCards} onSee={(show) => update({ ...EMPTY, show }, true)} locale={locale} />
       </section>
 
       {/* Filters */}
-      <section id="stories" aria-label="Stories" className="scroll-mt-24 border-t border-line pt-10 md:pt-14">
+      <section id="stories" aria-label={t.storiesAria} className="scroll-mt-24 border-t border-line pt-10 md:pt-14">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
           <label className="relative block lg:w-[320px]">
-            <span className="sr-only">Search stories</span>
+            <span className="sr-only">{t.searchStories}</span>
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"
@@ -329,14 +351,14 @@ export default function StoriesBrowser({
               type="search"
               value={f.q}
               onChange={(e) => update({ q: e.target.value })}
-              placeholder="Search a title, character or word"
+              placeholder={t.searchPlaceholder}
               className="w-full rounded-[12px] border border-line bg-panel-2 py-2.5 pl-10 pr-3 text-[0.92rem] text-text-primary placeholder:text-text-muted-2 focus:border-line-strong focus:outline-none"
             />
           </label>
-          <div role="radiogroup" aria-label="Level" className="inline-flex self-start rounded-[12px] border border-line bg-panel-2 p-1">
+          <div role="radiogroup" aria-label={t.levelAria} className="inline-flex self-start rounded-[12px] border border-line bg-panel-2 p-1">
             {(
               [
-                [null, "All levels"],
+                [null, t.allLevels],
                 ["a1-a2", "A1–A2"],
                 ["b1-b2", "B1–B2"],
               ] as const
@@ -359,7 +381,7 @@ export default function StoriesBrowser({
 
         <div className="-mx-6 mt-4 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
           <Chip on={!f.show} onClick={() => update({ show: null })}>
-            All shows
+            {t.allShows}
           </Chip>
           {(Object.keys(STORY_SHOWS) as ShowKey[]).map((key) => (
             <Chip
@@ -378,12 +400,12 @@ export default function StoriesBrowser({
               on={f.category === c.slug}
               onClick={() => update({ category: f.category === c.slug ? null : c.slug })}
             >
-              {c.label}
+              {categoryLabel(locale, c.slug, c.label)}
             </Chip>
           ))}
           {characterName && (
             <Chip on onClick={() => update({ character: null })}>
-              {characterName} <span aria-label="Remove filter">×</span>
+              {characterName} <span aria-label={t.removeFilter}>×</span>
             </Chip>
           )}
         </div>
@@ -392,7 +414,7 @@ export default function StoriesBrowser({
         <div className="mt-8">
           {!featured ? (
             <div className="rounded-[18px] border border-dashed border-line-strong px-6 py-14 text-center text-[0.98rem] text-text-muted">
-              No stories match. Try another word or filter.
+              {t.noMatch}
             </div>
           ) : (
             <>
@@ -400,11 +422,12 @@ export default function StoriesBrowser({
                 story={featured}
                 now={now}
                 onCharacter={(character) => update({ ...EMPTY, character }, true)}
+                locale={locale}
               />
               {rest.length > 0 && (
                 <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {rest.slice(0, visible).map((s) => (
-                    <StoryCard key={s.id} story={s} />
+                    <StoryCard key={s.id} story={s} locale={locale} />
                   ))}
                 </ul>
               )}
@@ -415,7 +438,11 @@ export default function StoriesBrowser({
                     onClick={() => setVisible((v) => v + PAGE_SIZE)}
                     className="rounded-[10px] border border-line-strong px-5 py-2.5 text-[0.9rem] font-semibold transition-colors hover:bg-panel-hover"
                   >
-                    Show more ({rest.length - visible} left)
+                    {locale === "en" ? (
+                      <>Show more ({rest.length - visible} left)</>
+                    ) : (
+                      fmt(t.showMore, { n: rest.length - visible })
+                    )}
                   </button>
                 </div>
               )}
@@ -426,24 +453,22 @@ export default function StoriesBrowser({
         {/* More in the app */}
         <div className="mt-6 flex flex-col gap-5 rounded-[18px] border border-dashed border-line-strong p-5 sm:flex-row sm:items-center md:p-6">
           <div className="min-w-0 flex-1">
-            <h3 className="text-[1.1rem] font-bold">More in the app</h3>
-            <p className="mt-1 text-[0.92rem] leading-[1.55] text-text-muted">
-              The full library, with every word you tap saved to your notes and a daily review.
-            </p>
+            <h3 className="text-[1.1rem] font-bold">{t.moreInApp}</h3>
+            <p className="mt-1 text-[0.92rem] leading-[1.55] text-text-muted">{t.moreInAppBody}</p>
           </div>
           {SIGNUPS_OPEN ? (
             <a
               href={APP_WELCOME_URL}
               className="inline-flex shrink-0 items-center justify-center self-start rounded-[9px] border border-line-strong px-4 py-2.5 text-[0.85rem] font-semibold transition-colors hover:bg-panel-hover sm:self-auto"
             >
-              Sign up free
+              {getDict(locale).common.signUpFree}
             </a>
           ) : (
             <Link
-              href="/roadmap"
+              href={localizeHref(locale, "/roadmap")}
               className="inline-flex shrink-0 items-center justify-center self-start rounded-[9px] border border-line-strong px-4 py-2.5 text-[0.85rem] font-semibold transition-colors hover:bg-panel-hover sm:self-auto"
             >
-              See the roadmap
+              {getDict(locale).common.seeRoadmap}
             </Link>
           )}
         </div>

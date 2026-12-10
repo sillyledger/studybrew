@@ -8,6 +8,8 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { HELP_TOPICS, helpArticleHref } from "@/lib/help";
+import { localizeHref, type Locale } from "@/lib/i18n/config";
+import Rich from "./Rich";
 
 const MAX_RESULTS = 6;
 
@@ -15,6 +17,8 @@ type Entry = {
   key: string;
   title: string;
   topic: string;
+  topicSlug: string;
+  slug: string;
   href: string;
   /** Lowercased fields to match against. */
   t: string;
@@ -23,32 +27,44 @@ type Entry = {
   kw: string[];
 };
 
-const ENTRIES: Entry[] = HELP_TOPICS.flatMap((topic) =>
-  topic.articles
-    .filter((a) => a.live)
-    .map((a) => ({
-      key: `${topic.slug}/${a.slug}`,
-      title: a.title,
-      topic: topic.title,
-      href: helpArticleHref(a),
-      t: a.title.toLowerCase(),
-      d: a.description.toLowerCase(),
-      tp: topic.title.toLowerCase(),
-      kw: (a.keywords ?? []).map((k) => k.toLowerCase()),
-    })),
-);
+type TopicText = { title: string; articles: Record<string, { title: string; description: string }> };
+
+/** English and localized titles are both searchable, so either language finds it. */
+function buildEntries(topics: TopicText[]): Entry[] {
+  return HELP_TOPICS.flatMap((topic, i) =>
+    topic.articles
+      .filter((a) => a.live)
+      .map((a) => {
+        const copy = topics[i]?.articles?.[a.slug];
+        const title = copy?.title ?? a.title;
+        const topicTitle = topics[i]?.title ?? topic.title;
+        return {
+          key: `${topic.slug}/${a.slug}`,
+          title: a.title,
+          topic: topic.title,
+          topicSlug: topic.slug,
+          slug: a.slug,
+          href: helpArticleHref(a),
+          t: `${title} ${a.title}`.toLowerCase(),
+          d: `${copy?.description ?? a.description} ${a.description}`.toLowerCase(),
+          tp: `${topicTitle} ${topic.title}`.toLowerCase(),
+          kw: (a.keywords ?? []).map((k) => k.toLowerCase()),
+        };
+      }),
+  );
+}
 
 /** True when some word in `text` starts with `term`. */
 const wordStart = (text: string, term: string) =>
   text.startsWith(term) || text.includes(` ${term}`);
 
 /** Every term must match somewhere; title matches score highest. */
-function search(query: string): Entry[] {
+function search(entries: Entry[], query: string): Entry[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
   const terms = q.split(/\s+/);
   const scored: { e: Entry; score: number; i: number }[] = [];
-  ENTRIES.forEach((e, i) => {
+  entries.forEach((e, i) => {
     let score = 0;
     for (const term of terms) {
       let s = 0;
@@ -70,7 +86,16 @@ function search(query: string): Entry[] {
     .map((x) => x.e);
 }
 
-export default function HelpSearch() {
+export type HelpSearchText = {
+  placeholder: string;
+  searchAria: string;
+  resultsAria: string;
+  noResults: string;
+  contactLink: string;
+  topics: Record<string, TopicText>;
+};
+
+export default function HelpSearch({ locale = "en", text }: { locale?: Locale; text: HelpSearchText }) {
   const router = useRouter();
   const id = useId();
   const listId = `${id}-list`;
@@ -80,7 +105,11 @@ export default function HelpSearch() {
   const boxRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const results = useMemo(() => search(query), [query]);
+  const entries = useMemo(
+    () => buildEntries(HELP_TOPICS.map((t) => text.topics[t.slug])),
+    [text.topics],
+  );
+  const results = useMemo(() => search(entries, query), [entries, query]);
   const hasQuery = query.trim().length > 0;
   const showList = open && hasQuery;
   const expanded = showList && results.length > 0;
@@ -110,7 +139,7 @@ export default function HelpSearch() {
   const go = (entry: Entry | undefined) => {
     if (!entry) return;
     setOpen(false);
-    router.push(entry.href);
+    router.push(localizeHref(locale, entry.href));
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -151,14 +180,14 @@ export default function HelpSearch() {
           ref={inputRef}
           type="search"
           role="combobox"
-          aria-label="Search help articles"
+          aria-label={text.searchAria}
           aria-expanded={expanded}
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={expanded && active >= 0 ? `${id}-opt-${active}` : undefined}
           autoComplete="off"
           spellCheck={false}
-          placeholder="Search for an answer…"
+          placeholder={text.placeholder}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -177,7 +206,7 @@ export default function HelpSearch() {
       <ul
         id={listId}
         role="listbox"
-        aria-label="Help articles"
+        aria-label={text.resultsAria}
         hidden={!expanded}
         className="absolute inset-x-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-[13px] border border-line-strong bg-panel py-1.5 text-left shadow-[0_18px_40px_-12px_rgba(0,0,0,0.6)]"
       >
@@ -195,9 +224,11 @@ export default function HelpSearch() {
             }`}
           >
             <span className="min-w-0 flex-1 truncate text-[0.9rem] font-semibold text-text-primary">
-              {r.title}
+              {text.topics[r.topicSlug]?.articles?.[r.slug]?.title ?? r.title}
             </span>
-            <span className="shrink-0 text-[0.76rem] text-text-muted-2">{r.topic}</span>
+            <span className="shrink-0 text-[0.76rem] text-text-muted-2">
+              {text.topics[r.topicSlug]?.title ?? r.topic}
+            </span>
           </li>
         ))}
       </ul>
@@ -207,11 +238,19 @@ export default function HelpSearch() {
           role="status"
           className="absolute inset-x-0 top-[calc(100%+6px)] z-30 rounded-[13px] border border-line-strong bg-panel px-4 py-3.5 text-left text-[0.86rem] text-text-muted shadow-[0_18px_40px_-12px_rgba(0,0,0,0.6)]"
         >
-          No articles found. Try another word, or{" "}
-          <Link href="/contact" className="text-teal underline decoration-teal-dim underline-offset-2 hover:text-text-primary">
-            contact us
-          </Link>
-          .
+          <Rich
+            text={text.noResults}
+            vars={{
+              contact: (
+                <Link
+                  href={localizeHref(locale, "/contact")}
+                  className="text-teal underline decoration-teal-dim underline-offset-2 hover:text-text-primary"
+                >
+                  {text.contactLink}
+                </Link>
+              ),
+            }}
+          />
         </div>
       )}
     </div>

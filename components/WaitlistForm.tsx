@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { Locale } from "@/lib/i18n/config";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -38,6 +39,8 @@ type Props = {
   className?: string;
   /** id for the email field, when a page has more than one form for the same list. */
   inputId?: string;
+  /** The page's language, so the confirm email arrives in it. */
+  locale?: Locale;
 };
 
 export default function WaitlistForm({
@@ -48,6 +51,7 @@ export default function WaitlistForm({
   text = EN_TEXT,
   className = "mt-8 w-full max-w-[400px]",
   inputId,
+  locale = "en",
 }: Props = {}) {
   const label = submitLabel ?? text.join;
   const noteText = note === undefined ? text.note : note;
@@ -65,7 +69,7 @@ export default function WaitlistForm({
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(list === "tutor" ? { email, list } : { email }),
+        body: JSON.stringify(list === "tutor" ? { email, list, locale } : { email, locale }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {

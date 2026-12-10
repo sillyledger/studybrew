@@ -4,10 +4,12 @@
 
 import { useState } from "react";
 import { CheckIcon } from "@/components/Icons";
+import { getDict, type Locale } from "@/lib/i18n";
 
 const PICKED = ["significant", "evidence", "approach"];
 
-export default function DeckMovePanel() {
+export default function DeckMovePanel({ locale = "en" }: { locale?: Locale }) {
+  const t = getDict(locale).product.demo;
   const [moved, setMoved] = useState(false);
   return (
     <div className="rounded-[18px] border border-line bg-panel-2 p-5 sm:p-7">
@@ -28,12 +30,12 @@ export default function DeckMovePanel() {
           </svg>
         </div>
         <div className="rounded-[14px] border border-yellow/40 bg-panel p-4">
-          <div className="text-[0.98rem] font-bold">IELTS week 3</div>
+          <div className="text-[0.98rem] font-bold">{t.deckMove.deck}</div>
           <div aria-live="polite" className="mt-1 text-[0.84rem] text-text-muted">
             <span key={String(moved)} className={moved ? "home-pop inline-block font-semibold text-yellow" : ""}>
               {moved ? 25 : 22}
             </span>{" "}
-            cards
+            {t.cardsWord}
           </div>
         </div>
       </div>
@@ -42,7 +44,7 @@ export default function DeckMovePanel() {
         onClick={() => setMoved(!moved)}
         className="mt-5 w-full rounded-[10px] border border-teal bg-teal py-2.5 text-[0.86rem] font-semibold text-teal-ink transition-opacity hover:opacity-90"
       >
-        {moved ? "✓ Moved. Undo" : "Move 3 words"}
+        {moved ? t.deckMove.moved : t.deckMove.move}
       </button>
     </div>
   );

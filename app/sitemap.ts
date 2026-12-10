@@ -54,33 +54,83 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return { ...route, alternates };
   });
 
-  const helpRoutes: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/help`, changeFrequency: "monthly", priority: 0.5 },
-    ...HELP_TOPICS.map((topic) => ({
-      url: `${BASE_URL}${helpTopicHref(topic.slug)}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    })),
-    ...HELP_ARTICLES.filter((a) => a.live).map((article) => ({
-      url: `${BASE_URL}${helpArticleHref(article)}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    })),
-  ];
+  const helpZhRoutes: MetadataRoute.Sitemap = [];
+  const localizedHelpRoutes: MetadataRoute.Sitemap = (
+    [
+      { url: `${BASE_URL}/help`, changeFrequency: "monthly" as const, priority: 0.5 },
+      ...HELP_TOPICS.map((topic) => ({
+        url: `${BASE_URL}${helpTopicHref(topic.slug)}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      })),
+      ...HELP_ARTICLES.filter((a) => a.live).map((article) => ({
+        url: `${BASE_URL}${helpArticleHref(article)}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      })),
+    ] satisfies MetadataRoute.Sitemap
+  ).map((route) => {
+    const path = route.url.slice(BASE_URL.length);
+    const alternates = {
+      languages: {
+        en: `${BASE_URL}${path}`,
+        "zh-CN": `${BASE_URL}${zhPath(path)}`,
+        "x-default": `${BASE_URL}${path}`,
+      },
+    };
+    helpZhRoutes.push({ ...route, url: `${BASE_URL}${zhPath(path)}`, alternates });
+    return { ...route, alternates };
+  });
 
-  const deckRoutes: MetadataRoute.Sitemap = CATEGORIES.filter(
+  const deckZhRoutes: MetadataRoute.Sitemap = [];
+  const localizedDeckRoutes: MetadataRoute.Sitemap = CATEGORIES.filter(
     (cat) => cat.available && (cat.cards?.length ?? 0) > 0
-  ).map((cat) => ({
-    url: `${BASE_URL}/flashcards/english/${cat.slug}`,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
+  ).map((cat) => {
+    const path = `/flashcards/english/${cat.slug}`;
+    const alternates = {
+      languages: {
+        en: `${BASE_URL}${path}`,
+        "zh-CN": `${BASE_URL}${zhPath(path)}`,
+        "x-default": `${BASE_URL}${path}`,
+      },
+    };
+    deckZhRoutes.push({
+      url: `${BASE_URL}${zhPath(path)}`,
+      changeFrequency: "monthly",
+      priority: 0.5,
+      alternates,
+    });
+    return {
+      url: `${BASE_URL}${path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+      alternates,
+    };
+  });
 
-  const characterRoutes: MetadataRoute.Sitemap = characters.map((char) => ({
-    url: `${BASE_URL}/stories/characters/${char.slug}`,
-    changeFrequency: "monthly",
-    priority: 0.4,
-  }));
+  const characterZhRoutes: MetadataRoute.Sitemap = [];
+  const localizedCharacterRoutes = characters.map((char) => {
+    const path = `/stories/characters/${char.slug}`;
+    const alternates = {
+      languages: {
+        en: `${BASE_URL}${path}`,
+        "zh-CN": `${BASE_URL}${zhPath(path)}`,
+        "x-default": `${BASE_URL}${path}`,
+      },
+    };
+    characterZhRoutes.push({
+      url: `${BASE_URL}${zhPath(path)}`,
+      changeFrequency: "monthly",
+      priority: 0.4,
+      alternates,
+    });
+    return {
+      url: `${BASE_URL}${path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.4,
+      alternates,
+    };
+  });
 
   let storyRoutes: MetadataRoute.Sitemap = [];
   let storyValleyRoutes: MetadataRoute.Sitemap = [];
@@ -124,5 +174,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // routes above rather than failing the whole sitemap.
   }
 
-  return [...localizedStaticRoutes, ...zhRoutes, ...helpRoutes, ...deckRoutes, ...characterRoutes, ...storyRoutes, ...storyValleyRoutes];
+  const storyZhRoutes: MetadataRoute.Sitemap = [];
+  const localizedStoryRoutes = storyRoutes.map((route) => {
+    const path = route.url.slice(BASE_URL.length);
+    const alternates = {
+      languages: {
+        en: `${BASE_URL}${path}`,
+        "zh-CN": `${BASE_URL}${zhPath(path)}`,
+        "x-default": `${BASE_URL}${path}`,
+      },
+    };
+    storyZhRoutes.push({ ...route, url: `${BASE_URL}${zhPath(path)}`, alternates });
+    return { ...route, alternates };
+  });
+
+  const valleyZhRoutes: MetadataRoute.Sitemap = [];
+  const localizedValleyRoutes = storyValleyRoutes.map((route) => {
+    const path = route.url.slice(BASE_URL.length);
+    const alternates = {
+      languages: {
+        en: `${BASE_URL}${path}`,
+        "zh-CN": `${BASE_URL}${zhPath(path)}`,
+        "x-default": `${BASE_URL}${path}`,
+      },
+    };
+    valleyZhRoutes.push({ ...route, url: `${BASE_URL}${zhPath(path)}`, alternates });
+    return { ...route, alternates };
+  });
+
+  return [...localizedStaticRoutes, ...zhRoutes, ...localizedHelpRoutes, ...helpZhRoutes, ...localizedDeckRoutes, ...deckZhRoutes, ...localizedCharacterRoutes, ...characterZhRoutes, ...localizedStoryRoutes, ...storyZhRoutes, ...localizedValleyRoutes, ...valleyZhRoutes];
 }

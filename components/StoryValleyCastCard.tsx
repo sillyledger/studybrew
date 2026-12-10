@@ -13,10 +13,12 @@ export default function StoryValleyCastCard({
   member,
   index,
   href,
+  role,
 }: {
   member: StoryValleyCharacter;
   index: number;
   href?: string;
+  role?: string;
 }) {
   const rotation = ROTATIONS[index % ROTATIONS.length];
   const inner = (
@@ -32,7 +34,7 @@ export default function StoryValleyCastCard({
       </div>
       <h3 className="text-center text-base font-bold text-ink">{member.name}</h3>
       <div className="mt-[0.1rem] text-center font-medium text-[0.6rem] text-text-muted-2">
-        {member.role}
+        {role ?? member.role}
       </div>
     </>
   );

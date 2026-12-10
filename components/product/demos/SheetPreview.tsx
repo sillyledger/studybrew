@@ -7,7 +7,10 @@ const ROWS = [
   ["trend", "a general change over time", "IELTS week 3"],
 ];
 
-export default function SheetPreview() {
+import { getDict, type Locale } from "@/lib/i18n";
+
+export default function SheetPreview({ locale = "en" }: { locale?: Locale }) {
+  const t = getDict(locale).product.demo.sheet;
   return (
     <div className="overflow-hidden rounded-[14px] border border-line bg-panel-2">
       <div className="flex items-center gap-2 border-b border-line px-4 py-2.5 text-[0.74rem] text-text-muted">
@@ -17,9 +20,9 @@ export default function SheetPreview() {
       <table className="w-full table-fixed border-collapse text-left text-[0.74rem]">
         <thead>
           <tr className="bg-panel text-[0.64rem] font-semibold uppercase tracking-[0.1em] text-text-muted-2">
-            <th className="w-[28%] border-r border-line px-3 py-2 font-semibold">Word</th>
-            <th className="border-r border-line px-3 py-2 font-semibold">Meaning</th>
-            <th className="w-[30%] px-3 py-2 font-semibold">Deck</th>
+            <th className="w-[28%] border-r border-line px-3 py-2 font-semibold">{t.word}</th>
+            <th className="border-r border-line px-3 py-2 font-semibold">{t.meaning}</th>
+            <th className="w-[30%] px-3 py-2 font-semibold">{t.deck}</th>
           </tr>
         </thead>
         <tbody>

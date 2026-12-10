@@ -1,17 +1,19 @@
 import { NextResponse } from "next/server";
 import { resend, audienceFor, type WaitlistList } from "@/lib/resend";
 import { createConfirmToken } from "@/lib/waitlist-token";
-import { confirmEmailHtml } from "@/lib/waitlist-email";
+import { confirmEmailHtml, confirmEmailSubject } from "@/lib/waitlist-email";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
   let email: string;
   let list: WaitlistList;
+  let locale: "en" | "zh-CN";
   try {
     const body = await request.json();
     email = typeof body?.email === "string" ? body.email.trim() : "";
     list = body?.list === "tutor" ? "tutor" : "waitlist";
+    locale = body?.locale === "zh-CN" ? "zh-CN" : "en";
   } catch {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
@@ -33,16 +35,13 @@ export async function POST(request: Request) {
   }
 
   try {
-    const token = createConfirmToken(email, list === "tutor" ? "tutor" : undefined);
+    const token = createConfirmToken(email, list === "tutor" ? "tutor" : undefined, locale === "zh-CN" ? "zh-CN" : undefined);
     const confirmUrl = `https://www.studybrew.co/api/waitlist/confirm?token=${encodeURIComponent(token)}`;
     const { error } = await resend.emails.send({
       from: "Study Brew <hello@studybrew.co>",
       to: email,
-      subject:
-        list === "tutor"
-          ? "Confirm your spot on the Study Brew tutor waitlist"
-          : "Confirm your spot on the Study Brew waitlist",
-      html: confirmEmailHtml(confirmUrl),
+      subject: confirmEmailSubject(list, locale),
+      html: confirmEmailHtml(confirmUrl, locale),
     });
     if (error) throw error;
   } catch (err) {

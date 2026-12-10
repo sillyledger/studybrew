@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Cup from "@/components/Cup";
 import { BookIcon, BookmarkIcon, CupIcon, FolderIcon, HeadphonesIcon, HomeIcon } from "@/components/Icons";
+import { getDict, type Locale } from "@/lib/i18n";
 
 type Entry = { word: string; pos: string; def: string };
 
@@ -36,15 +37,16 @@ const START_COUNT = 3;
 const CUP_FULL_AT = 12;
 
 const NAV = [
-  { icon: HomeIcon, label: "Today" },
-  { icon: HeadphonesIcon, label: "Stories", on: true },
-  { icon: BookIcon, label: "Reads" },
-  { icon: CupIcon, label: "Review", count: true },
-  { icon: BookmarkIcon, label: "Words" },
-  { icon: FolderIcon, label: "Notebooks" },
+  { icon: HomeIcon },
+  { icon: HeadphonesIcon, on: true },
+  { icon: BookIcon },
+  { icon: CupIcon, count: true },
+  { icon: BookmarkIcon },
+  { icon: FolderIcon },
 ];
 
-export default function TapWordDemo() {
+export default function TapWordDemo({ locale = "en" }: { locale?: Locale }) {
+  const t = getDict(locale).product.demo.tapWord;
   const [open, setOpen] = useState<string | null>(null);
   const [saved, setSaved] = useState<string[]>([]); // newest first
   const [pos, setPos] = useState({ left: 0, top: 0 });
@@ -109,17 +111,17 @@ export default function TapWordDemo() {
       <aside aria-hidden="true" className="hidden border-r border-line px-3.5 py-5 lg:block">
         <div className="mx-1.5 mb-5 flex items-center gap-2.5 text-[0.84rem] font-semibold">
           <span className="grid h-6 w-6 place-items-center rounded-[7px] bg-teal text-[11px] text-teal-ink">L</span>
-          Luna&apos;s notes
+          {t.sidebarTitle}
         </div>
-        {NAV.map(({ icon: Icon, label, on, count: c }) => (
+        {NAV.map(({ icon: Icon, on, count: c }, i) => (
           <div
-            key={label}
+            key={i}
             className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.8rem] ${
               on ? "bg-panel text-text-primary" : "text-text-muted"
             }`}
           >
             <Icon className="h-4 w-4 shrink-0" />
-            {label}
+            {t.nav[i]}
             {c && <span className="ml-auto text-[0.68rem] text-text-muted-2">{count}</span>}
           </div>
         ))}
@@ -182,12 +184,12 @@ export default function TapWordDemo() {
                   isSaved ? "bg-teal-tint text-teal" : "bg-teal text-teal-ink hover:opacity-90"
                 }`}
               >
-                {isSaved ? "✓ Saved" : "Save word"}
+                {isSaved ? t.saved : t.saveWord}
               </button>
             </div>
           )}
         </div>
-        <p className="mt-8 text-[0.84rem] text-text-muted">Tap a dotted word. In the app, every word works.</p>
+        <p className="mt-8 text-[0.84rem] text-text-muted">{t.hint}</p>
       </div>
 
       {/* Cup and saved words */}
@@ -201,15 +203,15 @@ export default function TapWordDemo() {
           />
           <div aria-live="polite">
             <div className="text-[1.5rem] font-bold leading-tight tracking-[-0.03em]">{count}</div>
-            <div className="text-[0.72rem] text-text-muted">words in your cup</div>
+            <div className="text-[0.72rem] text-text-muted">{t.wordsInCup}</div>
           </div>
         </div>
         <div className="text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-text-muted-2">
-          Your words from this story
+          {t.yourWords}
         </div>
         {saved.length === 0 ? (
           <p className="rounded-[12px] border border-dashed border-line-strong p-4 text-[0.8rem] leading-[1.5] text-text-muted">
-            Tap a word, then save it. It shows up here and in your next review.
+            {t.empty}
           </p>
         ) : (
           <ul className="-mt-1">

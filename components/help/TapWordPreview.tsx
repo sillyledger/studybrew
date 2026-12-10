@@ -2,7 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export default function TapWordPreview() {
+export type TapWordPreviewText = {
+  label: string;
+  where: string;
+  save: string;
+  saved: string;
+};
+
+export default function TapWordPreview({ text }: { text: TapWordPreviewText }) {
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState(false);
   const wordRef = useRef<HTMLSpanElement>(null);
@@ -27,8 +34,8 @@ export default function TapWordPreview() {
   return (
     <div className="my-8 rounded-[16px] border border-line bg-panel p-4">
       <div className="mb-3 flex items-center justify-between text-[0.64rem] font-bold uppercase tracking-[0.12em]">
-        <span className="text-text-muted-2">Preview</span>
-        <span className="text-teal">Where it happens</span>
+        <span className="text-text-muted-2">{text.label}</span>
+        <span className="text-teal">{text.where}</span>
       </div>
 
       <div className="rounded-[14px] border border-line-strong bg-panel-2 p-3">
@@ -57,7 +64,7 @@ export default function TapWordPreview() {
                   <span className="mt-1 block text-[0.76rem] text-text-muted">an idea that explains something</span>
                   {saved ? (
                     <span className="mt-2 inline-flex items-center gap-1 text-[0.72rem] font-bold text-teal">
-                      <span aria-hidden="true">✓</span> Saved
+                      <span aria-hidden="true">✓</span> {text.saved}
                     </span>
                   ) : (
                     <button
@@ -65,7 +72,7 @@ export default function TapWordPreview() {
                       onClick={() => setSaved(true)}
                       className="mt-2 rounded-lg bg-teal px-3 py-1.5 text-[0.72rem] font-bold text-teal-ink transition-opacity hover:opacity-90"
                     >
-                      Save word
+                      {text.save}
                     </button>
                   )}
                 </span>

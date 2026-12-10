@@ -209,6 +209,7 @@ export default async function PricingPage({ locale }: { locale: Locale }) {
               tone="light"
               submitLabel={p.tutor.join}
               text={locale === "en" ? undefined : t.waitlist}
+              locale={locale}
               note={null}
               className="mt-6 w-full"
             />

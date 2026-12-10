@@ -5,6 +5,7 @@
 
 import { useState } from "react";
 import { FileIcon } from "@/components/Icons";
+import { getDict, type Locale } from "@/lib/i18n";
 
 const SOURCES = [
   { key: "link", label: "Link" },
@@ -20,7 +21,7 @@ const Bar = ({ w, className = "bg-line-strong" }: { w: string; className?: strin
   <span className={`block h-2 rounded-full ${className}`} style={{ width: w }} />
 );
 
-function Before({ k }: { k: Key }) {
+function Before({ k, t }: { k: Key; t: ReturnType<typeof getDict>["product"]["demo"]["import"] }) {
   if (k === "link") {
     return (
       <div className="overflow-hidden rounded-[12px] border border-line bg-panel">
@@ -47,7 +48,7 @@ function Before({ k }: { k: Key }) {
   if (k === "paste") {
     return (
       <div className="rounded-[12px] border border-line bg-panel p-3.5">
-        <div className="text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-text-muted-2">Paste text</div>
+        <div className="text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-text-muted-2">{t.pasteText}</div>
         <p className="mt-2 rounded-[8px] border border-line-strong bg-background p-3 font-mono text-[0.72rem] leading-[1.6] text-text-muted">
           scientists still argue about why we sleep.. one theory says the brain uses the night to tidy up
           <span className="ml-0.5 inline-block h-3 w-px animate-pulse bg-text-primary align-middle" />
@@ -63,7 +64,7 @@ function Before({ k }: { k: Key }) {
       </span>
       <div className="min-w-0">
         <div className="truncate text-[0.86rem] font-semibold">{"file" in src ? src.file : ""}</div>
-        <div className="mt-0.5 text-[0.72rem] text-text-muted">{"kind" in src ? src.kind : ""}</div>
+        <div className="mt-0.5 text-[0.72rem] text-text-muted">{"kind" in src ? t.kinds[k === "docx" ? 0 : k === "txt" ? 1 : 2] : ""}</div>
       </div>
     </div>
   );
@@ -78,11 +79,12 @@ function Word({ word, meaning }: { word: string; meaning: string }) {
   );
 }
 
-export default function ImportSwitcher() {
+export default function ImportSwitcher({ locale = "en" }: { locale?: Locale }) {
+  const t = getDict(locale).product.demo.import;
   const [key, setKey] = useState<Key>("link");
   return (
     <div className="p-5 sm:p-8">
-      <div role="group" aria-label="Import from" className="flex flex-wrap justify-center gap-2">
+      <div role="group" aria-label={t.aria} className="flex flex-wrap justify-center gap-2">
         {SOURCES.map((s) => (
           <button
             key={s.key}
@@ -93,15 +95,15 @@ export default function ImportSwitcher() {
               key === s.key ? "border-blue bg-blue/15 text-blue" : "border-line-strong text-text-muted hover:text-text-primary"
             }`}
           >
-            {s.label}
+            {t.sources[SOURCES.indexOf(s)]}
           </button>
         ))}
       </div>
 
       <div className="mt-7 grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_48px_minmax(0,1.25fr)] md:gap-5">
         <div key={`before-${key}`} className="home-pop">
-          <div className="mb-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-text-muted-2">Before</div>
-          <Before k={key} />
+          <div className="mb-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-text-muted-2">{t.before}</div>
+          <Before k={key} t={t} />
         </div>
         <div className="flex justify-center text-blue" aria-hidden="true">
           <svg viewBox="0 0 24 24" className="h-7 w-7 rotate-90 md:rotate-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -109,7 +111,7 @@ export default function ImportSwitcher() {
           </svg>
         </div>
         <div key={`after-${key}`} className="home-pop">
-          <div className="mb-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-text-muted-2">After</div>
+          <div className="mb-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-text-muted-2">{t.after}</div>
           <div className="rounded-[12px] border border-line bg-background p-5">
             <h3 className="text-[1.35rem] leading-tight">Why we sleep</h3>
             <p className="mt-3 text-[0.92rem] leading-[2.1] text-text-primary">

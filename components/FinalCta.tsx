@@ -9,19 +9,22 @@ export function SignupButton({
   className = BTN_PRIMARY,
   label = "Sign up free",
   closedLabel = "See the roadmap",
+  roadmapHref = "/roadmap",
 }: {
   className?: string;
   /** The button's text once sign-ups are open. */
   label?: string;
   /** The button's text while sign-ups are closed (it links to the roadmap). */
   closedLabel?: string;
+  /** Localized target while sign-ups are closed. */
+  roadmapHref?: string;
 }) {
   return SIGNUPS_OPEN ? (
     <a href={APP_WELCOME_URL} className={className}>
       {label}
     </a>
   ) : (
-    <Link href="/roadmap" className={className}>
+    <Link href={roadmapHref} className={className}>
       {closedLabel}
     </Link>
   );

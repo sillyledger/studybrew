@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLocaleText } from "@/components/LocaleProvider";
-import { LOCALE_COOKIE, ZH_PAGES, stripLocale, togglePath, type Locale } from "@/lib/i18n/config";
+import { LOCALE_COOKIE, hasChineseVersion, stripLocale, togglePath, type Locale } from "@/lib/i18n/config";
 
 const YEAR = 60 * 60 * 24 * 365;
 
@@ -64,8 +64,8 @@ export default function LanguageToggle({ className = "" }: { className?: string 
                 document.cookie = `${LOCALE_COOKIE}=; path=/; max-age=0`;
                 document.cookie = `${LOCALE_COOKIE}=${o.locale}; path=/; max-age=${YEAR}; samesite=lax${domain}`;
 
-                const hasChineseVersion = ZH_PAGES.includes(stripLocale(pathname));
-                if (o.locale === "zh-CN" && !hasChineseVersion) {
+                const chineseVersionExists = hasChineseVersion(stripLocale(pathname));
+                if (o.locale === "zh-CN" && !chineseVersionExists) {
                   setShowToast(true);
                   if (toastTimer.current) clearTimeout(toastTimer.current);
                   toastTimer.current = setTimeout(() => setShowToast(false), 4000);

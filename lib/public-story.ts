@@ -119,10 +119,16 @@ const CATEGORY_FILTERS = new Set(["bedtime", "daily-life", "fantasy", "travel", 
 
 /** Back link target for a category name ("Daily Life" → /stories?category=daily-life). */
 export function categoryHref(category: string | null | undefined): string {
+  const slug = categorySlug(category);
+  if (!slug) return "/stories";
+  return slug === "bedtime" ? "/stories?show=story-brew&category=bedtime" : `/stories?category=${slug}`;
+}
+
+/** "Daily Life" → "daily-life". Null when the category has no /stories filter. */
+export function categorySlug(category: string | null | undefined): string | null {
   const c = (category ?? "").trim().toLowerCase();
   const slug = c.startsWith("bedtime") ? "bedtime" : c.replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-  if (!CATEGORY_FILTERS.has(slug)) return "/stories";
-  return slug === "bedtime" ? "/stories?show=story-brew&category=bedtime" : `/stories?category=${slug}`;
+  return CATEGORY_FILTERS.has(slug) ? slug : null;
 }
 
 /** open.spotify.com/episode/… → the Spotify embed. Null for anything else. */
