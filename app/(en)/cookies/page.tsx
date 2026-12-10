@@ -14,6 +14,10 @@ export const metadata: Metadata = {
 export default function CookiePolicyPage() {
   return (
     <LegalLayout title="Cookie Policy" lastUpdated="November 30, 2026">
+      <p className="mb-6 text-[0.9rem] leading-[1.6] text-text-muted-2">
+        These pages are in English for now. Translations are coming soon.
+      </p>
+
       <p className={p}>
         This Cookie Policy explains how Study Brew uses cookies on{" "}
         <strong>app.studybrew.co</strong> and <strong>studybrew.co</strong>.

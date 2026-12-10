@@ -44,7 +44,11 @@ export default function LanguageToggle({ className = "" }: { className?: string 
             lang={o.lang}
             title={o.name}
             onClick={(e) => {
-              document.cookie = `${LOCALE_COOKIE}=${o.locale}; path=/; max-age=${YEAR}; samesite=lax`;
+              // Production is on studybrew.co / www / app: share the choice
+              // across subdomains. Local hosts stay host-only.
+              const host = window.location.hostname;
+              const domain = host === "studybrew.co" || host.endsWith(".studybrew.co") ? "; domain=.studybrew.co" : "";
+              document.cookie = `${LOCALE_COOKIE}=${o.locale}; path=/; max-age=${YEAR}; samesite=lax${domain}`;
               // Same page in the other language: keep its query string
               // (e.g. /checkout?t=...), which the bare link would drop.
               if (window.location.search && ZH_PAGES.includes(stripLocale(pathname))) {

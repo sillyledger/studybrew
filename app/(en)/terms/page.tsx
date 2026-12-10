@@ -13,6 +13,10 @@ export const metadata: Metadata = {
 export default function TermsOfServicePage() {
   return (
     <LegalLayout title="Terms of Service" lastUpdated="December 6, 2026">
+      <p className="mb-6 text-[0.9rem] leading-[1.6] text-text-muted-2">
+        These pages are in English for now. Translations are coming soon.
+      </p>
+
       <p className={p}>
         These Terms of Service govern your use of Study Brew, the
         language-learning application available at{" "}
