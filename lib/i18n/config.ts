@@ -83,6 +83,17 @@ export function zhPath(path: string): string {
   return path === "/" ? ZH_PREFIX : `${ZH_PREFIX}${path}`;
 }
 
+
+/** True when this English path has a /zh twin, including story detail pages. */
+export function hasChineseVersion(path: string): boolean {
+  if (ZH_PAGES.includes(path)) return true;
+  return (
+    path.startsWith("/stories/") &&
+    !path.startsWith("/stories/characters") &&
+    !path.startsWith("/stories/story-valley")
+  );
+}
+
 /**
  * The href to use for an internal link on a page in `locale`. English never
  * changes. Chinese gets the /zh version when there is one (hash and query kept).
@@ -92,14 +103,14 @@ export function localizeHref(locale: Locale, href: string): string {
   const cut = href.search(/[?#]/);
   const path = cut === -1 ? href : href.slice(0, cut);
   const rest = cut === -1 ? "" : href.slice(cut);
-  return ZH_PAGES.includes(path) ? `${zhPath(path)}${rest}` : href;
+  return hasChineseVersion(path) ? `${zhPath(path)}${rest}` : href;
 }
 
 /** Where the language toggle sends you: the matching page when one exists, otherwise the current page. */
 export function togglePath(target: Locale, pathname: string): string {
   if (target === "en") return stripLocale(pathname);
   const path = stripLocale(pathname);
-  return ZH_PAGES.includes(path) ? zhPath(path) : path;
+  return hasChineseVersion(path) ? zhPath(path) : path;
 }
 
 /** `alternates.languages` for Next metadata: hreflang links between the two versions. */

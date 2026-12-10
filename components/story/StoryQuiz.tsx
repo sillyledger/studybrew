@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { getDict } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n/config";
 
 // One question with a few answers: green when right, coral when wrong.
 
@@ -8,18 +10,21 @@ export default function StoryQuiz({
   question,
   options,
   correctIndex,
+  locale = "en",
 }: {
   question: string;
   options: string[];
   correctIndex: number;
+  locale?: Locale;
 }) {
+  const t = getDict(locale).storyPage;
   const [picked, setPicked] = useState<number | null>(null);
   const answered = picked !== null;
   const right = picked === correctIndex;
 
   return (
     <section aria-labelledby="story-quiz" className="mt-12 rounded-[20px] bg-panel p-5 sm:p-6">
-      <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-accent">Finished? One quick question</p>
+      <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-accent">{t.quizEyebrow}</p>
       <h2 id="story-quiz" className="mt-2 text-[1.12rem] font-bold leading-[1.4] tracking-[-0.02em]">
         {question}
       </h2>
@@ -56,7 +61,7 @@ export default function StoryQuiz({
         })}
       </div>
       <p aria-live="polite" className={`mt-3.5 text-[0.88rem] empty:hidden font-semibold ${right ? "text-accent" : "text-coral"}`}>
-        {answered && (right ? "That's right. Nice listening!" : "Not quite. The right answer is in green.")}
+        {answered && (right ? t.quizRight : t.quizWrong)}
       </p>
     </section>
   );

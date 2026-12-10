@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { SIGNUP } from "@/lib/site";
+import { fmt, getDict } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n/config";
 
 // Tap-a-word for /stories/[slug]. The story text is rendered on the server as
 // <span data-w="key"> words; TappableText listens for taps on its wrapper
@@ -39,6 +41,7 @@ function define(key: string): Promise<Definition | null> {
 /* ---------- Saved words (page state) ---------- */
 
 const WordsContext = createContext<{
+  locale: Locale;
   saved: SavedWord[];
   save: (w: SavedWord) => void;
   sheet: SavedWord | null;
@@ -51,7 +54,7 @@ function useWords() {
   return ctx;
 }
 
-export function StoryWordsProvider({ children }: { children: React.ReactNode }) {
+export function StoryWordsProvider({ children, locale = "en" }: { children: React.ReactNode; locale?: Locale }) {
   const [saved, setSaved] = useState<SavedWord[]>([]);
   const [sheet, setSheet] = useState<SavedWord | null>(null);
   const save = useCallback((w: SavedWord) => {
@@ -60,9 +63,9 @@ export function StoryWordsProvider({ children }: { children: React.ReactNode }) 
   }, []);
   const closeSheet = useCallback(() => setSheet(null), []);
   return (
-    <WordsContext.Provider value={{ saved, save, sheet, closeSheet }}>
+    <WordsContext.Provider value={{ locale, saved, save, sheet, closeSheet }}>
       {children}
-      {sheet && <SignUpSheet word={sheet} onClose={closeSheet} />}
+      {sheet && <SignUpSheet word={sheet} onClose={closeSheet} locale={locale} />}
     </WordsContext.Provider>
   );
 }
@@ -73,9 +76,11 @@ type Open = { key: string; label: string; top: number; left: number; width: numb
 
 const NO_SAVED: SavedWord[] = [];
 
-export function TappableText({ children, canSave = true }: { children: React.ReactNode; canSave?: boolean }) {
+export function TappableText({ children, canSave = true, locale = "en" }: { children: React.ReactNode; canSave?: boolean; locale?: Locale }) {
   // Without a provider (Story Valley) there's no saving.
   const words = useContext(WordsContext);
+  const activeLocale = words?.locale ?? locale;
+  const t = getDict(activeLocale).storyPage;
   const saved = words?.saved ?? NO_SAVED;
   const save = canSave ? words?.save : undefined;
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -162,7 +167,7 @@ export function TappableText({ children, canSave = true }: { children: React.Rea
         <div
           ref={popRef}
           role="dialog"
-          aria-label={`Meaning of ${open.label}`}
+          aria-label={fmt(t.meaningOf, { word: open.label })}
           className="absolute z-30 rounded-[16px] border border-line-strong bg-panel p-4 shadow-[0_18px_48px_rgba(0,0,0,0.45)]"
           style={{ top: open.top, left: open.left, width: open.width }}
         >
@@ -173,10 +178,10 @@ export function TappableText({ children, canSave = true }: { children: React.Rea
           {save && def?.phonetic && <p className="mt-0.5 text-[0.82rem] text-text-muted-2">{def.phonetic}</p>}
           <p className="mt-2 text-[0.92rem] leading-[1.55] text-text-primary/90" aria-live="polite">
             {!lookup || lookup.status === "loading"
-              ? <span className="text-text-muted">Loading…</span>
+              ? <span className="text-text-muted">{t.loadingShort}</span>
               : def
                 ? def.meaning
-                : <span className="text-text-muted">No meaning found for this word.</span>}
+                : <span className="text-text-muted">{t.noMeaning}</span>}
           </p>
           <div className="mt-3.5 flex gap-2">
             {save && def && (
@@ -188,7 +193,7 @@ export function TappableText({ children, canSave = true }: { children: React.Rea
                 }}
                 className="inline-flex h-9 items-center rounded-[10px] bg-accent px-3.5 text-[0.82rem] font-semibold text-teal-ink hover:opacity-90"
               >
-                {isSaved ? "✓ Saved" : "+ Save word"}
+                {isSaved ? t.saved : t.saveWord}
               </button>
             )}
             <button
@@ -196,7 +201,7 @@ export function TappableText({ children, canSave = true }: { children: React.Rea
               onClick={close}
               className="inline-flex h-9 items-center rounded-[10px] border border-line-strong px-3.5 text-[0.82rem] font-semibold text-text-primary hover:bg-panel-hover"
             >
-              Close
+              {t.close}
             </button>
           </div>
         </div>
@@ -208,16 +213,17 @@ export function TappableText({ children, canSave = true }: { children: React.Rea
 /* ---------- Sidebar: your words ---------- */
 
 export function SavedWords() {
-  const { saved } = useWords();
+  const { saved, locale } = useWords();
+  const t = getDict(locale).storyPage;
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-[0.95rem] font-bold tracking-[-0.02em]">Your words from this story</h2>
+        <h2 className="text-[0.95rem] font-bold tracking-[-0.02em]">{t.yourWords}</h2>
         <span className="text-[0.8rem] tabular-nums text-text-muted">{saved.length}</span>
       </div>
       {saved.length === 0 ? (
         <p className="mt-3 rounded-[12px] border border-dashed border-line-strong p-3.5 text-[0.8rem] leading-[1.55] text-text-muted">
-          Tap any word in the story, then save the ones you want to remember.
+          {t.emptyWords}
         </p>
       ) : (
         <>
@@ -234,7 +240,7 @@ export function SavedWords() {
             ))}
           </ul>
           <p className="mt-2.5 text-[0.76rem] text-text-muted-2">
-            Not kept yet. {SIGNUP.open ? "Sign up free to keep them." : "Sign-ups open soon."}
+            {t.notKept} {SIGNUP.open ? t.signUpKeep : t.signupsSoon}
           </p>
         </>
       )}
@@ -242,7 +248,7 @@ export function SavedWords() {
         href={SIGNUP.href}
         className="mt-4 flex h-10 w-full items-center justify-center rounded-[11px] bg-teal text-[0.85rem] font-semibold text-teal-ink hover:opacity-90"
       >
-        {SIGNUP.label}
+        {locale === "en" ? SIGNUP.label : getDict(locale).common.signUpFree}
       </a>
     </div>
   );
@@ -256,7 +262,8 @@ const TICKS = [
   "Notes for anything you read in English",
 ];
 
-function SignUpSheet({ word, onClose }: { word: SavedWord; onClose: () => void }) {
+function SignUpSheet({ word, onClose, locale }: { word: SavedWord; onClose: () => void; locale: Locale }) {
+  const t = getDict(locale).storyPage;
   const buttonRef = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
     buttonRef.current?.focus();
@@ -284,32 +291,32 @@ function SignUpSheet({ word, onClose }: { word: SavedWord; onClose: () => void }
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t.close}
           className="absolute right-3.5 top-3.5 grid h-9 w-9 place-items-center rounded-full text-text-muted hover:bg-panel-hover hover:text-text-primary"
         >
           <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6 6 18" />
           </svg>
         </button>
-        <h2 id="save-word-title" className="text-[1.3rem] font-bold tracking-[-0.03em]">Save this word</h2>
+        <h2 id="save-word-title" className="text-[1.3rem] font-bold tracking-[-0.03em]">{t.saveTitle}</h2>
         <div className="mt-4 rounded-[14px] bg-cream px-4 py-3.5 text-cream-ink">
           <span className="block text-[1.02rem] font-bold">{word.word}</span>
           <span className="mt-0.5 block text-[0.88rem] leading-[1.5] text-cream-muted">{word.meaning}</span>
         </div>
         <p className="mt-4 text-[0.92rem] leading-[1.6] text-text-muted">
           {SIGNUP.open
-            ? "Sign up free to keep the words you save. They come back in a short daily review, so you really remember them."
-            : "Sign-ups open soon. See what we're building."}
+            ? t.signupBody
+            : t.signupSoonBody}
         </p>
         <ul className="mt-4 flex flex-col gap-2.5">
-          {TICKS.map((t) => (
-            <li key={t} className="flex items-start gap-2.5 text-[0.9rem] leading-[1.45]">
+          {[t.tick1, t.tick2, t.tick3].map((tick) => (
+            <li key={tick} className="flex items-start gap-2.5 text-[0.9rem] leading-[1.45]">
               <span className="mt-[1px] grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal-tint text-teal">
                 <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
               </span>
-              {t}
+              {tick}
             </li>
           ))}
         </ul>
@@ -318,13 +325,13 @@ function SignUpSheet({ word, onClose }: { word: SavedWord; onClose: () => void }
           href={SIGNUP.href}
           className="mt-6 flex h-12 w-full items-center justify-center rounded-[12px] bg-teal text-[0.95rem] font-semibold text-teal-ink hover:opacity-90"
         >
-          {SIGNUP.label}
+          {locale === "en" ? SIGNUP.label : getDict(locale).common.signUpFree}
         </a>
         {SIGNUP.loginHref && (
           <p className="mt-3.5 text-center text-[0.84rem] text-text-muted">
-            Already have an account?{" "}
+            {t.already}{" "}
             <a href={SIGNUP.loginHref} className="font-semibold text-text-primary underline-offset-2 hover:underline">
-              Log in
+              {t.login}
             </a>
           </p>
         )}

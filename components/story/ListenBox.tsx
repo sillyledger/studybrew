@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { getDict } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n/config";
 
 // "Listen to this story" on story pages: ▶ Play here (our own player for the
 // story's audio file), Spotify, Apple and 小宇宙. The Spotify and Apple iframes
@@ -38,6 +40,7 @@ export default function ListenBox({
   spotifyEmbed,
   appleEmbed,
   links = [],
+  locale = "en",
 }: {
   title: string;
   audioUrl: string | null;
@@ -45,9 +48,11 @@ export default function ListenBox({
   appleEmbed: string | null;
   /** Platforms as plain links that open in a new tab. */
   links?: { label: string; href: string }[];
+  locale?: Locale;
 }) {
+  const t = getDict(locale).storyPage;
   const tabs: { value: Tab; label: string }[] = [
-    ...(audioUrl ? [{ value: "here" as const, label: "▶ Play here" }] : []),
+    ...(audioUrl ? [{ value: "here" as const, label: t.playHere }] : []),
     ...(spotifyEmbed ? [{ value: "spotify" as const, label: "Spotify" }] : []),
     ...(appleEmbed ? [{ value: "apple" as const, label: "Apple" }] : []),
   ];
@@ -60,7 +65,7 @@ export default function ListenBox({
       <h2 id="listen" className="text-[1rem] font-bold tracking-[-0.02em]">
         Listen to this story
       </h2>
-      <div role="group" aria-label="Where to listen" className="mt-3.5 flex flex-wrap gap-1.5 sm:gap-2">
+      <div role="group" aria-label={t.where} className="mt-3.5 flex flex-wrap gap-1.5 sm:gap-2">
         {tabs.map((tab) => {
           const on = selected === tab.value;
           return (
@@ -87,17 +92,17 @@ export default function ListenBox({
           >
             {link.label}
             <span aria-hidden="true" className="text-[0.75em] text-text-muted">↗</span>
-            <span className="sr-only"> (opens in a new tab)</span>
+            <span className="sr-only">{t.opensNewTab}</span>
           </a>
         ))}
       </div>
       {selected === null && tabs.length > 0 && (
-        <p className="mt-3.5 text-[0.85rem] text-text-muted">Choose where to listen.</p>
+        <p className="mt-3.5 text-[0.85rem] text-text-muted">{t.choose}</p>
       )}
       {/* One player at a time: switching unmounts the other one. */}
       {selected !== null && (
         <div className="mt-4">
-          {selected === "here" && audioUrl && <Player src={audioUrl} title={title} />}
+          {selected === "here" && audioUrl && <Player src={audioUrl} title={title} locale={locale} />}
           {selected === "spotify" && spotifyEmbed && (
             <iframe
               title={`${title} on Spotify`}
@@ -131,7 +136,8 @@ const STALL_MS = 15000;
 const roundButton =
   "grid h-9 w-9 shrink-0 place-items-center rounded-full text-[0.72rem] sm:h-10 sm:w-10 font-semibold text-text-muted hover:bg-panel-hover hover:text-text-primary";
 
-function Player({ src, title }: { src: string; title: string }) {
+function Player({ src, title, locale }: { src: string; title: string; locale: Locale }) {
+  const t = getDict(locale).storyPage;
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -223,7 +229,7 @@ function Player({ src, title }: { src: string; title: string }) {
     audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + seconds));
   }
 
-  const status = failed ? "Couldn't load the audio. Press play to try again." : loading ? "Loading audio…" : title;
+  const status = failed ? t.audioError : loading ? t.loading : title;
   const progress = duration > 0 ? Math.min(1, current / duration) : 0;
   const playIcon = loading ? (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-[18px] w-[18px] animate-spin">
@@ -237,13 +243,13 @@ function Player({ src, title }: { src: string; title: string }) {
   );
 
   return (
-    <div ref={playerRef} role="region" aria-label="Story player" className="rounded-[14px] border border-line bg-panel-2 px-3 py-2.5">
+    <div ref={playerRef} role="region" aria-label={t.storyPlayer} className="rounded-[14px] border border-line bg-panel-2 px-3 py-2.5">
       {/* Rendered in place (fixed; no ancestor is transformed), so it keeps
           the page's --accent, e.g. Story Valley's green. */}
       {showBar && (
         <div
           role="region"
-          aria-label="Story player (compact)"
+          aria-label={t.storyPlayerCompact}
           style={{ top: barTop }}
           className="fixed inset-x-0 z-[19] border-b border-line bg-panel shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
         >
@@ -251,7 +257,7 @@ function Player({ src, title }: { src: string; title: string }) {
             <button
               type="button"
               onClick={toggle}
-              aria-label={loading ? "Loading audio" : playing ? "Pause" : "Play"}
+              aria-label={loading ? t.loadingAria : playing ? t.pause : t.play}
               aria-busy={loading}
               className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent text-teal-ink hover:opacity-90 sm:h-9 sm:w-9"
             >
@@ -298,19 +304,19 @@ function Player({ src, title }: { src: string; title: string }) {
         onError={fail}
       />
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2 sm:flex-nowrap sm:gap-x-2.5">
-        <button type="button" onClick={() => skip(-10)} aria-label="Back 10 seconds" className={roundButton}>
+        <button type="button" onClick={() => skip(-10)} aria-label={t.back10} className={roundButton}>
           −10
         </button>
         <button
           type="button"
           onClick={toggle}
-          aria-label={loading ? "Loading audio" : playing ? "Pause" : "Play"}
+          aria-label={loading ? t.loadingAria : playing ? t.pause : t.play}
           aria-busy={loading}
           className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent text-teal-ink hover:opacity-90"
         >
           {playIcon}
         </button>
-        <button type="button" onClick={() => skip(10)} aria-label="Forward 10 seconds" className={roundButton}>
+        <button type="button" onClick={() => skip(10)} aria-label={t.forward10} className={roundButton}>
           +10
         </button>
 
@@ -327,15 +333,15 @@ function Player({ src, title }: { src: string; title: string }) {
               onChange={(e) => {
                 if (audioRef.current) audioRef.current.currentTime = Number(e.target.value);
               }}
-              aria-label="Progress"
-              aria-valuetext={`${time(current)} of ${time(duration)}`}
+              aria-label={t.progress}
+              aria-valuetext={`${time(current)} / ${time(duration)}`}
               className="h-1 min-w-0 flex-1 cursor-pointer accent-[var(--accent,#5DCAA5)]"
             />
             <span>{time(duration)}</span>
           </div>
         </div>
 
-        <div role="group" aria-label="Speed" className="ml-auto inline-flex shrink-0 rounded-[10px] border border-line bg-panel p-[3px] sm:ml-0">
+        <div role="group" aria-label={t.speed} className="ml-auto inline-flex shrink-0 rounded-[10px] border border-line bg-panel p-[3px] sm:ml-0">
           {SPEEDS.map((s) => (
             <button
               key={s}

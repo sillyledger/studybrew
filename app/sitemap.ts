@@ -124,5 +124,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // routes above rather than failing the whole sitemap.
   }
 
-  return [...localizedStaticRoutes, ...zhRoutes, ...helpRoutes, ...deckRoutes, ...characterRoutes, ...storyRoutes, ...storyValleyRoutes];
+  const storyZhRoutes: MetadataRoute.Sitemap = [];
+  const localizedStoryRoutes = storyRoutes.map((route) => {
+    const path = route.url.slice(BASE_URL.length);
+    const alternates = {
+      languages: {
+        en: `${BASE_URL}${path}`,
+        "zh-CN": `${BASE_URL}${zhPath(path)}`,
+        "x-default": `${BASE_URL}${path}`,
+      },
+    };
+    storyZhRoutes.push({ ...route, url: `${BASE_URL}${zhPath(path)}`, alternates });
+    return { ...route, alternates };
+  });
+
+  return [...localizedStaticRoutes, ...zhRoutes, ...helpRoutes, ...deckRoutes, ...characterRoutes, ...localizedStoryRoutes, ...storyZhRoutes, ...storyValleyRoutes];
 }

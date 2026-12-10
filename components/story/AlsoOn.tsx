@@ -1,4 +1,6 @@
 import { PLATFORMS, type Show } from "@/lib/shows";
+import { getDict } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n/config";
 
 // The quiet "Also on" line near the bottom of a story page: YouTube, KKBOX and
 // Castbox for the story's show (lib/shows.ts). Plain links that open in a new
@@ -7,7 +9,8 @@ import { PLATFORMS, type Show } from "@/lib/shows";
 
 const KEYS = ["youtubeUrl", "kkboxUrl", "castboxUrl"] as const;
 
-export default function AlsoOn({ show }: { show: Show | undefined }) {
+export default function AlsoOn({ show, locale = "en" }: { show: Show | undefined; locale?: Locale }) {
+  const t = getDict(locale).storyPage;
   const links = show
     ? KEYS.flatMap((key) => {
         const href = show[key];
@@ -19,14 +22,14 @@ export default function AlsoOn({ show }: { show: Show | undefined }) {
 
   return (
     <div className="mt-10 flex flex-wrap items-center gap-1.5">
-      <span className="mr-1 text-[0.75rem] text-text-muted-2">Also on</span>
+      <span className="mr-1 text-[0.75rem] text-text-muted-2">{t.alsoOn}</span>
       {links.map((l) => (
         <a
           key={l.href}
           href={l.href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${l.ariaLabel} (opens in a new tab)`}
+          aria-label={`${l.ariaLabel}${t.opensNewTab}`}
           className="inline-flex h-7 items-center rounded-full border border-line px-2.5 text-[0.75rem] font-medium text-text-muted transition-colors hover:border-line-strong hover:text-text-primary"
         >
           {l.label}

@@ -4,6 +4,8 @@
 
 import { TappableText } from '@/components/story/StoryWords'
 import { keyPhrases, tokenize, type PublicStory } from '@/lib/public-story'
+import { fmt, getDict } from '@/lib/i18n'
+import type { Locale } from '@/lib/i18n/config'
 
 const ACCENT_60 = 'border-[color-mix(in_srgb,var(--accent,#5DCAA5)_60%,transparent)]'
 
@@ -53,6 +55,7 @@ export function StoryHeader({
   showName,
   category,
   minutes,
+  locale = 'en',
 }: {
   back: { href: string; label: string }
   title: string
@@ -61,7 +64,9 @@ export function StoryHeader({
   showName: string
   category: string | null
   minutes: number
+  locale?: Locale
 }) {
+  const t = getDict(locale).storyPage
   return (
     <>
       <a href={back.href} className="text-[0.85rem] text-text-muted transition-colors hover:text-text-primary">
@@ -92,7 +97,7 @@ export function StoryHeader({
               <span className="font-semibold text-accent">{showName}</span>
               {category && <> · {category}</>}
             </span>
-            {minutes > 0 && <span>· {minutes} min</span>}
+            {minutes > 0 && <span>· {fmt(t.min, { n: minutes })}</span>}
           </div>
         </div>
       </header>
@@ -101,12 +106,13 @@ export function StoryHeader({
 }
 
 /** Cream "Before you listen" card. */
-export function KeyWordsCard({ keyWords }: { keyWords: PublicStory['key_words'] }) {
+export function KeyWordsCard({ keyWords, locale = 'en' }: { keyWords: PublicStory['key_words']; locale?: Locale }) {
   if (!keyWords.length) return null
+  const t = getDict(locale).storyPage
   return (
     <section aria-labelledby="before-you-listen" className="mt-5 rounded-[20px] bg-cream p-5 text-cream-ink sm:p-6">
       <h2 id="before-you-listen" className="text-[1rem] font-bold tracking-[-0.02em]">
-        Before you listen: {keyWords.length} {keyWords.length === 1 ? 'word' : 'words'} to know
+        {fmt(t.wordsHeading, { n: keyWords.length, label: keyWords.length === 1 ? t.wordOne : t.wordOther })}
       </h2>
       <dl className="mt-3.5 flex flex-col gap-2.5">
         {keyWords.map((k) => (
@@ -121,14 +127,15 @@ export function KeyWordsCard({ keyWords }: { keyWords: PublicStory['key_words'] 
 }
 
 /** Eyebrow + the story as tappable words (key words underlined in yellow). */
-export function StoryText({ story, canSave = true }: { story: PublicStory; canSave?: boolean }) {
+export function StoryText({ story, canSave = true, locale = 'en' }: { story: PublicStory; canSave?: boolean; locale?: Locale }) {
+  const t = getDict(locale).storyPage
   const phrases = keyPhrases(story.key_words)
   return (
     <>
       <p className="mt-12 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-accent">
-        Tap any word to see what it means
+        {t.tapAny}
       </p>
-      <TappableText canSave={canSave}>
+      <TappableText canSave={canSave} locale={locale}>
         <div className="story-text mt-5">
           {story.body.map((block, i) =>
             block.type === 'heading' ? (
@@ -189,7 +196,7 @@ export type MoreItem = {
 }
 
 /** Sidebar card: "More with {character}" and its stories. */
-export function MoreStories({ heading, items }: { heading: string; items: MoreItem[] }) {
+export function MoreStories({ heading, items, locale = 'en' }: { heading: string; items: MoreItem[]; locale?: Locale }) {
   if (!items.length) return null
   return (
     <div className="rounded-[20px] bg-panel p-5">
@@ -205,7 +212,7 @@ export function MoreStories({ heading, items }: { heading: string; items: MoreIt
                 </span>
                 <span className="mt-0.5 block text-[0.88rem] font-semibold leading-[1.35]">{s.title}</span>
                 <span className="mt-0.5 block text-[0.74rem] text-text-muted">
-                  {s.level} · {s.minutes} min
+                  {s.level} · {fmt(getDict(locale).storyPage.min, { n: s.minutes })}
                 </span>
               </span>
             </a>
