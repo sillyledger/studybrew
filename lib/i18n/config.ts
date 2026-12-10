@@ -49,6 +49,7 @@ export const ZH_PAGES: readonly string[] = [
   "/for/tutors",
   "/pricing",
   "/roadmap",
+  "/stories/characters",
 ];
 
 /** Paths that are indexed and get hreflang links and sitemap alternates. */
@@ -63,6 +64,7 @@ export const ZH_INDEXED_PAGES: readonly string[] = [
   "/for/tutors",
   "/pricing",
   "/roadmap",
+  "/stories/characters",
 ];
 
 export function localeFromPathname(pathname: string | null | undefined): Locale {

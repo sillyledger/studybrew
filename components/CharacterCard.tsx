@@ -12,10 +12,14 @@ export default function CharacterCard({
   char,
   index,
   href,
+  role,
+  comingSoon,
 }: {
   char: Character;
   index: number;
   href?: string;
+  role?: string;
+  comingSoon?: string;
 }) {
   return (
     <Link
@@ -25,7 +29,7 @@ export default function CharacterCard({
       <span className="absolute -top-2 left-1/2 h-4 w-11 -translate-x-1/2 -rotate-[4deg] border border-coral/70 bg-coral/[0.55]" />
       {char.comingSoon && (
         <span className="absolute -top-2 right-1 rounded-full border border-line bg-panel px-2 py-[0.2rem] font-medium text-[0.64rem] text-text-muted-2">
-          {comingSoonPill(char)}
+          {comingSoon ?? comingSoonPill(char)}
         </span>
       )}
       <div className="mb-[0.6rem] flex aspect-square items-center justify-center rounded-[2px] bg-panel">
@@ -44,7 +48,7 @@ export default function CharacterCard({
       </div>
       <h3 className="text-center text-base font-bold text-ink">{char.name}</h3>
       <div className="mt-[0.1rem] text-center font-medium text-[0.6rem] text-text-muted-2">
-        {char.role}
+        {role ?? char.role}
       </div>
     </Link>
   );

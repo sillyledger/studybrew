@@ -1079,6 +1079,39 @@ export const en = {
       "ctaSub": "Your students can start free today."
     }
   },
+  "charactersPage": {
+      "metaTitle": "Characters | Study Brew",
+      "metaDescription": "Meet the characters of the Study Brew audio stories: the people you'll follow through everyday, bedtime and Story Valley stories for English learners.",
+      "back": "← Stories",
+      "eyebrow": "Characters",
+      "title1": "Meet the",
+      "title2": "characters.",
+      "lead": "The people you'll follow through every story, from Anna's travels and Luna's bedtime trips to Sara's garden.",
+      "countOne": "character",
+      "countOther": "characters",
+      "showTaglines": {
+        "study": "Everyday stories",
+        "story": "Bedtime stories",
+        "kids": "English stories for kids",
+        "why": "Everyday why questions"
+      },
+      "roles": {
+        "anna": "The Curious Traveller",
+        "daniel": "The Quiet Problem-Solver",
+        "lisa": "The New Starter",
+        "chloe": "The Student Abroad",
+        "luna": "The Friendly Neighbour",
+        "princess-maja": "The Hopeful Princess",
+        "caspian": "The Young Wizard",
+        "elowen": "The Star Helper",
+        "marco": "The Friendly Neighbour",
+        "sara": "The Curious Girl",
+        "lucy": "The Little Orange Cat",
+        "tom": "The Little Builder",
+        "ben": "The Little Baker"
+      },
+      "comingSoon": "Coming soon"
+    },
 };
 
 export type Dict = typeof en;

@@ -1086,4 +1086,37 @@ export const zhCN: Dict = {
       "ctaSub": "你的学生今天就能免费开始。"
     }
   },
+  "charactersPage": {
+      "metaTitle": "故事人物 | Study Brew",
+      "metaDescription": "认识 Study Brew 音频故事里的人物。跟着他们一起读日常故事、睡前故事和 Story Valley 的儿童英语故事。",
+      "back": "← 故事",
+      "eyebrow": "人物",
+      "title1": "认识一下",
+      "title2": "故事里的人。",
+      "lead": "每个故事里都有你会熟悉的朋友：Anna 的旅行、Luna 的睡前冒险，还有 Sara 的小花园。",
+      "countOne": "个人物",
+      "countOther": "个人物",
+      "showTaglines": {
+        "study": "日常故事",
+        "story": "睡前故事",
+        "kids": "给孩子听的英语故事",
+        "why": "日常小问题"
+      },
+      "roles": {
+        "anna": "爱探索的旅行者",
+        "daniel": "安静的解决问题高手",
+        "lisa": "刚上路的新人",
+        "chloe": "在海外学习的学生",
+        "luna": "亲切的邻居",
+        "princess-maja": "心怀希望的公主",
+        "caspian": "年轻的巫师",
+        "elowen": "星星小帮手",
+        "marco": "乐于助人的邻居",
+        "sara": "好奇的小女孩",
+        "lucy": "爱探险的小橘猫",
+        "tom": "爱动手的小小工程师",
+        "ben": "小小烘焙师"
+      },
+      "comingSoon": "快来了"
+    },
 };
