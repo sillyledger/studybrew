@@ -108,8 +108,17 @@ export default function AboutPage({ locale }: { locale: Locale }) {
               {t.title}
             </h1>
             <p className="mt-6 max-w-[48ch] text-[1.1rem] leading-[1.65] text-text-muted">
-              {t.lead}
-              <span className="text-text-primary">{t.leadStrong}</span>
+              {locale === "en" ? (
+                <>
+                  {t.lead}{" "}
+                  <span className="text-text-primary">{t.leadStrong}</span>
+                </>
+              ) : (
+                <>
+                  {t.lead}
+                  <span className="text-text-primary">{t.leadStrong}</span>
+                </>
+              )}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <SignupButton className={BTN_PRIMARY} {...signupLabels} roadmapHref={roadmapHref} />
@@ -137,8 +146,17 @@ export default function AboutPage({ locale }: { locale: Locale }) {
           <div className="flex max-w-[36em] min-w-0 flex-col gap-6 text-[1.1rem] leading-[1.8] text-text-muted md:text-[1.2rem]">
             <p>{t.letter1}</p>
             <p>
-              {t.letter2}
-              <span className="text-text-primary">{t.letter2Strong}</span>
+              {locale === "en" ? (
+                <>
+                  {t.letter2}{" "}
+                  <span className="text-text-primary">{t.letter2Strong}</span>
+                </>
+              ) : (
+                <>
+                  {t.letter2}
+                  <span className="text-text-primary">{t.letter2Strong}</span>
+                </>
+              )}
             </p>
             <p>{t.letter3}</p>
 
@@ -150,11 +168,23 @@ export default function AboutPage({ locale }: { locale: Locale }) {
               {t.started}
             </h3>
             <p>
-              {t.story1}
-              <Link href={localizeHref(locale, "/stories?show=story-brew")} className={linkClass}>
-                {t.storyLink}
-              </Link>
-              {t.story1After}
+              {locale === "en" ? (
+                <>
+                  {t.story1}{" "}
+                  <Link href={localizeHref(locale, "/stories?show=story-brew")} className={linkClass}>
+                    {t.storyLink}
+                  </Link>{" "}
+                  {t.story1After}
+                </>
+              ) : (
+                <>
+                  {t.story1}
+                  <Link href={localizeHref(locale, "/stories?show=story-brew")} className={linkClass}>
+                    {t.storyLink}
+                  </Link>
+                  {t.story1After}
+                </>
+              )}
             </p>
             <p>{t.story2}</p>
             <p>{t.story3}</p>
@@ -227,11 +257,23 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         </section>
 
         <p className="pb-20 text-[0.85rem] text-text-muted-2 md:pb-24">
-          {t.footerPrefix}
-          <a className={linkClass} href="https://point7.be" target="_blank" rel="noopener noreferrer">
-            Point7
-          </a>
-          .
+          {locale === "en" ? (
+            <>
+              {t.footerPrefix}{" "}
+              <a className={linkClass} href="https://point7.be" target="_blank" rel="noopener noreferrer">
+                Point7
+              </a>
+              .
+            </>
+          ) : (
+            <>
+              {t.footerPrefix}
+              <a className={linkClass} href="https://point7.be" target="_blank" rel="noopener noreferrer">
+                Point7
+              </a>
+              .
+            </>
+          )}
         </p>
       </div>
     </main>

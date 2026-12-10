@@ -7,7 +7,14 @@ import { KeyWordsCard, MoreStories, StoryHeader, StoryText, type MoreItem } from
 import { SIGNUP } from "@/lib/site";
 import { fmt, getDict, localizeHref } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
-import { appleEmbedUrl, categoryHref, spotifyEmbedUrl, type PublicStory } from "@/lib/public-story";
+import {
+  appleEmbedUrl,
+  categoryHref,
+  categorySlug,
+  spotifyEmbedUrl,
+  type PublicStory,
+} from "@/lib/public-story";
+import { categoryLabel } from "@/components/StoryCards";
 import type { Show } from "@/lib/shows";
 
 type Character = { name: string; avatar: string | null; slug: string };
@@ -42,7 +49,14 @@ export default function StoryPage({
         <div className="mx-auto grid w-full max-w-[1120px] grid-cols-[minmax(0,1fr)] gap-12 px-4 pb-20 pt-8 sm:px-6 md:pt-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14">
           <article className="min-w-0 lg:max-w-[700px]">
             <StoryHeader
-              back={{ href: categoryHref(story.category), label: story.category || t.backFallback }}
+              back={{
+                href: localizeHref(locale, categoryHref(story.category)),
+                label:
+                  locale === "en"
+                    ? story.category || t.backFallback
+                    : categoryLabel(locale, categorySlug(story.category), story.category) ||
+                      t.backFallback,
+              }}
               title={story.title}
               character={
                 character

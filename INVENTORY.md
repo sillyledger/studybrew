@@ -130,14 +130,11 @@ Delete this file before merging.
 - `/practice/minimal-pairs`
 - `/practice/tongue-twisters`
 
-### Stories (118) — 116 done, 2 remain
+### Stories (118) — done
 
-- Done: `/stories/characters`, all 9 character-detail pages, all 73 regular story URLs via `/stories/[slug]`, and all 33 Story Valley episodes via `/stories/story-valley/[slug]`.
-
-#### Stories remaining in this group (2)
-
-- `/stories`
-- `/stories/story-valley`
+- `/stories` (hub, `components/pages/StoriesHubPage.tsx` + `components/StoriesBrowser.tsx`)
+- `/stories/story-valley` (hub, `components/pages/StoryValleyHubPage.tsx`)
+- `/stories/characters`, all 9 character-detail pages, all 73 regular story URLs via `/stories/[slug]`, and all 33 Story Valley episodes via `/stories/story-valley/[slug]`.
 
 ### Legal (stay English) (3)
 

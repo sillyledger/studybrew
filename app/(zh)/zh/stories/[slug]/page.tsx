@@ -61,7 +61,7 @@ export default async function Story({ params }: Props) {
   const inChina = (await headers()).get("x-vercel-ip-country") === "CN";
   const show = shows.find((s) => s.id === (story.show.slug === "story-brew" ? "story" : "study"));
   const character = mainCharacter(story);
-  const more = await moreStories(story, slug, character?.slug ?? null);
+  const more = await moreStories(story, slug, character?.slug ?? null, "zh-CN");
 
   return (
     <StoryPage

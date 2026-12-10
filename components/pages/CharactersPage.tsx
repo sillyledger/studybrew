@@ -64,7 +64,13 @@ export default function CharactersPage({ locale }: { locale: Locale }) {
         )}
         <span className="text-[0.86rem] text-text-muted">{tagline}</span>
         <span className="ml-auto text-[0.72rem] font-medium text-text-muted">
-          {countLabel(count)}
+          {locale === "en" ? (
+            <>
+              {count} {count === 1 ? t.countOne : t.countOther}
+            </>
+          ) : (
+            countLabel(count)
+          )}
         </span>
       </div>
     );

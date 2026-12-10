@@ -1,6 +1,7 @@
 import { getStoryList, STORY_SHOWS } from "@/lib/stories-list";
 import type { PublicStory } from "@/lib/public-story";
 import type { MoreItem } from "@/components/story/StoryParts";
+import { localizeHref, type Locale } from "@/lib/i18n/config";
 
 /** All regular story URLs (Story Valley has its own route). */
 export async function storyStaticParams() {
@@ -12,7 +13,8 @@ export async function storyStaticParams() {
 export async function moreStories(
   story: PublicStory,
   pageSlug: string,
-  characterSlug: string | null
+  characterSlug: string | null,
+  locale: Locale = "en"
 ): Promise<MoreItem[]> {
   const list = await getStoryList();
   return list
@@ -21,7 +23,7 @@ export async function moreStories(
     .slice(0, 3)
     .map((s) => ({
       key: s.id,
-      href: s.href,
+      href: localizeHref(locale, s.href),
       title: s.title,
       showName: STORY_SHOWS[s.show].name,
       showColor: STORY_SHOWS[s.show].color,

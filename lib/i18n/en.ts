@@ -520,7 +520,7 @@ export const en = {
       "Pieter Borremans is the creator of Study Brew, a language-learning app for English learners at B1-B2 level.",
     eyebrow: "About Study Brew",
     title: "One app for the words you learn.",
-    lead: "I was learning Traditional Chinese with a dictionary app, a flashcard app and a notes app. ",
+    lead: "I was learning Traditional Chinese with a dictionary app, a flashcard app and a notes app.",
     leadStrong: "Study Brew puts all three in one place.",
     listen: "Listen to a story",
     maker: "The maker",
@@ -535,7 +535,7 @@ export const en = {
     letter1:
       "I'm Pieter. I live in Taichung, where I'm learning Traditional Chinese, and I've spent years switching between languages.",
     letter2:
-      "When I studied, I used a dictionary app to look words up, a flashcard app to review them and a notes app to write things down. ",
+      "When I studied, I used a dictionary app to look words up, a flashcard app to review them and a notes app to write things down.",
     letter2Strong: "Half the time I looked up a word I had already saved weeks before.",
     letter3:
       "So I started building something for myself: tap a word while you read, save it with a meaning that fits, and find it again in your notes and your review. It slowly turned into Study Brew.",
@@ -543,9 +543,9 @@ export const en = {
       "I know what it feels like to understand almost everything, but still need that extra structure to make it stick.",
     quoteByline: "Maker of Study Brew",
     started: "It started with stories",
-    story1: "Study Brew began as a simple podcast: slow English ",
+    story1: "Study Brew began as a simple podcast: slow English",
     storyLink: "bedtime stories",
-    story1After: " for B1-B2 learners. Over time it grew into more shows, short reads and an app.",
+    story1After: "for B1-B2 learners. Over time it grew into more shows, short reads and an app.",
     story2:
       "I still record every story myself. I'm not a native speaker, so the pace is slow and clear, the way a learner speaks.",
     story3: "You can listen, read along, and tap any word you don't know.",
@@ -563,7 +563,7 @@ export const en = {
     sayHi: "Say hi",
     sayHiText: "Questions, feedback, or just want to say hi: this inbox is read by a real person.",
     getInTouch: "Get in touch",
-    footerPrefix: "Study Brew is part of ",
+    footerPrefix: "Study Brew is part of",
   },
 
   roadmap: {
@@ -1298,6 +1298,105 @@ export const en = {
     "coffeeLink": "Buy us a coffee on Ko-fi.",
     "more": "More from Story Valley",
     "moreWith": "More with {name}"
+  },
+  "storiesHub": {
+    "metaTitle": "Short English Stories for Learners | Study Brew",
+    "metaDescription": "Short English stories read by a fellow learner, from A1 to B2. Listen, read along and keep the words you want to remember.",
+    "eyebrow": "Stories for English learners",
+    "titleLine1": "Short stories,",
+    "titleLine2": "read by a fellow learner.",
+    "intro": "English stories with characters you'll get to know, from easy A1 to confident B2. Read by a non-native speaker who learned English too, so you hear clear, real English, not AI voices. Listen, read along, and keep the words you want to remember.",
+    "showsHeading": "Four shows",
+    "notJustTitle": "Not just a podcast.",
+    "notJustBody": "On Study Brew every story comes with its text, so you can read along and keep the words.",
+    "strip": [
+      { "title": "Listen", "text": "Play it here, at your own speed. No Spotify needed." },
+      { "title": "Read along", "text": "The full text, with 3 words to know before you start." },
+      { "title": "Keep the words", "text": "Tap a word to see what it means. In the app, it goes to your notes." }
+    ],
+    "meetTitle": "Meet the characters",
+    "allCharacters": "All characters \u2192",
+    "alsoOn": "Also on",
+    "visitValley": "Visit Story Valley \u2192",
+    "seeStories": "See stories \u2193",
+    "newThisWeek": "New this week",
+    "latestStory": "Latest story",
+    "listenRead": "\u25b6 Listen & read",
+    "moreWith": "More with {name}",
+    "searchStories": "Search stories",
+    "searchPlaceholder": "Search a title, character or word",
+    "levelAria": "Level",
+    "storiesAria": "Stories",
+    "allLevels": "All levels",
+    "allShows": "All shows",
+    "noMatch": "No stories match. Try another word or filter.",
+    "removeFilter": "Remove filter",
+    "showMore": "Show more ({n} left)",
+    "moreInApp": "More in the app",
+    "moreInAppBody": "The full library, with every word you tap saved to your notes and a daily review.",
+    "showCards": {
+      "studyBrew": "Everyday stories, about 5 minutes. Daily life, travel and work.",
+      "storyBrew": "Bedtime stories. Slow, calm English to fall asleep to.",
+      "storyValley": "Easy stories to share with your child, with Sara, Lucy, Tom and Ben.",
+      "simplyWhy": "One everyday \u201cwhy\u201d question in very easy English. About 3 minutes.",
+      "simplyWhySoon": "Coming in 2027",
+      "storyValleyNote": "\u25cf Played right here \u00b7 no tracking"
+    },
+    "categories": {
+      "daily-life": "Daily life",
+      "travel": "Travel",
+      "career": "Career",
+      "bedtime": "Bedtime",
+      "fantasy": "Fantasy"
+    }
+  },
+  "storyValleyHub": {
+    "metaTitle": "Story Valley | Study Brew",
+    "metaDescription": "Easy A1\u2013A2 English stories with Sara, Lucy, Tom and Ben, read by a non-native speaker who learned English too. Made to share with your child.",
+    "back": "\u2190 All stories",
+    "eyebrow": "Story Valley for Kids",
+    "title": "Easy English stories to share with your child",
+    "intro": "Short stories about Sara, Lucy, Tom and Ben, read slowly by a non-native speaker who learned English too. Listen together, and learn the words yourself along the way.",
+    "playNewest": "\u25b6 Play the newest story",
+    "howCta": "How it works",
+    "alsoOn": "Also on",
+    "whoTitle": "Who it's for",
+    "whoIntro": "Made for kids to enjoy, and for grown-ups who are learning English.",
+    "audiences": [
+      { "title": "Parents learning English", "text": "Listen with your child. You both hear the same easy words, and you save the ones you want to keep." },
+      { "title": "Beginners (A1\u2013A2)", "text": "Slow, clear English in short sentences. A gentle start before Study Brew and Story Brew." },
+      { "title": "Teachers", "text": "A 3\u20134 minute story to start a class, with the key words ready to go over together." }
+    ],
+    "howTitle": "How it works",
+    "steps": [
+      { "title": "Listen together", "text": "Press play right on this page and listen with your child. No ads, no sign-up, and it works in China too." },
+      { "title": "Read along", "text": "Every story has its full text, so you can follow every word as you listen, and read it again later." },
+      { "title": "Keep the words", "text": "Every story has its full text and words to know. With a Study Brew account, the words you save come back in a daily review." }
+    ],
+    "meetTitle": "Meet the characters",
+    "everyone": "Everyone",
+    "allCharacters": "All characters",
+    "allBadge": "All",
+    "comingSoon": "Coming soon",
+    "episodeOne": "{n} episode",
+    "episodeMany": "{n} episodes",
+    "episodesWith": "Episodes with {name}",
+    "allEpisodes": "All episodes",
+    "noEpisodesActive": "{name}'s first stories are coming soon.",
+    "noEpisodes": "No episodes yet.",
+    "pageLine": "Page {page} of {last} \u00b7 {from}\u2013{to} of {count}",
+    "prev": "\u2190 Previous",
+    "next": "Next \u2192",
+    "grownTitle": "For grown-ups.",
+    "grownBody": "Story Valley is a Study Brew show for adults learning English with their kids. This page uses no analytics, no cookies and no ads, and children never need an account.",
+    "coffee": "Like the stories?",
+    "coffeeLink": "Buy us a coffee on Ko-fi.",
+    "castLine": {
+      "sara": "6 years old. Loves her garden.",
+      "lucy": "A small orange cat who explores.",
+      "tom": "7 years old. Likes to fix things.",
+      "ben": "6 years old. Helps at the bakery."
+    }
   },
 };
 

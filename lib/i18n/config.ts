@@ -49,7 +49,9 @@ export const ZH_PAGES: readonly string[] = [
   "/for/tutors",
   "/pricing",
   "/roadmap",
+  "/stories",
   "/stories/characters",
+  "/stories/story-valley",
 ];
 
 /** Paths that are indexed and get hreflang links and sitemap alternates. */
@@ -64,7 +66,9 @@ export const ZH_INDEXED_PAGES: readonly string[] = [
   "/for/tutors",
   "/pricing",
   "/roadmap",
+  "/stories",
   "/stories/characters",
+  "/stories/story-valley",
 ];
 
 export function localeFromPathname(pathname: string | null | undefined): Locale {
@@ -87,13 +91,10 @@ export function zhPath(path: string): string {
 /** True when this English path has a /zh twin, including story detail pages. */
 export function hasChineseVersion(path: string): boolean {
   if (ZH_PAGES.includes(path)) return true;
+  // Story and character detail pages: one route each, generated for both locales.
   if (path.startsWith("/stories/characters/")) return true;
   if (path.startsWith("/stories/story-valley/")) return true;
-  return (
-    path.startsWith("/stories/") &&
-    path !== "/stories/characters" &&
-    path !== "/stories/story-valley"
-  );
+  return path.startsWith("/stories/");
 }
 
 /**

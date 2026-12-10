@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import CharacterStories from "@/components/CharacterStories";
-import { Cover, LevelPill, StoryLink } from "@/components/StoryCards";
+import { Cover, LevelPill, StoryLink, categoryLabel } from "@/components/StoryCards";
 import {
   characters,
   comingSoonPill,
@@ -67,6 +67,7 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
   const hasStories = stories.length > 0 && (!character.comingSoon || Boolean(character.seasonNote));
   const first = hasStories ? stories[stories.length - 1] : null;
   const category = hasStories ? mostCommon(stories.map((s) => s.category)) : character.category;
+  const categorySlug = hasStories ? mostCommon(stories.map((s) => s.categorySlug ?? "")) : null;
   const avgMinutes = hasStories
     ? Math.round(stories.reduce((sum, s) => sum + s.minutes, 0) / stories.length)
     : 0;
@@ -121,7 +122,7 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
                 <span className="h-px w-5 shrink-0 bg-teal-dim" />
                 <span>
                   {show.name}
-                  {category ? ` · ${category}` : ""}
+                  {category ? ` · ${categoryLabel(locale, categorySlug || null, category)}` : ""}
                 </span>
               </div>
               {badge && (
@@ -200,8 +201,8 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
           <>
             <section aria-label={t.startHereSection}>
               <article className="grid overflow-hidden rounded-[22px] border border-line bg-panel-2 md:grid-cols-[260px_minmax(0,1fr)]">
-                <StoryLink story={first} className="block">
-                  <Cover story={first} height="h-[190px] md:h-full md:min-h-[240px]" avatar={120} />
+                <StoryLink story={first} locale={locale} className="block">
+                  <Cover story={first} height="h-[190px] md:h-full md:min-h-[240px]" avatar={120} locale={locale} />
                 </StoryLink>
                 <div className="flex flex-col p-6 md:p-8">
                   <span className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-yellow">

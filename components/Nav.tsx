@@ -36,7 +36,7 @@ function NavActions({
   className?: string;
   onNavigate?: () => void;
 }) {
-  const { nav } = useLocaleText();
+  const { locale, nav } = useLocaleText();
   if (SIGNUPS_OPEN) {
     return (
       <div className={`flex items-center gap-2 ${className}`}>
@@ -51,7 +51,7 @@ function NavActions({
   }
   return (
     <div className={`flex items-center ${className}`}>
-      <SiteLink href="/roadmap" onClick={onNavigate} className={BTN_OUTLINE}>
+      <SiteLink href={localizeHref(locale, "/roadmap")} onClick={onNavigate} className={BTN_OUTLINE}>
         {nav.roadmap}
       </SiteLink>
     </div>
@@ -360,7 +360,7 @@ function MobileMenu({
         onNavigate={onNavigate}
       />
       <SiteLink
-        href="/stories"
+        href={localizeHref(locale, "/stories")}
         onClick={onNavigate}
         className={linkClass(pathname.startsWith("/stories"))}
       >
@@ -372,13 +372,13 @@ function MobileMenu({
       <SiteLink href={localizeHref(locale, "/pricing")} onClick={onNavigate} className={linkClass(pathname === "/pricing")}>
         {nav.pricing}
       </SiteLink>
-      <SiteLink href="/roadmap" onClick={onNavigate} className={linkClass(pathname === "/roadmap")}>
+      <SiteLink href={localizeHref(locale, "/roadmap")} onClick={onNavigate} className={linkClass(pathname === "/roadmap")}>
         {nav.roadmap}
       </SiteLink>
-      <SiteLink href="/help" onClick={onNavigate} className={linkClass(pathname.startsWith("/help"))}>
+      <SiteLink href={localizeHref(locale, "/help")} onClick={onNavigate} className={linkClass(pathname.startsWith("/help"))}>
         {nav.help}
       </SiteLink>
-      <SiteLink href="/contact" onClick={onNavigate} className={linkClass(pathname === "/contact")}>
+      <SiteLink href={localizeHref(locale, "/contact")} onClick={onNavigate} className={linkClass(pathname === "/contact")}>
         {nav.contact}
       </SiteLink>
 
@@ -502,7 +502,7 @@ export default function Nav() {
             onHover={() => setOpenMenu("audience")}
             onToggle={() => toggleMenu("audience")}
           />
-          <SiteLink href="/stories" className={linkClass(pathname.startsWith("/stories"))}>
+          <SiteLink href={localizeHref(locale, "/stories")} className={linkClass(pathname.startsWith("/stories"))}>
             {nav.stories}
           </SiteLink>
 
@@ -517,10 +517,10 @@ export default function Nav() {
           <SiteLink href={localizeHref(locale, "/pricing")} className={linkClass(pathname === "/pricing")}>
             {nav.pricing}
           </SiteLink>
-          <SiteLink href="/roadmap" className={linkClass(pathname === "/roadmap")}>
+          <SiteLink href={localizeHref(locale, "/roadmap")} className={linkClass(pathname === "/roadmap")}>
             {nav.roadmap}
           </SiteLink>
-          <SiteLink href="/help" className={linkClass(pathname.startsWith("/help"))}>
+          <SiteLink href={localizeHref(locale, "/help")} className={linkClass(pathname.startsWith("/help"))}>
             {nav.help}
           </SiteLink>
         </div>
