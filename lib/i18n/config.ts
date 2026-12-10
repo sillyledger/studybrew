@@ -9,6 +9,26 @@ export const DEFAULT_LOCALE: Locale = "en";
 /** Cookie set by the language toggle. "en" or "zh-CN". It beats auto-detection. */
 export const LOCALE_COOKIE = "sb-lang";
 
+export function isLocale(value: unknown): value is Locale {
+  return value === "en" || value === "zh-CN";
+}
+
+/**
+ * Older releases wrote a host-only cookie, so a request can carry two sb-lang
+ * values. Use the last valid one in the header, not the first.
+ */
+export function localeFromCookieHeader(cookieHeader: string | null | undefined): Locale | null {
+  if (!cookieHeader) return null;
+  let found: Locale | null = null;
+  for (const part of cookieHeader.split(";")) {
+    const separator = part.indexOf("=");
+    if (separator === -1 || part.slice(0, separator).trim() !== LOCALE_COOKIE) continue;
+    const value = part.slice(separator + 1).trim();
+    if (isLocale(value)) found = value;
+  }
+  return found;
+}
+
 /** URL prefix of the Chinese site. English pages have no prefix. */
 export const ZH_PREFIX = "/zh";
 

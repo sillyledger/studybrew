@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { LOCALE_COOKIE, ZH_PREFIX } from "@/lib/i18n/config";
+import { localeFromCookieHeader, ZH_PREFIX } from "@/lib/i18n/config";
 
 // Sends first-time visitors to "/" over to "/zh" when they probably read
 // Chinese. It only ever looks at "/" (see `matcher`): every other English URL
@@ -8,7 +8,7 @@ import { LOCALE_COOKIE, ZH_PREFIX } from "@/lib/i18n/config";
 // Order of decisions on "/":
 //  1. Bots and link-preview fetchers: never redirected (crawlers must see the
 //     English page, and so must share previews).
-//  2. The language toggle's cookie wins over everything: "en" stays, "zh-CN" goes to /zh.
+//  2. The language toggle's last valid cookie wins over everything: "en" stays, "zh-CN" goes to /zh.
 //  3. No cookie: redirect only a real first visit (a page load, not a prefetch,
 //     not a click from another studybrew.co page) whose browser prefers
 //     Simplified Chinese, or whose country (Vercel's header) is China.
@@ -60,7 +60,7 @@ export function middleware(req: NextRequest) {
   const ua = req.headers.get("user-agent") ?? "";
   if (!ua || BOT_UA.test(ua)) return NextResponse.next();
 
-  const choice = req.cookies.get(LOCALE_COOKIE)?.value;
+  const choice = localeFromCookieHeader(req.headers.get("cookie"));
   let toChinese: boolean;
   if (choice === "en") toChinese = false;
   else if (choice === "zh-CN") toChinese = true;
