@@ -68,13 +68,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  const deckRoutes: MetadataRoute.Sitemap = CATEGORIES.filter(
+  const deckZhRoutes: MetadataRoute.Sitemap = [];
+  const localizedDeckRoutes: MetadataRoute.Sitemap = CATEGORIES.filter(
     (cat) => cat.available && (cat.cards?.length ?? 0) > 0
-  ).map((cat) => ({
-    url: `${BASE_URL}/flashcards/english/${cat.slug}`,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
+  ).map((cat) => {
+    const path = `/flashcards/english/${cat.slug}`;
+    const alternates = {
+      languages: {
+        en: `${BASE_URL}${path}`,
+        "zh-CN": `${BASE_URL}${zhPath(path)}`,
+        "x-default": `${BASE_URL}${path}`,
+      },
+    };
+    deckZhRoutes.push({
+      url: `${BASE_URL}${zhPath(path)}`,
+      changeFrequency: "monthly",
+      priority: 0.5,
+      alternates,
+    });
+    return {
+      url: `${BASE_URL}${path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+      alternates,
+    };
+  });
 
   const characterZhRoutes: MetadataRoute.Sitemap = [];
   const localizedCharacterRoutes = characters.map((char) => {
@@ -170,5 +188,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return { ...route, alternates };
   });
 
-  return [...localizedStaticRoutes, ...zhRoutes, ...helpRoutes, ...deckRoutes, ...localizedCharacterRoutes, ...characterZhRoutes, ...localizedStoryRoutes, ...storyZhRoutes, ...localizedValleyRoutes, ...valleyZhRoutes];
+  return [...localizedStaticRoutes, ...zhRoutes, ...helpRoutes, ...localizedDeckRoutes, ...deckZhRoutes, ...localizedCharacterRoutes, ...characterZhRoutes, ...localizedStoryRoutes, ...storyZhRoutes, ...localizedValleyRoutes, ...valleyZhRoutes];
 }

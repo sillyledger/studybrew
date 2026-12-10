@@ -110,9 +110,10 @@ Delete this file before merging.
 - `/help/words-review/how-reviewing-works`
 - `/help/words-review/tap-a-word-save-it`
 
-### Flashcards (5)
+### Flashcards (5) — done
 
-- `/flashcards`
+- `/flashcards` (hub, `components/pages/FlashcardsPage.tsx`)
+- The four decks share `components/pages/FlashcardDeckPage.tsx` + `components/FlashcardDeck.tsx`; `/flashcards/english/[slug]` stays dynamic (same as English), `/zh/flashcards/english/[slug]` uses `generateStaticParams`. Deck titles/definitions/examples stay English.
 - `/flashcards/english/everyday-words`
 - `/flashcards/english/grammar`
 - `/flashcards/english/idioms`

@@ -42,6 +42,7 @@ export const ZH_PAGES: readonly string[] = [
   "/about",
   "/checkout",
   "/contact",
+  "/flashcards",
   "/for/learners",
   "/for/mainland-china",
   "/for/parents",
@@ -66,6 +67,7 @@ export const ZH_INDEXED_PAGES: readonly string[] = [
   "/",
   "/about",
   "/contact",
+  "/flashcards",
   "/for/learners",
   "/for/mainland-china",
   "/for/parents",
@@ -105,6 +107,8 @@ export function zhPath(path: string): string {
 /** True when this English path has a /zh twin, including story detail pages. */
 export function hasChineseVersion(path: string): boolean {
   if (ZH_PAGES.includes(path)) return true;
+  // Free English decks: one route each, generated for both locales.
+  if (path.startsWith("/flashcards/english/")) return true;
   // Story and character detail pages: one route each, generated for both locales.
   if (path.startsWith("/stories/characters/")) return true;
   if (path.startsWith("/stories/story-valley/")) return true;
