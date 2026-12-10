@@ -513,6 +513,94 @@ export const en = {
     },
     cta: { title: "Your English, without the VPN.", sub: "Free to start. Pay with Alipay when you're ready." },
   },
+
+  about: {
+    metaTitle: "About Us | Study Brew",
+    metaDescription:
+      "Pieter Borremans is the creator of Study Brew, a language-learning app for English learners at B1-B2 level.",
+    eyebrow: "About Study Brew",
+    title: "One app for the words you learn.",
+    lead: "I was learning Traditional Chinese with a dictionary app, a flashcard app and a notes app. ",
+    leadStrong: "Study Brew puts all three in one place.",
+    listen: "Listen to a story",
+    maker: "The maker",
+    makerLine: "Pieter Borremans · Maker of Study Brew",
+    imageAlt: "Pieter Borremans",
+    facts: [
+      { label: "Born in", value: "Indonesia" },
+      { label: "Raised in", value: "Belgium" },
+      { label: "Has lived in", value: "San Francisco, Shenzhen and London" },
+      { label: "Lives in", value: "Taichung" },
+    ],
+    letter1:
+      "I'm Pieter. I live in Taichung, where I'm learning Traditional Chinese, and I've spent years switching between languages.",
+    letter2:
+      "When I studied, I used a dictionary app to look words up, a flashcard app to review them and a notes app to write things down. ",
+    letter2Strong: "Half the time I looked up a word I had already saved weeks before.",
+    letter3:
+      "So I started building something for myself: tap a word while you read, save it with a meaning that fits, and find it again in your notes and your review. It slowly turned into Study Brew.",
+    quote:
+      "I know what it feels like to understand almost everything, but still need that extra structure to make it stick.",
+    quoteByline: "Maker of Study Brew",
+    started: "It started with stories",
+    story1: "Study Brew began as a simple podcast: slow English ",
+    storyLink: "bedtime stories",
+    story1After: " for B1-B2 learners. Over time it grew into more shows, short reads and an app.",
+    story2:
+      "I still record every story myself. I'm not a native speaker, so the pace is slow and clear, the way a learner speaks.",
+    story3: "You can listen, read along, and tap any word you don't know.",
+    promisesTitle: "What I promise",
+    promises: [
+      { title: "The stories stay free.", line: "Every story, every read and the practice games." },
+      { title: "Every story is voiced by a person.", line: "I record them myself. No AI voices." },
+      { title: "Independent.", line: "No investors, no ads and no data to sell." },
+    ],
+    charactersTitle: "The characters in the stories",
+    charactersText: "Anna, Daniel, Lisa, Luna, Princess Maja, Caspian, Sara, Lucy and Tom. I give a voice to all of them.",
+    ctaTitle: "Try it with a story.",
+    ctaText: "Free to start. Tap a word, save it, review it later.",
+    browseStories: "Browse stories",
+    sayHi: "Say hi",
+    sayHiText: "Questions, feedback, or just want to say hi: this inbox is read by a real person.",
+    getInTouch: "Get in touch",
+    footerPrefix: "Study Brew is part of ",
+  },
+
+  roadmap: {
+    metaTitle: "Roadmap | Study Brew",
+    metaDescription:
+      "The public Study Brew roadmap: what's being built right now, what's coming next, what's already live in the app, and ideas for someday.",
+    updated: "Public roadmap, updated {date}",
+    title1: "Brewed in",
+    title2: "the open.",
+    lead:
+      "A note-taking app for language learners. Every feature moves from the shelf to your cup. Here's where each one is right now.",
+    legend: [
+      ["served", "Served"],
+      ["brewing", "Brewing"],
+      ["next", "Next pour"],
+      ["someday", "Someday"],
+    ] as [string, string][],
+    cupLabel: "Road to beta",
+    cupAria: "Road to beta: {done} of {total} milestones done",
+    cupCaption: "{done} of {total} beta milestones done",
+    count: "{n} items",
+    buildLog: "Build log ↗",
+    steps: "{done} of {total} steps",
+    ctaTitle: "Brew along with us.",
+    ctaText:
+      "Study Brew is in Beta. Sign up free, use it while we build, and see every new feature first.",
+  },
+
+  contact: {
+    metaTitle: "Contact | Study Brew",
+    metaDescription: "Questions, feedback, or just want to say hi: get in touch with the Study Brew team.",
+    eyebrow: "Get in touch",
+    title: "Say hello.",
+    lead: "No forms, no bots. Just an inbox with a real human on the other end.",
+    emailLabel: "Email",
+    emailNote: "Questions, feedback, or just want to say hi: this inbox is read by a real person.",
+  },
 };
 
 export type Dict = typeof en;

@@ -37,10 +37,25 @@ export const ZH_PREFIX = "/zh";
  * stays on the English page (even from a Chinese page), so add a path here the
  * day its Chinese page ships and every nav, footer and menu link follows.
  */
-export const ZH_PAGES: readonly string[] = ["/", "/pricing", "/checkout", "/for/mainland-china"];
+export const ZH_PAGES: readonly string[] = [
+  "/",
+  "/about",
+  "/checkout",
+  "/contact",
+  "/for/mainland-china",
+  "/pricing",
+  "/roadmap",
+];
 
 /** Paths that are indexed and get hreflang links and sitemap alternates. */
-export const ZH_INDEXED_PAGES: readonly string[] = ["/", "/pricing", "/for/mainland-china"];
+export const ZH_INDEXED_PAGES: readonly string[] = [
+  "/",
+  "/about",
+  "/contact",
+  "/for/mainland-china",
+  "/pricing",
+  "/roadmap",
+];
 
 export function localeFromPathname(pathname: string | null | undefined): Locale {
   return pathname === ZH_PREFIX || pathname?.startsWith(`${ZH_PREFIX}/`) ? "zh-CN" : "en";
