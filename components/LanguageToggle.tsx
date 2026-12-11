@@ -1,9 +1,9 @@
 "use client";
 
-// The "中 / EN" switch. Shown in the nav bar (also on phones, next to the menu
-// button), the desktop nav and the footer. The href is the no-JavaScript
-// fallback; the click handler writes the cookie and navigates to the matching
-// page in the other language, keeping the query string and hash.
+// The "EN / 简体 / 繁體" switch. Shown in the nav bar (also on phones, next to
+// the menu button), the desktop nav and the footer. The href is the
+// no-JavaScript fallback; the click handler writes the cookie and navigates to
+// the matching page in the other language, keeping the query string and hash.
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -13,14 +13,21 @@ import { LOCALE_COOKIE, hasChineseVersion, stripLocale, togglePath, type Locale 
 const YEAR = 60 * 60 * 24 * 365;
 
 const OPTIONS: { locale: Locale; label: string; lang: string; name: string }[] = [
-  { locale: "zh-CN", label: "中", lang: "zh-CN", name: "简体中文" },
   { locale: "en", label: "EN", lang: "en", name: "English" },
+  { locale: "zh-CN", label: "简体", lang: "zh-Hans", name: "简体中文" },
+  { locale: "zh-TW", label: "繁體", lang: "zh-Hant-TW", name: "繁體中文" },
 ];
+
+/** Shown when the current page exists in English only. */
+const NO_CHINESE_PAGE: Record<"zh-CN" | "zh-TW", string> = {
+  "zh-CN": "此页面暂时只有英文版。",
+  "zh-TW": "此頁面暫時只有英文版。",
+};
 
 export default function LanguageToggle({ className = "" }: { className?: string }) {
   const pathname = usePathname();
   const { locale, nav } = useLocaleText();
-  const [showToast, setShowToast] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(
@@ -64,11 +71,10 @@ export default function LanguageToggle({ className = "" }: { className?: string 
                 document.cookie = `${LOCALE_COOKIE}=; path=/; max-age=0`;
                 document.cookie = `${LOCALE_COOKIE}=${o.locale}; path=/; max-age=${YEAR}; samesite=lax${domain}`;
 
-                const chineseVersionExists = hasChineseVersion(stripLocale(pathname));
-                if (o.locale === "zh-CN" && !chineseVersionExists) {
-                  setShowToast(true);
+                if (o.locale !== "en" && !hasChineseVersion(stripLocale(pathname))) {
+                  setToast(NO_CHINESE_PAGE[o.locale]);
                   if (toastTimer.current) clearTimeout(toastTimer.current);
-                  toastTimer.current = setTimeout(() => setShowToast(false), 4000);
+                  toastTimer.current = setTimeout(() => setToast(null), 4000);
                   return;
                 }
 
@@ -83,12 +89,12 @@ export default function LanguageToggle({ className = "" }: { className?: string 
           )
         )}
       </div>
-      {showToast && (
+      {toast && (
         <div
           role="status"
           className="fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 rounded-full border border-line-strong bg-background px-4 py-2 text-[0.82rem] font-medium text-text-primary shadow-lg"
         >
-          此页面暂时只有英文版。
+          {toast}
         </div>
       )}
     </>

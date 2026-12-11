@@ -1,16 +1,20 @@
 // Locale basics. Pure functions only: safe to import from client components
-// and from middleware. The dictionaries themselves live in en.ts and zh-CN.ts
-// and are only read through getDict() (lib/i18n/index.ts), on the server.
+// and from middleware. The dictionaries themselves live in en.ts, zh-CN.ts and
+// zh-TW.ts and are only read through getDict() (lib/i18n/index.ts), on the server.
 
-export type Locale = "en" | "zh-CN";
+export type Locale = "en" | "zh-CN" | "zh-TW";
 
 export const DEFAULT_LOCALE: Locale = "en";
 
-/** Cookie set by the language toggle. "en" or "zh-CN". It beats auto-detection. */
+/** Cookie set by the language toggle. "en", "zh-CN" or "zh-TW". It beats auto-detection. */
 export const LOCALE_COOKIE = "sb-lang";
 
 export function isLocale(value: unknown): value is Locale {
-  return value === "en" || value === "zh-CN";
+  return value === "en" || value === "zh-CN" || value === "zh-TW";
+}
+
+export function isChineseLocale(locale: Locale): boolean {
+  return locale === "zh-CN" || locale === "zh-TW";
 }
 
 /**
@@ -29,8 +33,24 @@ export function localeFromCookieHeader(cookieHeader: string | null | undefined):
   return found;
 }
 
-/** URL prefix of the Chinese site. English pages have no prefix. */
+/** The Chinese locale a browser asks for, from one Accept-Language header. */
+export function chineseLocaleFromLanguage(header: string | null | undefined): Locale | null {
+  if (!header) return null;
+  for (const entry of header.split(",")) {
+    const tag = entry.split(";")[0]?.trim().toLowerCase() ?? "";
+    if (!tag) continue;
+    // Taiwan, Hong Kong, Macao and any explicit Traditional tag.
+    if (/^zh-(?:tw|hk|mo|hant)(?:-[a-z]+)?$/.test(tag)) return "zh-TW";
+    if (/^zh(?:-(?:cn|sg|hans(?:-[a-z]+)?))?$/.test(tag)) return "zh-CN";
+  }
+  return null;
+}
+
+/** URL prefix of the Simplified Chinese site. English pages have no prefix. */
 export const ZH_PREFIX = "/zh";
+
+/** URL prefix of the Traditional Chinese site. */
+export const TW_PREFIX = "/zh-tw";
 
 /**
  * English paths that have a Chinese version under /zh. A link to anything else
@@ -99,12 +119,24 @@ export const ZH_INDEXED_PAGES: readonly string[] = [
   "/stories/story-valley",
 ];
 
+/**
+ * The Traditional site mirrors the Simplified one page for page, so it reuses
+ * the same lists. Kept as its own names so a page that ships in one script
+ * before the other can be split out without touching call sites.
+ */
+export const TW_PAGES: readonly string[] = ZH_PAGES;
+export const TW_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
+
 export function localeFromPathname(pathname: string | null | undefined): Locale {
-  return pathname === ZH_PREFIX || pathname?.startsWith(`${ZH_PREFIX}/`) ? "zh-CN" : "en";
+  if (pathname === TW_PREFIX || pathname?.startsWith(`${TW_PREFIX}/`)) return "zh-TW";
+  if (pathname === ZH_PREFIX || pathname?.startsWith(`${ZH_PREFIX}/`)) return "zh-CN";
+  return "en";
 }
 
-/** "/zh" -> "/", "/zh/pricing" -> "/pricing", anything else unchanged. */
+/** "/zh-tw/pricing" -> "/pricing", "/zh/pricing" -> "/pricing", else unchanged. */
 export function stripLocale(pathname: string): string {
+  if (pathname === TW_PREFIX) return "/";
+  if (pathname.startsWith(`${TW_PREFIX}/`)) return pathname.slice(TW_PREFIX.length);
   if (pathname === ZH_PREFIX) return "/";
   if (pathname.startsWith(`${ZH_PREFIX}/`)) return pathname.slice(ZH_PREFIX.length);
   return pathname;
@@ -115,8 +147,19 @@ export function zhPath(path: string): string {
   return path === "/" ? ZH_PREFIX : `${ZH_PREFIX}${path}`;
 }
 
+/** "/" -> "/zh-tw", "/pricing" -> "/zh-tw/pricing". */
+export function twPath(path: string): string {
+  return path === "/" ? TW_PREFIX : `${TW_PREFIX}${path}`;
+}
 
-/** True when this English path has a /zh twin, including story detail pages. */
+/** The URL of `path` in `locale`. English has no prefix. */
+export function localizedPath(locale: Locale, path: string): string {
+  if (locale === "zh-CN") return zhPath(path);
+  if (locale === "zh-TW") return twPath(path);
+  return path;
+}
+
+/** True when this English path has a Chinese twin, including story detail pages. */
 export function hasChineseVersion(path: string): boolean {
   if (ZH_PAGES.includes(path)) return true;
   // Free English decks: one route each, generated for both locales.
@@ -131,24 +174,30 @@ export function hasChineseVersion(path: string): boolean {
 
 /**
  * The href to use for an internal link on a page in `locale`. English never
- * changes. Chinese gets the /zh version when there is one (hash and query kept).
+ * changes. Chinese gets the /zh or /zh-tw version when there is one (hash and
+ * query kept).
  */
 export function localizeHref(locale: Locale, href: string): string {
   if (locale === "en" || !href.startsWith("/")) return href;
   const cut = href.search(/[?#]/);
   const path = cut === -1 ? href : href.slice(0, cut);
   const rest = cut === -1 ? "" : href.slice(cut);
-  return hasChineseVersion(path) ? `${zhPath(path)}${rest}` : href;
+  return hasChineseVersion(path) ? `${localizedPath(locale, path)}${rest}` : href;
 }
 
 /** Where the language toggle sends you: the matching page when one exists, otherwise the current page. */
 export function togglePath(target: Locale, pathname: string): string {
   if (target === "en") return stripLocale(pathname);
   const path = stripLocale(pathname);
-  return hasChineseVersion(path) ? zhPath(path) : path;
+  return hasChineseVersion(path) ? localizedPath(target, path) : path;
 }
 
-/** `alternates.languages` for Next metadata: hreflang links between the two versions. */
+/** `alternates.languages` for Next metadata: hreflang links between the three versions. */
 export function languageAlternates(path: string): Record<string, string> {
-  return { en: path, "zh-CN": zhPath(path), "x-default": path };
+  return {
+    en: path,
+    "zh-Hans": zhPath(path),
+    "zh-Hant-TW": twPath(path),
+    "x-default": path,
+  };
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getDict } from "./index";
-import { languageAlternates, zhPath, type Locale } from "./config";
+import { languageAlternates, localizedPath, type Locale } from "./config";
 
 /** The site-wide metadata of a root layout (title, description, share defaults). */
 export function rootMetadata(locale: Locale): Metadata {
@@ -26,13 +26,13 @@ export function rootMetadata(locale: Locale): Metadata {
 }
 
 /**
- * hreflang links between the English page at `path` and its /zh twin. Use on
- * both versions so each one points at itself and at the other.
- * `self` adds a canonical link, used on the /zh pages.
+ * hreflang links between the English page at `path` and its /zh and /zh-tw
+ * twins. Use on all three versions so each one points at itself and at the
+ * others. `self` adds a canonical link, used on the Chinese pages.
  */
 export function pageAlternates(path: string, self?: Locale): NonNullable<Metadata["alternates"]> {
   return {
-    ...(self ? { canonical: self === "zh-CN" ? zhPath(path) : path } : {}),
+    ...(self ? { canonical: localizedPath(self, path) } : {}),
     languages: languageAlternates(path),
   };
 }

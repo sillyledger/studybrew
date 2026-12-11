@@ -36,7 +36,7 @@ export default async function CheckoutPage({
           clientToken={process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN ?? ""}
           mainlandChina={country === "CN"}
           text={locale === "en" ? undefined : text}
-          paddleLocale={locale === "zh-CN" ? "zh-Hans" : undefined}
+          paddleLocale={locale === "zh-CN" ? "zh-Hans" : locale === "zh-TW" ? "zh-Hant" : undefined}
           pricingHref={localizeHref(locale, "/pricing")}
         />
       </div>

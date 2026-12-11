@@ -560,6 +560,7 @@ function ReviewView({
   locale: Locale;
 }) {
   const en = locale === "en";
+  const tw = locale === "zh-TW";
   const total = session?.keys.length ?? 0;
   return (
     <div className="max-w-[560px]">
@@ -580,7 +581,7 @@ function ReviewView({
               <button type="button" onClick={onStory} className="min-h-[44px] font-semibold text-teal underline-offset-4 hover:underline">
                 {text.saveFromStory}
               </button>
-              ，然后再回来。
+              {tw ? "，然後再回來。" : "，然后再回来。"}
             </>
           )}
         </div>
@@ -593,7 +594,7 @@ function ReviewView({
                 You got {session.gotIt} of {total}.
               </>
             ) : (
-              <>{`答对 ${session.gotIt} / ${total} 个。`}</>
+              <>{tw ? `答對 ${session.gotIt} / ${total} 個。` : `答对 ${session.gotIt} / ${total} 个。`}</>
             )}
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
@@ -635,6 +636,7 @@ function ReviewCard({
   locale: Locale;
 }) {
   const en = locale === "en";
+  const tw = locale === "zh-TW";
   const key = session.keys[session.i];
   const w = DEMO_WORDS[key];
   const sense = w.senses[saved[key] ?? 0];
@@ -646,7 +648,7 @@ function ReviewCard({
             Word {session.i + 1} of {total}
           </>
         ) : (
-          <>{`第 ${session.i + 1} / ${total} 个`}</>
+          <>{tw ? `第 ${session.i + 1} / ${total} 個` : `第 ${session.i + 1} / ${total} 个`}</>
         )}
       </p>
       <button

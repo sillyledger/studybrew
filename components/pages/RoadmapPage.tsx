@@ -11,9 +11,25 @@ import {
 } from "@/lib/roadmap";
 import { APP_WELCOME_URL } from "@/lib/site";
 import { fmt, getDict } from "@/lib/i18n";
+import { toTaiwanTraditional } from "@/lib/i18n/zh-hant";
 import type { Locale } from "@/lib/i18n/config";
 
 /* ---------- Small building blocks ---------- */
+
+/**
+ * Roadmap copy is stored in English with a Simplified twin, so the Traditional
+ * page converts the Simplified one on read rather than keeping a third copy.
+ */
+function zhCopy(locale: Locale, simplified: string | undefined, english: string): string;
+function zhCopy(locale: Locale, simplified: string | undefined, english: string | undefined): string | undefined;
+function zhCopy(
+  locale: Locale,
+  simplified: string | undefined,
+  english: string | undefined
+): string | undefined {
+  if (locale === "en" || !simplified) return english;
+  return locale === "zh-TW" ? toTaiwanTraditional(simplified) : simplified;
+}
 
 function StageDot({ stage, className = "" }: { stage: Stage; className?: string }) {
   const styles: Record<Stage, string> = {
@@ -39,7 +55,7 @@ const PILL_STYLES: Record<Stage, string> = {
 };
 
 function ItemMeta({ item, locale, buildLog }: { item: RoadmapItem; locale: Locale; buildLog: string }) {
-  const date = locale === "zh-CN" ? item.zhDate || item.date : item.date;
+  const date = zhCopy(locale, item.zhDate, item.date);
   if (!date && !item.buildLogUrl) return null;
   return (
     <div className="flex shrink-0 items-center gap-3 text-[0.8rem] font-medium md:flex-col md:items-end md:gap-1.5 md:text-right">
@@ -100,10 +116,10 @@ function BrewingList({ items, locale }: { items: RoadmapItem[]; locale: Locale }
           <div className="flex min-w-0 flex-1 flex-col gap-3 md:flex-row md:gap-6">
             <div className="min-w-0 flex-1">
               <h3 className="text-[1.15rem] font-bold leading-snug">
-                {locale === "zh-CN" ? item.zhTitle || item.title : item.title}
+                {zhCopy(locale, item.zhTitle, item.title)}
               </h3>
               <p className="mt-1.5 text-[0.95rem] leading-[1.6] text-text-muted">
-                {locale === "zh-CN" ? item.zhDescription || item.description : item.description}
+                {zhCopy(locale, item.zhDescription, item.description)}
               </p>
               {item.progress && (
                 <div className="mt-4 flex items-center gap-3">
@@ -140,10 +156,10 @@ function PlainList({ items, stage, locale }: { items: RoadmapItem[]; stage: Stag
           <div className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:gap-6">
             <div className="min-w-0 flex-1">
               <h3 className="text-[1.1rem] font-bold leading-snug">
-                {locale === "zh-CN" ? item.zhTitle || item.title : item.title}
+                {zhCopy(locale, item.zhTitle, item.title)}
               </h3>
               <p className="mt-1 text-[0.95rem] leading-[1.6] text-text-muted">
-                {locale === "zh-CN" ? item.zhDescription || item.description : item.description}
+                {zhCopy(locale, item.zhDescription, item.description)}
               </p>
             </div>
             <ItemMeta item={item} locale={locale} buildLog={getDict(locale).roadmap.buildLog} />
@@ -163,10 +179,10 @@ function SomedayList({ items, locale }: { items: RoadmapItem[]; locale: Locale }
           className="flex-[1_1_220px] rounded-2xl border border-dashed border-line-strong p-5"
         >
           <h3 className="text-[1.05rem] font-bold leading-snug">
-            {locale === "zh-CN" ? item.zhTitle || item.title : item.title}
+            {zhCopy(locale, item.zhTitle, item.title)}
           </h3>
           <p className="mt-1 text-[0.9rem] leading-[1.55] text-text-muted">
-            {locale === "zh-CN" ? item.zhDescription || item.description : item.description}
+            {zhCopy(locale, item.zhDescription, item.description)}
           </p>
           <ItemMeta item={item} locale={locale} buildLog={getDict(locale).roadmap.buildLog} />
         </li>
@@ -183,7 +199,7 @@ export default function RoadmapPage({ locale }: { locale: Locale }) {
   const t = dict.roadmap;
   const countLabel = (n: number) =>
     locale === "en" ? `${n} ${n === 1 ? "item" : "items"}` : fmt(t.count, { n });
-  const updated = locale === "zh-CN" ? ROADMAP_UPDATED_ZH : ROADMAP_UPDATED;
+  const updated = zhCopy(locale, ROADMAP_UPDATED_ZH, ROADMAP_UPDATED);
 
   return (
     <main className="flex flex-1 flex-col">
@@ -227,9 +243,9 @@ export default function RoadmapPage({ locale }: { locale: Locale }) {
         {/* Stage sections */}
         {STAGES.map((s) => {
           const stage = s.stage;
-          const tag = locale === "zh-CN" && s.zhTag ? s.zhTag : s.tag;
-          const heading = locale === "zh-CN" && s.zhHeading ? s.zhHeading : s.heading;
-          const text = locale === "zh-CN" && s.zhText ? s.zhText : s.text;
+          const tag = zhCopy(locale, s.zhTag, s.tag);
+          const heading = zhCopy(locale, s.zhHeading, s.heading);
+          const text = zhCopy(locale, s.zhText, s.text);
           const items = itemsForStage(stage);
           return (
             <section
