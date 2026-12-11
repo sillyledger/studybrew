@@ -9,7 +9,7 @@ import { shows, showLinks } from "@/lib/shows";
 import { storyValleyCast } from "@/lib/story-valley";
 import { STORY_SHOWS, getStoryList } from "@/lib/stories-list";
 import { getDict, localizeHref } from "@/lib/i18n";
-import type { Locale } from "@/lib/i18n/config";
+import { isChineseLocale, type Locale } from "@/lib/i18n/config";
 
 const linksFor = (id: "study" | "story") => {
   const show = shows.find((s) => s.id === id);
@@ -142,8 +142,8 @@ export default async function StoriesHubPage({ locale }: { locale: Locale }) {
                     char={char}
                     index={i}
                     href={localizeHref(locale, `/stories/characters/${char.slug}`)}
-                    role={locale === "zh-CN" ? roles[char.slug] ?? char.role : undefined}
-                    comingSoon={locale === "zh-CN" && char.comingSoon ? comingSoon : undefined}
+                    role={isChineseLocale(locale) ? roles[char.slug] ?? char.role : undefined}
+                    comingSoon={isChineseLocale(locale) && char.comingSoon ? comingSoon : undefined}
                   />
                 </li>
               ))}
@@ -154,7 +154,7 @@ export default async function StoriesHubPage({ locale }: { locale: Locale }) {
                     member={member}
                     index={characters.length + i}
                     href={localizeHref(locale, "/stories/story-valley")}
-                    role={locale === "zh-CN" ? roles[member.slug] ?? member.role : undefined}
+                    role={isChineseLocale(locale) ? roles[member.slug] ?? member.role : undefined}
                   />
                 </li>
               ))}

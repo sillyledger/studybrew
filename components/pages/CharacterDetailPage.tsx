@@ -14,7 +14,7 @@ import { PLATFORMS, shows } from "@/lib/shows";
 import { STORY_SHOWS, getStoryList } from "@/lib/stories-list";
 import { APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
 import { fmt, getDict, localizeHref } from "@/lib/i18n";
-import type { Locale } from "@/lib/i18n/config";
+import { isChineseLocale, type Locale } from "@/lib/i18n/config";
 
 const SHOW_KEY = { study: "study-brew", story: "story-brew" } as const;
 
@@ -77,17 +77,20 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
     .slice(0, 3);
 
   const pill = character.comingSoon
-    ? locale === "zh-CN"
+    ? isChineseLocale(locale)
       ? character.comingSoonLabel
         ? fmt(t.season, { n: character.comingSoonLabel.match(/season\s+(\d+)/i)?.[1] ?? "" })
         : t.soon
       : comingSoonPill(character)
     : null;
   const soonSentence =
-    locale === "zh-CN"
-      ? character.seasonNote ?? (character.comingSoonLabel ? `${character.name} ${details?.comingSoonLabel ?? character.comingSoonLabel}` : `${character.name} 的第一个故事快来了。`)
+    isChineseLocale(locale)
+      ? character.seasonNote ??
+        (character.comingSoonLabel
+          ? `${character.name} ${details?.comingSoonLabel ?? character.comingSoonLabel}`
+          : `${character.name} ${locale === "zh-TW" ? "的第一個故事快來了。" : "的第一个故事快来了。"}`)
       : character.seasonNote ?? comingSoonSentence(character);
-  const badge = locale === "zh-CN" ? details?.heroBadge ?? character.heroBadge : character.heroBadge;
+  const badge = isChineseLocale(locale) ? details?.heroBadge ?? character.heroBadge : character.heroBadge;
 
   return (
     <main className="flex flex-1 flex-col">
@@ -175,7 +178,7 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
                 )}
                 {links.length > 0 && (
                   <p className="text-[0.78rem] text-text-muted-2">
-                    {locale === "zh-CN" ? "也可以在这里听" : "Also on"}{" "}
+                    {(locale === "zh-CN" ? "也可以在这里听" : locale === "zh-TW" ? "也可以在這裡聽" : "Also on")}{" "}
                     {links.map((l, i) => (
                       <span key={l.href}>
                         {i > 0 && " · "}
@@ -233,7 +236,7 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
             <CharacterStories name={character.name} stories={stories} locale={locale} />
             {character.seasonNote && (
               <p className="mt-6 text-[0.9rem] text-text-muted">
-                {locale === "zh-CN" ? details?.seasonNote ?? character.seasonNote : character.seasonNote}
+                {isChineseLocale(locale) ? details?.seasonNote ?? character.seasonNote : character.seasonNote}
               </p>
             )}
           </>
@@ -306,7 +309,7 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
                           <span className="text-[1rem] font-bold">{c.name}</span>
                           {c.comingSoon && (
                             <span className="rounded-full border border-line-strong px-2 py-0.5 text-[0.66rem] font-medium leading-none text-text-muted-2">
-                              {locale === "zh-CN" ? t.comingSoon : comingSoonPill(c)}
+                              {isChineseLocale(locale) ? t.comingSoon : comingSoonPill(c)}
                             </span>
                           )}
                         </div>

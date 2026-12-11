@@ -6,7 +6,7 @@ import { shows, type Show } from "@/lib/shows";
 import { storyValleyCast } from "@/lib/story-valley";
 import { STORY_SHOWS } from "@/lib/stories-list";
 import { fmt, getDict, localizeHref } from "@/lib/i18n";
-import type { Locale } from "@/lib/i18n/config";
+import { isChineseLocale, type Locale } from "@/lib/i18n/config";
 
 const GRID_CLASS =
   "grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] sm:gap-x-7";
@@ -46,7 +46,7 @@ export default function CharactersPage({ locale }: { locale: Locale }) {
 
   function ShowHeading({ show, count }: { show: Show; count: number }) {
     const pill = LEVEL_PILL[show.id];
-    const tagline = locale === "zh-CN" ? t.showTaglines[show.id] ?? show.tagline : show.tagline;
+    const tagline = isChineseLocale(locale) ? t.showTaglines[show.id] ?? show.tagline : show.tagline;
     return (
       <div className="mb-10 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-line pb-3.5">
         <span
@@ -138,9 +138,9 @@ export default function CharactersPage({ locale }: { locale: Locale }) {
                       char={char}
                       index={i}
                       href={localizeHref(locale, `/stories/characters/${char.slug}`)}
-                      role={locale === "zh-CN" ? roles[char.slug] ?? char.role : undefined}
+                      role={isChineseLocale(locale) ? roles[char.slug] ?? char.role : undefined}
                       comingSoon={
-                        locale === "zh-CN" && char.comingSoon ? t.comingSoon : undefined
+                        isChineseLocale(locale) && char.comingSoon ? t.comingSoon : undefined
                       }
                     />
                   ))}
@@ -159,7 +159,7 @@ export default function CharactersPage({ locale }: { locale: Locale }) {
                     member={member}
                     index={i}
                     href={storyValleyHref(member.name, locale)}
-                    role={locale === "zh-CN" ? roles[member.slug] ?? member.role : undefined}
+                    role={isChineseLocale(locale) ? roles[member.slug] ?? member.role : undefined}
                   />
                 ))}
               </div>

@@ -15,9 +15,19 @@ const COPY = {
     footer: "如果你没有申请过，可以忽略这封邮件。",
     lang: "zh-CN",
   },
+  "zh-TW": {
+    title: "確認你的名額",
+    eyebrow: "Study Brew 等候名單",
+    body: "謝謝你加入 Study Brew 老師版等候名單。點下面的按鈕確認電子信箱，老師版工作區準備好後我們就通知你。早來的老師可以一起決定它長什麼樣子。",
+    button: "確認我的名額",
+    footer: "如果你沒有申請過，可以忽略這封郵件。",
+    lang: "zh-TW",
+  },
 } as const;
 
-export function confirmEmailHtml(confirmUrl: string, locale: "en" | "zh-CN" = "en"): string {
+type MailLocale = "en" | "zh-CN" | "zh-TW";
+
+export function confirmEmailHtml(confirmUrl: string, locale: MailLocale = "en"): string {
   const t = COPY[locale] ?? COPY.en;
   return `<!doctype html>
 <html lang="${t.lang}">
@@ -71,9 +81,12 @@ export function confirmEmailHtml(confirmUrl: string, locale: "en" | "zh-CN" = "e
 }
 
 /** Subject line for the confirm email, in the signup's language. */
-export function confirmEmailSubject(list: "waitlist" | "tutor", locale: "en" | "zh-CN" = "en"): string {
+export function confirmEmailSubject(list: "waitlist" | "tutor", locale: MailLocale = "en"): string {
   if (locale === "zh-CN") {
     return list === "tutor" ? "确认你在 Study Brew 老师版等候名单里的名额" : "确认你在 Study Brew 等候名单里的名额";
+  }
+  if (locale === "zh-TW") {
+    return list === "tutor" ? "確認你在 Study Brew 老師版等候名單裡的名額" : "確認你在 Study Brew 等候名單裡的名額";
   }
   return list === "tutor"
     ? "Confirm your spot on the Study Brew tutor waitlist"

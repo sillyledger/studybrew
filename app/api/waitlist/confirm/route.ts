@@ -8,8 +8,9 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const token = url.searchParams.get("token") ?? "";
   const { valid, email, list, locale } = verifyConfirmToken(token);
-  // A signup made on the Chinese site lands on the Chinese confirmation page.
-  const path = locale === "zh-CN" ? "/zh/waitlist/confirm" : "/waitlist/confirm";
+  // A signup made on a Chinese site lands on that language's confirmation page.
+  const path =
+    locale === "zh-CN" ? "/zh/waitlist/confirm" : locale === "zh-TW" ? "/zh-tw/waitlist/confirm" : "/waitlist/confirm";
   const redirectTo = (status: "success" | "invalid") =>
     NextResponse.redirect(new URL(`${path}?status=${status}`, url));
 

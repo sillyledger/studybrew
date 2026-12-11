@@ -10,6 +10,7 @@
   "dependencies": {
     "@supabase/supabase-js": "^2",
     "next": "15.3.6",
+    "opencc-js": "^1.4.2",
     "react": "^19",
     "react-dom": "^19",
     "resend": "^6.31.0"

@@ -2,7 +2,9 @@ import { createHmac, timingSafeEqual } from "crypto";
 
 const TOKEN_TTL_MS = 48 * 60 * 60 * 1000;
 
-type TokenPayload = { email: string; exp: number; list?: "tutor"; locale?: "zh-CN" };
+type TokenLocale = "zh-CN" | "zh-TW";
+
+type TokenPayload = { email: string; exp: number; list?: "tutor"; locale?: TokenLocale };
 
 function getSecret(): string | undefined {
   return process.env.CONFIRM_TOKEN_SECRET;
@@ -12,7 +14,7 @@ function sign(payload: string, secret: string): string {
   return createHmac("sha256", secret).update(payload).digest("base64url");
 }
 
-export function createConfirmToken(email: string, list?: "tutor", locale?: "zh-CN"): string {
+export function createConfirmToken(email: string, list?: "tutor", locale?: TokenLocale): string {
   const secret = getSecret();
   if (!secret) throw new Error("CONFIRM_TOKEN_SECRET is not set");
 
@@ -27,7 +29,7 @@ export function verifyConfirmToken(token: string): {
   valid: boolean;
   email?: string;
   list?: "tutor";
-  locale?: "zh-CN";
+  locale?: TokenLocale;
 } {
   try {
     const secret = getSecret();
@@ -70,7 +72,8 @@ export function verifyConfirmToken(token: string): {
       valid: true,
       email: payload.email,
       list: payload.list === "tutor" ? "tutor" : undefined,
-      locale: payload.locale === "zh-CN" ? "zh-CN" : undefined,
+      locale:
+        payload.locale === "zh-CN" || payload.locale === "zh-TW" ? payload.locale : undefined,
     };
   } catch (err) {
     console.error("[waitlist-token] Failed to verify token", err);

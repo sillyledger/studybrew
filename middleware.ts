@@ -1,17 +1,24 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { localeFromCookieHeader, ZH_PREFIX } from "@/lib/i18n/config";
+import {
+  chineseLocaleFromLanguage,
+  localeFromCookieHeader,
+  TW_PREFIX,
+  ZH_PREFIX,
+  type Locale,
+} from "@/lib/i18n/config";
 
-// Sends first-time visitors to "/" over to "/zh" when they probably read
-// Chinese. It only ever looks at "/" (see `matcher`): every other English URL
-// is served exactly as before.
+// Sends first-time visitors to "/" over to "/zh" or "/zh-tw" when they probably
+// read Chinese. It only ever looks at "/" (see `matcher`): every other English
+// URL is served exactly as before.
 //
 // Order of decisions on "/":
 //  1. Bots and link-preview fetchers: never redirected (crawlers must see the
 //     English page, and so must share previews).
-//  2. The language toggle's last valid cookie wins over everything: "en" stays, "zh-CN" goes to /zh.
+//  2. The language toggle's last valid cookie wins over everything: "en" stays,
+//     "zh-CN" goes to /zh, "zh-TW" goes to /zh-tw.
 //  3. No cookie: redirect only a real first visit (a page load, not a prefetch,
-//     not a click from another studybrew.co page) whose browser prefers
-//     Simplified Chinese, or whose country (Vercel's header) is China.
+//     not a click from another studybrew.co page) whose browser prefers Chinese,
+//     or whose country (Vercel's header) is China, Taiwan, Hong Kong or Macao.
 export const config = { matcher: ["/"] };
 
 // User agents of crawlers, link-preview fetchers and tools. An empty UA is
@@ -19,9 +26,9 @@ export const config = { matcher: ["/"] };
 const BOT_UA =
   /bot|crawl|spider|slurp|mediapartners|facebookexternalhit|embedly|preview|pinterest|whatsapp|telegram|skype|lighthouse|pagespeed|headless|curl|wget|python-requests|go-http-client/i;
 
-/** True when the browser's most-preferred language is Simplified Chinese (zh, zh-CN, zh-SG, zh-Hans). */
-function prefersSimplifiedChinese(acceptLanguage: string | null): boolean {
-  if (!acceptLanguage) return false;
+/** True when the browser's most-preferred language is Chinese, and which script. */
+function prefersChinese(acceptLanguage: string | null): Locale | null {
+  if (!acceptLanguage) return null;
   const ranked = acceptLanguage
     .split(",")
     .map((part, index) => {
@@ -32,8 +39,8 @@ function prefersSimplifiedChinese(acceptLanguage: string | null): boolean {
     })
     .filter((l) => l.tag && l.tag !== "*" && l.quality > 0)
     .sort((a, b) => b.quality - a.quality || a.index - b.index);
-  // Traditional Chinese (zh-TW, zh-HK, zh-MO, zh-Hant) has no site yet: stay on English.
-  return ranked.length > 0 && /^zh(-(cn|sg|hans(-[a-z]+)?))?$/.test(ranked[0].tag);
+  // Only the top preference decides, so an English-first browser stays put.
+  return chineseLocaleFromLanguage(ranked[0]?.tag ?? null);
 }
 
 /** A prefetch, a client-side navigation, or a click from another page of this site. */
@@ -61,19 +68,19 @@ export function middleware(req: NextRequest) {
   if (!ua || BOT_UA.test(ua)) return NextResponse.next();
 
   const choice = localeFromCookieHeader(req.headers.get("cookie"));
-  let toChinese: boolean;
-  if (choice === "en") toChinese = false;
-  else if (choice === "zh-CN") toChinese = true;
-  else {
-    toChinese =
-      !isInternalNavigation(req) &&
-      (prefersSimplifiedChinese(req.headers.get("accept-language")) ||
-        req.headers.get("x-vercel-ip-country")?.toUpperCase() === "CN");
+  let target: Locale = "en";
+  if (choice) {
+    target = choice;
+  } else if (!isInternalNavigation(req)) {
+    const country = req.headers.get("x-vercel-ip-country")?.toUpperCase();
+    if (country === "CN") target = "zh-CN";
+    else if (country === "TW" || country === "HK" || country === "MO") target = "zh-TW";
+    else target = prefersChinese(req.headers.get("accept-language")) ?? "en";
   }
-  if (!toChinese) return NextResponse.next();
+  if (target === "en") return NextResponse.next();
 
   const url = req.nextUrl.clone();
-  url.pathname = ZH_PREFIX;
+  url.pathname = target === "zh-TW" ? TW_PREFIX : ZH_PREFIX;
   const res = NextResponse.redirect(url, 307);
   // The answer depends on who is asking: never let a shared cache reuse it.
   res.headers.set("Cache-Control", "private, no-store");
