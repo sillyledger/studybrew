@@ -32,6 +32,7 @@ export const nl: Dict = {
     "product": "Product",
     "audience": "Voor wie",
     "stories": "Verhalen",
+    "topics": "Onderwerpen",
     "practice": "Oefenen",
     "pricing": "Prijzen",
     "roadmap": "Roadmap",
@@ -1576,6 +1577,52 @@ export const nl: Dict = {
     "coffeeLink": "Koop ons een koffie op Ko-fi.",
     "more": "Meer van Story Valley",
     "moreWith": "Meer met {name}"
+  },
+  "topics": {
+    "metaTitle": "Engels luisteren voor leerders | Study Brew",
+    "metaDescription": "Vijf Engelse luistershows van A2 tot B2, ingesproken door een echt persoon. Geen AI-stemmen. Tik op een woord voor de betekenis.",
+    "eyebrow": "Luisteroefening",
+    "title": "Echt Engels, door mij ingesproken.",
+    "lead": "Vijf shows van A2 tot B2. Geen AI-stemmen en geen acteurs, gewoon ik die in een natuurlijk tempo praat. Tik op een woord voor de betekenis en bewaar wat je wilt onthouden.",
+    "switchStories": "Verhalen",
+    "switchTopics": "Onderwerpen",
+    "photoCaption": "Hoi, ik ben het",
+    "photoAlt": "Portret",
+    "note": "Ik ben ook geen moedertaalspreker. Ik ben geboren in Indonesië, opgegroeid in België en heb in Shenzhen en Londen gewoond. Ik neem elke aflevering zelf op, dus je hoort een echt persoon die duidelijk Engels praat. Ik poets niet elke opname glad. Een hoestje of verspreking blijft erin, want zo klinkt echt praten.",
+    "tags": [
+      "Echte stem",
+      "Geen AI",
+      "Niet overbewerkt"
+    ],
+    "showsTitle": "De shows",
+    "availableSoon": "Binnenkort beschikbaar",
+    "shows": {
+      "echoRoom": {
+        "name": "Echo Room",
+        "description": "Het gewone leven, in een natuurlijk tempo besproken.",
+        "length": "Ongeveer 6 minuten"
+      },
+      "xVsY": {
+        "name": "X vs Y",
+        "description": "Twee dingen naast elkaar, zoals Tetris en de games van nu.",
+        "length": "2 tot 3 minuten"
+      },
+      "goodMorning": {
+        "name": "Good Morning with Pieter",
+        "description": "Een paar minuten om je dag te beginnen.",
+        "length": "2 tot 3 minuten"
+      },
+      "stupidHit": {
+        "name": "Stupid Hit",
+        "description": "Het verhaal van een domme hit, en of hij bleef hangen.",
+        "length": "4 tot 5 minuten"
+      },
+      "newA2": {
+        "name": "Nieuwe A2-show",
+        "description": "Meer makkelijk luisteren. Naam volgt nog.",
+        "length": ""
+      }
+    }
   },
   "storiesHub": {
     "metaTitle": "Korte Engelse verhalen voor leerders | Study Brew",

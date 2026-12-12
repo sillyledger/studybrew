@@ -4,6 +4,7 @@ import CastAvatars from "@/components/CastAvatars";
 import CharacterCard from "@/components/CharacterCard";
 import StoryValleyCastCard from "@/components/StoryValleyCastCard";
 import StoriesBrowser, { type ShowCard } from "@/components/StoriesBrowser";
+import StoriesTopicsSwitch from "@/components/StoriesTopicsSwitch";
 import { characters } from "@/lib/characters";
 import { shows, showLinks } from "@/lib/shows";
 import { storyValleyCast } from "@/lib/story-valley";
@@ -92,6 +93,7 @@ export default async function StoriesHubPage({ locale }: { locale: Locale }) {
               <span className="text-teal">{t.titleLine2}</span>
             </h1>
             <p className="mt-6 max-w-[52ch] text-[1.05rem] leading-[1.65] text-text-muted">{t.intro}</p>
+            <StoriesTopicsSwitch locale={locale} active="stories" className="mt-7" />
           </div>
           <CastAvatars />
         </section>

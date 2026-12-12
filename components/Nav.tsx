@@ -366,6 +366,13 @@ function MobileMenu({
       >
         {nav.stories}
       </SiteLink>
+      <SiteLink
+        href={localizeHref(locale, "/topics")}
+        onClick={onNavigate}
+        className={linkClass(pathname.startsWith("/topics"))}
+      >
+        {nav.topics}
+      </SiteLink>
 
       <MobileMenuSection label={nav.practice} items={practiceItems} onNavigate={onNavigate} />
 
@@ -504,6 +511,9 @@ export default function Nav() {
           />
           <SiteLink href={localizeHref(locale, "/stories")} className={linkClass(pathname.startsWith("/stories"))}>
             {nav.stories}
+          </SiteLink>
+          <SiteLink href={localizeHref(locale, "/topics")} className={linkClass(pathname.startsWith("/topics"))}>
+            {nav.topics}
           </SiteLink>
 
           <NavDropdown
