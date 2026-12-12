@@ -12,7 +12,7 @@ import {
   SproutIcon,
 } from "@/components/Icons";
 import { helpArticleHref, helpTopicCount, helpTopicHref } from "@/lib/help";
-import { getDict, localizeHref } from "@/lib/i18n";
+import { getDict, localizeHref, dutchSpace } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 
 const IMPORT_ARTICLE = helpArticleHref({ topic: "notes-notebooks", slug: "import-into-a-note" });
@@ -90,7 +90,7 @@ const TOPIC_SLUGS = [
 ];
 const TOPIC_DEMOS: DemoKind[] = ["skeleton", "import", "definition", "audio", "plan", "privacy"];
 
-function TopicDemo({ kind, text }: { kind: DemoKind; text: DemoText }) {
+function TopicDemo({ kind, text, locale }: { kind: DemoKind; text: DemoText; locale: Locale }) {
   if (kind === "skeleton") {
     return (
       <>
@@ -103,6 +103,7 @@ function TopicDemo({ kind, text }: { kind: DemoKind; text: DemoText }) {
     return (
       <div className="text-[0.68rem] text-text-primary">
         {text.importTitle}
+        {dutchSpace(locale)}
         <span className="mt-0.5 block text-[0.63rem] font-normal text-text-muted">
           {text.importSub}
         </span>
@@ -141,6 +142,7 @@ function TopicDemo({ kind, text }: { kind: DemoKind; text: DemoText }) {
       <>
         <div className="flex items-center gap-2 text-[0.68rem] text-text-muted">
           {text.free}
+          {dutchSpace(locale)}
           <span className="rounded-full border border-line-strong px-2 py-0.5 text-[0.6rem] font-bold text-teal">
             {text.plusBeta}
           </span>
@@ -365,7 +367,7 @@ export default function HelpHubPage({ locale }: { locale: Locale }) {
                       <h3 className="text-[0.94rem] font-bold tracking-[-0.02em]">{topic.title}</h3>
                       <p className="mb-0 mt-1 min-h-[3.4em] text-[0.78rem] leading-[1.45] text-text-muted">{topic.body}</p>
                       <div className="mt-3 h-[78px] overflow-hidden rounded-[9px] border border-line bg-panel p-2.5">
-                        <TopicDemo kind={topic.demo} text={t.demo} />
+                        <TopicDemo kind={topic.demo} text={t.demo} locale={locale} />
                       </div>
                       <span className="mt-3 inline-flex gap-1.5 text-[0.74rem] font-semibold text-teal">
                         {en ? (

@@ -7,6 +7,7 @@ import { SignupButton } from "@/components/FinalCta";
 import { BTN_GHOST, BTN_PRIMARY, CARD, H2, SECTION } from "@/components/product/styles";
 import { getDict, localizeHref } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
+import { segmentSpace } from "@/lib/i18n/helpers";
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -108,17 +109,9 @@ export default function AboutPage({ locale }: { locale: Locale }) {
               {t.title}
             </h1>
             <p className="mt-6 max-w-[48ch] text-[1.1rem] leading-[1.65] text-text-muted">
-              {locale === "en" ? (
-                <>
-                  {t.lead}{" "}
-                  <span className="text-text-primary">{t.leadStrong}</span>
-                </>
-              ) : (
-                <>
-                  {t.lead}
-                  <span className="text-text-primary">{t.leadStrong}</span>
-                </>
-              )}
+              {t.lead}
+              {segmentSpace(locale)}
+              <span className="text-text-primary">{t.leadStrong}</span>
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <SignupButton className={BTN_PRIMARY} {...signupLabels} roadmapHref={roadmapHref} />
@@ -146,17 +139,9 @@ export default function AboutPage({ locale }: { locale: Locale }) {
           <div className="flex max-w-[36em] min-w-0 flex-col gap-6 text-[1.1rem] leading-[1.8] text-text-muted md:text-[1.2rem]">
             <p>{t.letter1}</p>
             <p>
-              {locale === "en" ? (
-                <>
-                  {t.letter2}{" "}
-                  <span className="text-text-primary">{t.letter2Strong}</span>
-                </>
-              ) : (
-                <>
-                  {t.letter2}
-                  <span className="text-text-primary">{t.letter2Strong}</span>
-                </>
-              )}
+              {t.letter2}
+              {segmentSpace(locale)}
+              <span className="text-text-primary">{t.letter2Strong}</span>
             </p>
             <p>{t.letter3}</p>
 
@@ -257,23 +242,12 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         </section>
 
         <p className="pb-20 text-[0.85rem] text-text-muted-2 md:pb-24">
-          {locale === "en" ? (
-            <>
-              {t.footerPrefix}{" "}
-              <a className={linkClass} href="https://point7.be" target="_blank" rel="noopener noreferrer">
-                Point7
-              </a>
-              .
-            </>
-          ) : (
-            <>
-              {t.footerPrefix}
-              <a className={linkClass} href="https://point7.be" target="_blank" rel="noopener noreferrer">
-                Point7
-              </a>
-              .
-            </>
-          )}
+          {t.footerPrefix}
+          {segmentSpace(locale)}
+          <a className={linkClass} href="https://point7.be" target="_blank" rel="noopener noreferrer">
+            Point7
+          </a>
+          .
         </p>
       </div>
     </main>

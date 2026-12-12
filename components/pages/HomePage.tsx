@@ -10,7 +10,7 @@ import PricePeriod from "@/components/PricePeriod";
 import { CheckIcon } from "@/components/Icons";
 import { APP_UPGRADE_URL, APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
 import { pricingForCountry } from "@/lib/pricing";
-import { fmt, getDict, localizeHref, type Dict, type Locale } from "@/lib/i18n";
+import { fmt, getDict, localizeHref, segmentSpace, type Dict, type Locale } from "@/lib/i18n";
 import { breaks } from "@/lib/i18n/render";
 
 // The home page body, shared by / (English) and /zh (Chinese). The route files
@@ -208,7 +208,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
   const h = t.home;
   const signup = { label: t.common.signUpFree, closedLabel: t.common.seeRoadmap };
   // English keeps a space between the two halves of a sentence; Chinese does not.
-  const gap = locale === "en" ? " " : "";
+  const gap = segmentSpace(locale);
 
   return (
     <main className="flex flex-1 flex-col">
@@ -218,7 +218,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
         {/* Hero */}
         <section className="pt-14 text-center md:pt-[92px]">
           <h1 className="text-[clamp(2.6rem,5.6vw,4.3rem)] leading-[1.04] tracking-[-0.04em] [text-wrap:balance]">
-            {breaks(h.heroTitle, { soft: true, space: locale === "en" })}
+            {breaks(h.heroTitle, { soft: true, space: Boolean(segmentSpace(locale)) })}
           </h1>
           <p className="mx-auto mt-[22px] max-w-[60ch] text-[1.08rem] leading-[1.6] text-text-muted">
             {h.heroLead}
@@ -251,7 +251,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
         <section id="how" aria-label={h.how.eyebrow} className={`${SECTION} scroll-mt-24`}>
           <SectionHead
             eyebrow={h.how.eyebrow}
-            title={breaks(h.how.title, { soft: true, space: locale === "en" })}
+            title={breaks(h.how.title, { soft: true, space: Boolean(segmentSpace(locale)) })}
             lead={h.how.lead}
           />
           <Steps t={h.how} />
@@ -269,7 +269,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
         {/* What Study Brew leaves out */}
         <section aria-label={h.leavesOut.aria} className={SECTION}>
           <Eyebrow>{h.leavesOut.eyebrow}</Eyebrow>
-          <SectionTitle>{breaks(h.leavesOut.title, { soft: true, space: locale === "en" })}</SectionTitle>
+          <SectionTitle>{breaks(h.leavesOut.title, { soft: true, space: Boolean(segmentSpace(locale)) })}</SectionTitle>
           <div className="mt-10 grid border-t border-line md:grid-cols-3">
             {h.leavesOut.items.map((x) => (
               <div key={x.title} className="pr-[30px] pt-[30px]">

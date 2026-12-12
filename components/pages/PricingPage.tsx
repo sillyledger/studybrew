@@ -8,6 +8,7 @@ import { SIGNUPS_OPEN, APP_WELCOME_URL, APP_UPGRADE_URL } from "@/lib/site";
 import { FREE_WORD_LIMIT, pricingForCountry } from "@/lib/pricing";
 import { fmt, getDict, type Locale } from "@/lib/i18n";
 import { breaks } from "@/lib/i18n/render";
+import { dutchSpace } from "@/lib/i18n/helpers";
 
 // The pricing page body, shared by /pricing (English) and /zh/pricing (Chinese).
 // Prices depend on the visitor's country, so the route files render per request
@@ -86,10 +87,11 @@ function PlanName({ name, accent = false }: { name: string; accent?: boolean }) 
   );
 }
 
-function CellText({ cell }: { cell: Cell }) {
+function CellText({ cell, space }: { cell: Cell; space?: string }) {
   return (
     <>
       {cell.text}
+      {space}
       {cell.note && (
         <span className="mt-0.5 block text-[0.76rem] font-normal text-text-muted-2">
           {cell.note}
@@ -240,13 +242,13 @@ export default async function PricingPage({ locale }: { locale: Locale }) {
                 {p.compare.rows.map((row) => (
                   <tr key={row.label.text} className="border-b border-line">
                     <th scope="row" className="px-3 py-4 font-normal text-text-muted">
-                      <CellText cell={row.label} />
+                      <CellText cell={row.label} space={dutchSpace(locale)} />
                     </th>
                     <td className="px-3 py-4 text-text-muted">
-                      <CellText cell={fill(row.free)} />
+                      <CellText cell={fill(row.free)} space={dutchSpace(locale)} />
                     </td>
                     <td className="px-3 py-4 font-medium text-text-primary">
-                      <CellText cell={fill(row.plus)} />
+                      <CellText cell={fill(row.plus)} space={dutchSpace(locale)} />
                     </td>
                   </tr>
                 ))}
