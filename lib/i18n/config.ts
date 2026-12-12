@@ -90,6 +90,7 @@ export const ZH_PAGES: readonly string[] = [
   "/stories",
   "/stories/characters",
   "/stories/story-valley",
+  "/topics",
   "/waitlist/confirm",
 ];
 
@@ -121,6 +122,7 @@ export const ZH_INDEXED_PAGES: readonly string[] = [
   "/stories",
   "/stories/characters",
   "/stories/story-valley",
+  "/topics",
 ];
 
 /**
