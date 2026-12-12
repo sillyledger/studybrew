@@ -2,19 +2,15 @@
 // and from middleware. The dictionaries themselves live in en.ts, zh-CN.ts,
 // zh-TW.ts and nl.ts and are only read through getDict() (lib/i18n/index.ts),
 // on the server.
-//
-// `nl` is in the Locale type so its pages can render, but it is deliberately
-// NOT accepted from the cookie / browser until the final go-live change.
-
 export type Locale = "en" | "zh-CN" | "zh-TW" | "nl";
 
 export const DEFAULT_LOCALE: Locale = "en";
 
-/** Cookie set by the language toggle. "en", "zh-CN" or "zh-TW". It beats auto-detection. */
+/** Cookie set by the language picker. "en", "zh-CN", "zh-TW" or "nl". It beats auto-detection. */
 export const LOCALE_COOKIE = "sb-lang";
 
 export function isLocale(value: unknown): value is Locale {
-  return value === "en" || value === "zh-CN" || value === "zh-TW";
+  return value === "en" || value === "zh-CN" || value === "zh-TW" || value === "nl";
 }
 
 export function isChineseLocale(locale: Locale): boolean {
@@ -37,8 +33,8 @@ export function localeFromCookieHeader(cookieHeader: string | null | undefined):
   return found;
 }
 
-/** The Chinese locale a browser asks for, from one Accept-Language header. */
-export function chineseLocaleFromLanguage(header: string | null | undefined): Locale | null {
+/** The locale a browser asks for, from one Accept-Language header. */
+export function localeFromLanguage(header: string | null | undefined): Locale | null {
   if (!header) return null;
   for (const entry of header.split(",")) {
     const tag = entry.split(";")[0]?.trim().toLowerCase() ?? "";
@@ -46,6 +42,7 @@ export function chineseLocaleFromLanguage(header: string | null | undefined): Lo
     // Taiwan, Hong Kong, Macao and any explicit Traditional tag.
     if (/^zh-(?:tw|hk|mo|hant)(?:-[a-z]+)?$/.test(tag)) return "zh-TW";
     if (/^zh(?:-(?:cn|sg|hans(?:-[a-z]+)?))?$/.test(tag)) return "zh-CN";
+    if (/^nl(?:-[a-z]+)?$/.test(tag)) return "nl";
   }
   return null;
 }
