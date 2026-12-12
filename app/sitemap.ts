@@ -5,19 +5,20 @@ import { characters } from "@/lib/characters";
 import { CATEGORIES } from "@/app/(en)/flashcards/english/data";
 import { PRODUCT_ITEMS, AUDIENCE_ITEMS } from "@/lib/site-menus";
 import { HELP_ARTICLES, HELP_TOPICS, helpArticleHref, helpTopicHref } from "@/lib/help";
-import { TW_INDEXED_PAGES, ZH_INDEXED_PAGES, twPath, zhPath } from "@/lib/i18n/config";
+import { NL_INDEXED_PAGES, TW_INDEXED_PAGES, ZH_INDEXED_PAGES, nlPath, twPath, zhPath } from "@/lib/i18n/config";
 
 export const revalidate = 3600;
 
 const BASE_URL = "https://studybrew.co";
 
-/** hreflang for one path in all three languages. */
+/** hreflang for one path in all four languages. */
 function alternatesFor(path: string) {
   return {
     languages: {
       en: `${BASE_URL}${path}`,
       "zh-Hans": `${BASE_URL}${zhPath(path)}`,
       "zh-Hant-TW": `${BASE_URL}${twPath(path)}`,
+      nl: `${BASE_URL}${nlPath(path)}`,
       "x-default": `${BASE_URL}${path}`,
     },
   };
@@ -26,19 +27,21 @@ function alternatesFor(path: string) {
 type Entry = MetadataRoute.Sitemap[number];
 
 /**
- * One path in English, Simplified and Traditional: up to three entries, each
- * listing all three versions. Chinese entries only for indexed pages.
+ * One path in English, Simplified, Traditional and Dutch: up to four entries,
+ * each listing all versions. Translated entries only for indexed pages.
  */
 function withChinese(entry: Entry, path: string): MetadataRoute.Sitemap {
   const hasZh = ZH_INDEXED_PAGES.includes(path);
   const hasTw = TW_INDEXED_PAGES.includes(path);
-  if (!hasZh && !hasTw) return [entry];
+  const hasNl = NL_INDEXED_PAGES.includes(path);
+  if (!hasZh && !hasTw && !hasNl) return [entry];
 
   const alternates = alternatesFor(path);
   return [
     { ...entry, alternates },
     ...(hasZh ? [{ ...entry, url: `${BASE_URL}${zhPath(path)}`, alternates }] : []),
     ...(hasTw ? [{ ...entry, url: `${BASE_URL}${twPath(path)}`, alternates }] : []),
+    ...(hasNl ? [{ ...entry, url: `${BASE_URL}${nlPath(path)}`, alternates }] : []),
   ];
 }
 

@@ -56,6 +56,9 @@ export const ZH_PREFIX = "/zh";
 /** URL prefix of the Traditional Chinese site. */
 export const TW_PREFIX = "/zh-tw";
 
+/** URL prefix of the Dutch site. */
+export const NL_PREFIX = "/nl";
+
 /**
  * English paths that have a Chinese version under /zh. A link to anything else
  * stays on the English page (even from a Chinese page), so add a path here the
@@ -130,15 +133,20 @@ export const ZH_INDEXED_PAGES: readonly string[] = [
  */
 export const TW_PAGES: readonly string[] = ZH_PAGES;
 export const TW_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
+export const NL_PAGES: readonly string[] = ZH_PAGES;
+export const NL_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
 
 export function localeFromPathname(pathname: string | null | undefined): Locale {
+  if (pathname === NL_PREFIX || pathname?.startsWith(`${NL_PREFIX}/`)) return "nl";
   if (pathname === TW_PREFIX || pathname?.startsWith(`${TW_PREFIX}/`)) return "zh-TW";
   if (pathname === ZH_PREFIX || pathname?.startsWith(`${ZH_PREFIX}/`)) return "zh-CN";
   return "en";
 }
 
-/** "/zh-tw/pricing" -> "/pricing", "/zh/pricing" -> "/pricing", else unchanged. */
+/** "/zh-tw/pricing", "/zh/pricing" and "/nl/pricing" -> "/pricing", else unchanged. */
 export function stripLocale(pathname: string): string {
+  if (pathname === NL_PREFIX) return "/";
+  if (pathname.startsWith(`${NL_PREFIX}/`)) return pathname.slice(NL_PREFIX.length);
   if (pathname === TW_PREFIX) return "/";
   if (pathname.startsWith(`${TW_PREFIX}/`)) return pathname.slice(TW_PREFIX.length);
   if (pathname === ZH_PREFIX) return "/";
@@ -156,8 +164,14 @@ export function twPath(path: string): string {
   return path === "/" ? TW_PREFIX : `${TW_PREFIX}${path}`;
 }
 
+/** "/" -> "/nl", "/pricing" -> "/nl/pricing". */
+export function nlPath(path: string): string {
+  return path === "/" ? NL_PREFIX : `${NL_PREFIX}${path}`;
+}
+
 /** The URL of `path` in `locale`. English has no prefix. */
 export function localizedPath(locale: Locale, path: string): string {
+  if (locale === "nl") return nlPath(path);
   if (locale === "zh-CN") return zhPath(path);
   if (locale === "zh-TW") return twPath(path);
   return path;
@@ -178,7 +192,7 @@ export function hasChineseVersion(path: string): boolean {
 
 /**
  * The href to use for an internal link on a page in `locale`. English never
- * changes. Chinese gets the /zh or /zh-tw version when there is one (hash and
+ * changes. Chinese and Dutch get their own version when there is one (hash and
  * query kept).
  */
 export function localizeHref(locale: Locale, href: string): string {
@@ -196,12 +210,13 @@ export function togglePath(target: Locale, pathname: string): string {
   return hasChineseVersion(path) ? localizedPath(target, path) : path;
 }
 
-/** `alternates.languages` for Next metadata: hreflang links between the three versions. */
+/** `alternates.languages` for Next metadata: hreflang links between all four versions. */
 export function languageAlternates(path: string): Record<string, string> {
   return {
     en: path,
     "zh-Hans": zhPath(path),
     "zh-Hant-TW": twPath(path),
+    nl: nlPath(path),
     "x-default": path,
   };
 }
