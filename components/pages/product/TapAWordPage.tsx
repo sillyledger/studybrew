@@ -10,7 +10,7 @@ import RelatedFeatures from "@/components/product/RelatedFeatures";
 import FeatureCTA from "@/components/product/FeatureCTA";
 import TapWordDemo from "@/components/product/demos/TapWordDemo";
 import MeaningSwitch from "@/components/product/demos/MeaningSwitch";
-import { getDict } from "@/lib/i18n";
+import { getDict, dutchSpace } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 
 const USE_ICONS = [HeadphonesIcon, LinkIcon, FileIcon, PencilIcon];
@@ -48,7 +48,12 @@ export default function TapAWordPage({ locale }: { locale: Locale }) {
 
         <StepsRow title={t.stepsTitle} steps={t.steps} />
 
-        <SpecTable title={t.specTitle} rows={t.specRows} soonLabel={getDict(locale).common.soon} />
+        <SpecTable
+          title={t.specTitle}
+          rows={t.specRows}
+          soonLabel={getDict(locale).common.soon}
+          spaceBeforeSoon={dutchSpace(locale)}
+        />
 
         <RelatedFeatures slugs={["words-and-review", "notes-and-import", "stories-and-reads"]} locale={locale} />
 

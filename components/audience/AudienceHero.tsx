@@ -3,7 +3,7 @@ import { SignupButton } from "@/components/FinalCta";
 import { BTN_GHOST, BTN_PRIMARY } from "@/components/product/styles";
 import { ACCENT, type Accent } from "@/components/product/accent";
 import { SoonPill } from "@/components/MegaMenu";
-import { fmt, getDict, localizeHref, type Locale } from "@/lib/i18n";
+import { fmt, getDict, localizeHref, dutchSpace, type Locale } from "@/lib/i18n";
 
 export type AudienceHeroProps = {
   /** Eyebrow after "WHO IT'S FOR /", e.g. "Learners worldwide". */
@@ -42,6 +42,7 @@ export default function AudienceHero({
       <div className="text-center">
         <div className={`flex items-center justify-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] ${ACCENT[accent].text}`}>
           {fmt(t.audience.whoItsFor, { eyebrow })}
+          {soon && dutchSpace(locale)}
           {soon && <SoonPill label={t.common.soon} />}
         </div>
         <h1 className="mx-auto mt-4 max-w-[20ch] text-[clamp(2.4rem,5.4vw,4.1rem)] leading-[1.05] tracking-[-0.04em] [text-wrap:balance]">

@@ -10,7 +10,7 @@ import { nl } from "./nl";
 import type { Locale } from "./config";
 
 export type { Dict } from "./en";
-export { fmt } from "./helpers";
+export { fmt, segmentSpace, dutchSpace } from "./helpers";
 export * from "./config";
 
 const DICTS: Record<Locale, Dict> = { en, "zh-CN": zhCN, "zh-TW": zhTW, nl };

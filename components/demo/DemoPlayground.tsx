@@ -9,6 +9,7 @@ import { SignupButton } from "@/components/FinalCta";
 import { BookIcon, BookmarkIcon, CheckIcon, CupIcon, HeadphonesIcon, HomeIcon } from "@/components/Icons";
 import { BTN_PRIMARY } from "@/components/product/styles";
 import type { Locale } from "@/lib/i18n/config";
+import { dutchSpace } from "@/lib/i18n/helpers";
 import { DEMO_WORDS, STORY, type DemoWord, type Sense } from "./demo-data";
 
 type Level = "simple" | "advanced";
@@ -222,6 +223,7 @@ export default function DemoPlayground({ locale, text }: { locale: Locale; text:
           </ul>
           <div className="mt-8 hidden px-2 text-[0.78rem] leading-[1.5] text-text-muted md:block">
             {text.sampleNote}
+            {dutchSpace(locale)}
             <button type="button" onClick={reset} className="mt-1 block min-h-[44px] font-semibold text-teal underline-offset-4 hover:underline md:min-h-0 md:py-1">
               {text.reset}
             </button>
@@ -344,6 +346,7 @@ export default function DemoPlayground({ locale, text }: { locale: Locale; text:
 
           <div className="mt-8 text-[0.78rem] leading-[1.5] text-text-muted md:hidden">
             {text.sampleNote}
+            {dutchSpace(locale)}
             <button type="button" onClick={reset} className="ml-2 inline-flex min-h-[44px] items-center font-semibold text-teal underline-offset-4 hover:underline">
               {text.reset}
             </button>
