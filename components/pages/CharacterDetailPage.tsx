@@ -173,12 +173,28 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
                     story={first}
                     className="inline-flex items-center justify-center rounded-[10px] bg-teal px-5 py-3 text-[0.92rem] font-semibold text-teal-ink transition-opacity hover:opacity-90"
                   >
-                    {locale === "en" ? <>▶ Start with {character.possessive} first story</> : fmt(t.startWith, { name: character.name, possessive: character.possessive })}
+                    {locale === "en" ? (
+                      <>▶ Start with {character.possessive} first story</>
+                    ) : (
+                      fmt(t.startWith, {
+                        name: character.name,
+                        possessive:
+                          locale === "nl"
+                            ? { her: "haar", his: "zijn", their: "hun" }[character.possessive]
+                            : character.possessive,
+                      })
+                    )}
                   </StoryLink>
                 )}
                 {links.length > 0 && (
                   <p className="text-[0.78rem] text-text-muted-2">
-                    {(locale === "zh-CN" ? "也可以在这里听" : locale === "zh-TW" ? "也可以在這裡聽" : "Also on")}{" "}
+                    {(locale === "zh-CN"
+                      ? "也可以在这里听"
+                      : locale === "zh-TW"
+                        ? "也可以在這裡聽"
+                        : locale === "nl"
+                          ? getDict(locale).storyPage.alsoOn
+                          : "Also on")}{" "}
                     {links.map((l, i) => (
                       <span key={l.href}>
                         {i > 0 && " · "}

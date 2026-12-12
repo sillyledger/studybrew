@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LegalLayout from "@/components/LegalLayout";
+import LegalNotice from "@/components/LegalNotice";
 
 const h2 = "mt-10 text-[1.3rem] font-bold text-text-primary first:mt-0";
 const p = "mt-3 text-[0.95rem] leading-[1.7] text-text-muted";
@@ -13,9 +14,7 @@ export const metadata: Metadata = {
 export default function TermsOfServicePage() {
   return (
     <LegalLayout title="Terms of Service" lastUpdated="December 6, 2026">
-      <p className="mb-6 text-[0.9rem] leading-[1.6] text-text-muted-2">
-        These pages are in English for now. Translations are coming soon.
-      </p>
+      <LegalNotice />
 
       <p className={p}>
         These Terms of Service govern your use of Study Brew, the

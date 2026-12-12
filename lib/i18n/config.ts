@@ -1,8 +1,12 @@
 // Locale basics. Pure functions only: safe to import from client components
-// and from middleware. The dictionaries themselves live in en.ts, zh-CN.ts and
-// zh-TW.ts and are only read through getDict() (lib/i18n/index.ts), on the server.
+// and from middleware. The dictionaries themselves live in en.ts, zh-CN.ts,
+// zh-TW.ts and nl.ts and are only read through getDict() (lib/i18n/index.ts),
+// on the server.
+//
+// `nl` is in the Locale type so its pages can render, but it is deliberately
+// NOT accepted from the cookie / browser until the final go-live change.
 
-export type Locale = "en" | "zh-CN" | "zh-TW";
+export type Locale = "en" | "zh-CN" | "zh-TW" | "nl";
 
 export const DEFAULT_LOCALE: Locale = "en";
 

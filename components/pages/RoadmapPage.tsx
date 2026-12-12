@@ -10,6 +10,7 @@ import {
   type Stage,
 } from "@/lib/roadmap";
 import { APP_WELCOME_URL } from "@/lib/site";
+import { nlRoadmap } from "@/lib/roadmap-nl";
 import { fmt, getDict } from "@/lib/i18n";
 import { toTaiwanTraditional } from "@/lib/i18n/zh-hant";
 import type { Locale } from "@/lib/i18n/config";
@@ -17,8 +18,9 @@ import type { Locale } from "@/lib/i18n/config";
 /* ---------- Small building blocks ---------- */
 
 /**
- * Roadmap copy is stored in English with a Simplified twin, so the Traditional
- * page converts the Simplified one on read rather than keeping a third copy.
+ * Roadmap copy is stored in English with a Simplified twin. Traditional
+ * converts that copy on read; Dutch uses the translation of the English
+ * source in lib/roadmap-nl.ts.
  */
 function zhCopy(locale: Locale, simplified: string | undefined, english: string): string;
 function zhCopy(locale: Locale, simplified: string | undefined, english: string | undefined): string | undefined;
@@ -27,7 +29,9 @@ function zhCopy(
   simplified: string | undefined,
   english: string | undefined
 ): string | undefined {
-  if (locale === "en" || !simplified) return english;
+  if (locale === "en") return english;
+  if (locale === "nl") return english ? nlRoadmap(english) : english;
+  if (!simplified) return english;
   return locale === "zh-TW" ? toTaiwanTraditional(simplified) : simplified;
 }
 
@@ -197,8 +201,11 @@ function SomedayList({ items, locale }: { items: RoadmapItem[]; locale: Locale }
 export default function RoadmapPage({ locale }: { locale: Locale }) {
   const dict = getDict(locale);
   const t = dict.roadmap;
-  const countLabel = (n: number) =>
-    locale === "en" ? `${n} ${n === 1 ? "item" : "items"}` : fmt(t.count, { n });
+  const countLabel = (n: number) => {
+    if (locale === "en") return `${n} ${n === 1 ? "item" : "items"}`;
+    if (locale === "nl") return `${n} ${n === 1 ? "onderdeel" : "onderdelen"}`;
+    return fmt(t.count, { n });
+  };
   const updated = zhCopy(locale, ROADMAP_UPDATED_ZH, ROADMAP_UPDATED);
 
   return (
