@@ -70,6 +70,7 @@ export const en = {
     product: "Product",
     audience: "Who it's for",
     stories: "Stories",
+    topics: "Topics",
     practice: "Practice",
     pricing: "Pricing",
     roadmap: "Roadmap",
@@ -1298,6 +1299,52 @@ export const en = {
     "coffeeLink": "Buy us a coffee on Ko-fi.",
     "more": "More from Story Valley",
     "moreWith": "More with {name}"
+  },
+  "topics": {
+    "metaTitle": "English Listening Practice for Learners | Study Brew",
+    "metaDescription": "Five English listening shows from A2 to B2, recorded by a real person. No AI voices. Tap any word to see what it means.",
+    "eyebrow": "Listening practice",
+    "title": "Real English, recorded by me.",
+    "lead": "Five shows from A2 to B2. No AI voices and no actors, just me talking at a natural pace. Tap any word to see what it means and keep the ones you want.",
+    "switchStories": "Stories",
+    "switchTopics": "Topics",
+    "photoCaption": "Hi, it's me",
+    "photoAlt": "Portrait",
+    "note": "I'm not a native speaker either. I was born in Indonesia, grew up in Belgium and have lived in Shenzhen and London. I record every episode myself, so what you hear is a real person speaking clear English. I don't polish every recording. A cough or a slip-up stays in, because that is what real speaking sounds like.",
+    "tags": [
+      "Human voice",
+      "No AI",
+      "Not over-edited"
+    ],
+    "showsTitle": "The shows",
+    "availableSoon": "Available soon",
+    "shows": {
+      "echoRoom": {
+        "name": "Echo Room",
+        "description": "Ordinary life, talked through at a natural pace.",
+        "length": "About 6 minutes"
+      },
+      "xVsY": {
+        "name": "X vs Y",
+        "description": "Two things compared, like Tetris and today's games.",
+        "length": "2 to 3 minutes"
+      },
+      "goodMorning": {
+        "name": "Good Morning with Pieter",
+        "description": "A few minutes to start your day.",
+        "length": "2 to 3 minutes"
+      },
+      "stupidHit": {
+        "name": "Stupid Hit",
+        "description": "The story of a stupid hit, and whether it survived.",
+        "length": "4 to 5 minutes"
+      },
+      "newA2": {
+        "name": "New A2 show",
+        "description": "More easy listening. Name still to come.",
+        "length": ""
+      }
+    }
   },
   "storiesHub": {
     "metaTitle": "Short English Stories for Learners | Study Brew",

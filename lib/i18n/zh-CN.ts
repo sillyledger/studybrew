@@ -36,6 +36,7 @@ export const zhCN: Dict = {
     product: "功能",
     audience: "适合谁",
     stories: "故事",
+    topics: "话题",
     practice: "练习",
     pricing: "价格",
     roadmap: "路线图",
@@ -1305,6 +1306,52 @@ export const zhCN: Dict = {
     "coffeeLink": "在 Ko-fi 请我们喝杯咖啡。",
     "more": "更多 Story Valley 故事",
     "moreWith": "更多 {name} 的故事"
+  },
+  "topics": {
+    "metaTitle": "英语听力练习 | Study Brew",
+    "metaDescription": "五档英语听力节目，A2 到 B2，由真人录制。没有 AI 声音。点一下单词就能看到意思。",
+    "eyebrow": "听力练习",
+    "title": "真实的英语，我自己录的。",
+    "lead": "五档节目，从 A2 到 B2。没有 AI 声音，也没有演员，只有我用自然的语速说话。点一下单词就能看到意思，还能收藏想记的单词。",
+    "switchStories": "故事",
+    "switchTopics": "话题",
+    "photoCaption": "嗨，是我",
+    "photoAlt": "照片",
+    "note": "我也不是母语者。我出生在印度尼西亚，在比利时长大，在深圳和伦敦住过。每一集都是我自己录的，所以你听到的是真人在说清楚的英语。我不会把每段录音都修得很完美。咳嗽或口误会留着，因为真实的说话就是这样。",
+    "tags": [
+      "真人声音",
+      "没有 AI",
+      "不过度修音"
+    ],
+    "showsTitle": "节目",
+    "availableSoon": "即将上线",
+    "shows": {
+      "echoRoom": {
+        "name": "Echo Room",
+        "description": "日常生活，用自然的语速聊一聊。",
+        "length": "约 6 分钟"
+      },
+      "xVsY": {
+        "name": "X vs Y",
+        "description": "把两样东西放在一起比，比如俄罗斯方块和现在的游戏。",
+        "length": "2 到 3 分钟"
+      },
+      "goodMorning": {
+        "name": "Good Morning with Pieter",
+        "description": "几分钟，帮你开始新的一天。",
+        "length": "2 到 3 分钟"
+      },
+      "stupidHit": {
+        "name": "Stupid Hit",
+        "description": "一个傻傻的爆红故事，以及它有没有留下来。",
+        "length": "4 到 5 分钟"
+      },
+      "newA2": {
+        "name": "新的 A2 节目",
+        "description": "更多轻松的听力。名字还没定。",
+        "length": ""
+      }
+    }
   },
   "storiesHub": {
     "metaTitle": "英语听力短故事，给学英语的人 | Study Brew",
