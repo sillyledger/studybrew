@@ -89,7 +89,7 @@ export default function FlashcardsPage({ locale }: { locale: Locale }) {
                   <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.8rem] font-medium">
                     <span className="text-text-muted-2">
                       {cat.count}
-                      {locale === "en" ? " cards" : locale === "zh-TW" ? " 張" : " 张"}
+                      {locale === "en" ? " cards" : locale === "nl" ? " kaarten" : locale === "zh-TW" ? " 張" : " 张"}
                     </span>
                     <span className="rounded-full border border-teal/30 bg-teal/10 px-2.5 py-0.5 text-[0.72rem] text-teal">
                       B1–B2

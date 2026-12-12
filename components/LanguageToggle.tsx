@@ -23,9 +23,10 @@ import { LIVE_LANGUAGES, SOON_LANGUAGES, type LanguageOption } from "@/lib/i18n/
 const YEAR = 60 * 60 * 24 * 365;
 
 /** Shown when the current page exists in English only. */
-const NO_CHINESE_PAGE: Record<"zh-CN" | "zh-TW", string> = {
+const NO_TRANSLATION: Record<"zh-CN" | "zh-TW" | "nl", string> = {
   "zh-CN": "此页面暂时只有英文版。",
   "zh-TW": "此頁面暫時只有英文版。",
+  nl: "Deze pagina is alleen in het Engels.",
 };
 
 export default function LanguageToggle({ className = "" }: { className?: string }) {
@@ -137,7 +138,7 @@ export default function LanguageToggle({ className = "" }: { className?: string 
     close();
 
     if (noTranslation) {
-      setToast(NO_CHINESE_PAGE[language.locale as "zh-CN" | "zh-TW"]);
+      setToast(NO_TRANSLATION[language.locale as "zh-CN" | "zh-TW" | "nl"]);
       if (toastTimer.current) clearTimeout(toastTimer.current);
       toastTimer.current = setTimeout(() => setToast(null), 4000);
       return;

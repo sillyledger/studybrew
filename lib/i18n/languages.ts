@@ -5,7 +5,7 @@
 // Names are written in their own language and never translated. The English
 // name is the small muted line under the Chinese names and the soon rows.
 
-import { TW_PREFIX, ZH_PREFIX, type Locale } from "./config";
+import { NL_PREFIX, TW_PREFIX, ZH_PREFIX, type Locale } from "./config";
 
 export type LanguageStatus = "live" | "soon";
 
@@ -57,10 +57,10 @@ export const LANGUAGES: readonly LanguageOption[] = [
     code: "NL",
     name: "Nederlands",
     englishName: "Dutch",
-    locale: null,
-    prefix: "/nl",
+    locale: "nl",
+    prefix: NL_PREFIX,
     lang: "nl",
-    status: "soon",
+    status: "live",
   },
   {
     code: "FR",
