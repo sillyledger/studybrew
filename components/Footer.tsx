@@ -51,6 +51,7 @@ export default function Footer({ locale = "en" }: { locale?: Locale }) {
   const exploreLinks = [
     link("/flashcards", f.flashcards),
     link("/stories", f.stories),
+    link("/topics", t.nav.topics),
     link("/practice", f.practice),
     link("/demo", f.demo),
     link("/pricing", f.pricing),
