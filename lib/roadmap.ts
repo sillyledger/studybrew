@@ -26,8 +26,8 @@ export type BetaMilestone = {
 };
 
 /** Shown in the page header: "Public roadmap, updated …". */
-export const ROADMAP_UPDATED = "Dec 10, 2026";
-export const ROADMAP_UPDATED_ZH = "2026 年 12 月 10 日";
+export const ROADMAP_UPDATED = "Dec 12, 2026";
+export const ROADMAP_UPDATED_ZH = "2026 年 12 月 12 日";
 
 /** Milestones on the road to beta. The cup fills by done / total. */
 export const BETA_MILESTONES: BetaMilestone[] = [
@@ -103,13 +103,14 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     stage: "brewing",
-    title: "Simplified Chinese (简体)",
-    zhTitle: "简体中文",
+    title: "Dutch in the app, with Dutch meanings on tap",
+    zhTitle: "软件里的荷兰语，点一下单词看荷兰语意思",
     description:
-      "The website first, then the app. Tap a word to see its meaning in Chinese.",
-    zhDescription: "先做网站，再做 App。点一下单词，就能看到中文意思。",
-    date: "Started Nov 19",
-    zhDate: "11 月 19 日开始",
+      "The Dutch website is live. The app text and Dutch meanings on tap are next.",
+    zhDescription:
+      "荷兰语网站已经上线。接下来做软件里的荷兰语文字，还有点一下单词就能看到的荷兰语意思。",
+    date: "Started Dec 12",
+    zhDate: "12 月 12 日开始",
   },
 
   // Next pour
@@ -143,24 +144,6 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     stage: "next",
-    title: "Traditional Chinese (繁體)",
-    zhTitle: "繁体中文（繁體）",
-    description: "The same site and app for readers in Taiwan and Hong Kong.",
-    zhDescription: "给中国台湾和中国香港的读者用同一套网站和 App。",
-    date: "Planned",
-    zhDate: "计划中",
-  },
-  {
-    stage: "next",
-    title: "Dutch",
-    zhTitle: "荷兰语",
-    description: "The site and app in Dutch.",
-    zhDescription: "网站和 App 都有荷兰语。",
-    date: "Planned",
-    zhDate: "计划中",
-  },
-  {
-    stage: "next",
     title: "French",
     zhTitle: "法语",
     description: "The site and app in French.",
@@ -179,6 +162,42 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
 
   // Served, newest first
+  {
+    stage: "served",
+    title: "Dutch website",
+    zhTitle: "荷兰语网站",
+    description: "The site is now in Dutch.",
+    zhDescription: "网站现在有荷兰语版。",
+    date: "Dec 12",
+    zhDate: "12 月 12 日",
+  },
+  {
+    stage: "served",
+    title: "Language picker on the website and in the app",
+    zhTitle: "网站和软件里的语言选择器",
+    description: "Switch language on the site or in the app.",
+    zhDescription: "在网站或软件里都能切换语言。",
+    date: "Dec 12",
+    zhDate: "12 月 12 日",
+  },
+  {
+    stage: "served",
+    title: "Traditional Chinese for Taiwan and Hong Kong",
+    zhTitle: "给中国台湾和中国香港的繁体中文",
+    description: "The site and app, with Traditional Chinese meanings on tap.",
+    zhDescription: "网站和软件都有繁体中文，点一下单词就能看到繁体中文意思。",
+    date: "Dec 12",
+    zhDate: "12 月 12 日",
+  },
+  {
+    stage: "served",
+    title: "Simplified Chinese",
+    zhTitle: "简体中文",
+    description: "The site and app, with Chinese meanings on tap.",
+    zhDescription: "网站和软件都有简体中文，点一下单词就能看到中文意思。",
+    date: "Dec 10",
+    zhDate: "12 月 10 日",
+  },
   {
     stage: "served",
     title: "Works on your phone",
