@@ -1,22 +1,26 @@
 "use client";
 
-// The "EN / 简体 / 繁體" switch. Shown in the nav bar (also on phones, next to
-// the menu button), the desktop nav and the footer. The href is the
-// no-JavaScript fallback; the click handler writes the cookie and navigates to
-// the matching page in the other language, keeping the query string and hash.
+// The language picker. One pill in the nav (desktop, phones and footer) opens a
+// menu: a right-aligned panel on desktop, a bottom sheet on phones. The rows
+// come from lib/i18n/languages.ts, so adding a language is one config entry.
+// The href is the no-JavaScript fallback; the click handler writes the cookie
+// and navigates to the matching page, keeping the query string and hash.
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
+import { CheckIcon, GlobeIcon } from "@/components/Icons";
 import { useLocaleText } from "@/components/LocaleProvider";
-import { LOCALE_COOKIE, hasChineseVersion, stripLocale, togglePath, type Locale } from "@/lib/i18n/config";
+import {
+  LOCALE_COOKIE,
+  hasChineseVersion,
+  stripLocale,
+  togglePath,
+  type Locale,
+} from "@/lib/i18n/config";
+import { LIVE_LANGUAGES, SOON_LANGUAGES, type LanguageOption } from "@/lib/i18n/languages";
 
 const YEAR = 60 * 60 * 24 * 365;
-
-const OPTIONS: { locale: Locale; label: string; lang: string; name: string }[] = [
-  { locale: "en", label: "EN", lang: "en", name: "English" },
-  { locale: "zh-CN", label: "简体", lang: "zh-Hans", name: "简体中文" },
-  { locale: "zh-TW", label: "繁體", lang: "zh-Hant-TW", name: "繁體中文" },
-];
 
 /** Shown when the current page exists in English only. */
 const NO_CHINESE_PAGE: Record<"zh-CN" | "zh-TW", string> = {
@@ -27,8 +31,28 @@ const NO_CHINESE_PAGE: Record<"zh-CN" | "zh-TW", string> = {
 export default function LanguageToggle({ className = "" }: { className?: string }) {
   const pathname = usePathname();
   const { locale, nav } = useLocaleText();
+  const listId = useId();
+
+  const [open, setOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [anchor, setAnchor] = useState({ top: 0, right: 0 });
+  const [focusIndex, setFocusIndex] = useState(() => Math.max(0, LIVE_LANGUAGES.findIndex((l) => l.locale === locale)));
+
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const optionRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wasOpen = useRef(false);
+
+  const current = LIVE_LANGUAGES.find((language) => language.locale === locale) ?? LIVE_LANGUAGES[0];
+
+  const close = useCallback(() => setOpen(false), []);
+
+  const openMenu = useCallback(() => {
+    setFocusIndex(Math.max(0, LIVE_LANGUAGES.findIndex((l) => l.locale === locale)));
+    setOpen(true);
+  }, [locale]);
 
   useEffect(
     () => () => {
@@ -37,58 +61,213 @@ export default function LanguageToggle({ className = "" }: { className?: string 
     []
   );
 
+  // Move focus with the list, as a listbox should. On close, wait for the
+  // portal to unmount before putting focus back on the button, or the browser
+  // drops it onto <body> when the focused option disappears.
+  useEffect(() => {
+    if (wasOpen.current && !open) buttonRef.current?.focus();
+    wasOpen.current = open;
+  }, [open]);
+
+  useEffect(() => {
+    if (open) optionRefs.current[focusIndex]?.focus();
+  }, [open, focusIndex]);
+
+  // The menu is portaled to the body (the nav has a backdrop filter, which
+  // would otherwise trap a fixed bottom sheet). Measure the button so the
+  // desktop panel still sits under it.
+  useEffect(() => {
+    if (!open) return;
+    const measure = () => {
+      const rect = buttonRef.current?.getBoundingClientRect();
+      if (rect) setAnchor({ top: rect.bottom + 8, right: Math.max(8, window.innerWidth - rect.right) });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", measure, true);
+    return () => {
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", measure, true);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target as Node;
+      if (rootRef.current?.contains(target) || menuRef.current?.contains(target)) return;
+      close();
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open, close]);
+
+  function onMenuKeyDown(event: React.KeyboardEvent) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+    } else if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setFocusIndex((i) => (i + 1) % LIVE_LANGUAGES.length);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setFocusIndex((i) => (i - 1 + LIVE_LANGUAGES.length) % LIVE_LANGUAGES.length);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      setFocusIndex(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      setFocusIndex(LIVE_LANGUAGES.length - 1);
+    }
+  }
+
+  function choose(language: LanguageOption) {
+    if (!language.locale) return;
+    // Production is on studybrew.co / www / app: share the choice across
+    // subdomains. Local hosts stay host-only. Delete an old host-only cookie
+    // first, or the browser may keep sending both.
+    const host = window.location.hostname;
+    const domain = host === "studybrew.co" || host.endsWith(".studybrew.co") ? "; domain=.studybrew.co" : "";
+    document.cookie = `${LOCALE_COOKIE}=; path=/; max-age=0`;
+    document.cookie = `${LOCALE_COOKIE}=${language.locale}; path=/; max-age=${YEAR}; samesite=lax${domain}`;
+
+    const target = togglePath(language.locale, pathname);
+    const noTranslation = language.locale !== "en" && !hasChineseVersion(stripLocale(pathname));
+
+    close();
+
+    if (noTranslation) {
+      setToast(NO_CHINESE_PAGE[language.locale as "zh-CN" | "zh-TW"]);
+      if (toastTimer.current) clearTimeout(toastTimer.current);
+      toastTimer.current = setTimeout(() => setToast(null), 4000);
+      return;
+    }
+    if (target === pathname) return;
+    window.location.assign(`${target}${window.location.search}${window.location.hash}`);
+  }
+
   return (
     <>
-      <div
-        role="group"
-        aria-label={nav.language}
-        className={`inline-flex shrink-0 items-center rounded-full border border-line-strong p-0.5 text-[0.74rem] font-semibold leading-none ${className}`}
-      >
-        {OPTIONS.map((o) =>
-          o.locale === locale ? (
-            <span
-              key={o.locale}
-              aria-current="true"
-              lang={o.lang}
-              className="rounded-full bg-text-primary px-2.5 py-[7px] text-background"
-            >
-              {o.label}
-            </span>
-          ) : (
-            <a
-              key={o.locale}
-              href={togglePath(o.locale, pathname)}
-              hrefLang={o.lang}
-              lang={o.lang}
-              title={o.name}
-              onClick={(e) => {
-                e.preventDefault();
-                // Production is on studybrew.co / www / app: share the choice
-                // across subdomains. Local hosts stay host-only. Remove an old
-                // host-only cookie first, or the browser may keep sending both.
-                const host = window.location.hostname;
-                const domain = host === "studybrew.co" || host.endsWith(".studybrew.co") ? "; domain=.studybrew.co" : "";
-                document.cookie = `${LOCALE_COOKIE}=; path=/; max-age=0`;
-                document.cookie = `${LOCALE_COOKIE}=${o.locale}; path=/; max-age=${YEAR}; samesite=lax${domain}`;
-
-                if (o.locale !== "en" && !hasChineseVersion(stripLocale(pathname))) {
-                  setToast(NO_CHINESE_PAGE[o.locale]);
-                  if (toastTimer.current) clearTimeout(toastTimer.current);
-                  toastTimer.current = setTimeout(() => setToast(null), 4000);
-                  return;
-                }
-
-                const target = togglePath(o.locale, pathname);
-                if (target === pathname) return;
-                window.location.assign(`${target}${window.location.search}${window.location.hash}`);
-              }}
-              className="rounded-full px-2.5 py-[7px] text-text-muted transition-colors hover:text-text-primary"
-            >
-              {o.label}
-            </a>
-          )
-        )}
+      <div ref={rootRef} className={`relative shrink-0 ${className}`}>
+        <button
+          ref={buttonRef}
+          type="button"
+          aria-label={nav.language}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={open ? listId : undefined}
+          onClick={() => (open ? close() : openMenu())}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              event.preventDefault();
+              if (!open) openMenu();
+            }
+          }}
+          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[9px] border border-line-strong px-3 text-[0.82rem] font-semibold leading-none text-text-primary transition-colors hover:bg-panel-hover"
+        >
+          <GlobeIcon className="h-[16px] w-[16px]" />
+          <span>{current.code}</span>
+          <svg
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+            className={`h-3 w-3 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+          >
+            <path
+              d="M2.5 4.5 6 8l3.5-3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
       </div>
+
+      {open &&
+        createPortal(
+          <>
+            {/* Phone backdrop: tapping it closes the sheet. */}
+            <div
+              aria-hidden="true"
+              onClick={close}
+              className="fixed inset-0 z-[90] bg-black/60 lg:hidden"
+            />
+            <div
+              ref={menuRef}
+              onKeyDown={onMenuKeyDown}
+              style={
+                {
+                  "--menu-top": `${anchor.top}px`,
+                  "--menu-right": `${anchor.right}px`,
+                } as React.CSSProperties
+              }
+              className="fixed bottom-0 left-0 right-0 z-[100] max-h-[60vh] overflow-y-auto rounded-t-[18px] border border-line-strong bg-panel shadow-xl lg:bottom-auto lg:left-auto lg:right-[var(--menu-right)] lg:top-[var(--menu-top)] lg:max-h-[320px] lg:w-[230px] lg:rounded-[12px]"
+            >
+              <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 rounded-full bg-line-strong lg:hidden" />
+
+              <div id={listId} role="listbox" aria-label={nav.language} className="p-1.5 lg:p-1">
+                {LIVE_LANGUAGES.map((language, i) => {
+                  const selected = language.locale === locale;
+                  return (
+                    <a
+                      key={language.code}
+                      ref={(el) => {
+                        optionRefs.current[i] = el;
+                      }}
+                      role="option"
+                      aria-checked={selected}
+                      tabIndex={-1}
+                      href={togglePath(language.locale as Locale, pathname)}
+                      hrefLang={language.lang}
+                      lang={language.lang}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        choose(language);
+                      }}
+                      className={`flex min-h-[44px] items-center justify-between gap-3 rounded-[9px] px-3.5 py-2 text-[0.9rem] text-text-primary transition-colors hover:bg-panel-hover ${
+                        selected ? "bg-panel-hover" : ""
+                      }`}
+                    >
+                      <span className="flex min-w-0 flex-col">
+                        <span lang={language.lang}>{language.name}</span>
+                        {language.englishName && (
+                          <span className="mt-0.5 text-[0.72rem] leading-none text-text-muted-2">
+                            {language.englishName}
+                          </span>
+                        )}
+                      </span>
+                      {selected && <CheckIcon className="h-4 w-4 shrink-0 text-teal" />}
+                    </a>
+                  );
+                })}
+              </div>
+
+              <div className="border-t border-line px-3.5 pb-2 pt-3">
+                <div className="pb-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-text-muted-2">
+                  Coming soon
+                </div>
+                {SOON_LANGUAGES.map((language) => (
+                  <div
+                    key={language.code}
+                    aria-disabled="true"
+                    className="flex min-h-[44px] cursor-not-allowed items-center justify-between gap-3 py-2 text-text-muted-2 opacity-60"
+                  >
+                    <span className="flex min-w-0 flex-col">
+                      <span lang={language.lang}>{language.name}</span>
+                      <span className="mt-0.5 text-[0.72rem] leading-none">{language.englishName}</span>
+                    </span>
+                    <span className="shrink-0 rounded-full border border-line px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide">
+                      Soon
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </>,
+          document.body
+        )}
+
       {toast && (
         <div
           role="status"

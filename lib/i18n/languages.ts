@@ -1,0 +1,89 @@
+// The language picker is driven by this one list. Add a row here (with a
+// `locale` and `status: "live"` once its pages ship) and the button, menu,
+// keyboard order and "Coming soon" section all follow without layout changes.
+//
+// Names are written in their own language and never translated. The English
+// name is the small muted line under the Chinese names and the soon rows.
+
+import { TW_PREFIX, ZH_PREFIX, type Locale } from "./config";
+
+export type LanguageStatus = "live" | "soon";
+
+export type LanguageOption = {
+  /** Short code shown on the picker button. */
+  code: string;
+  /** Name in its own language. */
+  name: string;
+  /** English name, shown under the Chinese names and on the disabled rows. */
+  englishName: string;
+  /** Locale to switch to. Null while the language is not live. */
+  locale: Locale | null;
+  /** Root path prefix of this language on the site. */
+  prefix: string;
+  /** BCP 47 tag used for lang / hrefLang on the live rows. */
+  lang: string;
+  status: LanguageStatus;
+};
+
+export const LANGUAGES: readonly LanguageOption[] = [
+  {
+    code: "EN",
+    name: "English",
+    englishName: "",
+    locale: "en",
+    prefix: "/",
+    lang: "en",
+    status: "live",
+  },
+  {
+    code: "简体",
+    name: "简体中文",
+    englishName: "Simplified Chinese",
+    locale: "zh-CN",
+    prefix: ZH_PREFIX,
+    lang: "zh-Hans",
+    status: "live",
+  },
+  {
+    code: "繁體",
+    name: "繁體中文",
+    englishName: "Traditional Chinese",
+    locale: "zh-TW",
+    prefix: TW_PREFIX,
+    lang: "zh-Hant-TW",
+    status: "live",
+  },
+  {
+    code: "NL",
+    name: "Nederlands",
+    englishName: "Dutch",
+    locale: null,
+    prefix: "/nl",
+    lang: "nl",
+    status: "soon",
+  },
+  {
+    code: "FR",
+    name: "Français",
+    englishName: "French",
+    locale: null,
+    prefix: "/fr",
+    lang: "fr",
+    status: "soon",
+  },
+  {
+    code: "DE",
+    name: "Deutsch",
+    englishName: "German",
+    locale: null,
+    prefix: "/de",
+    lang: "de",
+    status: "soon",
+  },
+];
+
+export const LIVE_LANGUAGES = LANGUAGES.filter(
+  (language): language is LanguageOption & { locale: Locale } => language.status === "live"
+);
+
+export const SOON_LANGUAGES = LANGUAGES.filter((language) => language.status === "soon");
