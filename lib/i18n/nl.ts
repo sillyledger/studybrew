@@ -62,70 +62,70 @@ export const nl: Dict = {
   },
   "menu": {
     "tap-a-word": {
-      "title": "",
-      "line": "",
-      "previewText": "",
-      "previewLink": ""
+      "title": "Tik op een woord",
+      "line": "Zie in de tekst zelf wat het betekent en sla het op.",
+      "previewText": "De functie waar Study Brew om draait.",
+      "previewLink": "Meer zien"
     },
     "dictionary": {
-      "title": "",
-      "line": "",
-      "previewText": "",
-      "previewLink": ""
+      "title": "Woordenboek",
+      "line": "Eenvoudige en uitgebreide betekenissen, gevormd door leerders.",
+      "previewText": "Betekenissen worden beter naarmate leerders kiezen.",
+      "previewLink": "Meer zien"
     },
     "notes-and-import": {
-      "title": "",
-      "line": "",
-      "previewText": "",
-      "previewLink": ""
+      "title": "Notities en import",
+      "line": "Haal een link, bestand, pdf of gewone tekst binnen.",
+      "previewText": "Alles wat je in het Engels leest, wordt een notitie.",
+      "previewLink": "Meer zien"
     },
     "words-and-review": {
-      "title": "",
-      "line": "",
-      "previewText": "",
-      "previewLink": ""
+      "title": "Woorden en herhalen",
+      "line": "Elk woord dat je opslaat komt terug als het tijd is.",
+      "previewText": "Een paar minuten per dag vult je kopje.",
+      "previewLink": "Meer zien"
     },
     "flashcards": {
-      "title": "",
-      "line": "",
-      "previewText": "",
-      "previewLink": ""
+      "title": "Flashcards",
+      "line": "Maak je eigen stapels of begin met de onze.",
+      "previewText": "Oefen een stapel of exporteer hem naar csv of Excel.",
+      "previewLink": "Meer zien"
     },
     "stories-and-reads": {
-      "title": "",
-      "line": "",
-      "previewText": "",
-      "previewLink": ""
+      "title": "Verhalen en Leesteksten",
+      "line": "Verhalen op niveau met audio, en korte leesteksten.",
+      "previewText": "Ingesproken door een medeleerder. Geen AI-stem.",
+      "previewLink": "Meer zien"
     },
     "learners": {
-      "title": "",
-      "line": "",
-      "previewText": "",
-      "previewLink": ""
+      "title": "Leerders wereldwijd",
+      "line": "Lees, luister en bewaar de woorden die je tegenkomt.",
+      "previewText": "Gratis om te beginnen. Geen AI, geen advertenties.",
+      "previewLink": "Meer zien"
     },
     "mainland-china": {
-      "title": "",
-      "line": "",
-      "previewText": "",
-      "previewLink": ""
+      "title": "Leerders in mainland China",
+      "line": "Geen VPN nodig. Betaal met Alipay.",
+      "previewText": "Gebouwd om vanaf dag één in China te werken.",
+      "previewLink": "Meer zien"
     },
     "students": {
-      "title": "",
-      "line": "",
-      "previewText": "",
-      "previewLink": ""
+      "title": "Studenten",
+      "line": "Maak van lesteksten en pdf's woorden die je herhaalt.",
+      "previewText": "Jouw lesteksten, jouw woorden.",
+      "previewLink": "Meer zien"
     },
     "parents": {
-      "title": "",
-      "line": "",
-      "previewText": "",
-      "previewLink": ""
+      "title": "Ouders",
+      "line": "Eenvoudige Engelse verhalen voor kinderen, met audio.",
+      "previewText": "Rustige verhalen in eenvoudig Engels, voor kinderen en ouders.",
+      "previewLink": "Meer zien"
     },
     "tutors": {
-      "title": "",
-      "line": "",
-      "previewText": "",
-      "previewLink": ""
+      "title": "Docenten",
+      "line": "Deel verhalen en stapels met je leerlingen.",
+      "previewText": "Wees de eerste die het probeert.",
+      "previewLink": "Op de wachtlijst"
     }
   },
   "previews": {

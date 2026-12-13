@@ -30,5 +30,7 @@ export function localizeMenuItem(
   locale: Locale,
   menu: Record<string, MenuText>,
 ): MenuItem {
-  return { ...item, ...menu[item.slug], href: localizeHref(locale, item.href) };
+  // An empty string means "not translated yet": keep the English text instead of showing a blank.
+  const text = Object.fromEntries(Object.entries(menu[item.slug] ?? {}).filter(([, v]) => v !== ""));
+  return { ...item, ...text, href: localizeHref(locale, item.href) };
 }
