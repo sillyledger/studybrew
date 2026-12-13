@@ -4,7 +4,7 @@ import { SoonPill } from "@/components/MegaMenu";
 import { H2, SECTION } from "@/components/product/styles";
 import { AUDIENCE_ITEMS } from "@/lib/site-menus";
 import { getDict, type Locale } from "@/lib/i18n";
-import { localizeMenuItem } from "@/lib/i18n/helpers";
+import { dutchSpace, localizeMenuItem } from "@/lib/i18n/helpers";
 
 export type OtherAudiencesProps = {
   title?: string;
@@ -35,6 +35,7 @@ export default function OtherAudiences({ title, current, locale = "en" }: OtherA
                 </span>
                 <span className="mt-4 flex items-center gap-2 text-[1.02rem] font-bold">
                   {item.title}
+                  {item.soon && dutchSpace(locale)}
                   {item.soon && <SoonPill label={t.common.soon} />}
                 </span>
                 <span className="mt-1.5 text-[0.86rem] leading-[1.55] text-text-muted">{item.line}</span>

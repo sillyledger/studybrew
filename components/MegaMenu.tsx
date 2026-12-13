@@ -5,6 +5,7 @@ import SiteLink from "@/components/SiteLink";
 import MenuPreview from "@/components/MenuPreviews";
 import { ICON_TILE } from "@/components/Icons";
 import { useLocaleText } from "@/components/LocaleProvider";
+import { dutchSpace } from "@/lib/i18n/helpers";
 import type { MenuItem } from "@/lib/site-menus";
 
 /** Amber "Soon" pill for items that aren't live yet. `label` is the word in the page's language. */
@@ -19,7 +20,7 @@ export function SoonPill({ label = "Soon" }: { label?: string }) {
 /** Icon tile + bold title + one muted line. Used by the mega menu and the mobile menu. */
 export function MenuItemContent({ item }: { item: MenuItem }) {
   const Icon = item.icon;
-  const { nav } = useLocaleText();
+  const { locale, nav } = useLocaleText();
   return (
     <>
       <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] ${ICON_TILE[item.tile]}`}>
@@ -28,6 +29,7 @@ export function MenuItemContent({ item }: { item: MenuItem }) {
       <span className="min-w-0">
         <span className="flex items-center gap-2 text-[0.92rem] font-bold text-text-primary">
           {item.title}
+          {item.soon && dutchSpace(locale)}
           {item.soon && <SoonPill label={nav.soon} />}
         </span>
         <span className="mt-0.5 block text-[0.78rem] leading-[1.45] text-text-muted">{item.line}</span>
