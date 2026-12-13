@@ -6,6 +6,7 @@ import MenuPreview from "@/components/MenuPreviews";
 import { ICON_TILE } from "@/components/Icons";
 import { useLocaleText } from "@/components/LocaleProvider";
 import { dutchSpace } from "@/lib/i18n/helpers";
+import { NAV_AT } from "@/components/nav-layout";
 import type { MenuItem } from "@/lib/site-menus";
 
 /** Amber "Soon" pill for items that aren't live yet. `label` is the word in the page's language. */
@@ -55,11 +56,12 @@ export default function MegaMenu({
   footer?: { href: string; label: string };
   onNavigate: () => void;
 }) {
+  const { locale } = useLocaleText();
   const [active, setActive] = useState(0);
   const current = items[active];
 
   return (
-    <div id={id} role="region" aria-label={label} className="absolute inset-x-0 top-full hidden px-6 pt-1 lg:block xl:px-14">
+    <div id={id} role="region" aria-label={label} className={`absolute inset-x-0 top-full hidden px-6 pt-1 ${NAV_AT[locale].block} min-[1440px]:px-14`}>
       <div className="grid grid-cols-[1fr_300px] overflow-hidden rounded-2xl border border-line-strong bg-panel shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]">
         <div className="p-3">
           <div className="grid grid-cols-3 gap-1">

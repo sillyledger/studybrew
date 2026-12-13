@@ -29,7 +29,8 @@ const NO_TRANSLATION: Record<"zh-CN" | "zh-TW" | "nl", string> = {
   nl: "Deze pagina is alleen in het Engels.",
 };
 
-export default function LanguageToggle({ className = "" }: { className?: string }) {
+/** `compact`: the header's phone layout, where 320px screens need the button a little narrower. */
+export default function LanguageToggle({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   const pathname = usePathname();
   const { locale, nav } = useLocaleText();
   const listId = useId();
@@ -164,14 +165,14 @@ export default function LanguageToggle({ className = "" }: { className?: string 
               if (!open) openMenu();
             }
           }}
-          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[9px] border border-line-strong px-3 text-[0.82rem] font-semibold leading-none text-text-primary transition-colors hover:bg-panel-hover"
+          className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-[9px] border border-line-strong ${compact ? "px-2 min-[440px]:px-3" : "px-3"} text-[0.82rem] font-semibold leading-none text-text-primary transition-colors hover:bg-panel-hover`}
         >
           <GlobeIcon className="h-[16px] w-[16px]" />
           <span>{current.code}</span>
           <svg
             viewBox="0 0 12 12"
             aria-hidden="true"
-            className={`h-3 w-3 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+            className={`h-3 w-3 shrink-0 ${compact ? "max-[359px]:hidden" : ""} transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
           >
             <path
               d="M2.5 4.5 6 8l3.5-3.5"

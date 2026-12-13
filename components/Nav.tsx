@@ -10,6 +10,7 @@ import { APP_LOGIN_URL, APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
 import { ALL_FEATURES_HREF, AUDIENCE_ITEMS, PRODUCT_ITEMS, type MenuItem } from "@/lib/site-menus";
 import { localizeHref, stripLocale } from "@/lib/i18n/config";
 import { localizeMenuItem } from "@/lib/i18n/helpers";
+import { FULL_NAV_MIN_WIDTH, NAV_AT } from "@/components/nav-layout";
 
 type MenuKey = "product" | "audience" | "practice";
 
@@ -340,7 +341,7 @@ function MobileMenu({
   return (
     <div
       id="mobile-menu"
-      className={`absolute inset-x-0 top-full h-[calc(100dvh-var(--nav-h))] overflow-y-auto overscroll-contain border-t border-line-soft bg-background px-6 py-6 transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none lg:hidden ${
+      className={`absolute inset-x-0 top-full h-[calc(100dvh-var(--nav-h))] overflow-y-auto overscroll-contain border-t border-line-soft bg-background px-6 py-6 transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${NAV_AT[locale].hidden} ${
         open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
       }`}
     >
@@ -451,7 +452,7 @@ export default function Nav() {
       if (e.key === "Escape") setMenuOpen(false);
     }
 
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    const desktop = window.matchMedia(`(min-width: ${FULL_NAV_MIN_WIDTH[locale]}px)`);
     function handleBreakpoint() {
       if (desktop.matches) setMenuOpen(false);
     }
@@ -464,7 +465,7 @@ export default function Nav() {
       document.removeEventListener("keydown", handleKeyDown);
       desktop.removeEventListener("change", handleBreakpoint);
     };
-  }, [menuOpen]);
+  }, [menuOpen, locale]);
 
   const linkClass = navLinkClass;
   const isMega = openMenu === "product" || openMenu === "audience";
@@ -480,19 +481,21 @@ export default function Nav() {
       data-site-nav
       className="sticky top-0 z-20 bg-background/90 backdrop-blur-md"
     >
-      <div className="flex items-center justify-between px-6 py-5 md:px-14 lg:px-6 xl:px-14">
-        <SiteLink href={localizeHref(locale, "/")} className="flex shrink-0 items-center gap-3">
-          <img src="/studybrew-logo.svg" alt={nav.logoAlt} width={26} height={26} />
-          <span className="whitespace-nowrap text-xl font-bold">Study Brew</span>
+      <div
+        className={`flex items-center justify-between gap-3 px-4 py-5 min-[360px]:px-5 min-[440px]:px-6 md:px-14 ${NAV_AT[locale].px} min-[1440px]:px-14 ${NAV_AT[locale].gap}`}
+      >
+        <SiteLink href={localizeHref(locale, "/")} className="flex min-w-0 shrink-0 items-center gap-2 min-[440px]:gap-3">
+          <img src="/studybrew-logo.svg" alt={nav.logoAlt} width={26} height={26} className="shrink-0" />
+          <span className="whitespace-nowrap text-base font-bold min-[360px]:text-[1.1rem] min-[440px]:text-xl">Study Brew</span>
           <span
             title={nav.betaTitle}
-            className="rounded-full border border-yellow/45 px-[6px] py-[3px] text-[10.5px] font-semibold uppercase leading-none tracking-[0.06em] text-yellow"
+            className="hidden shrink-0 rounded-full border border-yellow/45 min-[390px]:inline-block px-[6px] py-[3px] text-[10.5px] font-semibold uppercase leading-none tracking-[0.06em] text-yellow"
           >
             {nav.beta}
           </span>
         </SiteLink>
 
-        <div className="hidden items-center gap-5 font-medium text-[0.84rem] lg:flex lg:gap-3 xl:gap-7">
+        <div className={`hidden items-center gap-3 font-medium text-[0.84rem] ${NAV_AT[locale].flex} min-[1280px]:gap-4 min-[1536px]:gap-7`}>
           <MegaTrigger
             label={nav.product}
             controls="menu-product"
@@ -536,14 +539,14 @@ export default function Nav() {
         </div>
 
         {/* Desktop: Log in / Sign up free, then the language toggle. */}
-        <div className="hidden shrink-0 items-center gap-3 lg:flex xl:gap-4">
-          <NavActions className="shrink-0 [&>a]:lg:px-3 [&>a]:xl:px-4" />
+        <div className={`hidden shrink-0 items-center gap-3 ${NAV_AT[locale].flex} min-[1536px]:gap-4`}>
+          <NavActions className="shrink-0 [&>a]:px-3 [&>a]:min-[1536px]:px-4" />
           <LanguageToggle />
         </div>
 
         {/* Phones and tablets: the language toggle sits right next to the menu button. */}
-        <div className="flex shrink-0 items-center gap-3 lg:hidden">
-          <LanguageToggle />
+        <div className={`flex shrink-0 items-center gap-1 ${NAV_AT[locale].hidden}`}>
+          <LanguageToggle compact />
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
