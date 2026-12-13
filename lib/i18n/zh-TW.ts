@@ -36,7 +36,7 @@ export const zhTW: Dict = {
     "help": "幫助",
     "contact": "聯絡我們",
     "logIn": "登入",
-    "signUpFree": "免費註冊",
+    "signUpFree": "註冊",
     "openMenu": "開啟選單",
     "closeMenu": "關閉選單",
     "viewAllFeatures": "檢視全部功能 →",

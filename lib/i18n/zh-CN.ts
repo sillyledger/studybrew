@@ -43,7 +43,7 @@ export const zhCN: Dict = {
     help: "帮助",
     contact: "联系我们",
     logIn: "登录",
-    signUpFree: "免费注册",
+    signUpFree: "注册",
     openMenu: "打开菜单",
     closeMenu: "关闭菜单",
     viewAllFeatures: "查看全部功能 →",

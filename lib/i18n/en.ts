@@ -77,7 +77,7 @@ export const en = {
     help: "Help",
     contact: "Contact",
     logIn: "Log in",
-    signUpFree: "Sign up free",
+    signUpFree: "Sign up",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     viewAllFeatures: "View all features →",

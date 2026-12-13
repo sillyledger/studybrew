@@ -489,7 +489,7 @@ export default function Nav() {
           <span className="whitespace-nowrap text-base font-bold min-[360px]:text-[1.1rem] min-[440px]:text-xl">Study Brew</span>
           <span
             title={nav.betaTitle}
-            className="hidden shrink-0 rounded-full border border-yellow/45 min-[390px]:inline-block px-[6px] py-[3px] text-[10.5px] font-semibold uppercase leading-none tracking-[0.06em] text-yellow"
+            className="hidden shrink-0 rounded-full border border-yellow/45 min-[376px]:inline-block px-[6px] py-[3px] text-[10.5px] font-semibold uppercase leading-none tracking-[0.06em] text-yellow"
           >
             {nav.beta}
           </span>

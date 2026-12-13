@@ -39,7 +39,7 @@ export const nl: Dict = {
     "help": "Hulp",
     "contact": "Contact",
     "logIn": "Inloggen",
-    "signUpFree": "Gratis registreren",
+    "signUpFree": "Registreren",
     "openMenu": "Menu openen",
     "closeMenu": "Menu sluiten",
     "viewAllFeatures": "Alle functies bekijken →",
