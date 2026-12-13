@@ -48,13 +48,25 @@ for (let n = 1; n <= manifest.chunks; n++) {
 
 const missing = Object.keys(flat).filter((key) => !(key in translated));
 const extra = Object.keys(translated).filter((key) => !(key in flat));
-// Empty English entries (the menu slice is filled from site-menus at runtime)
-// must stay empty; everything else must have text.
+// English menu.* entries are empty on purpose (filled from site-menus at runtime),
+// but a translation must have text for them. Every other key must have text too.
 const empty = Object.entries(translated)
-  .filter(([key, value]) => typeof value !== "string" || (!value && flat[key] !== ""))
+  .filter(([key, value]) => typeof value !== "string" || (!value && (key.startsWith("menu.") || flat[key] !== "")))
   .map(([key]) => key);
+
+// zh-CN and zh-TW must not ship empty menu text either (the nav would show blanks).
+for (const file of ["zh-CN", "zh-TW"]) {
+  const source = fs.readFileSync(path.join(root, `lib/i18n/${file}.ts`), "utf8");
+  const out = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
+  const m = { exports: {} };
+  new Function("exports", "require", "module", out)(m.exports, () => ({}), m);
+  const dict = Object.values(m.exports).find((v) => v && typeof v === "object" && v.menu);
+  for (const [slug, text] of Object.entries(dict?.menu ?? {}))
+    for (const [field, value] of Object.entries(text))
+      if (!value) empty.push(`${file}:menu.${slug}.${field}`);
+}
 if (missing.length || extra.length || empty.length) {
-  throw new Error(`Keys: ${missing.length} missing, ${extra.length} extra, ${empty.length} empty`);
+  throw new Error(`Keys (empty: ${empty.join(", ") || "none"}): ${missing.length} missing, ${extra.length} extra, ${empty.length} empty`);
 }
 
 function apply(value, at) {
