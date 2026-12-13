@@ -17,23 +17,26 @@ import type { Locale } from "@/lib/i18n/config";
 const DEFINE_URL = "https://app.studybrew.co/api/public/define?word=";
 const POPOVER_WIDTH = 300;
 
-type Definition = { word: string; part_of_speech: string | null; phonetic: string | null; meaning: string };
+// zh: the Chinese meaning for zh-CN / zh-TW readers (ECDICT, same as the app).
+type Definition = { word: string; part_of_speech: string | null; phonetic: string | null; meaning: string; zh?: string };
 type Lookup = { status: "loading" } | { status: "done"; def: Definition | null };
 type SavedWord = { word: string; meaning: string };
 
-// One lookup per word per page view (shared across taps).
+// One lookup per word per page view (shared across taps). The app needs to know
+// the page language (no cookie crosses to app.studybrew.co), so it goes in the URL.
 const cache = new Map<string, Promise<Definition | null>>();
-function define(key: string): Promise<Definition | null> {
-  let hit = cache.get(key);
+function define(key: string, locale: Locale): Promise<Definition | null> {
+  const id = `${locale}:${key}`;
+  let hit = cache.get(id);
   if (!hit) {
-    hit = fetch(DEFINE_URL + encodeURIComponent(key))
+    hit = fetch(DEFINE_URL + encodeURIComponent(key) + "&lang=" + locale)
       .then((r) => (r.ok ? (r.json() as Promise<Definition>) : null))
       .then((d) => (d && d.meaning ? d : null))
       .catch(() => {
-        cache.delete(key); // a network error can be retried
+        cache.delete(id); // a network error can be retried
         return null;
       });
-    cache.set(key, hit);
+    cache.set(id, hit);
   }
   return hit;
 }
@@ -101,7 +104,7 @@ export function TappableText({ children, canSave = true, locale = "en" }: { chil
     setOpen({ key, label: el.textContent ?? key, top: rect.bottom - box.top + 8, left, width });
     if (!lookups[key] || (lookups[key].status === "done" && !(lookups[key] as { def: Definition | null }).def)) {
       setLookups((l) => ({ ...l, [key]: { status: "loading" } }));
-      void define(key).then((def) => setLookups((l) => ({ ...l, [key]: { status: "done", def } })));
+      void define(key, activeLocale).then((def) => setLookups((l) => ({ ...l, [key]: { status: "done", def } })));
     }
   }
 
@@ -183,6 +186,11 @@ export function TappableText({ children, canSave = true, locale = "en" }: { chil
                 ? def.meaning
                 : <span className="text-text-muted">{t.noMeaning}</span>}
           </p>
+          {def?.zh && activeLocale.startsWith("zh") && (
+            <p lang={activeLocale} className="mt-1 whitespace-pre-line break-words text-[0.86rem] leading-[1.5] text-text-muted">
+              {def.zh}
+            </p>
+          )}
           <div className="mt-3.5 flex gap-2">
             {save && def && (
               <button
