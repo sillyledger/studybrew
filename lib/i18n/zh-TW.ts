@@ -1625,7 +1625,7 @@ export const zhTW: Dict = {
   "echoRoomPage": {
     "metaTitle": "Echo Room：B2 英語聽力練習 | Study Brew",
     "metaDescription": "Echo Room 是一檔 B2 英語聽力節目：由真人用自然的語速聊日常生活。可以邊聽邊讀，點任何單字就能看到意思。",
-    "back": "主題",
+    "back": "話題",
     "eyebrow": "B2 聽力節目",
     "title": "Echo Room",
     "lead": "日常生活，用自然的語速聊一聊。只有一個聲音，沒有稿子，也沒有角色。邊聽邊讀，點任何單字就能看到意思。",
