@@ -9,7 +9,7 @@ const ul = "mt-3 list-disc space-y-2 pl-5 text-[0.95rem] leading-[1.7] text-text
 const a = "text-teal underline decoration-teal-dim underline-offset-2 hover:text-text-primary";
 const b = "font-semibold text-text-primary";
 
-const EMAIL = "p@ryoka.xyz";
+const EMAIL = "pieter@point7.be";
 
 function Email() {
   return (

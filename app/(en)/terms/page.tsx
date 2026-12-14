@@ -92,7 +92,7 @@ export default function TermsOfServicePage() {
       <p className={p}>
         You can ask for a refund within 14 days of a payment, whether it is
         your first payment or a renewal. Email us at{" "}
-        <a className={a} href="mailto:p@ryoka.xyz">p@ryoka.xyz</a>.
+        <a className={a} href="mailto:pieter@point7.be">pieter@point7.be</a>.
       </p>
       <p className={p}>
         Requests made after 14 days are looked at case by case.
@@ -101,7 +101,7 @@ export default function TermsOfServicePage() {
       <h2 className={h2}>Contact</h2>
       <p className={p}>
         Questions? Email us at{" "}
-        <a className={a} href="mailto:p@ryoka.xyz">p@ryoka.xyz</a>.
+        <a className={a} href="mailto:pieter@point7.be">pieter@point7.be</a>.
       </p>
     </LegalLayout>
   );

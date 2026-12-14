@@ -95,7 +95,7 @@ export default function CookiePolicyPage() {
       <h2 className={h2}>Contact</h2>
       <p className={p}>
         Questions about this policy? Email us at{" "}
-        <a className={a} href="mailto:p@ryoka.xyz">p@ryoka.xyz</a>.
+        <a className={a} href="mailto:pieter@point7.be">pieter@point7.be</a>.
       </p>
     </LegalLayout>
   );
