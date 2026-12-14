@@ -346,11 +346,7 @@ export default function MinimalPairs({
   return (
     <>
       {/* Header */}
-      <section className="pb-8 pt-10 md:pb-10 md:pt-16">
-        <div className="mb-5 flex items-center gap-2.5 text-[0.8rem] font-medium text-teal">
-          <span className="h-px w-5 shrink-0 bg-teal-dim" />
-          <span>{t.eyebrow}</span>
-        </div>
+      <section className="pb-8 pt-14 md:pb-10 md:pt-[92px]">
         <h1 className="text-[clamp(3rem,8vw,5.4rem)] font-bold leading-[0.95] tracking-[-0.035em]">
           {t.titleLine1}
           <br />

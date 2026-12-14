@@ -11,10 +11,7 @@ export default function ContactPage({ locale }: { locale: Locale }) {
       <Nav />
 
       {/* Page head */}
-      <div className="mx-auto w-full max-w-[1180px] px-6 pb-10 pt-10 md:px-14 md:pt-16">
-        <div className="mb-[1.1rem] font-medium text-[0.8rem] text-teal">
-          {t.eyebrow}
-        </div>
+      <div className="mx-auto w-full max-w-[1180px] px-6 pb-10 pt-14 md:px-14 md:pt-[92px]">
         <h1 className="max-w-[16ch] text-[clamp(2.2rem,4vw,3.1rem)] font-bold leading-[1.02]">
           {t.title}
         </h1>

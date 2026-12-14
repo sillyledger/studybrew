@@ -20,11 +20,7 @@ export default async function EchoRoomPage({ locale }: { locale: Locale }) {
           <a href={localizeHref(locale, "/topics")} className="text-[0.85rem] text-text-muted transition-colors hover:text-text-primary">
             ← {t.back}
           </a>
-          <div className="mb-5 mt-8 flex items-center gap-2.5 text-[0.8rem] font-medium" style={{ color: ECHO_ROOM_COLOR }}>
-            <span className="h-px w-5 shrink-0" style={{ background: ECHO_ROOM_COLOR }} />
-            <span>{t.eyebrow}</span>
-          </div>
-          <h1 className="max-w-[18ch] text-[clamp(2.8rem,7.5vw,5.2rem)] font-bold leading-[0.95] tracking-[-0.035em] [text-wrap:balance]">
+          <h1 className="mt-8 max-w-[18ch] text-[clamp(2.8rem,7.5vw,5.2rem)] font-bold leading-[0.95] tracking-[-0.035em] [text-wrap:balance]">
             {t.title}
           </h1>
           <p className="mt-6 max-w-[52ch] text-[1.05rem] leading-[1.65] text-text-muted">{t.lead}</p>

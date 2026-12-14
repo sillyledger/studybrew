@@ -84,7 +84,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
 
       <div className="mx-auto w-full max-w-[1180px] px-6 md:px-14">
         {/* 1. Hero */}
-        <section className="grid items-center gap-8 pb-4 pt-10 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-14 md:pt-16">
+        <section className="grid items-center gap-8 pb-4 pt-14 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-14 md:pt-[92px]">
           <div className="flex flex-col items-start md:order-2 md:items-center">
             <div className="rounded-full border border-teal/40 p-1.5 md:p-2.5">
               <Image
@@ -101,10 +101,6 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             </p>
           </div>
           <div className="md:order-1">
-            <div className="mb-5 flex items-center gap-2.5 text-[0.8rem] font-medium text-teal">
-              <span className="h-px w-5 shrink-0 bg-teal-dim" />
-              <span>{t.eyebrow}</span>
-            </div>
             <h1 className="text-[clamp(2.6rem,6.2vw,4.6rem)] font-bold leading-[1] tracking-[-0.035em]">
               {t.title}
             </h1>

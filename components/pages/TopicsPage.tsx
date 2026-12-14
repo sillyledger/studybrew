@@ -20,12 +20,8 @@ export default function TopicsPage({ locale }: { locale: Locale }) {
 
       <div className="mx-auto w-full max-w-[1180px] px-6 md:px-14">
         {/* Hero */}
-        <section className="grid items-center gap-10 pb-12 pt-10 md:grid-cols-[1.35fr_1fr] md:gap-14 md:pb-16 md:pt-16">
+        <section className="grid items-center gap-10 pb-12 pt-14 md:grid-cols-[1.35fr_1fr] md:gap-14 md:pb-16 md:pt-[92px]">
           <div className="order-last md:order-first">
-            <div className="mb-5 flex items-center gap-2.5 text-[0.8rem] font-medium text-teal">
-              <span className="h-px w-5 shrink-0 bg-teal-dim" />
-              <span>{t.eyebrow}</span>
-            </div>
             <h1 className="max-w-[18ch] text-[clamp(2.8rem,7.5vw,5.2rem)] font-bold leading-[0.95] tracking-[-0.035em] [text-wrap:balance]">
               {t.title}
             </h1>

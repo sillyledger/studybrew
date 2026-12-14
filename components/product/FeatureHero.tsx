@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { SignupButton } from "@/components/FinalCta";
 import { BTN_GHOST, BTN_PRIMARY } from "./styles";
 import { ACCENT, type Accent } from "./accent";
@@ -20,7 +19,6 @@ export type FeatureHeroProps = {
 };
 
 export default function FeatureHero({
-  eyebrow,
   title,
   lead,
   secondary,
@@ -31,13 +29,7 @@ export default function FeatureHero({
   const dict = getDict(locale);
   return (
     <section className="pt-14 text-center md:pt-[92px]">
-      <div className={`text-[0.7rem] font-semibold uppercase tracking-[0.16em] ${ACCENT[accent].text}`}>
-        <Link href={localizeHref(locale, "/product")} className="underline-offset-4 hover:underline">
-          {dict.nav.product}
-        </Link>{" "}
-        / {eyebrow}
-      </div>
-      <h1 className="mx-auto mt-4 max-w-[22ch] text-[clamp(2.4rem,5.4vw,4.1rem)] leading-[1.05] tracking-[-0.04em] [text-wrap:balance]">
+      <h1 className="mx-auto max-w-[22ch] text-[clamp(2.4rem,5.4vw,4.1rem)] leading-[1.05] tracking-[-0.04em] [text-wrap:balance]">
         {title}
       </h1>
       <p className="mx-auto mt-[22px] max-w-[58ch] text-[1.08rem] leading-[1.6] text-text-muted">{lead}</p>

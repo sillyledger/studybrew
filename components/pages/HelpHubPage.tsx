@@ -216,11 +216,10 @@ export default function HelpHubPage({ locale }: { locale: Locale }) {
       <Nav />
 
       {/* Hero */}
-      <section className="mx-auto w-full max-w-[1120px] px-6 pb-9 pt-14 md:px-14 md:pt-16">
+      <section className="mx-auto w-full max-w-[1120px] px-6 pb-9 pt-14 md:px-14 md:pt-[92px]">
         <div className="grid items-center gap-9 min-[820px]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] min-[820px]:gap-11">
           <div>
-            <div className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-teal">{t.heroEyebrow}</div>
-            <h1 className="mt-3.5 text-[clamp(2.1rem,4.8vw,3.1rem)] font-bold leading-[1.05] tracking-[-0.04em]">
+            <h1 className="text-[clamp(2.1rem,4.8vw,3.1rem)] font-bold leading-[1.05] tracking-[-0.04em]">
               {t.heroTitle1}<br className="hidden sm:inline" />
               {t.heroTitle2}
             </h1>

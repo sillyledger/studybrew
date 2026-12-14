@@ -245,12 +245,8 @@ export default function TongueTwisters({
   return (
     <>
       {/* Header */}
-      <section className="flex flex-col gap-8 pb-10 pt-10 md:pb-14 md:pt-16 lg:flex-row lg:items-end lg:justify-between">
+      <section className="flex flex-col gap-8 pb-10 pt-14 md:pb-14 md:pt-[92px] lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <div className="mb-5 flex items-center gap-2.5 text-[0.8rem] font-medium text-teal">
-            <span className="h-px w-5 shrink-0 bg-teal-dim" />
-            <span>{t.eyebrow}</span>
-          </div>
           <h1 className="text-[clamp(3rem,8vw,5.4rem)] font-bold leading-[0.95] tracking-[-0.035em]">
             {t.titleLine1}
             <br />

@@ -414,10 +414,6 @@ function Finished({
         className="mx-auto w-[150px] md:w-[200px]"
       />
       <div>
-        <div className="mb-4 flex items-center gap-2.5 text-[0.8rem] font-medium text-teal">
-          <span className="h-px w-5 shrink-0 bg-teal-dim" />
-          <span>{t.finished}</span>
-        </div>
         <h2 className="text-[clamp(1.8rem,4vw,2.6rem)] font-bold leading-[1.05] tracking-[-0.03em]">
           {locale === "en" ? (
             <>

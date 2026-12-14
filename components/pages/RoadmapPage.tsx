@@ -1,8 +1,6 @@
 import Nav from "@/components/Nav";
 import Cup from "@/components/Cup";
 import {
-  ROADMAP_UPDATED,
-  ROADMAP_UPDATED_ZH,
   STAGES,
   betaProgress,
   itemsForStage,
@@ -206,7 +204,6 @@ export default function RoadmapPage({ locale }: { locale: Locale }) {
     if (locale === "nl") return `${n} ${n === 1 ? "onderdeel" : "onderdelen"}`;
     return fmt(t.count, { n });
   };
-  const updated = zhCopy(locale, ROADMAP_UPDATED_ZH, ROADMAP_UPDATED);
 
   return (
     <main className="flex flex-1 flex-col">
@@ -214,18 +211,8 @@ export default function RoadmapPage({ locale }: { locale: Locale }) {
 
       <div className="mx-auto w-full max-w-[1180px] px-6 md:px-14">
         {/* Hero */}
-        <section className="grid items-center gap-12 pb-16 pt-10 md:grid-cols-[1.35fr_1fr] md:pb-20 md:pt-16">
+        <section className="grid items-center gap-12 pb-16 pt-14 md:grid-cols-[1.35fr_1fr] md:pb-20 md:pt-[92px]">
           <div>
-            <div className="mb-5 flex items-center gap-2.5 text-[0.8rem] font-medium text-teal">
-              <span className="h-px w-5 shrink-0 bg-teal-dim" />
-              <span>
-                {locale === "en" ? (
-                  <>Public roadmap, updated {updated}</>
-                ) : (
-                  <>{fmt(t.updated, { date: updated })}</>
-                )}
-              </span>
-            </div>
             <h1 className="text-[clamp(3rem,8vw,5.4rem)] font-bold leading-[0.95] tracking-[-0.035em]">
               {t.title1}
               <br />

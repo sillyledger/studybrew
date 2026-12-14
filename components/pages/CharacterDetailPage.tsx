@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import CharacterStories from "@/components/CharacterStories";
-import { Cover, LevelPill, StoryLink, categoryLabel } from "@/components/StoryCards";
+import { Cover, LevelPill, StoryLink } from "@/components/StoryCards";
 import {
   characters,
   comingSoonPill,
@@ -25,12 +25,6 @@ function alsoOn(character: Character) {
     const href = show[p.key];
     return href ? [{ href, label: p.label, ariaLabel: p.ariaLabel }] : [];
   });
-}
-
-function mostCommon(values: string[]) {
-  const counts = new Map<string, number>();
-  for (const v of values) counts.set(v, (counts.get(v) ?? 0) + 1);
-  return Array.from(counts.entries()).sort((a, b) => b[1] - a[1])[0]?.[0];
 }
 
 function PortraitAvatar({ character, size }: { character: Character; size: string }) {
@@ -66,8 +60,6 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
   );
   const hasStories = stories.length > 0 && (!character.comingSoon || Boolean(character.seasonNote));
   const first = hasStories ? stories[stories.length - 1] : null;
-  const category = hasStories ? mostCommon(stories.map((s) => s.category)) : character.category;
-  const categorySlug = hasStories ? mostCommon(stories.map((s) => s.categorySlug ?? "")) : null;
   const avgMinutes = hasStories
     ? Math.round(stories.reduce((sum, s) => sum + s.minutes, 0) / stories.length)
     : 0;
@@ -121,13 +113,6 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
             </figure>
 
             <div className="min-w-0">
-              <div className="mb-5 flex items-center gap-2.5 text-[0.8rem] font-medium text-teal">
-                <span className="h-px w-5 shrink-0 bg-teal-dim" />
-                <span>
-                  {show.name}
-                  {category ? ` · ${categoryLabel(locale, categorySlug || null, category)}` : ""}
-                </span>
-              </div>
               {badge && (
                 <span className="mb-4 inline-block rounded-full border border-line bg-panel px-2.5 py-1 text-[0.72rem] font-medium leading-none text-text-muted-2">
                   {badge}

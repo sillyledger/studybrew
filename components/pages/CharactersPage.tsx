@@ -90,10 +90,6 @@ export default function CharactersPage({ locale }: { locale: Locale }) {
         </a>
         <div className="mt-8 grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
           <div>
-            <div className="mb-5 flex items-center gap-2.5 text-[0.8rem] font-medium text-teal">
-              <span className="h-px w-5 shrink-0 bg-teal-dim" />
-              <span>{t.eyebrow}</span>
-            </div>
             <h1 className="text-[clamp(2.6rem,5.4vw,4.3rem)] font-bold leading-[0.95] tracking-[-0.035em]">
               {t.title1}
               <br />

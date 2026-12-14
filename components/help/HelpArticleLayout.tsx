@@ -20,7 +20,7 @@ export default function HelpArticleLayout({
   return (
     <main className="flex flex-1 flex-col">
       <Nav />
-      <div className="mx-auto w-full max-w-[1120px] px-6 pb-20 pt-12 md:px-14 md:pt-14">
+      <div className="mx-auto w-full max-w-[1120px] px-6 pb-20 pt-12 md:px-14 md:pt-[92px]">
         <div className="grid gap-10 min-[860px]:grid-cols-[240px_minmax(0,660px)] min-[860px]:gap-16">
           <HelpSidebar activeTopic={topic} activeArticle={article} locale={locale} />
           <article className="min-w-0">{children}</article>

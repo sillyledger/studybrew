@@ -118,11 +118,7 @@ export default async function PricingPage({ locale }: { locale: Locale }) {
 
       <div className="mx-auto w-full max-w-[1180px] px-6 md:px-14">
         {/* Hero */}
-        <section className="pb-9 pt-10 md:pb-11 md:pt-16">
-          <div className="mb-5 flex items-center gap-2.5 text-[0.8rem] font-medium text-teal">
-            <span className="h-px w-5 shrink-0 bg-teal-dim" />
-            <span>{p.eyebrow}</span>
-          </div>
+        <section className="pb-9 pt-14 md:pb-11 md:pt-[92px]">
           <h1 className="text-[clamp(3rem,8vw,5.4rem)] font-bold leading-[0.95] tracking-[-0.035em]">
             {breaks(p.heroTitle, { soft: false })}
           </h1>

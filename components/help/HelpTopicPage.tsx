@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import HelpArticleLayout from "./HelpArticleLayout";
-import { getHelpTopic, helpArticleHref, helpTopicHref, type HelpDot } from "@/lib/help";
+import { getHelpTopic, helpArticleHref, helpTopicHref } from "@/lib/help";
 import { getDict, localizeHref } from "@/lib/i18n";
 import { pageAlternates } from "@/lib/i18n/metadata";
 import type { Locale } from "@/lib/i18n/config";
-
-const EYEBROW: Record<HelpDot, string> = {
-  teal: "text-teal",
-  blue: "text-blue",
-  coral: "text-coral",
-  yellow: "text-yellow",
-};
 
 function requireTopic(slug: string) {
   const topic = getHelpTopic(slug);
@@ -51,10 +44,7 @@ export default function HelpTopicPage({ slug, locale = "en" }: { slug: string; l
 
   return (
     <HelpArticleLayout topic={topic.slug} locale={locale}>
-      <div className={`text-[0.7rem] font-bold uppercase tracking-[0.14em] ${EYEBROW[topic.dot]}`}>
-        {chrome.helpCenter}
-      </div>
-      <h1 className="mt-3 text-[2.4rem] font-bold leading-[1.1] tracking-[-0.04em]">{copy.title}</h1>
+      <h1 className="text-[2.4rem] font-bold leading-[1.1] tracking-[-0.04em]">{copy.title}</h1>
       <p className="mt-3 text-[0.8rem] text-text-muted">
         {locale === "en" ? (
           <>

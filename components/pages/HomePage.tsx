@@ -49,32 +49,22 @@ function SignupButton({ className, label, closedLabel }: {
   );
 }
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-teal">
-      {children}
-    </div>
-  );
-}
-
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mt-3.5 text-[clamp(2rem,4vw,2.9rem)] leading-[1.08] tracking-[-0.035em] [text-wrap:balance]">
+    <h2 className="text-[clamp(2rem,4vw,2.9rem)] leading-[1.08] tracking-[-0.035em] [text-wrap:balance]">
       {children}
     </h2>
   );
 }
 
-/** Eyebrow + title on the left, lead on the right (stacked on small screens). */
-function SectionHead({ eyebrow, title, lead }: {
-  eyebrow: string;
+/** Title on the left, lead on the right (stacked on small screens). */
+function SectionHead({ title, lead }: {
   title: React.ReactNode;
   lead?: string;
 }) {
   return (
     <div className="mb-[46px] grid items-end gap-4 md:grid-cols-2 md:gap-12">
       <div>
-        <Eyebrow>{eyebrow}</Eyebrow>
         <SectionTitle>{title}</SectionTitle>
       </div>
       {lead && <p className="max-w-[56ch] text-[1rem] leading-[1.65] text-text-muted">{lead}</p>}
@@ -254,7 +244,6 @@ export default async function HomePage({ locale }: { locale: Locale }) {
         {/* How it works */}
         <section id="how" aria-label={h.how.eyebrow} className={`${SECTION} scroll-mt-24`}>
           <SectionHead
-            eyebrow={h.how.eyebrow}
             title={breaks(h.how.title, { soft: true, space: Boolean(segmentSpace(locale)) })}
             lead={h.how.lead}
           />
@@ -263,7 +252,6 @@ export default async function HomePage({ locale }: { locale: Locale }) {
 
         {/* Toolkit */}
         <section aria-label={h.toolkit.aria} className={SECTION}>
-          <Eyebrow>{h.toolkit.eyebrow}</Eyebrow>
           <SectionTitle>{h.toolkit.title}</SectionTitle>
           <div className="mt-10 md:mt-[46px]">
             <NotebookTools text={h.notebookTools} />
@@ -272,7 +260,6 @@ export default async function HomePage({ locale }: { locale: Locale }) {
 
         {/* What Study Brew leaves out */}
         <section aria-label={h.leavesOut.aria} className={SECTION}>
-          <Eyebrow>{h.leavesOut.eyebrow}</Eyebrow>
           <SectionTitle>{breaks(h.leavesOut.title, { soft: true, space: Boolean(segmentSpace(locale)) })}</SectionTitle>
           <div className="mt-10 grid border-t border-line md:grid-cols-3">
             {h.leavesOut.items.map((x) => (
@@ -287,7 +274,6 @@ export default async function HomePage({ locale }: { locale: Locale }) {
         {/* Pricing */}
         <section aria-label={h.pricing.aria} className={SECTION}>
           <SectionHead
-            eyebrow={h.pricing.eyebrow}
             title={h.pricing.title}
           />
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
