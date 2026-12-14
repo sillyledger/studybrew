@@ -1596,6 +1596,7 @@ export const nl: Dict = {
     ],
     "showsTitle": "De shows",
     "availableSoon": "Binnenkort beschikbaar",
+    "listenNow": "Nu luisteren",
     "shows": {
       "echoRoom": {
         "name": "Echo Room",
@@ -1623,6 +1624,23 @@ export const nl: Dict = {
         "length": ""
       }
     }
+  },
+  "echoRoomPage": {
+    "metaTitle": "Echo Room: Engels luisteren op B2-niveau | Study Brew",
+    "metaDescription": "Echo Room is een Engelse luistershow op B2-niveau: het gewone leven, besproken in een natuurlijk tempo door een echt persoon. Lees mee en tik op een woord om te zien wat het betekent.",
+    "back": "Onderwerpen",
+    "eyebrow": "Luistershow op B2-niveau",
+    "title": "Echo Room",
+    "lead": "Het gewone leven, besproken in een natuurlijk tempo. Eén stem, geen script en geen personages. Luister, lees mee en tik op een woord om te zien wat het betekent.",
+    "episodesTitle": "Afleveringen",
+    "comingSoonTitle": "De eerste afleveringen komen binnenkort",
+    "comingSoonBody": "Nieuwe afleveringen verschijnen hier zodra ze uit zijn.",
+    "min": "{n} min",
+    "episodeNotFound": "Aflevering niet gevonden | Study Brew",
+    "episodeMetaSuffix": " | Echo Room | Study Brew",
+    "episodeDescription": "Een Engelse luisteraflevering op B2-niveau uit Echo Room, opgenomen door een echt persoon. Lees mee en tik op een woord om te zien wat het betekent.",
+    "backToShow": "Echo Room",
+    "more": "Meer van Echo Room"
   },
   "storiesHub": {
     "metaTitle": "Korte Engelse verhalen voor leerders | Study Brew",

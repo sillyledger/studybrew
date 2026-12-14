@@ -1593,6 +1593,7 @@ export const zhTW: Dict = {
     ],
     "showsTitle": "節目",
     "availableSoon": "即將上線",
+    "listenNow": "現在收聽",
     "shows": {
       "echoRoom": {
         "name": "Echo Room",
@@ -1620,6 +1621,23 @@ export const zhTW: Dict = {
         "length": ""
       }
     }
+  },
+  "echoRoomPage": {
+    "metaTitle": "Echo Room：B2 英語聽力練習 | Study Brew",
+    "metaDescription": "Echo Room 是一檔 B2 英語聽力節目：由真人用自然的語速聊日常生活。可以邊聽邊讀，點任何單字就能看到意思。",
+    "back": "主題",
+    "eyebrow": "B2 聽力節目",
+    "title": "Echo Room",
+    "lead": "日常生活，用自然的語速聊一聊。只有一個聲音，沒有稿子，也沒有角色。邊聽邊讀，點任何單字就能看到意思。",
+    "episodesTitle": "節目",
+    "comingSoonTitle": "第一批節目即將上線",
+    "comingSoonBody": "新節目一發布就會出現在這裡。",
+    "min": "{n} 分鐘",
+    "episodeNotFound": "找不到這一集 | Study Brew",
+    "episodeMetaSuffix": " | Echo Room | Study Brew",
+    "episodeDescription": "Echo Room 的一集 B2 英語聽力，由真人錄製。可以邊聽邊讀，點任何單字就能看到意思。",
+    "backToShow": "Echo Room",
+    "more": "更多 Echo Room"
   },
   "storiesHub": {
     "metaTitle": "英文聽力短故事，給學英文的人 | Study Brew",

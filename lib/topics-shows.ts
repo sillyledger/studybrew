@@ -1,6 +1,6 @@
-// The five shows on /topics. One array so a later step can flip a show to
-// "live", add /topics/<slug> and put episodes under /topics/<slug>/<episode>
-// the same way Stories works. No routes are generated from this yet.
+// The five shows on /topics. A "live" show has its own page at /topics/<slug>
+// with episodes under /topics/<slug>/<episode> (Echo Room: lib/echo-room.ts).
+// The others are still "soon" and have no routes.
 //
 // `copy` is the key into dict.topics.shows; the English name/description/length
 // here are the fallback and the single source for the show's identity.
@@ -27,7 +27,7 @@ export const TOPIC_SHOWS: readonly TopicShow[] = [
     description: "Ordinary life, talked through at a natural pace.",
     length: "About 6 minutes",
     colour: "#F0997B",
-    status: "soon",
+    status: "live",
   },
   {
     slug: "x-vs-y",

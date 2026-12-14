@@ -1318,6 +1318,7 @@ export const en = {
     ],
     "showsTitle": "The shows",
     "availableSoon": "Available soon",
+    "listenNow": "Listen now",
     "shows": {
       "echoRoom": {
         "name": "Echo Room",
@@ -1345,6 +1346,23 @@ export const en = {
         "length": ""
       }
     }
+  },
+  "echoRoomPage": {
+    "metaTitle": "Echo Room: B2 English Listening Practice | Study Brew",
+    "metaDescription": "Echo Room is a B2 English listening show: ordinary life, talked through at a natural pace by a real person. Read along and tap any word to see what it means.",
+    "back": "Topics",
+    "eyebrow": "B2 listening show",
+    "title": "Echo Room",
+    "lead": "Ordinary life, talked through at a natural pace. One voice, no script and no characters. Listen, read along and tap any word to see what it means.",
+    "episodesTitle": "Episodes",
+    "comingSoonTitle": "First episodes coming soon",
+    "comingSoonBody": "New episodes appear here as soon as they are out.",
+    "min": "{n} min",
+    "episodeNotFound": "Episode Not Found | Study Brew",
+    "episodeMetaSuffix": " | Echo Room | Study Brew",
+    "episodeDescription": "A B2 English listening episode from Echo Room, recorded by a real person. Read along and tap any word to see what it means.",
+    "backToShow": "Echo Room",
+    "more": "More from Echo Room"
   },
   "storiesHub": {
     "metaTitle": "Short English Stories for Learners | Study Brew",

@@ -91,6 +91,7 @@ export const ZH_PAGES: readonly string[] = [
   "/stories/characters",
   "/stories/story-valley",
   "/topics",
+  "/topics/echo-room",
   "/waitlist/confirm",
 ];
 
@@ -123,6 +124,7 @@ export const ZH_INDEXED_PAGES: readonly string[] = [
   "/stories/characters",
   "/stories/story-valley",
   "/topics",
+  "/topics/echo-room",
 ];
 
 /**
@@ -186,6 +188,8 @@ export function hasChineseVersion(path: string): boolean {
   // Story and character detail pages: one route each, generated for both locales.
   if (path.startsWith("/stories/characters/")) return true;
   if (path.startsWith("/stories/story-valley/")) return true;
+  // Echo Room episode pages: one route each, in every language.
+  if (path.startsWith("/topics/echo-room/")) return true;
   return path.startsWith("/stories/");
 }
 

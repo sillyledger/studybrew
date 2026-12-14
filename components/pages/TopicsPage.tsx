@@ -1,6 +1,6 @@
 import Nav from "@/components/Nav";
 import StoriesTopicsSwitch from "@/components/StoriesTopicsSwitch";
-import { getDict } from "@/lib/i18n";
+import { getDict, localizeHref } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { TOPIC_SHOWS } from "@/lib/topics-shows";
 
@@ -68,13 +68,12 @@ export default function TopicsPage({ locale }: { locale: Locale }) {
           <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {shows.map((show) => {
               const dashed = show.slug === "new-a2-show";
-              return (
-                <li
-                  key={show.slug}
-                  className={`relative flex flex-col overflow-hidden rounded-[18px] border p-5 pt-6 ${
-                    dashed ? "border-dashed border-line-strong bg-transparent" : "border-line bg-panel-2"
-                  }`}
-                >
+              const live = show.status === "live";
+              const card = `relative flex h-full flex-col overflow-hidden rounded-[18px] border p-5 pt-6 ${
+                dashed ? "border-dashed border-line-strong bg-transparent" : "border-line bg-panel-2"
+              }`;
+              const body = (
+                <>
                   <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[4px]" style={{ background: show.colour }} />
                   <h3 className="text-[1.2rem] font-bold leading-tight">{show.name}</h3>
                   <span
@@ -86,8 +85,28 @@ export default function TopicsPage({ locale }: { locale: Locale }) {
                   <p className="mt-3 text-[0.9rem] leading-[1.55] text-text-muted">{show.description}</p>
                   <div className="mt-auto pt-5">
                     {show.length && <p className="text-[0.78rem] text-text-muted-2">{show.length}</p>}
-                    <p className="mt-1 text-[0.82rem] font-medium text-text-muted">{t.availableSoon}</p>
+                    {live ? (
+                      <p className="mt-1 text-[0.82rem] font-semibold" style={{ color: show.colour }}>
+                        {t.listenNow} →
+                      </p>
+                    ) : (
+                      <p className="mt-1 text-[0.82rem] font-medium text-text-muted">{t.availableSoon}</p>
+                    )}
                   </div>
+                </>
+              );
+              return (
+                <li key={show.slug}>
+                  {live ? (
+                    <a
+                      href={localizeHref(locale, `/topics/${show.slug}`)}
+                      className={`${card} transition-colors hover:border-line-strong hover:bg-panel-hover`}
+                    >
+                      {body}
+                    </a>
+                  ) : (
+                    <div className={card}>{body}</div>
+                  )}
                 </li>
               );
             })}

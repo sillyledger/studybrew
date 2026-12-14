@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@/lib/supabase";
 import { findPublicStory } from "@/lib/public-story";
+import { getEchoRoomEpisodes } from "@/lib/echo-room";
 import { characters } from "@/lib/characters";
 import { CATEGORIES } from "@/app/(en)/flashcards/english/data";
 import { PRODUCT_ITEMS, AUDIENCE_ITEMS } from "@/lib/site-menus";
@@ -56,6 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/flashcards`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/stories`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/topics`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE_URL}/topics/echo-room`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE_URL}/stories/characters`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/stories/story-valley`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/practice`, changeFrequency: "weekly", priority: 0.8 },
@@ -161,6 +163,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // routes above rather than failing the whole sitemap.
   }
 
+  // Echo Room episodes (from the app's public API; none until it serves them), in all four languages.
+  const echoRoomRoutes: MetadataRoute.Sitemap = (await getEchoRoomEpisodes({ revalidate: 3600 })).flatMap((episode) => {
+    const path = `/topics/echo-room/${episode.slug}`;
+    const entry = {
+      lastModified: episode.publishedAt ? new Date(episode.publishedAt) : undefined,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+      alternates: alternatesFor(path),
+    };
+    return [path, zhPath(path), twPath(path), nlPath(path)].map((p) => ({ ...entry, url: `${BASE_URL}${p}` }));
+  });
+
   const localizedStoryRoutes = storyRoutes.flatMap((route) =>
     withChinese(route, route.url.slice(BASE_URL.length))
   );
@@ -175,5 +189,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localizedCharacterRoutes,
     ...localizedStoryRoutes,
     ...localizedValleyRoutes,
+    ...echoRoomRoutes,
   ];
 }

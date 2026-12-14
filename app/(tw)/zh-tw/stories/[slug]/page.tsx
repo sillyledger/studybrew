@@ -9,6 +9,7 @@ import { findPublicStory, mainCharacter, STORY_VALLEY_SHOW } from "@/lib/public-
 import { moreStories, storyStaticParams } from "@/lib/story-page-data";
 import { getDict } from "@/lib/i18n";
 import { pageAlternates } from "@/lib/i18n/metadata";
+import { ECHO_ROOM_SLUG } from "@/lib/echo-room";
 
 export const revalidate = 300;
 
@@ -57,6 +58,8 @@ export default async function Story({ params }: Props) {
   const story = await getStory(slug);
   if (!story) notFound();
   if (story.show.slug === STORY_VALLEY_SHOW) redirect(`/zh-tw/stories/story-valley/${story.slug}`);
+  // Echo Room episodes live under /topics, never under /stories.
+  if (story.show.slug === ECHO_ROOM_SLUG) redirect(`/zh-tw/topics/echo-room/${story.slug}`);
 
   const inChina = (await headers()).get("x-vercel-ip-country") === "CN";
   const show = shows.find((s) => s.id === (story.show.slug === "story-brew" ? "story" : "study"));
