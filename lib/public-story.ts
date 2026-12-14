@@ -6,6 +6,7 @@
 // Story Valley episodes still fall back to the `posts` table (old layout).
 
 import { characters } from "./characters";
+import { APP_STORIES_TAG } from "./app-stories-cache";
 
 const API = "https://app.studybrew.co/api/public";
 
@@ -50,7 +51,7 @@ export async function getPublicStory(slug: string, opts: FetchOpts = {}): Promis
     // after a change got the old story, only the next one the new.
     const res = await fetch(
       url,
-      opts.revalidate ? { next: { revalidate: opts.revalidate } } : { cache: "no-store" }
+      opts.revalidate ? { next: { revalidate: opts.revalidate, tags: [APP_STORIES_TAG] } } : { cache: "no-store" }
     );
     if (!res.ok) {
       if (res.status !== 404) console.warn(`[public-story] ${url} → ${res.status}`);

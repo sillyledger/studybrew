@@ -10,6 +10,7 @@ import { createClient } from "./supabase";
 import { characters } from "./characters";
 import { storyValleyCast } from "./story-valley";
 import { titleSlugs } from "./public-story";
+import { APP_STORIES_TAG } from "./app-stories-cache";
 
 export type ShowKey = "study-brew" | "story-brew" | "story-valley";
 export type LevelKey = "a1-a2" | "b1-b2";
@@ -219,7 +220,7 @@ const LENGTHS_URL = "https://app.studybrew.co/api/public/stories";
     then keeps its estimate. Cached for 5 minutes, like the API itself. */
 async function getStoryLengths(): Promise<Map<string, number>> {
   try {
-    const res = await fetch(LENGTHS_URL, { next: { revalidate: 300 } });
+    const res = await fetch(LENGTHS_URL, { next: { revalidate: 300, tags: [APP_STORIES_TAG] } });
     if (!res.ok) {
       console.warn(`[stories-list] ${LENGTHS_URL} → ${res.status}`);
       return new Map();

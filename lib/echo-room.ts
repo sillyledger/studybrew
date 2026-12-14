@@ -10,6 +10,7 @@
 // Nothing here reads the `posts` table, so Echo Room never shows on /stories.
 
 import { getPublicStory, type PublicStory } from "./public-story";
+import { APP_STORIES_TAG } from "./app-stories-cache";
 
 export const ECHO_ROOM_SLUG = "echo-room";
 export const ECHO_ROOM_NAME = "Echo Room";
@@ -45,7 +46,7 @@ function isEchoRoom(show: unknown): boolean {
 /** Published Echo Room episodes, newest first. Empty when the API has none or can't be reached. */
 export async function getEchoRoomEpisodes(opts: { revalidate?: number } = {}): Promise<EchoRoomEpisode[]> {
   try {
-    const res = await fetch(LIST_URL, { next: { revalidate: opts.revalidate ?? 300 } });
+    const res = await fetch(LIST_URL, { next: { revalidate: opts.revalidate ?? 300, tags: [APP_STORIES_TAG] } });
     if (!res.ok) {
       console.warn(`[echo-room] ${LIST_URL} → ${res.status}`);
       return [];
