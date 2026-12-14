@@ -5,7 +5,7 @@ import Cup from "@/components/Cup";
 import NoteDemo from "@/components/home/NoteDemo";
 import NotebookTools from "@/components/home/NotebookTools";
 import WaitlistForm from "@/components/WaitlistForm";
-import FinalCta from "@/components/FinalCta";
+import FinalCta, { CTA_PAIR, DemoButton } from "@/components/FinalCta";
 import PricePeriod from "@/components/PricePeriod";
 import { CheckIcon } from "@/components/Icons";
 import { APP_UPGRADE_URL, APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
@@ -209,6 +209,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
   const signup = { label: t.common.signUpFree, closedLabel: t.common.seeRoadmap };
   // English keeps a space between the two halves of a sentence; Chinese does not.
   const gap = segmentSpace(locale);
+  const demoHref = localizeHref(locale, "/demo");
 
   return (
     <main className="flex flex-1 flex-col">
@@ -227,12 +228,15 @@ export default async function HomePage({ locale }: { locale: Locale }) {
               {h.heroLeadUnderlined}
             </span>
           </p>
-          <div className="mt-[30px] flex justify-center">
-            <SignupButton className={BTN_PRIMARY} {...signup} />
+          <div className={`mt-5 md:mt-[30px] ${CTA_PAIR}`}>
+            <SignupButton className={`${BTN_PRIMARY} max-md:w-full`} {...signup} />
+            <DemoButton href={demoHref} label={t.common.tryDemo} className="max-md:w-full" />
           </div>
-          <ul className="mx-auto mt-5 flex w-fit max-w-[720px] lg:max-w-none flex-col items-start gap-y-2 text-left text-[0.8rem] text-text-muted sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-5">
-            {h.heroPoints.map((p) => (
-              <li key={p} className="flex items-center gap-1.5">
+          <ul className="mx-auto mt-3 md:mt-5 flex w-fit max-w-[720px] lg:max-w-none flex-col items-start gap-y-2 text-left text-[0.8rem] text-text-muted sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-5">
+            {/* Phones: the second point ("Works on your phone…") is hidden so
+                the stacked buttons don't make the hero taller. */}
+            {h.heroPoints.map((p, i) => (
+              <li key={p} className={`flex items-center gap-1.5 ${i === 1 ? "max-md:hidden" : ""}`}>
                 <CheckIcon className="h-3.5 w-3.5 shrink-0 text-teal" />
                 {p}
               </li>
@@ -242,7 +246,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
             <p className="mt-4 text-[0.84rem] text-text-muted-2">{h.openingSoon}</p>
           )}
 
-          <div className="relative mt-14 md:mt-[76px]">
+          <div className="relative mt-8 md:mt-[76px]">
             <NoteDemo text={h.noteDemo} />
           </div>
         </section>
@@ -342,6 +346,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
           sub={h.finalCta.sub}
           signupLabel={t.common.signUpFree}
           closedLabel={t.common.seeRoadmap}
+          demo={{ href: demoHref, label: t.common.tryDemo }}
         />
       </div>
     </main>

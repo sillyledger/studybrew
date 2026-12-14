@@ -23,7 +23,8 @@ export const nl: Dict = {
     "seeRoadmap": "Bekijk de roadmap",
     "signupsOpenSoon": "Inschrijven opent binnenkort",
     "seePricing": "Bekijk de prijzen",
-    "soon": "Binnenkort"
+    "soon": "Binnenkort",
+    "tryDemo": "Probeer de demo"
   },
   "nav": {
     "logoAlt": "Study Brew-logo",

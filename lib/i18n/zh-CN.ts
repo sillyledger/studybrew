@@ -27,6 +27,7 @@ export const zhCN: Dict = {
     signupsOpenSoon: "即将开放注册",
     seePricing: "查看价格",
     soon: "即将推出",
+    tryDemo: "试用演示",
   },
 
   nav: {

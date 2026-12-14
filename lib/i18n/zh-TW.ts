@@ -20,7 +20,8 @@ export const zhTW: Dict = {
     "seeRoadmap": "檢視路線圖",
     "signupsOpenSoon": "即將開放註冊",
     "seePricing": "檢視價格",
-    "soon": "即將推出"
+    "soon": "即將推出",
+    "tryDemo": "試用演示"
   },
   "nav": {
     "logoAlt": "Study Brew 標誌",

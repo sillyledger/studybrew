@@ -60,6 +60,7 @@ export const en = {
     signupsOpenSoon: "Sign-ups open soon",
     seePricing: "See pricing",
     soon: "Soon",
+    tryDemo: "Try the demo",
   },
 
   /** Passed to the client-side nav through LocaleProvider. */
