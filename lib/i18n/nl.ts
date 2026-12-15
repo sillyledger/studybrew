@@ -1445,7 +1445,7 @@ export const nl: Dict = {
     "already": "Heb je al een account?",
     "login": "Inloggen",
     "alsoOn": "Ook op",
-    "storyLabel": "Verhaal",
+    "oneOff": "Losse verhalen",
     "listenLabel": "🎧 Luisteren"
   },
   "characterPage": {

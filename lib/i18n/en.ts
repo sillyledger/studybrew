@@ -1167,7 +1167,7 @@ export const en = {
     "already": "Already have an account?",
     "login": "Log in",
     "alsoOn": "Also on",
-    "storyLabel": "Story",
+    "oneOff": "One-off",
     "listenLabel": "🎧 Listen"
   },
     "characterPage": {

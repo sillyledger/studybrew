@@ -45,6 +45,7 @@ async function moreEpisodes(story: PublicStory, characterSlug: string | null): P
     minutes: s.minutes,
     avatarName: s.character?.name ?? s.title,
     avatarSrc: s.character?.avatar ?? null,
+    oneOff: !s.character,
   }));
   return { items, sameCharacter: same.length > 0 };
 }

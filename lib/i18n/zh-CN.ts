@@ -1174,7 +1174,7 @@ export const zhCN: Dict = {
     "already": "已经有账号了？",
     "login": "登录",
     "alsoOn": "也可以在这里听",
-    "storyLabel": "故事",
+    "oneOff": "单篇",
     "listenLabel": "🎧 听"
   },
     "characterPage": {

@@ -1442,7 +1442,7 @@ export const zhTW: Dict = {
     "already": "已經有帳號了？",
     "login": "登入",
     "alsoOn": "也可以在這裡聽",
-    "storyLabel": "故事",
+    "oneOff": "單篇",
     "listenLabel": "🎧 聽"
   },
   "characterPage": {

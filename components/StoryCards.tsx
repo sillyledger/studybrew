@@ -37,14 +37,49 @@ export function StoryLink({
   );
 }
 
+/** The One-off star, same path as the app. */
+export function StarIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
+    </svg>
+  );
+}
+
+/** One-off stories (no character) show a star: a ring in the show colour on covers, amber when small. */
+export function OneOffAvatar({ size, color, className = "" }: { size: number; color?: string; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`grid shrink-0 place-items-center rounded-full ${className}`}
+      style={
+        color
+          ? {
+              width: size,
+              height: size,
+              color,
+              background: `color-mix(in srgb, ${color} 22%, var(--color-panel))`,
+              boxShadow: `inset 0 0 0 3px ${color}`,
+            }
+          : { width: size, height: size, color: "#F2B65A", background: "rgba(242, 182, 90, 0.16)" }
+      }
+    >
+      <StarIcon className="h-[55%] w-[55%]" />
+    </span>
+  );
+}
+
 export function Avatar({
   story,
   size,
   className = "",
+  color,
 }: {
   story: StoryListItem;
   size: number;
   className?: string;
+  /** Tints the One-off star (the show colour on covers). */
+  color?: string;
 }) {
   const c = story.character;
   if (c?.avatar) {
@@ -60,13 +95,14 @@ export function Avatar({
       />
     );
   }
+  if (!c) return <OneOffAvatar size={size} color={color} className={className} />;
   return (
     <span
       aria-hidden="true"
       className={`flex shrink-0 items-center justify-center rounded-full font-bold text-ink ${className}`}
       style={{ width: size, height: size, background: story.color, fontSize: size * 0.42 }}
     >
-      {(c?.name ?? story.title).charAt(0).toUpperCase()}
+      {c.name.charAt(0).toUpperCase()}
     </span>
   );
 }
@@ -89,7 +125,7 @@ export function Cover({
         background: `radial-gradient(120% 90% at 50% 20%, ${story.color}55, ${story.color}14 60%, transparent), var(--color-panel-2)`,
       }}
     >
-      <Avatar story={story} size={avatar} className="drop-shadow-[0_10px_18px_rgba(0,0,0,0.35)]" />
+      <Avatar story={story} size={avatar} color={STORY_SHOWS[story.show].color} className="drop-shadow-[0_10px_18px_rgba(0,0,0,0.35)]" />
       <span className="absolute bottom-3 left-3 rounded-[7px] bg-cream px-2 py-0.5 text-[0.7rem] font-semibold text-cream-ink">
         {categoryLabel(locale, story.categorySlug, story.category)}
       </span>
@@ -138,7 +174,7 @@ export function StoryCard({
             <>
               <div className="mb-2 flex min-w-0 items-center gap-2 text-[0.8rem] text-text-muted">
                 <Avatar story={story} size={20} />
-                <span className="truncate">{story.character?.name ?? t.storyLabel}</span>
+                <span className="truncate">{story.character?.name ?? t.oneOff}</span>
               </div>
               <div className="mb-1 text-[0.74rem] font-semibold" style={{ color: show.color }}>
                 {show.name}

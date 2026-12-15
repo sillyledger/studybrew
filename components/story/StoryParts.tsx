@@ -6,6 +6,7 @@ import { TappableText } from '@/components/story/StoryWords'
 import { keyPhrases, tokenize, type PublicStory } from '@/lib/public-story'
 import { fmt, getDict } from '@/lib/i18n'
 import type { Locale } from '@/lib/i18n/config'
+import { OneOffAvatar } from '@/components/StoryCards'
 
 const ACCENT_60 = 'border-[color-mix(in_srgb,var(--accent,#5DCAA5)_60%,transparent)]'
 
@@ -204,6 +205,8 @@ export type MoreItem = {
   minutes: number
   avatarName: string
   avatarSrc: string | null
+  /** No character: show the One-off star instead of a letter. */
+  oneOff?: boolean
 }
 
 /** Sidebar card: "More with {character}" and its stories. */
@@ -216,7 +219,11 @@ export function MoreStories({ heading, items, locale = 'en' }: { heading: string
         {items.map((s) => (
           <li key={s.key}>
             <a href={s.href} className="-mx-2 flex items-start gap-3 rounded-[12px] px-2 py-2.5 hover:bg-panel-hover">
-              <Avatar name={s.avatarName} src={s.avatarSrc} size="h-9 w-9 text-[0.85rem]" />
+              {s.oneOff ? (
+                <OneOffAvatar size={36} />
+              ) : (
+                <Avatar name={s.avatarName} src={s.avatarSrc} size="h-9 w-9 text-[0.85rem]" />
+              )}
               <span className="min-w-0">
                 <span className="block text-[0.72rem] font-semibold" style={{ color: s.showColor }}>
                   {s.showName}

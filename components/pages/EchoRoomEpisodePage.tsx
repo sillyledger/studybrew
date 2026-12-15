@@ -28,6 +28,7 @@ export default async function EchoRoomEpisodePage({ locale, story }: { locale: L
       minutes: e.minutes ?? story.minutes,
       avatarName: e.title,
       avatarSrc: null,
+      oneOff: true,
     }));
 
   return (

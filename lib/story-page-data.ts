@@ -31,6 +31,7 @@ export async function moreStories(
       minutes: s.minutes,
       avatarName: s.character?.name ?? s.title,
       avatarSrc: s.character?.avatar ?? null,
+      oneOff: !s.character,
     }));
 }
 

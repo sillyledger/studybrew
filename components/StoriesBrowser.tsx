@@ -250,7 +250,7 @@ function Featured({
           </StoryLink>
         </h3>
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.84rem] text-text-muted">
-          {story.character && <span className="font-medium text-text-primary">{story.character.name}</span>}
+          <span className="font-medium text-text-primary">{story.character?.name ?? storyText.oneOff}</span>
           <LevelPill level={story.level} />
           <span className="font-medium" style={{ color: show.color }}>
             {show.name}
