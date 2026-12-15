@@ -140,7 +140,7 @@ export default async function StoriesHubPage({ locale }: { locale: Locale }) {
                     char={char}
                     index={i}
                     href={localizeHref(locale, `/stories/characters/${char.slug}`)}
-                    role={isChineseLocale(locale) ? roles[char.slug] ?? char.role : undefined}
+                    role={locale !== "en" ? roles[char.slug] ?? char.role : undefined}
                     comingSoon={
                       char.comingSoon
                         ? isChineseLocale(locale)
@@ -160,7 +160,7 @@ export default async function StoriesHubPage({ locale }: { locale: Locale }) {
                     member={member}
                     index={characters.length + i}
                     href={localizeHref(locale, "/stories/story-valley")}
-                    role={isChineseLocale(locale) ? roles[member.slug] ?? member.role : undefined}
+                    role={locale !== "en" ? roles[member.slug] ?? member.role : undefined}
                   />
                 </li>
               ))}

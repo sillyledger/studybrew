@@ -134,7 +134,7 @@ export default function CharactersPage({ locale }: { locale: Locale }) {
                       char={char}
                       index={i}
                       href={localizeHref(locale, `/stories/characters/${char.slug}`)}
-                      role={isChineseLocale(locale) ? roles[char.slug] ?? char.role : undefined}
+                      role={locale !== "en" ? roles[char.slug] ?? char.role : undefined}
                       comingSoon={
                         char.comingSoon
                           ? isChineseLocale(locale)
@@ -161,7 +161,7 @@ export default function CharactersPage({ locale }: { locale: Locale }) {
                     member={member}
                     index={i}
                     href={storyValleyHref(member.name, locale)}
-                    role={isChineseLocale(locale) ? roles[member.slug] ?? member.role : undefined}
+                    role={locale !== "en" ? roles[member.slug] ?? member.role : undefined}
                   />
                 ))}
               </div>

@@ -1380,7 +1380,7 @@ export const nl: Dict = {
       "daniel": "De stille problemenoplosser",
       "lisa": "De nieuweling",
       "chloe": "De studente in het buitenland",
-      "luna": "De vriendelijke buur",
+      "luna": "De reizende kat",
       "princess-maja": "De hoopvolle prinses",
       "caspian": "De jonge tovenaar",
       "elowen": "De sterrenhelper",
