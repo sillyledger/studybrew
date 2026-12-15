@@ -1102,7 +1102,7 @@ export const en = {
         "daniel": "The Quiet Problem-Solver",
         "lisa": "The New Starter",
         "chloe": "The Student Abroad",
-        "luna": "The Friendly Neighbour",
+        "luna": "The Wandering Cat",
         "princess-maja": "The Hopeful Princess",
         "caspian": "The Young Wizard",
         "elowen": "The Star Helper",

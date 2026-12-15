@@ -1109,14 +1109,14 @@ export const zhCN: Dict = {
         "daniel": "安静的解决问题高手",
         "lisa": "刚上路的新人",
         "chloe": "在海外学习的学生",
-        "luna": "亲切的邻居",
+        "luna": "爱旅行的小猫",
         "princess-maja": "心怀希望的公主",
         "caspian": "年轻的巫师",
         "elowen": "星星小帮手",
-        "marco": "乐于助人的邻居",
+        "marco": "亲切的邻居",
         "sara": "好奇的小女孩",
-        "lucy": "爱探险的小橘猫",
-        "tom": "爱动手的小小工程师",
+        "lucy": "小橘猫",
+        "tom": "小小建造者",
         "ben": "小小烘焙师"
       },
       "comingSoon": "快来了"
@@ -1239,7 +1239,7 @@ export const zhCN: Dict = {
       "comingSoonLabel": "第 2 季加入，2027 年 1 月"
     },
     "marco": {
-      "role": "乐于助人的邻居",
+      "role": "亲切的邻居",
       "bio": "Marco 28 岁，在社区工作，总在给别人做饭。整条街上的人他都叫得出名字，他家的门也总是开着。",
       "tags": [
         "28 岁",
