@@ -1559,10 +1559,7 @@ export const nl: Dict = {
         "Kleine wensen",
         "Fijne herinneringen"
       ],
-      "comingSoonLabel": "Komt in seizoen 2, januari 2027",
-      "heroBadge": "Seizoen 2 · januari 2027",
-      "seasonNote": "Nieuwe Elowen-verhalen beginnen in seizoen 2, januari 2027.",
-      "metaDescription": "Ontmoet Elowen, een dromerig meisje dat 's nachts de sterren helpt. Rustige B1-B2-verhalen met audio van Story Brew, vanaf seizoen 2."
+      "metaDescription": "Ontmoet Elowen, een dromerig meisje dat 's nachts de sterren helpt. Rustige B1-B2-verhalen met audio van Story Brew."
     }
   },
   "storyValleyPage": {

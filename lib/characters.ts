@@ -15,8 +15,6 @@ export interface Character {
   // Optional text for a coming-soon character, e.g. "Joins in season 2, January 2027".
   // Without it, the generic "coming soon" text and "Soon" pill are used.
   comingSoonLabel?: string;
-  // Hides the corner pill ("Season 2" / "Soon") on the polaroid card
-  hideSoonPill?: boolean;
   // Overrides the polaroid card link on /stories, e.g. to point straight at a published story
   href?: string;
   // Which audio show the character belongs to: Study Brew (everyday) or Story Brew (bedtime)
@@ -146,16 +144,11 @@ export const characters: Character[] = [
     tags: ["Night sky", "Kindness", "Quiet courage", "Small wishes", "Happy memories"],
     color: "#9A93E0",
     hasAvatar: true,
-    comingSoon: true,
-    comingSoonLabel: "Joins in season 2, January 2027",
-    hideSoonPill: true,
-    heroBadge: "Season 2 · January 2027",
-    seasonNote: "New Elowen stories start in Season 2, January 2027.",
     category: "Bedtime",
     show: "story",
     possessive: "her",
     metaDescription:
-      "Meet Elowen, a dreamy girl who helps the stars at night. Calm B1–B2 English bedtime stories from Story Brew, coming in Season 2.",
+      "Meet Elowen, a dreamy girl who helps the stars at night. Calm B1–B2 English bedtime stories from Story Brew.",
   },
 ];
 

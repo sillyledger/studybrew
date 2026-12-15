@@ -1281,10 +1281,7 @@ export const en = {
         "Small wishes",
         "Happy memories"
       ],
-      "comingSoonLabel": "Joins in season 2, January 2027",
-      "heroBadge": "Season 2 · January 2027",
-      "seasonNote": "New Elowen stories start in Season 2, January 2027.",
-      "metaDescription": "Meet Elowen, a dreamy girl who helps the stars at night. Calm B1–B2 English bedtime stories from Story Brew, coming in Season 2."
+      "metaDescription": "Meet Elowen, a dreamy girl who helps the stars at night. Calm B1–B2 English bedtime stories from Story Brew."
     }
   },
     "storyValleyPage": {

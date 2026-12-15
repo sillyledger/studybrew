@@ -1556,10 +1556,7 @@ export const zhTW: Dict = {
         "小小的心願",
         "快樂的回憶"
       ],
-      "comingSoonLabel": "第 2 季加入，2027 年 1 月",
-      "heroBadge": "第 2 季 · 2027 年 1 月",
-      "seasonNote": "Elowen 的新故事會在第 2 季開始，2027 年 1 月。",
-      "metaDescription": "認識 Elowen，一個愛做夢的女孩，晚上幫助星星。Story Brew 的 B1–B2 睡前英文故事，第 2 季上線。"
+      "metaDescription": "認識 Elowen，一個愛做夢的女孩，晚上幫助星星。Story Brew 的 B1–B2 睡前英文故事。"
     }
   },
   "storyValleyPage": {
