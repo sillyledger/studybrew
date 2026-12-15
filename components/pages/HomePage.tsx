@@ -81,7 +81,7 @@ function Step({ num, title, body, children }: {
   children: React.ReactNode;
 }) {
   return (
-    <li className={CARD}>
+    <li className={`${CARD} min-w-0`}>
       <span className="text-[0.7rem] font-bold text-text-muted-2">{num}</span>
       <h3 className="mt-2 text-[1.05rem]">{title}</h3>
       <p className="mt-1.5 text-[0.8rem] leading-[1.55] text-text-muted">{body}</p>

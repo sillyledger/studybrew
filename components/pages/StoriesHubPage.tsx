@@ -5,7 +5,7 @@ import CharacterCard from "@/components/CharacterCard";
 import StoryValleyCastCard from "@/components/StoryValleyCastCard";
 import StoriesBrowser, { type ShowCard } from "@/components/StoriesBrowser";
 import StoriesTopicsSwitch from "@/components/StoriesTopicsSwitch";
-import { characters } from "@/lib/characters";
+import { characters, comingSoonPillIn } from "@/lib/characters";
 import { shows, showLinks } from "@/lib/shows";
 import { storyValleyCast } from "@/lib/story-valley";
 import { STORY_SHOWS, getStoryList } from "@/lib/stories-list";
@@ -83,7 +83,7 @@ export default async function StoriesHubPage({ locale }: { locale: Locale }) {
         {/* Header */}
         <section className="grid items-center gap-10 pb-14 pt-14 md:grid-cols-[1.4fr_1fr] md:pb-20 md:pt-[92px]">
           <div>
-            <h1 className="text-[clamp(2.8rem,7.5vw,5.2rem)] font-bold leading-[0.95] tracking-[-0.035em]">
+            <h1 className={`text-[clamp(2.8rem,7.5vw,5.2rem)] font-bold leading-[0.95] tracking-[-0.035em] ${locale === "nl" ? "max-[359px]:text-[2.4rem]" : ""}`}>
               {t.titleLine1}
               <br />
               <span className="text-teal">{t.titleLine2}</span>
@@ -123,7 +123,7 @@ export default async function StoriesHubPage({ locale }: { locale: Locale }) {
 
         {/* Meet the characters */}
         <section className="pb-20 pt-16 md:pb-24 md:pt-24">
-          <div className="flex items-end justify-between gap-6">
+          <div className="flex items-end justify-between gap-6 max-[359px]:flex-wrap max-[359px]:gap-y-2">
             <h2 className="text-[clamp(1.7rem,3vw,2.2rem)] font-bold leading-tight">{t.meetTitle}</h2>
             <Link
               href={localizeHref(locale, "/stories/characters")}
@@ -141,7 +141,15 @@ export default async function StoriesHubPage({ locale }: { locale: Locale }) {
                     index={i}
                     href={localizeHref(locale, `/stories/characters/${char.slug}`)}
                     role={isChineseLocale(locale) ? roles[char.slug] ?? char.role : undefined}
-                    comingSoon={isChineseLocale(locale) && char.comingSoon ? comingSoon : undefined}
+                    comingSoon={
+                      char.comingSoon
+                        ? isChineseLocale(locale)
+                          ? comingSoon
+                          : locale === "nl"
+                            ? comingSoonPillIn(char, getDict(locale).characterPage)
+                            : undefined
+                        : undefined
+                    }
                   />
                 </li>
               ))}

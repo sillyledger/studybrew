@@ -112,7 +112,7 @@ function Segmented<T extends string>({
       ? "text-text-muted hover:text-text-primary"
       : "text-cream-muted hover:text-cream-ink";
   return (
-    <div role="radiogroup" aria-label={label} className={`inline-flex rounded-[12px] border p-1 ${wrap}`}>
+    <div role="radiogroup" aria-label={label} className={`inline-flex max-w-full flex-wrap rounded-[12px] border p-1 ${wrap}`}>
       {options.map((opt) => (
         <button
           key={opt}

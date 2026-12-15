@@ -158,6 +158,12 @@ export function comingSoonPill(char: Character): string {
   return season ? `Season ${season[1]}` : "Soon";
 }
 
+/** Same pill in another language: `t.season` is "Seizoen {n}", `t.soon` is "Binnenkort". */
+export function comingSoonPillIn(char: Character, t: { season: string; soon: string }): string {
+  const season = char.comingSoonLabel?.match(/season\s+(\d+)/i);
+  return season ? t.season.replace("{n}", season[1]) : t.soon;
+}
+
 /** Sentence for the character page, e.g. "Marco joins in season 2, January 2027." */
 export function comingSoonSentence(char: Character): string {
   const label = char.comingSoonLabel?.trim().replace(/\.$/, "");

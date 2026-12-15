@@ -1,7 +1,7 @@
 import Nav from "@/components/Nav";
 import CharacterCard from "@/components/CharacterCard";
 import StoryValleyCastCard from "@/components/StoryValleyCastCard";
-import { characters } from "@/lib/characters";
+import { characters, comingSoonPillIn } from "@/lib/characters";
 import { shows, type Show } from "@/lib/shows";
 import { storyValleyCast } from "@/lib/story-valley";
 import { STORY_SHOWS } from "@/lib/stories-list";
@@ -109,8 +109,8 @@ export default function CharactersPage({ locale }: { locale: Locale }) {
                   title={c.name}
                   width={76}
                   height={76}
-                  className={`h-[64px] w-[64px] rounded-full bg-panel-2 ring-4 ring-background lg:h-[76px] lg:w-[76px] ${
-                    i ? "-ml-3 lg:-ml-4" : ""
+                  className={`h-[48px] w-[48px] rounded-full bg-panel-2 ring-4 ring-background lg:h-[76px] lg:w-[76px] ${
+                    i ? "-ml-2.5 lg:-ml-4" : ""
                   }`}
                 />
               ))}
@@ -136,7 +136,13 @@ export default function CharactersPage({ locale }: { locale: Locale }) {
                       href={localizeHref(locale, `/stories/characters/${char.slug}`)}
                       role={isChineseLocale(locale) ? roles[char.slug] ?? char.role : undefined}
                       comingSoon={
-                        isChineseLocale(locale) && char.comingSoon ? t.comingSoon : undefined
+                        char.comingSoon
+                          ? isChineseLocale(locale)
+                            ? t.comingSoon
+                            : locale === "nl"
+                              ? comingSoonPillIn(char, getDict(locale).characterPage)
+                              : undefined
+                          : undefined
                       }
                     />
                   ))}
