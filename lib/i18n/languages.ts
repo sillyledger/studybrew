@@ -5,7 +5,7 @@
 // Names are written in their own language and never translated. The English
 // name is the small muted line under the Chinese names and the soon rows.
 
-import { NL_PREFIX, TW_PREFIX, ZH_PREFIX, type Locale } from "./config";
+import { DE_PREFIX, NL_PREFIX, TW_PREFIX, ZH_PREFIX, type Locale } from "./config";
 
 export type LanguageStatus = "live" | "soon";
 
@@ -16,7 +16,7 @@ export type LanguageOption = {
   name: string;
   /** English name, shown under the Chinese names and on the disabled rows. */
   englishName: string;
-  /** Locale to switch to. Null while the language is not live. */
+  /** Locale to switch to. Null while the language has no pages yet. */
   locale: Locale | null;
   /** Root path prefix of this language on the site. */
   prefix: string;
@@ -75,8 +75,9 @@ export const LANGUAGES: readonly LanguageOption[] = [
     code: "DE",
     name: "Deutsch",
     englishName: "German",
-    locale: null,
-    prefix: "/de",
+    // The /de pages exist but are hidden (HIDDEN_LOCALES in config.ts).
+    locale: "de",
+    prefix: DE_PREFIX,
     lang: "de",
     status: "soon",
   },

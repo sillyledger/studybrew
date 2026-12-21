@@ -18,8 +18,9 @@ const DEFINE_URL = "https://app.studybrew.co/api/public/define?word=";
 const POPOVER_WIDTH = 300;
 
 // nl: the Dutch meaning for nl readers (Wiktionary + Open Dutch WordNet, same as the app).
+// de: the German meaning for de readers (Wiktionary).
 // zh: the Chinese meaning for zh-CN / zh-TW readers (ECDICT, same as the app).
-type Definition = { word: string; part_of_speech: string | null; phonetic: string | null; meaning: string; zh?: string; nl?: string };
+type Definition = { word: string; part_of_speech: string | null; phonetic: string | null; meaning: string; zh?: string; nl?: string; de?: string };
 type Lookup = { status: "loading" } | { status: "done"; def: Definition | null };
 type SavedWord = { word: string; meaning: string };
 
@@ -195,6 +196,11 @@ export function TappableText({ children, canSave = true, locale = "en" }: { chil
           {def?.nl && activeLocale === "nl" && (
             <p lang="nl" className="mt-1 break-words text-[0.86rem] leading-[1.5] text-text-muted">
               {def.nl}
+            </p>
+          )}
+          {def?.de && activeLocale === "de" && (
+            <p lang="de" className="mt-1 break-words text-[0.86rem] leading-[1.5] text-text-muted">
+              {def.de}
             </p>
           )}
           <div className="mt-3.5 flex gap-2">

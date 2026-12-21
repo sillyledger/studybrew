@@ -18,15 +18,16 @@ import {
   togglePath,
   type Locale,
 } from "@/lib/i18n/config";
-import { LIVE_LANGUAGES, SOON_LANGUAGES, type LanguageOption } from "@/lib/i18n/languages";
+import { LANGUAGES, LIVE_LANGUAGES, SOON_LANGUAGES, type LanguageOption } from "@/lib/i18n/languages";
 
 const YEAR = 60 * 60 * 24 * 365;
 
 /** Shown when the current page exists in English only. */
-const NO_TRANSLATION: Record<"zh-CN" | "zh-TW" | "nl", string> = {
+const NO_TRANSLATION: Record<Exclude<Locale, "en">, string> = {
   "zh-CN": "此页面暂时只有英文版。",
   "zh-TW": "此頁面暫時只有英文版。",
   nl: "Deze pagina is alleen in het Engels.",
+  de: "Diese Seite gibt es nur auf Englisch.",
 };
 
 /** `compact`: the header's phone layout, where 320px screens need the button a little narrower. */
@@ -47,7 +48,7 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wasOpen = useRef(false);
 
-  const current = LIVE_LANGUAGES.find((language) => language.locale === locale) ?? LIVE_LANGUAGES[0];
+  const current = LANGUAGES.find((language) => language.locale === locale) ?? LIVE_LANGUAGES[0];
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -139,7 +140,7 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
     close();
 
     if (noTranslation) {
-      setToast(NO_TRANSLATION[language.locale as "zh-CN" | "zh-TW" | "nl"]);
+      setToast(NO_TRANSLATION[language.locale as Exclude<Locale, "en">]);
       if (toastTimer.current) clearTimeout(toastTimer.current);
       toastTimer.current = setTimeout(() => setToast(null), 4000);
       return;

@@ -1,12 +1,14 @@
 // Checks a translated dictionary against en.ts: same keys, same placeholders,
 // same number of explicit line breaks. Reports copy intentionally left in
 // English (brand names, file types, etc.).
+// Dutch by default; for German: node scripts/check-translation.mjs de
 
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 
 const root = path.resolve(import.meta.dirname, "..");
+const locale = process.argv[2] ?? "nl";
 const slugs = [
   "tap-a-word", "dictionary", "notes-and-import", "words-and-review", "flashcards",
   "stories-and-reads", "learners", "mainland-china", "students", "parents", "tutors",
@@ -31,12 +33,12 @@ function load(name) {
     if (Array.isArray(value)) { value.forEach((item, i) => walk(item, `${at}[${i}]`)); return; }
     for (const [key, item] of Object.entries(value)) walk(item, at ? `${at}.${key}` : key);
   };
-  walk(mod.exports[name === "en" ? "en" : "nl"], "");
+  walk(mod.exports[name], "");
   return flat;
 }
 
 const en = load("en");
-const nl = load("nl");
+const nl = load(locale);
 const missing = Object.keys(en).filter((key) => !(key in nl));
 const extra = Object.keys(nl).filter((key) => !(key in en));
 
@@ -50,7 +52,7 @@ const badBreaks = Object.keys(en)
 
 const same = Object.keys(en).filter((key) => key in nl && nl[key] === en[key] && en[key] !== "");
 
-console.log(`en strings: ${Object.keys(en).length}, nl strings: ${Object.keys(nl).length}`);
+console.log(`en strings: ${Object.keys(en).length}, ${locale} strings: ${Object.keys(nl).length}`);
 console.log(`missing: ${missing.length}, extra: ${extra.length}`);
 console.log(`placeholder mismatches: ${badPlaceholders.length}`);
 console.log(`line-break mismatches: ${badBreaks.length}`);

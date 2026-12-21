@@ -5,6 +5,7 @@ import {
   NL_PREFIX,
   TW_PREFIX,
   ZH_PREFIX,
+  isPublicLocale,
   type Locale,
 } from "@/lib/i18n/config";
 
@@ -69,7 +70,9 @@ export function middleware(req: NextRequest) {
   const ua = req.headers.get("user-agent") ?? "";
   if (!ua || BOT_UA.test(ua)) return NextResponse.next();
 
-  const choice = localeFromCookieHeader(req.headers.get("cookie"));
+  // A hidden language (German for now) is never redirected to.
+  const cookie = localeFromCookieHeader(req.headers.get("cookie"));
+  const choice = cookie && isPublicLocale(cookie) ? cookie : null;
   let target: Locale = "en";
   if (choice) {
     target = choice;

@@ -4,7 +4,7 @@ import { getDict, localizeHref } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { TOPIC_SHOWS } from "@/lib/topics-shows";
 
-/** Shared by app/(en)/topics, app/(zh)/zh/topics, app/(tw)/zh-tw/topics and app/(nl)/nl/topics. */
+/** Shared by app/(en)/topics, app/(zh)/zh/topics, app/(tw)/zh-tw/topics app/(nl)/nl/topics and app/(de)/de/topics. */
 export default function TopicsPage({ locale }: { locale: Locale }) {
   const t = getDict(locale).topics;
   const shows = TOPIC_SHOWS.map((show) => ({

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getDict } from "./index";
-import { languageAlternates, localizedPath, type Locale } from "./config";
+import { isPublicLocale, languageAlternates, localizedPath, type Locale } from "./config";
 
 /** The site-wide metadata of a root layout (title, description, share defaults). */
 export function rootMetadata(locale: Locale): Metadata {
@@ -22,15 +22,19 @@ export function rootMetadata(locale: Locale): Metadata {
     twitter: {
       card: "summary_large_image",
     },
+    // Every page of a hidden language inherits this.
+    ...(isPublicLocale(locale) ? {} : { robots: { index: false, follow: false } }),
   };
 }
 
 /**
  * hreflang links between the English page at `path` and its /zh and /zh-tw
  * twins. Use on all three versions so each one points at itself and at the
- * others. `self` adds a canonical link, used on the Chinese pages.
+ * others. `self` adds a canonical link, used on the translated pages. Pages in a
+ * hidden language only get the canonical, no hreflang.
  */
 export function pageAlternates(path: string, self?: Locale): NonNullable<Metadata["alternates"]> {
+  if (self && !isPublicLocale(self)) return { canonical: localizedPath(self, path) };
   return {
     ...(self ? { canonical: localizedPath(self, path) } : {}),
     languages: languageAlternates(path),

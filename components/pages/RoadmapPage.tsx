@@ -9,6 +9,7 @@ import {
 } from "@/lib/roadmap";
 import { APP_WELCOME_URL } from "@/lib/site";
 import { nlRoadmap } from "@/lib/roadmap-nl";
+import { deRoadmap } from "@/lib/roadmap-de";
 import { fmt, getDict } from "@/lib/i18n";
 import { toTaiwanTraditional } from "@/lib/i18n/zh-hant";
 import type { Locale } from "@/lib/i18n/config";
@@ -17,8 +18,8 @@ import type { Locale } from "@/lib/i18n/config";
 
 /**
  * Roadmap copy is stored in English with a Simplified twin. Traditional
- * converts that copy on read; Dutch uses the translation of the English
- * source in lib/roadmap-nl.ts.
+ * converts that copy on read; Dutch and German use the translation of the
+ * English source in lib/roadmap-nl.ts and lib/roadmap-de.ts.
  */
 function zhCopy(locale: Locale, simplified: string | undefined, english: string): string;
 function zhCopy(locale: Locale, simplified: string | undefined, english: string | undefined): string | undefined;
@@ -29,6 +30,7 @@ function zhCopy(
 ): string | undefined {
   if (locale === "en") return english;
   if (locale === "nl") return english ? nlRoadmap(english) : english;
+  if (locale === "de") return english ? deRoadmap(english) : english;
   if (!simplified) return english;
   return locale === "zh-TW" ? toTaiwanTraditional(simplified) : simplified;
 }
@@ -202,6 +204,7 @@ export default function RoadmapPage({ locale }: { locale: Locale }) {
   const countLabel = (n: number) => {
     if (locale === "en") return `${n} ${n === 1 ? "item" : "items"}`;
     if (locale === "nl") return `${n} ${n === 1 ? "onderdeel" : "onderdelen"}`;
+    if (locale === "de") return `${n} ${n === 1 ? "Eintrag" : "Einträge"}`;
     return fmt(t.count, { n });
   };
 

@@ -1,4 +1,5 @@
 // One-off helper: merge the translated nl-XX.json chunks into lib/i18n/nl.ts.
+// Another language: node scripts/merge-translation.mjs de (de-XX.json -> de.ts).
 // The English dictionary is the template, so the nested shape, arrays and
 // non-string values stay exactly as they are. Only string values are replaced.
 //
@@ -10,7 +11,12 @@ import ts from "typescript";
 
 const root = path.resolve(import.meta.dirname, "..");
 const chunkDir = path.join(root, "scripts/translation-chunks");
+const LANGUAGES = { nl: "Dutch", de: "German" };
+const locale = process.argv[2] ?? "nl";
+if (!LANGUAGES[locale]) throw new Error(`Unknown locale ${locale}`);
 const manifest = JSON.parse(fs.readFileSync(path.join(chunkDir, "manifest.json"), "utf8"));
+// The manifest describes the Dutch run; later languages count their own chunks.
+const chunks = locale === "nl" ? manifest.chunks : fs.readdirSync(chunkDir).filter((f) => new RegExp(`^${locale}-\\d+\\.json$`).test(f)).length;
 
 const source = fs.readFileSync(path.join(root, "lib/i18n/en.ts"), "utf8");
 const js = ts.transpileModule(source, {
@@ -39,8 +45,8 @@ function walk(value, at) {
 walk(en, "");
 
 const translated = {};
-for (let n = 1; n <= manifest.chunks; n++) {
-  const name = `nl-${String(n).padStart(2, "0")}.json`;
+for (let n = 1; n <= chunks; n++) {
+  const name = `${locale}-${String(n).padStart(2, "0")}.json`;
   const file = path.join(chunkDir, name);
   if (!fs.existsSync(file)) throw new Error(`Missing ${name}`);
   Object.assign(translated, JSON.parse(fs.readFileSync(file, "utf8")));
@@ -76,7 +82,7 @@ function apply(value, at) {
   return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, apply(item, at ? `${at}.${key}` : key)]));
 }
 
-const nl = apply(en, "");
-const header = `// Dutch text for the site. Same nested shape as en.ts (Dict), so a missing\n// or extra key is a type error. Generated from reviewed translation chunks;\n// regenerate with scripts/merge-translation.mjs, never edit by hand.\n//\n// "{name}" is a placeholder filled with fmt(). "\\n" is a line-break\n// opportunity. English learning content stays English.\n\nimport type { Dict } from "./en";\n\nexport const nl: Dict = `;
-fs.writeFileSync(path.join(root, "lib/i18n/nl.ts"), `${header}${JSON.stringify(nl, null, 2)};\n`);
-console.log(`Wrote lib/i18n/nl.ts with ${Object.keys(flat).length} strings`);
+const dict = apply(en, "");
+const header = `// ${LANGUAGES[locale]} text for the site. Same nested shape as en.ts (Dict), so a missing\n// or extra key is a type error. Generated from reviewed translation chunks;\n// regenerate with scripts/merge-translation.mjs${locale === "nl" ? "" : ` ${locale}`}, never edit by hand.\n//\n// "{name}" is a placeholder filled with fmt(). "\\n" is a line-break\n// opportunity. English learning content stays English.\n\nimport type { Dict } from "./en";\n\nexport const ${locale}: Dict = `;
+fs.writeFileSync(path.join(root, `lib/i18n/${locale}.ts`), `${header}${JSON.stringify(dict, null, 2)};\n`);
+console.log(`Wrote lib/i18n/${locale}.ts with ${Object.keys(flat).length} strings`);

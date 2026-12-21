@@ -8,18 +8,18 @@ export function fmt(template: string, vars: Record<string, string | number>): st
   return template.replace(/\{(\w+)\}/g, (m, key: string) => (key in vars ? String(vars[key]) : m));
 }
 
-/** Gap between pieces of one sentence. Chinese needs none; English and Dutch do. */
+/** Gap between pieces of one sentence. Chinese needs none; English, Dutch and German do. */
 export function segmentSpace(locale: Locale): string {
   return locale === "zh-CN" || locale === "zh-TW" ? "" : " ";
 }
 
 /**
  * Gap before a separate UI label (a Soon pill, a second line under a title).
- * English layouts already carry their own gap; Dutch needs a text space so
+ * English layouts already carry their own gap; Dutch and German need a text space so
  * screen readers and copied text do not glue the two pieces together.
  */
 export function dutchSpace(locale: Locale): string {
-  return locale === "nl" ? " " : "";
+  return locale === "nl" || locale === "de" ? " " : "";
 }
 
 export type MenuText = { title: string; line: string; previewText: string; previewLink: string };
