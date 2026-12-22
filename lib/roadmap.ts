@@ -133,6 +133,20 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     stage: "next",
+    title: "Korean",
+    zhTitle: "韩语",
+    description: "The site and app in Korean.",
+    zhDescription: "网站和软件都会有韩语。",
+  },
+  {
+    stage: "next",
+    title: "Japanese",
+    zhTitle: "日语",
+    description: "The site and app in Japanese.",
+    zhDescription: "网站和软件都会有日语。",
+  },
+  {
+    stage: "next",
     title: "An editor for the German dictionary",
     zhTitle: "德语词典的编辑工具",
     description: "So we can correct and add German meanings ourselves.",

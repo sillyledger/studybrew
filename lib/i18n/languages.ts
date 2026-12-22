@@ -80,6 +80,24 @@ export const LANGUAGES: readonly LanguageOption[] = [
     lang: "fr",
     status: "live",
   },
+  {
+    code: "KO",
+    name: "한국어",
+    englishName: "Korean",
+    locale: null,
+    prefix: "/ko",
+    lang: "ko",
+    status: "soon",
+  },
+  {
+    code: "JA",
+    name: "日本語",
+    englishName: "Japanese",
+    locale: null,
+    prefix: "/ja",
+    lang: "ja",
+    status: "soon",
+  },
 ];
 
 export const LIVE_LANGUAGES = LANGUAGES.filter(
