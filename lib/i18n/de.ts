@@ -2486,7 +2486,7 @@ export const de: Dict = {
         "beta": "Beta-Codes"
       },
       "newHere": "Neu hier?",
-      "noteCrumb": "MY NOTEBOOK / WHY WE SLEEP",
+      "noteCrumb": "MEIN NOTIZBUCH / WHY WE SLEEP",
       "tourCta": "Zur 2-Minuten-Tour →",
       "topicsLabel": "Themen",
       "startLabel": "Hier starten",
@@ -2540,7 +2540,7 @@ export const de: Dict = {
       },
       "articlesCount": "{n} Artikel →",
       "demo": {
-        "importTitle": "Import into a note",
+        "importTitle": "In eine Notiz importieren",
         "importSub": "Webseite · PDF · Word · Text",
         "savedWord": "gespeichertes Wort",
         "free": "Kostenlos",
@@ -2564,7 +2564,7 @@ export const de: Dict = {
         },
         {
           "q": "Wann kommen gespeicherte Wörter zurück?",
-          "a": "Gespeicherte Wörter sind am nächsten Tag dran, danach in wachsenden Abständen. Die Tasse unter „Today“ zeigt, wie viele warten."
+          "a": "Gespeicherte Wörter sind am nächsten Tag dran, danach in wachsenden Abständen. Die Tasse unter „Heute“ zeigt, wie viele warten."
         },
         {
           "q": "Gibt es eine Handy-App?",
@@ -2698,7 +2698,7 @@ export const de: Dict = {
           },
           {
             "title": "Wähle ein Thema.",
-            "body": "Such dir aus, worüber du lesen willst, zum Beispiel „Travel“, „Food“ oder „Health“. Du bekommst eine kurze, leichte Geschichte. Unsicher? Tippe auf {surprise}."
+            "body": "Such dir aus, worüber du lesen willst, zum Beispiel „Reisen“, „Essen“ oder „Gesundheit“. Du bekommst eine kurze, leichte Geschichte. Unsicher? Tippe auf {surprise}."
           },
           {
             "title": "Tippe auf ein Wort.",
@@ -2714,9 +2714,9 @@ export const de: Dict = {
           }
         ],
         "start": "Start",
-        "surprise": "Surprise me",
-        "save": "Save word",
-        "next": "Next",
+        "surprise": "Überrasch mich",
+        "save": "Wort speichern",
+        "next": "Weiter",
         "backHeading": "Wann deine Wörter zurückkommen",
         "backBody": "Gespeicherte Wörter kommen zurück, damit du sie nicht vergisst. Jede Wiederholung ist ein Schluck.",
         "sips": [
@@ -2734,10 +2734,10 @@ export const de: Dict = {
           }
         ],
         "cupBody": "Die Tasse unter {today} zeigt, wie viele Wörter warten.",
-        "today": "Today",
+        "today": "Heute",
         "keepHeading": "Behalte deine Wörter",
         "keepBody": "Tippe auf {keep} und gib deine E-Mail-Adresse ein. Tippe dann auf den Link in der E-Mail von Study Brew. Deine Wörter ziehen in dein Konto um, und du kannst sie auf jedem Handy oder Computer nutzen.",
-        "keep": "Keep my words",
+        "keep": "Meine Wörter behalten",
         "tipEmail": "Jede E-Mail-Adresse geht, auch QQ, 163, Gmail und Outlook.",
         "noteDevice": "Ohne Konto sind deine Wörter nur auf diesem Gerät."
       },
@@ -2762,7 +2762,7 @@ export const de: Dict = {
         "makeHeading": "Erstelle dein Konto",
         "steps": [
           {
-            "title": "Tippe auf „Make an account“.",
+            "title": "Tippe auf „Konto erstellen“.",
             "body": "Du findest es oben unter {today}."
           },
           {
@@ -2774,8 +2774,8 @@ export const de: Dict = {
             "body": "in der E-Mail von Study Brew."
           }
         ],
-        "today": "Today",
-        "makeAccount": "Make an account",
+        "today": "Heute",
+        "makeAccount": "Konto erstellen",
         "stays": "Alles, was du als Gast gespeichert hast, bleibt dir erhalten.",
         "note": "Als Gast sind deine Wörter nur auf diesem Gerät. Gastkonten, die lange nicht genutzt werden, können gelöscht werden."
       },
@@ -2796,12 +2796,12 @@ export const de: Dict = {
         ],
         "aroundHeading": "So findest du dich zurecht",
         "around": [
-          "Tippe oben links auf die Schaltfläche {menu}, um „Today“, „Stories“, „Reads“, „Review“, „Words & Flashcards“ und deine Notizbücher zu öffnen.",
+          "Tippe oben links auf die Schaltfläche {menu}, um „Heute“, „Geschichten“, „Lesetexte“, „Wiederholen“, „Wörter & Karteikarten“ und deine Notizbücher zu öffnen.",
           "Tippe oben auf {search}, um eine Notiz zu finden.",
           "Das Audio läuft unten auf dem Bildschirm weiter, während du liest und auf Wörter tippst."
         ],
-        "menu": "Menu",
-        "search": "Search",
+        "menu": "Menü",
+        "search": "Suchen",
         "tipHome": "Leg app.studybrew.co auf deinen Startbildschirm, dann öffnest du es mit einem Tipp.",
         "noteApps": "Apps für iPhone, iPad und Mac stehen auf der {roadmap}.",
         "roadmap": "Roadmap"
@@ -2813,39 +2813,39 @@ export const de: Dict = {
         "intro": "Hol dir eine Webseite, eine Datei aus dem Kurs oder deinen eigenen Text. Study Brew macht daraus eine saubere Notiz in deinem Notizbuch, bereit zum Lesen und Markieren. Du kannst auf jedes Wort tippen und die Bedeutung sehen.",
         "previewLabel": "Vorschau",
         "previewWhere": "Wo es passiert",
-        "previewTitle": "Import into a note",
-        "previewBadge": "NEW",
+        "previewTitle": "In eine Notiz importieren",
+        "previewBadge": "NEU",
         "previewAria": "Importart",
         "previewTabs": [
           {
-            "label": "From a link",
+            "label": "Link",
             "box": "news-site.com/why-we-sleep",
-            "hint": "Web page"
+            "hint": "Webseite"
           },
           {
-            "label": "Upload a file",
-            "box": "Drop a .docx, .txt or PDF here",
-            "hint": "PDF · Word · text"
+            "label": "Datei",
+            "box": "Leg hier eine .docx, .txt oder PDF ab",
+            "hint": "PDF · Word · Text"
           },
           {
-            "label": "Paste text",
-            "box": "Paste or type your text…",
-            "hint": "Any length"
+            "label": "Text einfügen",
+            "box": "Füge deinen Text ein oder tippe ihn …",
+            "hint": "Beliebig lang"
           }
         ],
         "previewCta": "Import →",
         "waysHeading": "Drei Wege hinein",
         "steps": [
           {
-            "title": "„From a link“:",
+            "title": "„Link“:",
             "body": "Füge die Adresse eines Artikels oder einer Webseite ein. Study Brew behält den Text und lässt Menüs und Werbung weg."
           },
           {
-            "title": "„Upload a file“:",
+            "title": "„Datei“:",
             "body": "Wähle eine Word-Datei ({docx}), eine Textdatei ({txt}) oder ein PDF."
           },
           {
-            "title": "„Paste text“:",
+            "title": "„Text einfügen“:",
             "body": "Füge ein oder tippe, was du willst: Mitschriften, eine E-Mail, ein Kapitel."
           }
         ],
@@ -2891,16 +2891,16 @@ export const de: Dict = {
         "intro": "Notizbücher halten deine Notizen in Ordnung. Leg eins für jeden Kurs, jedes Thema oder Ziel an.",
         "makeHeading": "Notizbuch anlegen",
         "makeBody": "Geh zu {notebooks} und tippe auf {newNotebook}. Gib ihm einen Namen.",
-        "notebooks": "Notebooks",
-        "newNotebook": "New notebook",
+        "notebooks": "Notizbücher",
+        "newNotebook": "Neues Notizbuch",
         "addHeading": "Notizen hinzufügen",
         "addBody": "Öffne ein Notizbuch und tippe auf {newNote}. Du kannst auch eine Webseite, eine Datei oder Text {import}.",
-        "newNote": "New note",
+        "newNote": "Neue Notiz",
         "import": "importieren",
         "foldersHeading": "Ordner",
         "steps": [
           {
-            "title": "Tippe auf „New folder“",
+            "title": "Tippe auf „Neuer Ordner“",
             "body": "in einem Notizbuch."
           },
           {
@@ -2912,12 +2912,12 @@ export const de: Dict = {
             "body": "mit {moveTo} im Menü einer Notiz."
           }
         ],
-        "moveTo": "Move to…",
+        "moveTo": "Verschieben nach …",
         "noFolder": "Notizen ohne Ordner stehen unter {label}.",
-        "noFolderLabel": "Notes not in a folder",
+        "noFolderLabel": "Notizen ohne Ordner",
         "wordsHeading": "Wörter in diesem Notizbuch",
         "wordsBody": "Jedes Notizbuch zeigt die Wörter, die du in seinen Notizen gespeichert hast, unter {label}.",
-        "wordsLabel": "Words in this notebook",
+        "wordsLabel": "Wörter in diesem Notizbuch",
         "notePlan": "Kostenlos bekommst du 1 Notizbuch mit beliebig vielen Ordnern. {plus} hat unbegrenzt Notizbücher.",
         "plus": "Plus"
       },
@@ -2929,26 +2929,26 @@ export const de: Dict = {
         "searchBody": "Drück {cmd} ({ctrl} unter Windows) oder tippe im Menü auf {search}. Tippe etwas ein, um Notizbücher und Notizen nach Titel oder Text zu finden.",
         "cmd": "⌘K",
         "ctrl": "Strg+K",
-        "search": "Search",
+        "search": "Suchen",
         "searchBody2": "Bevor du tippst, siehst du deine 5 neuesten Notizen. Mit den Pfeiltasten und {enter} öffnest du eine, mit {esc} schließt du die Suche.",
         "enter": "Enter",
         "esc": "Esc",
         "trashHeading": "Papierkorb",
-        "trashBody": "Gelöschte Notizbücher und Notizen landen unter {trash}, im Menü unter „My notes“.",
-        "trash": "Trash",
+        "trashBody": "Gelöschte Notizbücher und Notizen landen unter {trash}, im Menü unter „Meine Notizen“.",
+        "trash": "Papierkorb",
         "thButton": "Schaltfläche",
         "thDoes": "Was sie tut",
         "buttons": [
           {
-            "label": "Restore",
+            "label": "Wiederherstellen",
             "does": "Legt es dorthin zurück, wo es war"
           },
           {
-            "label": "Delete forever",
+            "label": "Endgültig löschen",
             "does": "Entfernt es sofort"
           },
           {
-            "label": "Empty trash",
+            "label": "Papierkorb leeren",
             "does": "Entfernt alles im Papierkorb"
           }
         ],
@@ -2961,8 +2961,8 @@ export const de: Dict = {
         "intro": "Du kennst ein Wort nicht? Tippe darauf. Du siehst sofort, was es bedeutet, und kannst es mit einem weiteren Tipp speichern.",
         "previewLabel": "Vorschau",
         "previewWhere": "Wo es passiert",
-        "previewSave": "Save word",
-        "previewSaved": "Saved",
+        "previewSave": "Wort speichern",
+        "previewSaved": "Gespeichert",
         "storiesHeading": "In Geschichten und Lesetexten",
         "steps": [
           {
@@ -2970,29 +2970,29 @@ export const de: Dict = {
             "body": "Die Bedeutung öffnet sich in einem kleinen Feld."
           },
           {
-            "title": "Tippe auf „Save word“.",
+            "title": "Tippe auf „Wort speichern“.",
             "body": "Das Wort wird überall im Text türkis unterstrichen."
           }
         ],
         "notesHeading": "In deinen eigenen Notizen",
         "notesBody": "Markiere ein Wort oder einen Ausdruck und tippe auf {saveWord}. Die Bedeutung steht in deiner Notiz direkt darunter. Um die Bedeutungen auszublenden, schalte oben in der Notiz {defs} aus.",
-        "saveWord": "+ Save word",
-        "defs": "Definitions under words",
+        "saveWord": "+ Wort speichern",
+        "defs": "Bedeutungen unter Wörtern",
         "afterHeading": "Nach dem Speichern",
         "afterBody": "Jedes gespeicherte Wort steht unter {words} und {review}. Öffne in der Wortliste neben deinem Text das Menü eines Wortes. Dort findest du:",
-        "words": "Words & Flashcards",
-        "review": "kommt unter „Review“ zurück",
+        "words": "Wörter & Karteikarten",
+        "review": "kommt beim Wiederholen zurück",
         "menu": [
           {
-            "title": "Change meaning:",
+            "title": "Bedeutung ändern:",
             "body": "Wähle eine andere Bedeutung aus dem Wörterbuch"
           },
           {
-            "title": "Move to a deck",
+            "title": "In einen Stapel verschieben",
             "body": ""
           },
           {
-            "title": "Remove",
+            "title": "Entfernen",
             "body": ""
           }
         ],
@@ -3009,14 +3009,14 @@ export const de: Dict = {
         "previewWhere": "Wo es passiert",
         "previewFront": "Karte auf die Vorderseite drehen",
         "previewBack": "Karte umdrehen und Bedeutung sehen",
-        "previewHint": "Click to flip, or press space",
-        "again": "Again",
-        "good": "Good",
-        "easy": "Easy",
+        "previewHint": "Klicke zum Umdrehen oder drück die Leertaste",
+        "again": "Nochmal",
+        "good": "Gut",
+        "easy": "Leicht",
         "stepsHeading": "Eine Wiederholung, Schritt für Schritt",
         "steps": [
           {
-            "title": "Öffne „Review“.",
+            "title": "Öffne „Wiederholen“.",
             "body": "Tippe im Menü auf {review} oder starte unter {today}."
           },
           {
@@ -3028,22 +3028,22 @@ export const de: Dict = {
             "body": "Tippe auf {again}, wenn du es vergessen hast, auf {good}, wenn du es wusstest, oder auf {easy}, wenn es sehr leicht war."
           }
         ],
-        "review": "Review",
-        "today": "Today",
+        "review": "Wiederholen",
+        "today": "Heute",
         "whenHeading": "Wann Wörter zurückkommen",
         "thYou": "Du tippst auf",
         "thBack": "Das Wort kommt zurück",
         "ratings": [
           {
-            "label": "Again",
+            "label": "Nochmal",
             "when": "Später in derselben Wiederholung"
           },
           {
-            "label": "Good",
+            "label": "Gut",
             "when": "In 1 Tag, dann in 3 Tagen, dann jedes Mal etwas später"
           },
           {
-            "label": "Easy",
+            "label": "Leicht",
             "when": "In 4 Tagen, dann viel später"
           }
         ],
@@ -3060,14 +3060,14 @@ export const de: Dict = {
             "size": "Bis 100"
           },
           {
-            "name": "Large latte",
+            "name": "Großer Latte",
             "size": "Bis 200"
           }
         ],
         "streakHeading": "Deine Serie",
-        "streakBody": "Wiederhole jeden Tag mindestens ein Wort, damit deine Serie weiterläuft. Du siehst sie unter „Review“, neben {learned} und {reviewed}.",
-        "learned": "Learned this week",
-        "reviewed": "Reviewed today",
+        "streakBody": "Wiederhole jeden Tag mindestens ein Wort, damit deine Serie weiterläuft. Du siehst sie unter „Wiederholen“, neben {learned} und {reviewed}.",
+        "learned": "Diese Woche gelernt",
+        "reviewed": "Heute wiederholt",
         "tipKeys": "Am Computer drehst du die Karte mit {space} um und bewertest sie mit {one}, {two} oder {three}.",
         "space": "Leertaste",
         "one": "1",
@@ -3081,16 +3081,16 @@ export const de: Dict = {
         "intro": "Deine Wörter gehören dir. Lade sie jederzeit herunter, kostenlos oder mit Plus.",
         "steps": [
           {
-            "title": "Geh zu „Words & Flashcards“.",
+            "title": "Geh zu „Wörter & Karteikarten“.",
             "body": ""
           },
           {
-            "title": "Tippe auf „Export“.",
+            "title": "Tippe auf „Exportieren“.",
             "body": ""
           },
           {
             "title": "Wähle ein Format:",
-            "body": "„CSV file“ oder „Excel (.xlsx)“."
+            "body": "„CSV-Datei“ oder „Excel (.xlsx)“."
           }
         ],
         "afterSteps": "Wähle zuerst Wörter aus, um nur diese zu exportieren. Sonst bekommst du alle deine Wörter.",
@@ -3117,15 +3117,15 @@ export const de: Dict = {
         "intro": "Jede Geschichte ist kostenlos. Lies sie, hör sie dir an oder beides zugleich.",
         "findHeading": "Eine Geschichte finden",
         "findBody": "Geh zu {stories}. Filtere nach Niveau, Reihe oder Figur.",
-        "stories": "Stories",
+        "stories": "Geschichten",
         "listenHeading": "Anhören",
         "listenBody": "Wähle im Feld {listen}, wo du hören willst:",
-        "listen": "Listen to this story",
+        "listen": "Diese Geschichte anhören",
         "places": [
           "{playHere} der Player von Study Brew",
           "{spotify} oder {apple}, wenn es die Geschichte dort gibt"
         ],
-        "playHere": "Play here:",
+        "playHere": "Hier abspielen:",
         "spotify": "Spotify",
         "apple": "Apple Podcasts",
         "speedsBody": "Der Player auf der Seite hat drei Geschwindigkeiten: {s1}, {s2} und {s3}. Du kannst auch 10 Sekunden zurück- oder vorspringen.",
@@ -3144,11 +3144,11 @@ export const de: Dict = {
             "body": "Die Bedeutung öffnet sich in einem kleinen Feld."
           },
           {
-            "title": "Tippe auf „Save word“.",
+            "title": "Tippe auf „Wort speichern“.",
             "body": "Es wird türkis unterstrichen und steht unter {words}, zusammen mit der Geschichte, aus der es kommt."
           }
         ],
-        "words": "Words & Flashcards",
+        "words": "Wörter & Karteikarten",
         "knowHeading": "Wörter zum Kennenlernen",
         "knowBody": "Viele Geschichten beginnen mit 3 Wörtern zum Kennenlernen. Sie haben im Text eine {dotted}, bis du sie speicherst.",
         "dotted": "gepunktete gelbe Linie",
@@ -3226,12 +3226,12 @@ export const de: Dict = {
         "intro2": "Während der Beta bekommen einige Leute einen Code, der Plus aktiviert.",
         "stepAccount": "Erstelle ein kostenloses Konto.",
         "stepAccountBody": " Für Gäste funktionieren Codes nicht.",
-        "stepSettings": "Öffne „Settings“",
+        "stepSettings": "Öffne „Einstellungen“",
         "stepSettingsBody": ", dann {plan}.",
-        "plan": "Plan",
+        "plan": "Tarif",
         "stepCode": "Gib deinen Code ein",
         "stepCodeBody": " und tippe auf {apply}.",
-        "apply": "Apply",
+        "apply": "Anwenden",
         "troubleHeading": "Wenn es nicht klappt",
         "trouble": [
           {
@@ -3280,13 +3280,13 @@ export const de: Dict = {
         "metaDescription": "Lade deine Wörter herunter oder lösche dein Konto.",
         "downloadHeading": "Wörter herunterladen",
         "downloadBody": "Geh zu {words} und tippe auf {export}.",
-        "words": "Words & Flashcards",
-        "export": "Export",
+        "words": "Wörter & Karteikarten",
+        "export": "Exportieren",
         "deleteHeading": "Konto löschen",
-        "stepSettings": "Öffne „Settings“",
+        "stepSettings": "Öffne „Einstellungen“",
         "stepSettingsBody": ", dann {account}.",
-        "account": "Account",
-        "stepDelete": "Tippe auf „Delete my account“",
+        "account": "Konto",
+        "stepDelete": "Tippe auf „Mein Konto löschen“",
         "stepDeleteBody": " ganz unten.",
         "afterDelete": "Damit löschst du dein Konto, deine Notizbücher, gespeicherten Wörter, Stapel und deinen Wiederholungsverlauf. Das lässt sich nicht rückgängig machen.",
         "tipExport": "Exportiere deine Wörter vorher, wenn du sie behalten willst.",

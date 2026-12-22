@@ -153,15 +153,24 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     stage: "next",
-    title: "German in the app",
-    zhTitle: "软件里的德语",
-    description: "The German website is live. The app text and an editor for the German dictionary come later.",
-    zhDescription: "德语网站已经上线。软件里的德语文字和德语词典的编辑工具以后再做。",
+    title: "An editor for the German dictionary",
+    zhTitle: "德语词典的编辑工具",
+    description: "So we can correct and add German meanings ourselves.",
+    zhDescription: "这样我们就能自己改正和补充德语意思。",
     date: "Planned",
     zhDate: "计划中",
   },
 
   // Served, newest first
+  {
+    stage: "served",
+    title: "German in the app",
+    zhTitle: "软件里的德语",
+    description: "The app is now in German, with German meanings when you tap a word.",
+    zhDescription: "软件现在有德语版。点一下单词，就能看到德语意思。",
+    date: "Dec 22",
+    zhDate: "12 月 22 日",
+  },
   {
     stage: "served",
     title: "German website",

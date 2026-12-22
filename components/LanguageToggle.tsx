@@ -83,7 +83,12 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
     if (!open) return;
     const measure = () => {
       const rect = buttonRef.current?.getBoundingClientRect();
-      if (rect) setAnchor({ top: rect.bottom + 8, right: Math.max(8, window.innerWidth - rect.right) });
+      if (!rect) return;
+      // Under the button, or higher when the list would run off the screen,
+      // so every language shows without scrolling.
+      const height = menuRef.current?.offsetHeight ?? 0;
+      const top = Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - height - 8));
+      setAnchor({ top, right: Math.max(8, window.innerWidth - rect.right) });
     };
     measure();
     window.addEventListener("resize", measure);
@@ -205,7 +210,7 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
                   "--menu-right": `${anchor.right}px`,
                 } as React.CSSProperties
               }
-              className="fixed bottom-0 left-0 right-0 z-[100] max-h-[60vh] overflow-y-auto rounded-t-[18px] border border-line-strong bg-panel shadow-xl lg:bottom-auto lg:left-auto lg:right-[var(--menu-right)] lg:top-[var(--menu-top)] lg:max-h-[320px] lg:w-[230px] lg:rounded-[12px]"
+              className="fixed bottom-0 left-0 right-0 z-[100] max-h-[80vh] overflow-y-auto rounded-t-[18px] border border-line-strong bg-panel shadow-xl lg:bottom-auto lg:left-auto lg:right-[var(--menu-right)] lg:top-[var(--menu-top)] lg:max-h-[calc(100vh-16px)] lg:w-[230px] lg:rounded-[12px]"
             >
               <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 rounded-full bg-line-strong lg:hidden" />
 
