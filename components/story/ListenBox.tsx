@@ -63,7 +63,7 @@ export default function ListenBox({
   return (
     <section aria-labelledby="listen" className="mt-8 rounded-[20px] bg-panel p-5 sm:p-6">
       <h2 id="listen" className="text-[1rem] font-bold tracking-[-0.02em]">
-        Listen to this story
+        {t.listenTitle}
       </h2>
       <div role="group" aria-label={t.where} className="mt-3.5 flex flex-wrap gap-1.5 sm:gap-2">
         {tabs.map((tab) => {
