@@ -3,9 +3,9 @@
 // by the English string, the same way as lib/roadmap-nl.ts.
 
 export const DE_ROADMAP_COPY: Record<string, string> = {
-  "Dutch in the app, with Dutch meanings on tap": "Niederländisch in der App, mit niederländischen Bedeutungen beim Antippen",
-  "The Dutch website is live. The app text and Dutch meanings on tap are next.": "Die niederländische Website ist live. Als Nächstes kommen der App-Text und niederländische Bedeutungen beim Antippen.",
-  "Started Dec 12": "Begonnen am 12. Dez.",
+  "Dutch in the app": "Niederländisch in der App",
+  "The app is now in Dutch, with Dutch meanings when you tap a word.": "Die App gibt es jetzt auf Niederländisch, mit niederländischen Bedeutungen, wenn du auf ein Wort tippst.",
+  "Dec 13": "13. Dez.",
   "Dutch website": "Niederländische Website",
   "The site is now in Dutch.": "Die Website gibt es jetzt auf Niederländisch.",
   "Language picker on the website and in the app": "Sprachauswahl auf der Website und in der App",

@@ -5,9 +5,9 @@
 // lib/roadmap.ts.
 
 export const NL_ROADMAP_COPY: Record<string, string> = {
-  "Dutch in the app, with Dutch meanings on tap": "Nederlands in de app, met Nederlandse betekenissen bij een tik",
-  "The Dutch website is live. The app text and Dutch meanings on tap are next.": "De Nederlandse website staat live. De apptekst en Nederlandse betekenissen bij een tik komen daarna.",
-  "Started Dec 12": "Begonnen op 12 dec",
+  "Dutch in the app": "Nederlands in de app",
+  "The app is now in Dutch, with Dutch meanings when you tap a word.": "De app is nu in het Nederlands, met Nederlandse betekenissen als je op een woord tikt.",
+  "Dec 13": "13 dec",
   "Dutch website": "Nederlandse website",
   "The site is now in Dutch.": "De site is nu in het Nederlands.",
   "Language picker on the website and in the app": "Taalkeuze op de website en in de app",

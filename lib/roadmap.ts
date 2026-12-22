@@ -101,17 +101,6 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
     date: "Started Nov 25",
     zhDate: "11 月 25 日开始",
   },
-  {
-    stage: "brewing",
-    title: "Dutch in the app, with Dutch meanings on tap",
-    zhTitle: "软件里的荷兰语，点一下单词看荷兰语意思",
-    description:
-      "The Dutch website is live. The app text and Dutch meanings on tap are next.",
-    zhDescription:
-      "荷兰语网站已经上线。接下来做软件里的荷兰语文字，还有点一下单词就能看到的荷兰语意思。",
-    date: "Started Dec 12",
-    zhDate: "12 月 12 日开始",
-  },
 
   // Next pour
   {
@@ -179,6 +168,15 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
     zhDescription: "网站现在有德语版。在故事里点一下单词，就能看到德语意思。",
     date: "Dec 22",
     zhDate: "12 月 22 日",
+  },
+  {
+    stage: "served",
+    title: "Dutch in the app",
+    zhTitle: "软件里的荷兰语",
+    description: "The app is now in Dutch, with Dutch meanings when you tap a word.",
+    zhDescription: "软件现在有荷兰语版。点一下单词，就能看到荷兰语意思。",
+    date: "Dec 13",
+    zhDate: "12 月 13 日",
   },
   {
     stage: "served",

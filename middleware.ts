@@ -23,7 +23,8 @@ import {
 //     not a click from another studybrew.co page) whose browser prefers one of
 //     those languages, or whose country (Vercel's header) is China, Taiwan,
 //     Hong Kong, Macao, the Netherlands, Germany or Austria. Belgium and
-//     Switzerland are not redirected by country.
+//     Switzerland are not redirected by country. In Germany and Austria a
+//     browser set to Dutch or Chinese goes to that language, not to /de.
 export const config = { matcher: ["/"] };
 
 // User agents of crawlers, link-preview fetchers and tools. An empty UA is
@@ -83,8 +84,11 @@ export function middleware(req: NextRequest) {
     if (country === "CN") target = "zh-CN";
     else if (country === "TW" || country === "HK" || country === "MO") target = "zh-TW";
     else if (country === "NL") target = "nl";
-    else if (country === "DE" || country === "AT") target = "de";
-    else target = preferredLocale(req.headers.get("accept-language")) ?? "en";
+    else {
+      const browser = preferredLocale(req.headers.get("accept-language"));
+      // In Germany and Austria a Dutch or Chinese browser keeps its language.
+      target = browser ?? (country === "DE" || country === "AT" ? "de" : "en");
+    }
   }
   if (target === "en") return NextResponse.next();
 
