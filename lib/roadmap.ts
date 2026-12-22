@@ -26,8 +26,8 @@ export type BetaMilestone = {
 };
 
 /** Shown in the page header: "Public roadmap, updated …". */
-export const ROADMAP_UPDATED = "Dec 12, 2026";
-export const ROADMAP_UPDATED_ZH = "2026 年 12 月 12 日";
+export const ROADMAP_UPDATED = "Dec 22, 2026";
+export const ROADMAP_UPDATED_ZH = "2026 年 12 月 22 日";
 
 /** Milestones on the road to beta. The cup fills by done / total. */
 export const BETA_MILESTONES: BetaMilestone[] = [
@@ -153,15 +153,24 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     stage: "next",
-    title: "German",
-    zhTitle: "德语",
-    description: "The site and app in German.",
-    zhDescription: "网站和 App 都有德语。",
+    title: "German in the app",
+    zhTitle: "软件里的德语",
+    description: "The German website is live. The app text and an editor for the German dictionary come later.",
+    zhDescription: "德语网站已经上线。软件里的德语文字和德语词典的编辑工具以后再做。",
     date: "Planned",
     zhDate: "计划中",
   },
 
   // Served, newest first
+  {
+    stage: "served",
+    title: "German website",
+    zhTitle: "德语网站",
+    description: "The site is now in German, with German meanings when you tap a word in a story.",
+    zhDescription: "网站现在有德语版。在故事里点一下单词，就能看到德语意思。",
+    date: "Dec 22",
+    zhDate: "12 月 22 日",
+  },
   {
     stage: "served",
     title: "Dutch website",

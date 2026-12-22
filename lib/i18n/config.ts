@@ -11,7 +11,7 @@ export type Locale = "en" | "zh-CN" | "zh-TW" | "nl" | "de";
  * localeFromLanguage() and languageAlternates() below, app/sitemap.ts and
  * middleware.ts.
  */
-export const HIDDEN_LOCALES: readonly Locale[] = ["de"];
+export const HIDDEN_LOCALES: readonly Locale[] = [];
 
 export function isPublicLocale(locale: Locale): boolean {
   return !HIDDEN_LOCALES.includes(locale);
@@ -19,7 +19,7 @@ export function isPublicLocale(locale: Locale): boolean {
 
 export const DEFAULT_LOCALE: Locale = "en";
 
-/** Cookie set by the language picker. "en", "zh-CN", "zh-TW" or "nl". It beats auto-detection. */
+/** Cookie set by the language picker. "en", "zh-CN", "zh-TW", "nl" or "de". It beats auto-detection. */
 export const LOCALE_COOKIE = "sb-lang";
 
 export function isLocale(value: unknown): value is Locale {
@@ -46,7 +46,7 @@ export function localeFromCookieHeader(cookieHeader: string | null | undefined):
   return found;
 }
 
-/** The locale a browser asks for, from one Accept-Language header. German is not matched while it is hidden. */
+/** The locale a browser asks for, from one Accept-Language header. */
 export function localeFromLanguage(header: string | null | undefined): Locale | null {
   if (!header) return null;
   for (const entry of header.split(",")) {
@@ -56,6 +56,7 @@ export function localeFromLanguage(header: string | null | undefined): Locale | 
     if (/^zh-(?:tw|hk|mo|hant)(?:-[a-z]+)?$/.test(tag)) return "zh-TW";
     if (/^zh(?:-(?:cn|sg|hans(?:-[a-z]+)?))?$/.test(tag)) return "zh-CN";
     if (/^nl(?:-[a-z]+)?$/.test(tag)) return "nl";
+    if (/^de(?:-[a-z]+)?$/.test(tag)) return "de";
   }
   return null;
 }
@@ -152,6 +153,7 @@ export const TW_PAGES: readonly string[] = ZH_PAGES;
 export const TW_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
 export const NL_PAGES: readonly string[] = ZH_PAGES;
 export const NL_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
+export const DE_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
 
 export function localeFromPathname(pathname: string | null | undefined): Locale {
   if (pathname === DE_PREFIX || pathname?.startsWith(`${DE_PREFIX}/`)) return "de";
@@ -238,13 +240,14 @@ export function togglePath(target: Locale, pathname: string): string {
   return hasChineseVersion(path) ? localizedPath(target, path) : path;
 }
 
-/** `alternates.languages` for Next metadata: hreflang links between the four public versions (German is hidden). */
+/** `alternates.languages` for Next metadata: hreflang links between the five versions. */
 export function languageAlternates(path: string): Record<string, string> {
   return {
     en: path,
     "zh-Hans": zhPath(path),
     "zh-Hant-TW": twPath(path),
     nl: nlPath(path),
+    de: dePath(path),
     "x-default": path,
   };
 }

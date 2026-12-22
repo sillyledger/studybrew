@@ -63,22 +63,21 @@ export const LANGUAGES: readonly LanguageOption[] = [
     status: "live",
   },
   {
+    code: "DE",
+    name: "Deutsch",
+    englishName: "German",
+    locale: "de",
+    prefix: DE_PREFIX,
+    lang: "de",
+    status: "live",
+  },
+  {
     code: "FR",
     name: "Français",
     englishName: "French",
     locale: null,
     prefix: "/fr",
     lang: "fr",
-    status: "soon",
-  },
-  {
-    code: "DE",
-    name: "Deutsch",
-    englishName: "German",
-    // The /de pages exist but are hidden (HIDDEN_LOCALES in config.ts).
-    locale: "de",
-    prefix: DE_PREFIX,
-    lang: "de",
     status: "soon",
   },
 ];
