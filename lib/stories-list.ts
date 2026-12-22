@@ -79,13 +79,13 @@ function pickStories(stories: StoryListItem[]): StoryListItem[] {
 
 /** Columns toStoryItem() needs. */
 export const STORY_COLUMNS =
-  "id, title, slug, content, seo_description, category, target_site, published_at, sub_category, spotify_url";
+  "id, title, slug, seo_description, category, target_site, published_at, sub_category, spotify_url";
 
 export interface PostRow {
   id: string;
   title: string;
   slug: string;
-  content: string | null;
+  content?: string | null;
   seo_description: string | null;
   category: string | null;
   target_site: string;
@@ -187,7 +187,7 @@ export function toStoryItem(post: PostRow): StoryListItem {
   const isStoryValley = show === "story-valley";
   const slug = categorySlug(post.category);
   const style = slug ? CATEGORY_STYLE[slug] : undefined;
-  const text = plainText(post.content);
+  const text = plainText(post.content ?? null);
   const words = text ? text.split(" ").length : 0;
 
   return {
@@ -239,6 +239,25 @@ async function getStoryLengths(): Promise<Map<string, number>> {
   }
 }
 
+function lengthOf(lengths: Map<string, number>, item: { slug: string; title: string }): number | undefined {
+  return lengths.get(item.slug) ?? titleSlugs(item.title).map((s) => lengths.get(s)).find((s) => s !== undefined);
+}
+
+/** The list query leaves out the full text. The text is only needed for a
+    story's teaser (no seo_description) or its minutes (no real MP3 length),
+    so it is fetched for just those stories. Teasers and minutes come out the
+    same as before. */
+export async function withNeededContent(rows: PostRow[]): Promise<PostRow[]> {
+  if (rows.length === 0) return rows;
+  const lengths = await getStoryLengths();
+  const needed = rows.filter((r) => !r.seo_description?.trim() || lengthOf(lengths, r) === undefined);
+  if (needed.length === 0) return rows;
+  const supabase = createClient();
+  const { data } = await supabase.from("posts").select("id, content").in("id", needed.map((r) => r.id));
+  const content = new Map(((data ?? []) as { id: string; content: string | null }[]).map((r) => [String(r.id), r.content]));
+  return rows.map((r) => (content.has(String(r.id)) ? { ...r, content: content.get(String(r.id)) ?? null } : r));
+}
+
 /** Replaces the word-count estimate with the real MP3 length where the app
     has one: matched by slug, else by the post's title turned into a slug
     (the same fallback as the story pages, lib/public-story.ts). */
@@ -247,7 +266,7 @@ export async function withRealMinutes<T extends Pick<StoryListItem, "slug" | "ti
   const lengths = await getStoryLengths();
   if (lengths.size === 0) return items;
   return items.map((item) => {
-    const seconds = lengths.get(item.slug) ?? titleSlugs(item.title).map((s) => lengths.get(s)).find((s) => s !== undefined);
+    const seconds = lengthOf(lengths, item);
     return seconds === undefined ? item : { ...item, minutes: Math.max(1, Math.round(seconds / 60)) };
   });
 }
@@ -262,7 +281,7 @@ export async function getStoryList(): Promise<StoryListItem[]> {
       .in("target_site", ["studybrew.co", "storyvalley.co"])
       .eq("status", "published")
       .order("published_at", { ascending: false });
-    return pickStories(await withRealMinutes(((data ?? []) as PostRow[]).map(toStoryItem)));
+    return pickStories(await withRealMinutes((await withNeededContent((data ?? []) as PostRow[])).map(toStoryItem)));
   } catch {
     return [];
   }
