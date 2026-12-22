@@ -50,7 +50,7 @@ type PaddleGlobal = {
         displayMode?: "overlay";
         successUrl?: string;
         theme?: "light" | "dark";
-        /** Paddle's checkout language. Left out for English (Paddle picks it itself). */
+        /** Paddle's checkout language. Without it, Paddle uses the browser's. */
         locale?: string;
       };
     }) => void;
@@ -111,7 +111,7 @@ export default function CheckoutClient({
   /** Page text in the page's language (default English). */
   text?: CheckoutText;
   /** Language of Paddle's own checkout, e.g. "zh-Hans" on /zh/checkout. */
-  paddleLocale?: string;
+  paddleLocale: string;
   /** Where "Back to pricing" goes. */
   pricingHref?: string;
 }) {
@@ -137,7 +137,7 @@ export default function CheckoutClient({
             displayMode: "overlay",
             successUrl: PADDLE_SUCCESS_URL,
             theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
-            ...(paddleLocale ? { locale: paddleLocale } : {}),
+            locale: paddleLocale,
           },
         });
       } catch {

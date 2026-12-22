@@ -3,7 +3,7 @@ import CheckoutPage from "@/components/pages/CheckoutPage";
 import { getDict } from "@/lib/i18n";
 
 // The app sends users here as /checkout?t=<token>; the page itself is in
-// components/pages/CheckoutPage.tsx (shared with /zh/checkout). Not in the sitemap.
+// components/pages/CheckoutPage.tsx (shared with the other languages). Not in the sitemap.
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {

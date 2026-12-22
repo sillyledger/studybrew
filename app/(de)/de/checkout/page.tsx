@@ -3,7 +3,7 @@ import CheckoutPage from "@/components/pages/CheckoutPage";
 import { getDict } from "@/lib/i18n";
 
 // German checkout (English: app/(en)/checkout/page.tsx). Paddle's checkout
-// opens in the visitor's own language. Not in the sitemap.
+// opens in German (de). Not in the sitemap.
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {

@@ -5,8 +5,17 @@ import CheckoutClient from "@/components/pages/CheckoutClient";
 import { APP_UPGRADE_URL } from "@/lib/site";
 import { getDict, localizeHref, type Locale } from "@/lib/i18n";
 
-// The checkout page body, shared by /checkout (English) and /zh/checkout
-// (Chinese: the page and Paddle's own checkout speak Simplified Chinese).
+/** Paddle's code for each of our languages (its docs: Paddle.Checkout.open, settings.locale). */
+const PADDLE_LOCALE: Record<Locale, string> = {
+  en: "en",
+  "zh-CN": "zh-Hans",
+  "zh-TW": "zh-TW",
+  nl: "nl",
+  de: "de",
+};
+
+// The checkout page body, shared by /checkout and its /zh, /zh-tw, /nl and /de
+// versions. The page and Paddle's own window are in the same language.
 // The app sends users here as /checkout?t=<token>. Paddle.js loads only on
 // this page. Mainland China (CN) gets a choice of prices; everyone else goes
 // straight into the yearly checkout.
@@ -36,7 +45,7 @@ export default async function CheckoutPage({
           clientToken={process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN ?? ""}
           mainlandChina={country === "CN"}
           text={locale === "en" ? undefined : text}
-          paddleLocale={locale === "zh-CN" ? "zh-Hans" : locale === "zh-TW" ? "zh-Hant" : undefined}
+          paddleLocale={PADDLE_LOCALE[locale]}
           pricingHref={localizeHref(locale, "/pricing")}
         />
       </div>
