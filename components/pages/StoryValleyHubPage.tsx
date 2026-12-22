@@ -5,7 +5,7 @@ import { BookIcon, HeartIcon, ShieldIcon, SproutIcon } from "@/components/Icons"
 import { createClient } from "@/lib/supabase";
 import { shows, showLinks } from "@/lib/shows";
 import { storyValleyCast } from "@/lib/story-valley";
-import { STORY_COLUMNS, toStoryItem, withRealMinutes, type PostRow } from "@/lib/stories-list";
+import { STORY_COLUMNS, toStoryItem, withNeededContent, withRealMinutes, type PostRow } from "@/lib/stories-list";
 import { fmt, getDict, localizeHref } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -172,7 +172,7 @@ export default async function StoryValleyHubPage({
     .range(from, from + PAGE_SIZE - 1);
   // Same story shape as /stories; the cover label is the character's name.
   const episodes = await withRealMinutes(
-    ((data ?? []) as PostRow[]).map((row) => {
+    (await withNeededContent((data ?? []) as PostRow[])).map((row) => {
       const item = toStoryItem(row);
       return { ...item, category: item.character?.name ?? "Story Valley" };
     })
