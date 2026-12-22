@@ -25,9 +25,9 @@ import {
 //     not a click from another studybrew.co page) whose browser prefers one of
 //     those languages, or whose country (Vercel's header) is China, Taiwan,
 //     Hong Kong, Macao, the Netherlands, Germany, Austria or France. Belgium and
-//     Switzerland are not redirected by country. In Germany, Austria and France a
-//     browser set first to another of our languages, English aside, goes to that
-//     language. A French-first browser goes to /fr in every country.
+//     Switzerland are not redirected by country. The browser comes before the
+//     country, so a Dutch-first browser in Germany goes to /nl. English is the
+//     exception: an English-first browser follows the country.
 export const config = { matcher: ["/"] };
 
 // User agents of crawlers, link-preview fetchers and tools. An empty UA is
@@ -48,7 +48,7 @@ function preferredLocale(acceptLanguage: string | null): Locale | null {
     })
     .filter((l) => l.tag && l.tag !== "*" && l.quality > 0)
     .sort((a, b) => b.quality - a.quality || a.index - b.index);
-  // Only the top preference decides, so an English-first browser stays put.
+  // Only the top preference decides, not a language further down the list.
   return localeFromLanguage(ranked[0]?.tag ?? null);
 }
 
@@ -85,11 +85,10 @@ export function middleware(req: NextRequest) {
   } else if (!isInternalNavigation(req)) {
     const browser = preferredLocale(req.headers.get("accept-language"));
     const country = req.headers.get("x-vercel-ip-country")?.toUpperCase();
-    if (browser === "fr") target = "fr";
+    if (browser) target = browser;
     else if (country === "CN") target = "zh-CN";
     else if (country === "TW" || country === "HK" || country === "MO") target = "zh-TW";
     else if (country === "NL") target = "nl";
-    else if (browser) target = browser;
     else if (country === "DE" || country === "AT") target = "de";
     else if (country === "FR") target = "fr";
   }
