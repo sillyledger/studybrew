@@ -133,15 +133,6 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     stage: "next",
-    title: "French",
-    zhTitle: "法语",
-    description: "The site and app in French.",
-    zhDescription: "网站和 App 都有法语。",
-    date: "Planned",
-    zhDate: "计划中",
-  },
-  {
-    stage: "next",
     title: "An editor for the German dictionary",
     zhTitle: "德语词典的编辑工具",
     description: "So we can correct and add German meanings ourselves.",
@@ -151,6 +142,24 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
 
   // Served, newest first
+  {
+    stage: "served",
+    title: "French in the app",
+    zhTitle: "软件里的法语",
+    description: "The app is now in French, with French meanings when you tap a word.",
+    zhDescription: "软件现在有法语版。点一下单词，就能看到法语意思。",
+    date: "Dec 22",
+    zhDate: "12 月 22 日",
+  },
+  {
+    stage: "served",
+    title: "French website",
+    zhTitle: "法语网站",
+    description: "The site is now in French, with French meanings when you tap a word in a story.",
+    zhDescription: "网站现在有法语版。在故事里点一下单词，就能看到法语意思。",
+    date: "Dec 22",
+    zhDate: "12 月 22 日",
+  },
   {
     stage: "served",
     title: "German in the app",

@@ -11,7 +11,7 @@ import ts from "typescript";
 
 const root = path.resolve(import.meta.dirname, "..");
 const chunkDir = path.join(root, "scripts/translation-chunks");
-const LANGUAGES = { nl: "Dutch", de: "German" };
+const LANGUAGES = { nl: "Dutch", de: "German", fr: "French" };
 const locale = process.argv[2] ?? "nl";
 if (!LANGUAGES[locale]) throw new Error(`Unknown locale ${locale}`);
 const manifest = JSON.parse(fs.readFileSync(path.join(chunkDir, "manifest.json"), "utf8"));

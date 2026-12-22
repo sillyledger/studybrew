@@ -6,13 +6,13 @@ import { characters } from "@/lib/characters";
 import { CATEGORIES } from "@/app/(en)/flashcards/english/data";
 import { PRODUCT_ITEMS, AUDIENCE_ITEMS } from "@/lib/site-menus";
 import { HELP_ARTICLES, HELP_TOPICS, helpArticleHref, helpTopicHref } from "@/lib/help";
-import { DE_INDEXED_PAGES, NL_INDEXED_PAGES, TW_INDEXED_PAGES, ZH_INDEXED_PAGES, dePath, nlPath, twPath, zhPath } from "@/lib/i18n/config";
+import { DE_INDEXED_PAGES, FR_INDEXED_PAGES, NL_INDEXED_PAGES, TW_INDEXED_PAGES, ZH_INDEXED_PAGES, dePath, frPath, nlPath, twPath, zhPath } from "@/lib/i18n/config";
 
 export const revalidate = 3600;
 
 const BASE_URL = "https://studybrew.co";
 
-/** hreflang for one path in all five languages. */
+/** hreflang for one path in all six languages. */
 function alternatesFor(path: string) {
   return {
     languages: {
@@ -21,6 +21,7 @@ function alternatesFor(path: string) {
       "zh-Hant-TW": `${BASE_URL}${twPath(path)}`,
       nl: `${BASE_URL}${nlPath(path)}`,
       de: `${BASE_URL}${dePath(path)}`,
+      fr: `${BASE_URL}${frPath(path)}`,
       "x-default": `${BASE_URL}${path}`,
     },
   };
@@ -29,7 +30,7 @@ function alternatesFor(path: string) {
 type Entry = MetadataRoute.Sitemap[number];
 
 /**
- * One path in English, Simplified, Traditional, Dutch and German: up to five entries,
+ * One path in English, Simplified, Traditional, Dutch, German and French: up to six entries,
  * each listing all versions. Translated entries only for indexed pages.
  */
 function withChinese(entry: Entry, path: string): MetadataRoute.Sitemap {
@@ -37,7 +38,8 @@ function withChinese(entry: Entry, path: string): MetadataRoute.Sitemap {
   const hasTw = TW_INDEXED_PAGES.includes(path);
   const hasNl = NL_INDEXED_PAGES.includes(path);
   const hasDe = DE_INDEXED_PAGES.includes(path);
-  if (!hasZh && !hasTw && !hasNl && !hasDe) return [entry];
+  const hasFr = FR_INDEXED_PAGES.includes(path);
+  if (!hasZh && !hasTw && !hasNl && !hasDe && !hasFr) return [entry];
 
   const alternates = alternatesFor(path);
   return [
@@ -46,6 +48,7 @@ function withChinese(entry: Entry, path: string): MetadataRoute.Sitemap {
     ...(hasTw ? [{ ...entry, url: `${BASE_URL}${twPath(path)}`, alternates }] : []),
     ...(hasNl ? [{ ...entry, url: `${BASE_URL}${nlPath(path)}`, alternates }] : []),
     ...(hasDe ? [{ ...entry, url: `${BASE_URL}${dePath(path)}`, alternates }] : []),
+    ...(hasFr ? [{ ...entry, url: `${BASE_URL}${frPath(path)}`, alternates }] : []),
   ];
 }
 
@@ -166,7 +169,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // routes above rather than failing the whole sitemap.
   }
 
-  // Echo Room episodes (from the app's public API; none until it serves them), in all five languages.
+  // Echo Room episodes (from the app's public API; none until it serves them), in all six languages.
   const echoRoomRoutes: MetadataRoute.Sitemap = (await getEchoRoomEpisodes({ revalidate: 3600 })).flatMap((episode) => {
     const path = `/topics/echo-room/${episode.slug}`;
     const entry = {
@@ -175,7 +178,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
       alternates: alternatesFor(path),
     };
-    return [path, zhPath(path), twPath(path), nlPath(path), dePath(path)].map((p) => ({ ...entry, url: `${BASE_URL}${p}` }));
+    return [path, zhPath(path), twPath(path), nlPath(path), dePath(path), frPath(path)].map((p) => ({ ...entry, url: `${BASE_URL}${p}` }));
   });
 
   const localizedStoryRoutes = storyRoutes.flatMap((route) =>

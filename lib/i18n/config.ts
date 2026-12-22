@@ -1,8 +1,8 @@
 // Locale basics. Pure functions only: safe to import from client components
 // and from middleware. The dictionaries themselves live in en.ts, zh-CN.ts,
-// zh-TW.ts, nl.ts and de.ts and are only read through getDict() (lib/i18n/index.ts),
+// zh-TW.ts, nl.ts, de.ts and fr.ts and are only read through getDict() (lib/i18n/index.ts),
 // on the server.
-export type Locale = "en" | "zh-CN" | "zh-TW" | "nl" | "de";
+export type Locale = "en" | "zh-CN" | "zh-TW" | "nl" | "de" | "fr";
 
 /**
  * Locales whose pages exist but are not public yet: "Coming soon" in the
@@ -19,11 +19,11 @@ export function isPublicLocale(locale: Locale): boolean {
 
 export const DEFAULT_LOCALE: Locale = "en";
 
-/** Cookie set by the language picker. "en", "zh-CN", "zh-TW", "nl" or "de". It beats auto-detection. */
+/** Cookie set by the language picker. "en", "zh-CN", "zh-TW", "nl", "de" or "fr". It beats auto-detection. */
 export const LOCALE_COOKIE = "sb-lang";
 
 export function isLocale(value: unknown): value is Locale {
-  return value === "en" || value === "zh-CN" || value === "zh-TW" || value === "nl" || value === "de";
+  return value === "en" || value === "zh-CN" || value === "zh-TW" || value === "nl" || value === "de" || value === "fr";
 }
 
 export function isChineseLocale(locale: Locale): boolean {
@@ -57,6 +57,7 @@ export function localeFromLanguage(header: string | null | undefined): Locale | 
     if (/^zh(?:-(?:cn|sg|hans(?:-[a-z]+)?))?$/.test(tag)) return "zh-CN";
     if (/^nl(?:-[a-z]+)?$/.test(tag)) return "nl";
     if (/^de(?:-[a-z]+)?$/.test(tag)) return "de";
+    if (/^fr(?:-[a-z]+)?$/.test(tag)) return "fr";
   }
   return null;
 }
@@ -72,6 +73,9 @@ export const NL_PREFIX = "/nl";
 
 /** URL prefix of the German site. */
 export const DE_PREFIX = "/de";
+
+/** URL prefix of the French site. */
+export const FR_PREFIX = "/fr";
 
 /**
  * English paths that have a Chinese version under /zh. A link to anything else
@@ -154,8 +158,10 @@ export const TW_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
 export const NL_PAGES: readonly string[] = ZH_PAGES;
 export const NL_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
 export const DE_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
+export const FR_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
 
 export function localeFromPathname(pathname: string | null | undefined): Locale {
+  if (pathname === FR_PREFIX || pathname?.startsWith(`${FR_PREFIX}/`)) return "fr";
   if (pathname === DE_PREFIX || pathname?.startsWith(`${DE_PREFIX}/`)) return "de";
   if (pathname === NL_PREFIX || pathname?.startsWith(`${NL_PREFIX}/`)) return "nl";
   if (pathname === TW_PREFIX || pathname?.startsWith(`${TW_PREFIX}/`)) return "zh-TW";
@@ -163,8 +169,10 @@ export function localeFromPathname(pathname: string | null | undefined): Locale 
   return "en";
 }
 
-/** "/zh-tw/pricing", "/zh/pricing", "/nl/pricing" and "/de/pricing" -> "/pricing", else unchanged. */
+/** "/zh-tw/pricing", "/zh/pricing", "/nl/pricing", "/de/pricing" and "/fr/pricing" -> "/pricing", else unchanged. */
 export function stripLocale(pathname: string): string {
+  if (pathname === FR_PREFIX) return "/";
+  if (pathname.startsWith(`${FR_PREFIX}/`)) return pathname.slice(FR_PREFIX.length);
   if (pathname === DE_PREFIX) return "/";
   if (pathname.startsWith(`${DE_PREFIX}/`)) return pathname.slice(DE_PREFIX.length);
   if (pathname === NL_PREFIX) return "/";
@@ -196,10 +204,16 @@ export function dePath(path: string): string {
   return path === "/" ? DE_PREFIX : `${DE_PREFIX}${path}`;
 }
 
+/** "/" -> "/fr", "/pricing" -> "/fr/pricing". */
+export function frPath(path: string): string {
+  return path === "/" ? FR_PREFIX : `${FR_PREFIX}${path}`;
+}
+
 /** The URL of `path` in `locale`. English has no prefix. */
 export function localizedPath(locale: Locale, path: string): string {
   if (locale === "nl") return nlPath(path);
   if (locale === "de") return dePath(path);
+  if (locale === "fr") return frPath(path);
   if (locale === "zh-CN") return zhPath(path);
   if (locale === "zh-TW") return twPath(path);
   return path;
@@ -222,7 +236,7 @@ export function hasChineseVersion(path: string): boolean {
 
 /**
  * The href to use for an internal link on a page in `locale`. English never
- * changes. Chinese, Dutch and German get their own version when there is one (hash and
+ * changes. Chinese, Dutch, German and French get their own version when there is one (hash and
  * query kept).
  */
 export function localizeHref(locale: Locale, href: string): string {
@@ -240,7 +254,7 @@ export function togglePath(target: Locale, pathname: string): string {
   return hasChineseVersion(path) ? localizedPath(target, path) : path;
 }
 
-/** `alternates.languages` for Next metadata: hreflang links between the five versions. */
+/** `alternates.languages` for Next metadata: hreflang links between the six versions. */
 export function languageAlternates(path: string): Record<string, string> {
   return {
     en: path,
@@ -248,6 +262,7 @@ export function languageAlternates(path: string): Record<string, string> {
     "zh-Hant-TW": twPath(path),
     nl: nlPath(path),
     de: dePath(path),
+    fr: frPath(path),
     "x-default": path,
   };
 }

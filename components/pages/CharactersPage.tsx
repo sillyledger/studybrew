@@ -46,7 +46,7 @@ export default function CharactersPage({ locale }: { locale: Locale }) {
 
   function ShowHeading({ show, count }: { show: Show; count: number }) {
     const pill = LEVEL_PILL[show.id];
-    const tagline = isChineseLocale(locale) || locale === "de" ? t.showTaglines[show.id] ?? show.tagline : show.tagline;
+    const tagline = isChineseLocale(locale) || locale === "de" || locale === "fr" ? t.showTaglines[show.id] ?? show.tagline : show.tagline;
     return (
       <div className="mb-10 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-line pb-3.5">
         <span
@@ -139,7 +139,7 @@ export default function CharactersPage({ locale }: { locale: Locale }) {
                         char.comingSoon
                           ? isChineseLocale(locale)
                             ? t.comingSoon
-                            : locale === "nl" || locale === "de"
+                            : locale === "nl" || locale === "de" || locale === "fr"
                               ? comingSoonPillIn(char, getDict(locale).characterPage)
                               : undefined
                           : undefined

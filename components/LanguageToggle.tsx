@@ -28,6 +28,7 @@ const NO_TRANSLATION: Record<Exclude<Locale, "en">, string> = {
   "zh-TW": "此頁面暫時只有英文版。",
   nl: "Deze pagina is alleen in het Engels.",
   de: "Diese Seite gibt es nur auf Englisch.",
+  fr: "Cette page existe seulement en anglais.",
 };
 
 /** `compact`: the header's phone layout, where 320px screens need the button a little narrower. */
@@ -251,6 +252,7 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
                 })}
               </div>
 
+              {SOON_LANGUAGES.length > 0 && (
               <div className="border-t border-line px-3.5 pb-2 pt-3">
                 <div className="pb-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-text-muted-2">
                   Coming soon
@@ -271,6 +273,7 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
                   </div>
                 ))}
               </div>
+              )}
             </div>
           </>,
           document.body

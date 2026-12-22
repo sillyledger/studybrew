@@ -12,9 +12,10 @@ const PADDLE_LOCALE: Record<Locale, string> = {
   "zh-TW": "zh-TW",
   nl: "nl",
   de: "de",
+  fr: "fr",
 };
 
-// The checkout page body, shared by /checkout and its /zh, /zh-tw, /nl and /de
+// The checkout page body, shared by /checkout and its /zh, /zh-tw, /nl, /de and /fr
 // versions. The page and Paddle's own window are in the same language.
 // The app sends users here as /checkout?t=<token>. Paddle.js loads only on
 // this page. Mainland China (CN) gets a choice of prices; everyone else goes

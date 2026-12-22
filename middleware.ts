@@ -3,6 +3,7 @@ import {
   localeFromLanguage,
   localeFromCookieHeader,
   DE_PREFIX,
+  FR_PREFIX,
   NL_PREFIX,
   TW_PREFIX,
   ZH_PREFIX,
@@ -10,7 +11,7 @@ import {
   type Locale,
 } from "@/lib/i18n/config";
 
-// Sends first-time visitors to "/" over to "/zh", "/zh-tw", "/nl" or "/de" when they
+// Sends first-time visitors to "/" over to "/zh", "/zh-tw", "/nl", "/de" or "/fr" when they
 // probably read one of those languages. It only ever looks at "/" (see
 // `matcher`): every other English URL is served exactly as before.
 //
@@ -18,13 +19,15 @@ import {
 //  1. Bots and link-preview fetchers: never redirected (crawlers must see the
 //     English page, and so must share previews).
 //  2. The language picker's last valid cookie wins over everything: "en" stays,
-//     "zh-CN" goes to /zh, "zh-TW" to /zh-tw, "nl" to /nl and "de" to /de.
+//     "zh-CN" goes to /zh, "zh-TW" to /zh-tw, "nl" to /nl, "de" to /de and
+//     "fr" to /fr.
 //  3. No cookie: redirect only a real first visit (a page load, not a prefetch,
 //     not a click from another studybrew.co page) whose browser prefers one of
 //     those languages, or whose country (Vercel's header) is China, Taiwan,
-//     Hong Kong, Macao, the Netherlands, Germany or Austria. Belgium and
-//     Switzerland are not redirected by country. In Germany and Austria a
-//     browser set to Dutch or Chinese goes to that language, not to /de.
+//     Hong Kong, Macao, the Netherlands, Germany, Austria or France. Belgium and
+//     Switzerland are not redirected by country. In Germany, Austria and France a
+//     browser set first to another of our languages, English aside, goes to that
+//     language. A French-first browser goes to /fr in every country.
 export const config = { matcher: ["/"] };
 
 // User agents of crawlers, link-preview fetchers and tools. An empty UA is
@@ -80,20 +83,20 @@ export function middleware(req: NextRequest) {
   if (choice) {
     target = choice;
   } else if (!isInternalNavigation(req)) {
+    const browser = preferredLocale(req.headers.get("accept-language"));
     const country = req.headers.get("x-vercel-ip-country")?.toUpperCase();
-    if (country === "CN") target = "zh-CN";
+    if (browser === "fr") target = "fr";
+    else if (country === "CN") target = "zh-CN";
     else if (country === "TW" || country === "HK" || country === "MO") target = "zh-TW";
     else if (country === "NL") target = "nl";
-    else {
-      const browser = preferredLocale(req.headers.get("accept-language"));
-      // In Germany and Austria a Dutch or Chinese browser keeps its language.
-      target = browser ?? (country === "DE" || country === "AT" ? "de" : "en");
-    }
+    else if (browser) target = browser;
+    else if (country === "DE" || country === "AT") target = "de";
+    else if (country === "FR") target = "fr";
   }
   if (target === "en") return NextResponse.next();
 
   const url = req.nextUrl.clone();
-  url.pathname = target === "nl" ? NL_PREFIX : target === "de" ? DE_PREFIX : target === "zh-TW" ? TW_PREFIX : ZH_PREFIX;
+  url.pathname = target === "nl" ? NL_PREFIX : target === "de" ? DE_PREFIX : target === "fr" ? FR_PREFIX : target === "zh-TW" ? TW_PREFIX : ZH_PREFIX;
   const res = NextResponse.redirect(url, 307);
   // The answer depends on who is asking: never let a shared cache reuse it.
   res.headers.set("Cache-Control", "private, no-store");
