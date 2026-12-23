@@ -29,6 +29,7 @@ const NO_TRANSLATION: Record<Exclude<Locale, "en">, string> = {
   nl: "Deze pagina is alleen in het Engels.",
   de: "Diese Seite gibt es nur auf Englisch.",
   fr: "Cette page existe seulement en anglais.",
+  ko: "이 페이지는 영어로만 볼 수 있어요.",
 };
 
 /** `compact`: the header's phone layout, where 320px screens need the button a little narrower. */

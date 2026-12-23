@@ -26,8 +26,8 @@ export type BetaMilestone = {
 };
 
 /** Shown in the page header: "Public roadmap, updated …". */
-export const ROADMAP_UPDATED = "Dec 22, 2026";
-export const ROADMAP_UPDATED_ZH = "2026 年 12 月 22 日";
+export const ROADMAP_UPDATED = "Dec 23, 2026";
+export const ROADMAP_UPDATED_ZH = "2026 年 12 月 23 日";
 
 /** Milestones on the road to beta. The cup fills by done / total. */
 export const BETA_MILESTONES: BetaMilestone[] = [
@@ -133,13 +133,6 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     stage: "next",
-    title: "Korean",
-    zhTitle: "韩语",
-    description: "The site and app in Korean.",
-    zhDescription: "网站和软件都会有韩语。",
-  },
-  {
-    stage: "next",
     title: "Japanese",
     zhTitle: "日语",
     description: "The site and app in Japanese.",
@@ -156,6 +149,24 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
 
   // Served, newest first
+  {
+    stage: "served",
+    title: "Korean in the app",
+    zhTitle: "软件里的韩语",
+    description: "The app is now in Korean, with Korean meanings when you tap a word.",
+    zhDescription: "软件现在有韩语版。点一下单词，就能看到韩语意思。",
+    date: "Dec 23",
+    zhDate: "12 月 23 日",
+  },
+  {
+    stage: "served",
+    title: "Korean website",
+    zhTitle: "韩语网站",
+    description: "The site is now in Korean, with Korean meanings when you tap a word in a story.",
+    zhDescription: "网站现在有韩语版。在故事里点一下单词，就能看到韩语意思。",
+    date: "Dec 23",
+    zhDate: "12 月 23 日",
+  },
   {
     stage: "served",
     title: "French in the app",

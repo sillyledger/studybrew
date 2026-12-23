@@ -4,6 +4,7 @@ import {
   localeFromCookieHeader,
   DE_PREFIX,
   FR_PREFIX,
+  KO_PREFIX,
   NL_PREFIX,
   TW_PREFIX,
   ZH_PREFIX,
@@ -11,7 +12,7 @@ import {
   type Locale,
 } from "@/lib/i18n/config";
 
-// Sends first-time visitors to "/" over to "/zh", "/zh-tw", "/nl", "/de" or "/fr" when they
+// Sends first-time visitors to "/" over to "/zh", "/zh-tw", "/nl", "/de", "/fr" or "/ko" when they
 // probably read one of those languages. It only ever looks at "/" (see
 // `matcher`): every other English URL is served exactly as before.
 //
@@ -19,12 +20,12 @@ import {
 //  1. Bots and link-preview fetchers: never redirected (crawlers must see the
 //     English page, and so must share previews).
 //  2. The language picker's last valid cookie wins over everything: "en" stays,
-//     "zh-CN" goes to /zh, "zh-TW" to /zh-tw, "nl" to /nl, "de" to /de and
-//     "fr" to /fr.
+//     "zh-CN" goes to /zh, "zh-TW" to /zh-tw, "nl" to /nl, "de" to /de,
+//     "fr" to /fr and "ko" to /ko.
 //  3. No cookie: redirect only a real first visit (a page load, not a prefetch,
 //     not a click from another studybrew.co page) whose browser prefers one of
 //     those languages, or whose country (Vercel's header) is China, Taiwan,
-//     Hong Kong, Macao, the Netherlands, Germany, Austria or France. Belgium and
+//     Hong Kong, Macao, the Netherlands, Germany, Austria, France or South Korea. Belgium and
 //     Switzerland are not redirected by country. The browser comes before the
 //     country, so a Dutch-first browser in Germany goes to /nl. English is the
 //     exception: an English-first browser follows the country.
@@ -91,11 +92,12 @@ export function middleware(req: NextRequest) {
     else if (country === "NL") target = "nl";
     else if (country === "DE" || country === "AT") target = "de";
     else if (country === "FR") target = "fr";
+    else if (country === "KR") target = "ko";
   }
   if (target === "en") return NextResponse.next();
 
   const url = req.nextUrl.clone();
-  url.pathname = target === "nl" ? NL_PREFIX : target === "de" ? DE_PREFIX : target === "fr" ? FR_PREFIX : target === "zh-TW" ? TW_PREFIX : ZH_PREFIX;
+  url.pathname = target === "nl" ? NL_PREFIX : target === "de" ? DE_PREFIX : target === "fr" ? FR_PREFIX : target === "ko" ? KO_PREFIX : target === "zh-TW" ? TW_PREFIX : ZH_PREFIX;
   const res = NextResponse.redirect(url, 307);
   // The answer depends on who is asking: never let a shared cache reuse it.
   res.headers.set("Cache-Control", "private, no-store");

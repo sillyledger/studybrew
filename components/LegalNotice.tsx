@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { LOCALE_COOKIE } from "@/lib/i18n/config";
 
 // The legal pages stay in English in every language. The one line that tells
-// readers that is the only part we translate, for Dutch, German and French readers. Everyone else
+// readers that is the only part we translate, for Dutch, German, French and Korean readers. Everyone else
 // keeps the exact English copy.
 
 const EN = "These pages are in English for now. Translations are coming soon.";
@@ -11,11 +11,13 @@ const DE = "Diese Seiten gibt es vorerst nur auf Englisch. Übersetzungen kommen
 
 const FR = "Ces pages sont seulement en anglais pour le moment. Les traductions arrivent bientôt.";
 
+const KO = "이 페이지는 아직 영어로만 볼 수 있어요. 번역은 곧 나와요.";
+
 export default async function LegalNotice() {
   const cookie = (await cookies()).get(LOCALE_COOKIE)?.value;
   return (
     <p className="mb-6 text-[0.9rem] leading-[1.6] text-text-muted-2">
-      {cookie === "nl" ? NL : cookie === "de" ? DE : cookie === "fr" ? FR : EN}
+      {cookie === "nl" ? NL : cookie === "de" ? DE : cookie === "fr" ? FR : cookie === "ko" ? KO : EN}
     </p>
   );
 }

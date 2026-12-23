@@ -54,6 +54,18 @@ html[lang="zh-CN"] {
   --font-mono: var(--font-sans);
 }
 
+/* Korean pages (<html lang="ko">, set by app/(ko)/layout.tsx). Hangul comes from the
+   system's own Korean font: Apple SD Gothic Neo (Apple), Malgun Gothic (Windows),
+   Noto Sans KR (Android, Linux). Latin letters and digits still use DM Sans. Lines
+   only break between words, never inside one; a word too long for its box may. */
+html[lang="ko"] {
+  --font-sans: var(--font-dm-sans), "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR";
+  --font-heading: var(--font-sans);
+  --font-mono: var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 /* Headings: DM Sans 700 with tight tracking so they stay compact.
    Tailwind utilities on an element (font-*, tracking-*) still win. */
 h1, h2, h3, h4, h5, h6,
@@ -70,6 +82,11 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3,
 html[lang="zh-CN"] h4, html[lang="zh-CN"] h5, html[lang="zh-CN"] h6 {
   letter-spacing: 0;
 }
+/* Hangul fills its whole square, so stacked heading lines need a little more room. */
+html[lang="ko"] h1, html[lang="ko"] h2 { letter-spacing: -0.02em; }
+html[lang="ko"] h1 { line-height: 1.2; }
+html[lang="ko"] h2 { line-height: 1.3; }
+html[lang="ko"] h3 { line-height: 1.4; }
 html[lang="zh-CN"] h1 { line-height: 1.3; }
 html[lang="zh-CN"] h2 { line-height: 1.35; }
 html[lang="zh-CN"] h3 { line-height: 1.4; }
