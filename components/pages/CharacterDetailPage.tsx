@@ -74,7 +74,7 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
       ? character.comingSoonLabel
         ? fmt(t.season, { n: character.comingSoonLabel.match(/season\s+(\d+)/i)?.[1] ?? "" })
         : t.soon
-      : locale === "de" || locale === "fr" || locale === "ko"
+      : locale === "de" || locale === "fr" || locale === "ko" || locale === "ja"
         ? comingSoonPillIn(character, t)
         : comingSoonPill(character)
     : null;
@@ -85,7 +85,7 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
           ? `${character.name} ${details?.comingSoonLabel ?? character.comingSoonLabel}`
           : `${character.name} ${locale === "zh-TW" ? "的第一個故事快來了。" : "的第一个故事快来了。"}`)
       : character.seasonNote ??
-        (locale === "nl" || locale === "de" || locale === "fr" || locale === "ko"
+        (locale === "nl" || locale === "de" || locale === "fr" || locale === "ko" || locale === "ja"
           ? character.comingSoonLabel && details?.comingSoonLabel
             ? comingSoonSentence({ ...character, comingSoonLabel: details.comingSoonLabel })
             : locale === "de"
@@ -94,6 +94,8 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
               ? `Les premières histoires avec ${character.name} arrivent bientôt.`
               : locale === "ko"
               ? `${character.name}의 첫 이야기가 곧 나와요.`
+              : locale === "ja"
+              ? `${character.name}の最初のストーリーは、もうすぐ公開です。`
               : `De eerste verhalen van ${character.name} komen binnenkort.`
           : comingSoonSentence(character));
   const badge = isChineseLocale(locale) ? details?.heroBadge ?? character.heroBadge : character.heroBadge;
@@ -195,7 +197,7 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
                       ? "也可以在这里听"
                       : locale === "zh-TW"
                         ? "也可以在這裡聽"
-                        : locale === "nl" || locale === "de" || locale === "fr" || locale === "ko"
+                        : locale === "nl" || locale === "de" || locale === "fr" || locale === "ko" || locale === "ja"
                           ? getDict(locale).storyPage.alsoOn
                           : "Also on")}{" "}
                     {links.map((l, i) => (
@@ -328,7 +330,7 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
                           <span className="text-[1rem] font-bold">{c.name}</span>
                           {c.comingSoon && (
                             <span className="rounded-full border border-line-strong px-2 py-0.5 text-[0.66rem] font-medium leading-none text-text-muted-2">
-                              {isChineseLocale(locale) ? t.comingSoon : locale === "nl" || locale === "de" || locale === "fr" || locale === "ko" ? comingSoonPillIn(c, t) : comingSoonPill(c)}
+                              {isChineseLocale(locale) ? t.comingSoon : locale === "nl" || locale === "de" || locale === "fr" || locale === "ko" || locale === "ja" ? comingSoonPillIn(c, t) : comingSoonPill(c)}
                             </span>
                           )}
                         </div>

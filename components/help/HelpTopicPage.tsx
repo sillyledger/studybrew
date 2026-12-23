@@ -28,7 +28,8 @@ export function helpTopicMetadata(slug: string, locale: Locale = "en"): Metadata
   requireTopic(slug);
   const copy = topicCopy(slug, locale);
   return {
-    title: `${copy.title}${getDict(locale).help.chrome.titleSuffix}`,
+    // Without the invisible line-break marks (U+200B) of Japanese headings.
+    title: `${copy.title.replace(/\u200b/g, "")}${getDict(locale).help.chrome.titleSuffix}`,
     description: copy.metaDescription,
     alternates: pageAlternates(helpTopicHref(slug), locale),
   };

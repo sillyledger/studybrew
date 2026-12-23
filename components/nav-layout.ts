@@ -16,6 +16,7 @@ export const FULL_NAV_MIN_WIDTH: Record<Locale, number> = {
   de: 1360,
   fr: 1360,
   ko: 1280,
+  ja: 1280,
   "zh-CN": 1024,
   "zh-TW": 1024,
 };
@@ -26,6 +27,7 @@ export const NAV_AT: Record<Locale, { flex: string; hidden: string; block: strin
   de: { flex: "min-[1360px]:flex", hidden: "min-[1360px]:hidden", block: "min-[1360px]:block", px: "min-[1360px]:px-6", gap: "min-[1360px]:gap-6" },
   fr: { flex: "min-[1360px]:flex", hidden: "min-[1360px]:hidden", block: "min-[1360px]:block", px: "min-[1360px]:px-6", gap: "min-[1360px]:gap-6" },
   ko: { flex: "min-[1280px]:flex", hidden: "min-[1280px]:hidden", block: "min-[1280px]:block", px: "min-[1280px]:px-6", gap: "min-[1280px]:gap-6" },
+  ja: { flex: "min-[1280px]:flex", hidden: "min-[1280px]:hidden", block: "min-[1280px]:block", px: "min-[1280px]:px-6", gap: "min-[1280px]:gap-6" },
   "zh-CN": { flex: "min-[1024px]:flex", hidden: "min-[1024px]:hidden", block: "min-[1024px]:block", px: "min-[1024px]:px-6", gap: "min-[1024px]:gap-6" },
   "zh-TW": { flex: "min-[1024px]:flex", hidden: "min-[1024px]:hidden", block: "min-[1024px]:block", px: "min-[1024px]:px-6", gap: "min-[1024px]:gap-6" },
 };

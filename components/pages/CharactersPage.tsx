@@ -42,11 +42,11 @@ export default function CharactersPage({ locale }: { locale: Locale }) {
   const roles = t.roles as Record<string, string>;
   const kidsShow = shows.find((s) => s.id === "kids");
   const countLabel = (n: number) =>
-    `${n}${locale === "ko" ? "" : " "}${n === 1 ? t.countOne : t.countOther}`; // Korean: "9명", no space
+    `${n}${locale === "ko" || locale === "ja" ? "" : " "}${n === 1 ? t.countOne : t.countOther}`; // Korean "9명" and Japanese "9人": no space
 
   function ShowHeading({ show, count }: { show: Show; count: number }) {
     const pill = LEVEL_PILL[show.id];
-    const tagline = isChineseLocale(locale) || locale === "de" || locale === "fr" || locale === "ko" ? t.showTaglines[show.id] ?? show.tagline : show.tagline;
+    const tagline = isChineseLocale(locale) || locale === "de" || locale === "fr" || locale === "ko" || locale === "ja" ? t.showTaglines[show.id] ?? show.tagline : show.tagline;
     return (
       <div className="mb-10 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-line pb-3.5">
         <span
@@ -139,7 +139,7 @@ export default function CharactersPage({ locale }: { locale: Locale }) {
                         char.comingSoon
                           ? isChineseLocale(locale)
                             ? t.comingSoon
-                            : locale === "nl" || locale === "de" || locale === "fr" || locale === "ko"
+                            : locale === "nl" || locale === "de" || locale === "fr" || locale === "ko" || locale === "ja"
                               ? comingSoonPillIn(char, getDict(locale).characterPage)
                               : undefined
                           : undefined

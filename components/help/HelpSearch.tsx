@@ -45,9 +45,10 @@ function buildEntries(topics: TopicText[]): Entry[] {
           topicSlug: topic.slug,
           slug: a.slug,
           href: helpArticleHref(a),
-          t: `${title} ${a.title}`.toLowerCase(),
+          // Japanese titles carry invisible line-break marks (U+200B): not part of the text.
+          t: `${title} ${a.title}`.replace(/\u200b/g, "").toLowerCase(),
           d: `${copy?.description ?? a.description} ${a.description}`.toLowerCase(),
-          tp: `${topicTitle} ${topic.title}`.toLowerCase(),
+          tp: `${topicTitle} ${topic.title}`.replace(/\u200b/g, "").toLowerCase(),
           kw: (a.keywords ?? []).map((k) => k.toLowerCase()),
         };
       }),

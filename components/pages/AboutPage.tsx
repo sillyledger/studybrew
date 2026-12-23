@@ -243,7 +243,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
           <a className={linkClass} href="https://point7.be" target="_blank" rel="noopener noreferrer">
             Point7
           </a>
-          .
+          {locale === "ja" ? "" : "."}
         </p>
       </div>
     </main>

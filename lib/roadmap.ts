@@ -133,13 +133,6 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     stage: "next",
-    title: "Japanese",
-    zhTitle: "日语",
-    description: "The site and app in Japanese.",
-    zhDescription: "网站和软件都会有日语。",
-  },
-  {
-    stage: "next",
     title: "An editor for the German dictionary",
     zhTitle: "德语词典的编辑工具",
     description: "So we can correct and add German meanings ourselves.",
@@ -149,6 +142,24 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
 
   // Served, newest first
+  {
+    stage: "served",
+    title: "Japanese in the app",
+    zhTitle: "软件里的日语",
+    description: "The app is now in Japanese, with Japanese meanings when you tap a word.",
+    zhDescription: "软件现在有日语版。点一下单词，就能看到日语意思。",
+    date: "Dec 23",
+    zhDate: "12 月 23 日",
+  },
+  {
+    stage: "served",
+    title: "Japanese website",
+    zhTitle: "日语网站",
+    description: "The site is now in Japanese, with Japanese meanings when you tap a word in a story.",
+    zhDescription: "网站现在有日语版。在故事里点一下单词，就能看到日语意思。",
+    date: "Dec 23",
+    zhDate: "12 月 23 日",
+  },
   {
     stage: "served",
     title: "Korean in the app",

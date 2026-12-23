@@ -21,8 +21,9 @@ const POPOVER_WIDTH = 300;
 // de: the German meaning for de readers (Wiktionary).
 // fr: the French meaning for fr readers (Wiktionary + WOLF, same as the app).
 // ko: the Korean meaning for ko readers (Wiktionary, same as the app).
+// ja: the Japanese meaning for ja readers (Wiktionary, JMdict and Japanese WordNet, same as the app).
 // zh: the Chinese meaning for zh-CN / zh-TW readers (ECDICT, same as the app).
-type Definition = { word: string; part_of_speech: string | null; phonetic: string | null; meaning: string; zh?: string; nl?: string; de?: string; fr?: string; ko?: string };
+type Definition = { word: string; part_of_speech: string | null; phonetic: string | null; meaning: string; zh?: string; nl?: string; de?: string; fr?: string; ko?: string; ja?: string };
 type Lookup = { status: "loading" } | { status: "done"; def: Definition | null };
 type SavedWord = { word: string; meaning: string };
 
@@ -213,6 +214,11 @@ export function TappableText({ children, canSave = true, locale = "en" }: { chil
           {def?.ko && activeLocale === "ko" && (
             <p lang="ko" className="mt-1 break-words text-[0.86rem] leading-[1.5] text-text-muted">
               {def.ko}
+            </p>
+          )}
+          {def?.ja && activeLocale === "ja" && (
+            <p lang="ja" className="mt-1 break-words text-[0.86rem] leading-[1.5] text-text-muted">
+              {def.ja}
             </p>
           )}
           <div className="mt-3.5 flex gap-2">
