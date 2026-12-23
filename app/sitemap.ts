@@ -6,13 +6,13 @@ import { characters } from "@/lib/characters";
 import { CATEGORIES } from "@/app/(en)/flashcards/english/data";
 import { PRODUCT_ITEMS, AUDIENCE_ITEMS } from "@/lib/site-menus";
 import { HELP_ARTICLES, HELP_TOPICS, helpArticleHref, helpTopicHref } from "@/lib/help";
-import { DE_INDEXED_PAGES, FR_INDEXED_PAGES, JA_INDEXED_PAGES, KO_INDEXED_PAGES, NL_INDEXED_PAGES, TW_INDEXED_PAGES, ZH_INDEXED_PAGES, dePath, frPath, jaPath, koPath, nlPath, twPath, zhPath } from "@/lib/i18n/config";
+import { DE_INDEXED_PAGES, ES_INDEXED_PAGES, FR_INDEXED_PAGES, JA_INDEXED_PAGES, KO_INDEXED_PAGES, NL_INDEXED_PAGES, TW_INDEXED_PAGES, ZH_INDEXED_PAGES, dePath, esPath, frPath, jaPath, koPath, nlPath, twPath, zhPath } from "@/lib/i18n/config";
 
 export const revalidate = 3600;
 
 const BASE_URL = "https://studybrew.co";
 
-/** hreflang for one path in all eight languages. */
+/** hreflang for one path in all nine languages. */
 function alternatesFor(path: string) {
   return {
     languages: {
@@ -24,6 +24,7 @@ function alternatesFor(path: string) {
       fr: `${BASE_URL}${frPath(path)}`,
       ko: `${BASE_URL}${koPath(path)}`,
       ja: `${BASE_URL}${jaPath(path)}`,
+      es: `${BASE_URL}${esPath(path)}`,
       "x-default": `${BASE_URL}${path}`,
     },
   };
@@ -32,7 +33,7 @@ function alternatesFor(path: string) {
 type Entry = MetadataRoute.Sitemap[number];
 
 /**
- * One path in English, Simplified, Traditional, Dutch, German, French, Korean and Japanese: up to eight entries,
+ * One path in English, Simplified, Traditional, Dutch, German, French, Korean, Japanese and Spanish: up to nine entries,
  * each listing all versions. Translated entries only for indexed pages.
  */
 function withChinese(entry: Entry, path: string): MetadataRoute.Sitemap {
@@ -43,7 +44,8 @@ function withChinese(entry: Entry, path: string): MetadataRoute.Sitemap {
   const hasFr = FR_INDEXED_PAGES.includes(path);
   const hasKo = KO_INDEXED_PAGES.includes(path);
   const hasJa = JA_INDEXED_PAGES.includes(path);
-  if (!hasZh && !hasTw && !hasNl && !hasDe && !hasFr && !hasKo && !hasJa) return [entry];
+  const hasEs = ES_INDEXED_PAGES.includes(path);
+  if (!hasZh && !hasTw && !hasNl && !hasDe && !hasFr && !hasKo && !hasJa && !hasEs) return [entry];
 
   const alternates = alternatesFor(path);
   return [
@@ -55,6 +57,7 @@ function withChinese(entry: Entry, path: string): MetadataRoute.Sitemap {
     ...(hasFr ? [{ ...entry, url: `${BASE_URL}${frPath(path)}`, alternates }] : []),
     ...(hasKo ? [{ ...entry, url: `${BASE_URL}${koPath(path)}`, alternates }] : []),
     ...(hasJa ? [{ ...entry, url: `${BASE_URL}${jaPath(path)}`, alternates }] : []),
+    ...(hasEs ? [{ ...entry, url: `${BASE_URL}${esPath(path)}`, alternates }] : []),
   ];
 }
 
@@ -175,7 +178,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // routes above rather than failing the whole sitemap.
   }
 
-  // Echo Room episodes (from the app's public API; none until it serves them), in all eight languages.
+  // Echo Room episodes (from the app's public API; none until it serves them), in all nine languages.
   const echoRoomRoutes: MetadataRoute.Sitemap = (await getEchoRoomEpisodes({ revalidate: 3600 })).flatMap((episode) => {
     const path = `/topics/echo-room/${episode.slug}`;
     const entry = {
@@ -184,7 +187,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
       alternates: alternatesFor(path),
     };
-    return [path, zhPath(path), twPath(path), nlPath(path), dePath(path), frPath(path), koPath(path), jaPath(path)].map((p) => ({ ...entry, url: `${BASE_URL}${p}` }));
+    return [path, zhPath(path), twPath(path), nlPath(path), dePath(path), frPath(path), koPath(path), jaPath(path), esPath(path)].map((p) => ({ ...entry, url: `${BASE_URL}${p}` }));
   });
 
   const localizedStoryRoutes = storyRoutes.flatMap((route) =>
