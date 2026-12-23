@@ -18,10 +18,10 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const character = getCharacter(slug);
-  if (!character) return { title: "Personnage introuvable | Study Brew" };
+  if (!character) return { title: "등장인물을 찾을 수 없어요 | Study Brew" };
   const details = getDict("ko").characterDetails[character.slug as keyof ReturnType<typeof getDict>["characterDetails"]] as { metaDescription?: string; bio?: string; role?: string } | undefined;
   return {
-    title: `${character.name} — ${details?.role ?? character.role} | Histoires Study Brew`,
+    title: `${character.name} — ${details?.role ?? character.role} | Study Brew 이야기`,
     description: details?.metaDescription ?? details?.bio ?? character.bio,
     alternates: pageAlternates(`/stories/characters/${slug}`, "ko"),
   };

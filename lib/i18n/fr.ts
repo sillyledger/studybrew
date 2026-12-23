@@ -847,19 +847,19 @@ export const fr: Dict = {
     "lead": "Une appli de notes pour apprendre une langue. Chaque fonction passe de l’étagère à ta tasse. Voici où en est chacune.",
     "legend": [
       [
-        "servis",
+        "served",
         "Servi"
       ],
       [
-        "en préparation",
+        "brewing",
         "En préparation"
       ],
       [
-        "à venir",
+        "next",
         "Prochaine tasse"
       ],
       [
-        "un jour",
+        "someday",
         "Un jour"
       ]
     ],
