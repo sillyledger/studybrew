@@ -6,10 +6,10 @@ import NoteDemo from "@/components/home/NoteDemo";
 import NotebookTools from "@/components/home/NotebookTools";
 import WaitlistForm from "@/components/WaitlistForm";
 import FinalCta, { CTA_PAIR, DemoButton } from "@/components/FinalCta";
-import PricePeriod from "@/components/PricePeriod";
+import PlanPrice from "@/components/PlanPrice";
 import { CheckIcon } from "@/components/Icons";
 import { APP_UPGRADE_URL, APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
-import { pricingForCountry } from "@/lib/pricing";
+import { money, pricingForCountry } from "@/lib/pricing";
 import { fmt, getDict, localizeHref, segmentSpace, type Dict, type Locale } from "@/lib/i18n";
 import { breaks } from "@/lib/i18n/render";
 
@@ -279,27 +279,23 @@ export default async function HomePage({ locale }: { locale: Locale }) {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <div className="flex flex-col rounded-[20px] border border-line bg-panel-2 p-6 sm:p-7">
               <div className="text-[0.72rem] font-semibold uppercase tracking-[0.14em]">{h.pricing.free.name}</div>
-              <div className="mt-2.5 whitespace-nowrap text-[1.9rem] font-bold tracking-[-0.03em]">
-                {price.symbol}
-                {price.free}
-                <PricePeriod period={h.pricing.free.period} />
+              <div className="mt-2.5">
+                <PlanPrice amount={money(price, "free")} period={h.pricing.free.period} className="text-[1.9rem] tracking-[-0.03em]" />
               </div>
               <PlanList items={h.pricing.free.features} />
               <SignupButton
-                className={`${BTN_GHOST} mt-auto w-full`}
+                className={`${BTN_GHOST} mt-auto w-full !px-2 text-center`}
                 label={t.common.signUpFree}
                 closedLabel={t.common.signupsOpenSoon}
               />
             </div>
             <div className="flex flex-col rounded-[20px] border border-teal-dim bg-panel-2 p-6 sm:p-7">
               <div className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-teal">{h.pricing.plus.name}</div>
-              <div className="mt-2.5 whitespace-nowrap text-[1.9rem] font-bold tracking-[-0.03em]">
-                {price.symbol}
-                {price.plusYearly}
-                <PricePeriod period={h.pricing.plus.period} />
+              <div className="mt-2.5">
+                <PlanPrice amount={money(price, "plusYearly")} period={h.pricing.plus.period} className="text-[1.9rem] tracking-[-0.03em]" />
               </div>
               <PlanList items={h.pricing.plus.features} />
-              <a href={APP_UPGRADE_URL} className={`${BTN_PRIMARY} mt-auto w-full`}>
+              <a href={APP_UPGRADE_URL} className={`${BTN_PRIMARY} mt-auto w-full !px-2 text-center`}>
                 {h.pricing.plus.cta}
               </a>
             </div>
@@ -314,6 +310,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
               <WaitlistForm
                 list="tutor"
                 tone="light"
+                stacked
                 submitLabel={h.pricing.tutor.join}
                 text={locale === "en" ? undefined : t.waitlist}
                 locale={locale}

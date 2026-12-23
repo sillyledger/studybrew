@@ -7,12 +7,13 @@ import AudienceFAQ from "@/components/audience/AudienceFAQ";
 import OtherAudiences from "@/components/audience/OtherAudiences";
 import FeatureCTA from "@/components/product/FeatureCTA";
 import ChinaCheck from "@/components/audience/visuals/ChinaCheck";
+import { fillPrices, PRICING } from "@/lib/pricing";
 import { getDict, localizeHref, type Locale } from "@/lib/i18n";
 
 // The /for/mainland-china body, shared by the English page and /zh/for/mainland-china.
 export default function MainlandChinaPage({ locale }: { locale: Locale }) {
   const t = getDict(locale);
-  const c = t.china;
+  const c = fillPrices(t.china, PRICING.CNY);
 
   return (
     <main className="flex flex-1 flex-col">

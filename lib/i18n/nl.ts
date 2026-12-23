@@ -394,6 +394,7 @@ export const nl: Dict = {
       "name": "Gratis",
       "tagline": "Om met onze verhalen te leren.",
       "period": "voor altijd",
+      "billed": "Geen kaart nodig",
       "cta": "Gratis registreren",
       "features": [
         {
@@ -621,8 +622,8 @@ export const nl: Dict = {
     "errorTitle": "Afrekenen is niet geladen",
     "errorBody": "Probeer het over een momentje opnieuw.",
     "chooseTitle": "Kies hoe je wilt betalen",
-    "yearlyPlan": "Jaarabonnement · ¥98, verlengt elk jaar",
-    "oneYear": "1 jaar · ¥98, eenmalig betalen, geen verlenging",
+    "yearlyPlan": "Jaarabonnement · {cnyYearly}, verlengt elk jaar",
+    "oneYear": "1 jaar · {cnyYearly}, eenmalig betalen, geen verlenging",
     "payNote": "Betaal in de volgende stap met Alipay of kaart.",
     "openingTitle": "Afrekenen wordt geopend...",
     "openingBody": "Dit duurt een paar seconden."
@@ -680,9 +681,9 @@ export const nl: Dict = {
           "body": "Geen extra app die je eerst moet aanzetten."
         },
         {
-          "word": "¥98",
+          "word": "{cnyYearly}",
           "title": "Een prijs in yuan",
-          "body": "Plus kost ¥98 per jaar. Geen verrassingen door wisselkoersen."
+          "body": "Plus kost {cnyYearly} per jaar. Geen verrassingen door wisselkoersen."
         },
         {
           "word": "Alipay",
@@ -729,7 +730,7 @@ export const nl: Dict = {
         {
           "label": "Prijs",
           "usual": "Getoond in dollars",
-          "ours": "¥98 per jaar"
+          "ours": "{cnyYearly} per jaar"
         },
         {
           "label": "Luisteren",
@@ -751,7 +752,7 @@ export const nl: Dict = {
         },
         {
           "q": "Wat is het verschil tussen het jaarabonnement en 1 jaar?",
-          "a": "Beide kosten ¥98. Het jaarabonnement verlengt elk jaar. Bij 1 jaar betaal je eenmalig en verlengt het niet."
+          "a": "Beide kosten {cnyYearly}. Het jaarabonnement verlengt elk jaar. Bij 1 jaar betaal je eenmalig en verlengt het niet."
         },
         {
           "q": "Is Study Brew in het Chinees?",
@@ -961,8 +962,8 @@ export const nl: Dict = {
         },
         {
           "word": "Eén prijs",
-          "title": "$19 per jaar voor Plus",
-          "body": "Ongeveer $1,60 per maand voor alles. Gratis beginnen, geen kaart nodig."
+          "title": "{plusYearly} per jaar voor Plus",
+          "body": "Ongeveer {plusMonthly} per maand voor alles. Gratis beginnen, geen kaart nodig."
         },
         {
           "word": "Elk e-mailadres",
@@ -1011,7 +1012,7 @@ export const nl: Dict = {
         },
         {
           "q": "Is het gratis?",
-          "a": "Ja. Elk verhaal is gratis en je kunt tot 100 woorden opslaan. Plus geeft onbeperkt woorden, notitieboeken en stapels voor $19 per jaar.",
+          "a": "Ja. Elk verhaal is gratis en je kunt tot 100 woorden opslaan. Plus geeft onbeperkt woorden, notitieboeken en stapels voor {plusYearly} per jaar.",
           "link": {
             "href": "/pricing",
             "label": "Plannen vergelijken"
@@ -1205,7 +1206,7 @@ export const nl: Dict = {
           "body": "Doorzoek alle notitieboeken in seconden."
         },
         {
-          "word": "$19",
+          "word": "{plusYearly}",
           "title": "Een jaar Plus",
           "body": "Of blijf op Gratis met 1 notitieboek en 100 woorden."
         }

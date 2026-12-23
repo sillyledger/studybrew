@@ -329,6 +329,7 @@ export const zhCN: Dict = {
       name: "免费",
       tagline: "用我们的故事学英语。",
       period: "永久",
+      billed: "不用绑卡",
       cta: "免费注册",
       features: [
         { text: "所有故事、短文和练习游戏" },
@@ -438,8 +439,8 @@ export const zhCN: Dict = {
     errorTitle: "结算页没能打开",
     errorBody: "请稍后再试。",
     chooseTitle: "选择付款方式",
-    yearlyPlan: "按年订阅 · ¥98，每年自动续费",
-    oneYear: "1 年 · ¥98，只付一次，不续费",
+    yearlyPlan: "按年订阅 · {cnyYearly}，每年自动续费",
+    oneYear: "1 年 · {cnyYearly}，只付一次，不续费",
     payNote: "下一步可以用支付宝或银行卡付款。",
     openingTitle: "正在打开结算页…",
     openingBody: "需要几秒钟。",
@@ -487,7 +488,7 @@ export const zhCN: Dict = {
       title: "对你来说有什么不同。",
       items: [
         { word: "无需 VPN", title: "打开就能用", body: "学习前，不用先打开别的软件。" },
-        { word: "¥98", title: "用人民币标价", body: "Plus 每年 ¥98。不用担心汇率变化。" },
+        { word: "{cnyYearly}", title: "用人民币标价", body: "Plus 每年 {cnyYearly}。不用担心汇率变化。" },
         { word: "支付宝", title: "用熟悉的方式付款", body: "结算时可以用支付宝或银行卡。" },
         {
           word: "自己选",
@@ -506,7 +507,7 @@ export const zhCN: Dict = {
         { label: "打开 App", usual: "要用 VPN", ours: "不用 VPN 就能打开" },
         { label: "注册", usual: "只能用 Google 或 Apple 账号", ours: "QQ 邮箱、163 邮箱或任何邮箱" },
         { label: "付款", usual: "只能用外国银行卡", ours: "支付宝或银行卡" },
-        { label: "价格", usual: "用美元标价", ours: "每年 ¥98" },
+        { label: "价格", usual: "用美元标价", ours: "每年 {cnyYearly}" },
         { label: "收听", usual: "Spotify 或 YouTube", ours: "在网站和小宇宙上" },
       ],
     },
@@ -517,7 +518,7 @@ export const zhCN: Dict = {
         { q: "可以用微信支付吗？", a: "现在还不行。你可以用支付宝或银行卡付款。" },
         {
           q: "“按年订阅”和“1 年”有什么不同？",
-          a: "两个都是 ¥98。按年订阅会每年自动续费。“1 年”只付一次，不会续费。",
+          a: "两个都是 {cnyYearly}。按年订阅会每年自动续费。“1 年”只付一次，不会续费。",
         },
         {
           q: "Study Brew 有中文吗？",
@@ -690,8 +691,8 @@ export const zhCN: Dict = {
         },
         {
           "word": "一个价格",
-          "title": "Plus 每年 $19",
-          "body": "所有功能平均每月约 $1.60。免费开始，不用绑卡。"
+          "title": "Plus 每年 {plusYearly}",
+          "body": "所有功能平均每月约 {plusMonthly}。免费开始，不用绑卡。"
         },
         {
           "word": "任何邮箱",
@@ -740,7 +741,7 @@ export const zhCN: Dict = {
         },
         {
           "q": "免费吗？",
-          "a": "免费。所有故事都能听，还能收藏 100 个单词。Plus 每年 $19，单词、笔记本和单词卡不限量。",
+          "a": "免费。所有故事都能听，还能收藏 100 个单词。Plus 每年 {plusYearly}，单词、笔记本和单词卡不限量。",
           "link": {
             "href": "/pricing",
             "label": "比较方案"
@@ -934,7 +935,7 @@ export const zhCN: Dict = {
           "body": "几秒钟搜完所有笔记本。"
         },
         {
-          "word": "$19",
+          "word": "{plusYearly}",
           "title": "一年 Plus",
           "body": "也可以继续免费用 1 个笔记本和 100 个单词。"
         }

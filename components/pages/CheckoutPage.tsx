@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import Nav from "@/components/Nav";
 import CheckoutClient from "@/components/pages/CheckoutClient";
 import { APP_UPGRADE_URL } from "@/lib/site";
+import { fillPrices, PRICING } from "@/lib/pricing";
 import { getDict, localizeHref, type Locale } from "@/lib/i18n";
 
 /** Paddle's code for each of our languages (its docs: Paddle.Checkout.open, settings.locale). */
@@ -35,7 +36,7 @@ export default async function CheckoutPage({
   if (!token) redirect(APP_UPGRADE_URL);
 
   const country = (await headers()).get("x-vercel-ip-country")?.toUpperCase();
-  const text = getDict(locale).checkout;
+  const text = fillPrices(getDict(locale).checkout, PRICING.CNY);
 
   return (
     <main className="flex flex-1 flex-col">
@@ -48,7 +49,7 @@ export default async function CheckoutPage({
           token={token}
           clientToken={process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN ?? ""}
           mainlandChina={country === "CN"}
-          text={locale === "en" ? undefined : text}
+          text={text}
           paddleLocale={PADDLE_LOCALE[locale]}
           pricingHref={localizeHref(locale, "/pricing")}
         />

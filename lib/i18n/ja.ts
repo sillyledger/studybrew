@@ -394,6 +394,7 @@ export const ja: Dict = {
       "name": "無料",
       "tagline": "ストーリーで学びたい方に。",
       "period": "ずっと",
+      "billed": "カードの登録は不要です",
       "cta": "無料ではじめる",
       "features": [
         {
@@ -621,8 +622,8 @@ export const ja: Dict = {
     "errorTitle": "お支払い​画面を​読み込めませんでした",
     "errorBody": "少し待ってから、もう一度お試しください。",
     "chooseTitle": "お支払い​方法を​選んでください",
-    "yearlyPlan": "年額プラン · ¥98、毎年更新",
-    "oneYear": "1年分 · ¥98、一括払い、更新なし",
+    "yearlyPlan": "年額プラン · {cnyYearly}、毎年更新",
+    "oneYear": "1年分 · {cnyYearly}、一括払い、更新なし",
     "payNote": "次の画面で、Alipayかカードを選んで支払えます。",
     "openingTitle": "お支払い​画面を​開いています…",
     "openingBody": "数秒かかります。"
@@ -680,9 +681,9 @@ export const ja: Dict = {
           "body": "勉強の前に、別のアプリを起動する必要はありません。"
         },
         {
-          "word": "¥98",
+          "word": "{cnyYearly}",
           "title": "人民元の​価格",
-          "body": "Plusは年額¥98です。為替レートを気にする必要はありません。"
+          "body": "Plusは年額{cnyYearly}です。為替レートを気にする必要はありません。"
         },
         {
           "word": "Alipay",
@@ -729,7 +730,7 @@ export const ja: Dict = {
         {
           "label": "価格",
           "usual": "ドル表示",
-          "ours": "年額¥98"
+          "ours": "年額{cnyYearly}"
         },
         {
           "label": "聴く",
@@ -751,7 +752,7 @@ export const ja: Dict = {
         },
         {
           "q": "年額プランと​1年分は​何が​違いますか？",
-          "a": "どちらも¥98です。年額プランは毎年更新されます。1年分は一度だけの支払いで、更新されません。"
+          "a": "どちらも{cnyYearly}です。年額プランは毎年更新されます。1年分は一度だけの支払いで、更新されません。"
         },
         {
           "q": "Study Brewは​中国語で​使えますか？",
@@ -961,8 +962,8 @@ export const ja: Dict = {
         },
         {
           "word": "ひとつの料金",
-          "title": "Plusは​年額$19",
-          "body": "全部使えて、1か月あたり約$1.60です。無料ではじめられ、カードも不要です。"
+          "title": "Plusは​年額{plusYearly}",
+          "body": "全部使えて、1か月あたり約{plusMonthly}です。無料ではじめられ、カードも不要です。"
         },
         {
           "word": "どのメールでも",
@@ -1011,7 +1012,7 @@ export const ja: Dict = {
         },
         {
           "q": "無料ですか？",
-          "a": "はい。ストーリーはすべて無料で、単語も100語まで保存できます。Plusなら年額$19で、単語、ノートブック、デッキが無制限になります。",
+          "a": "はい。ストーリーはすべて無料で、単語も100語まで保存できます。Plusなら年額{plusYearly}で、単語、ノートブック、デッキが無制限になります。",
           "link": {
             "href": "/pricing",
             "label": "プランを比べる"
@@ -1205,7 +1206,7 @@ export const ja: Dict = {
           "body": "すべてのノートブックを数秒で検索できます。"
         },
         {
-          "word": "$19",
+          "word": "{plusYearly}",
           "title": "Plusを​1年間",
           "body": "無料プランのまま、ノートブック1冊と100語でも使えます。"
         }

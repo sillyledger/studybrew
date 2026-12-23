@@ -32,6 +32,8 @@ type Props = {
   /** "light" matches the site's light buttons; default is the teal pill. */
   tone?: "teal" | "light";
   submitLabel?: string;
+  /** Field above a full-width button, for narrow places such as a pricing card. */
+  stacked?: boolean;
   /** Small line under the form; null hides it. */
   note?: string | null;
   /** Form text in the page's language (default English). */
@@ -47,6 +49,7 @@ export default function WaitlistForm({
   list = "waitlist",
   tone = "teal",
   submitLabel,
+  stacked = false,
   note,
   text = EN_TEXT,
   className = "mt-8 w-full max-w-[400px]",
@@ -56,6 +59,7 @@ export default function WaitlistForm({
   const label = submitLabel ?? text.join;
   const noteText = note === undefined ? text.note : note;
   const fieldId = inputId ?? `${list}-email`;
+  const border = tone === "light" ? "border-line-strong" : "border-line";
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -95,7 +99,7 @@ export default function WaitlistForm({
     <div className={className}>
       <form
         onSubmit={handleSubmit}
-        className={`flex rounded-full border p-[5px] ${tone === "light" ? "border-line-strong" : "border-line"}`}
+        className={stacked ? "flex flex-col gap-2.5" : `flex rounded-full border p-[5px] ${border}`}
       >
         <label htmlFor={fieldId} className="sr-only">
           {text.emailLabel}
@@ -107,12 +111,16 @@ export default function WaitlistForm({
           placeholder={text.placeholder}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="min-w-0 flex-1 border-none bg-transparent px-4 py-2.5 font-sans text-[0.88rem] text-text-primary outline-none placeholder:text-text-muted"
+          className={`min-w-0 bg-transparent px-4 font-sans text-[0.88rem] text-text-primary outline-none placeholder:text-text-muted ${
+            stacked ? `w-full rounded-[9px] border py-3 focus-visible:border-text-muted ${border}` : "flex-1 border-none py-2.5"
+          }`}
         />
         <button
           type="submit"
           disabled={status === "loading"}
-          className={`whitespace-nowrap rounded-full px-5 py-2.5 text-[0.8rem] font-bold hover:opacity-90 disabled:opacity-60 ${
+          className={`font-bold hover:opacity-90 disabled:opacity-60 ${
+            stacked ? "w-full rounded-[9px] px-2 py-3 text-[0.9rem]" : "whitespace-nowrap rounded-full px-5 py-2.5 text-[0.8rem]"
+          } ${
             tone === "light" ? "bg-text-primary text-background" : "bg-teal text-teal-ink"
           }`}
         >

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import Nav from "@/components/Nav";
 import AudienceHero from "@/components/audience/AudienceHero";
 import MakerQuote from "@/components/audience/MakerQuote";
@@ -16,6 +17,7 @@ import TutorBoard from "@/components/audience/visuals/TutorBoard";
 import { BookIcon, CardsIcon, HeadphonesIcon, PencilIcon } from "@/components/Icons";
 import { SignupButton } from "@/components/FinalCta";
 import { BTN_GHOST, BTN_PRIMARY, H2, LEAD, SECTION } from "@/components/product/styles";
+import { fillPrices, hasLocalPrice, pricingForCountry } from "@/lib/pricing";
 import { storyValleyCast } from "@/lib/story-valley";
 import { getDict, localizeHref } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
@@ -48,9 +50,13 @@ const QUOTE_ACCENT: Partial<Record<AudienceSlug, Accent>> = {
 };
 
 /** Shared by all four audience pages; each route supplies only locale and slug. */
-export default function AudiencePage({ locale, slug }: { locale: Locale; slug: AudienceSlug }) {
+export default async function AudiencePage({ locale, slug }: { locale: Locale; slug: AudienceSlug }) {
   const dict = getDict(locale);
-  const t = dict.audiencePages[slug];
+  const text = dict.audiencePages[slug];
+  // Only pages that name a price read the visitor's country; the others stay static.
+  const t = hasLocalPrice(text)
+    ? fillPrices(text, pricingForCountry((await headers()).get("x-vercel-ip-country")))
+    : text;
   const p: any = t;
   const signupLabels = locale === "en" ? {} : {
     label: dict.common.signUpFree,

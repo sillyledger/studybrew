@@ -24,21 +24,6 @@ export type CheckoutText = {
   openingBody: string;
 };
 
-const EN_TEXT: CheckoutText = {
-  closedTitle: "Checkout closed",
-  closedBody: "You haven't been charged.",
-  tryAgain: "Try again",
-  backToPricing: "Back to pricing",
-  errorTitle: "Checkout didn't load",
-  errorBody: "Please try again in a moment.",
-  chooseTitle: "Choose how to pay",
-  yearlyPlan: "Yearly plan · ¥98, renews each year",
-  oneYear: "1 year · ¥98, pay once, no renewal",
-  payNote: "Pay with Alipay or card at the next step.",
-  openingTitle: "Opening checkout…",
-  openingBody: "This takes a few seconds.",
-};
-
 type PaddleEvent = { name?: string };
 type PaddleGlobal = {
   Initialize: (opts: { token: string; eventCallback?: (e: PaddleEvent) => void }) => void;
@@ -101,15 +86,15 @@ export default function CheckoutClient({
   token,
   clientToken,
   mainlandChina,
-  text = EN_TEXT,
+  text,
   paddleLocale,
   pricingHref = "/pricing",
 }: {
   token: string;
   clientToken: string;
   mainlandChina: boolean;
-  /** Page text in the page's language (default English). */
-  text?: CheckoutText;
+  /** Page text in the page's language. */
+  text: CheckoutText;
   /** Language of Paddle's own checkout, e.g. "zh-Hans" on /zh/checkout. */
   paddleLocale: string;
   /** Where "Back to pricing" goes. */

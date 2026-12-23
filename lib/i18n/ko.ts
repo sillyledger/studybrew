@@ -394,6 +394,7 @@ export const ko: Dict = {
       "name": "무료",
       "tagline": "이야기로 공부하고 싶을 때.",
       "period": "평생",
+      "billed": "카드 등록이 필요 없어요",
       "cta": "무료로 시작하기",
       "features": [
         {
@@ -621,8 +622,8 @@ export const ko: Dict = {
     "errorTitle": "결제 창을 불러오지 못했어요",
     "errorBody": "잠시 후 다시 시도해 주세요.",
     "chooseTitle": "결제 방법을 골라 주세요",
-    "yearlyPlan": "연간 요금제 · ¥98, 해마다 갱신",
-    "oneYear": "1년 · ¥98, 한 번만 결제, 갱신 없음",
+    "yearlyPlan": "연간 요금제 · {cnyYearly}, 해마다 갱신",
+    "oneYear": "1년 · {cnyYearly}, 한 번만 결제, 갱신 없음",
     "payNote": "다음 단계에서 Alipay나 카드로 결제하세요.",
     "openingTitle": "결제 창을 여는 중…",
     "openingBody": "몇 초 걸려요."
@@ -680,9 +681,9 @@ export const ko: Dict = {
           "body": "공부하기 전에 다른 앱을 켤 필요가 없어요."
         },
         {
-          "word": "¥98",
+          "word": "{cnyYearly}",
           "title": "위안화 가격",
-          "body": "Plus는 1년에 ¥98이에요. 환율 때문에 놀랄 일이 없어요."
+          "body": "Plus는 1년에 {cnyYearly}이에요. 환율 때문에 놀랄 일이 없어요."
         },
         {
           "word": "Alipay",
@@ -729,7 +730,7 @@ export const ko: Dict = {
         {
           "label": "가격",
           "usual": "달러로 표시",
-          "ours": "1년에 ¥98"
+          "ours": "1년에 {cnyYearly}"
         },
         {
           "label": "듣기",
@@ -751,7 +752,7 @@ export const ko: Dict = {
         },
         {
           "q": "연간 요금제와 1년 이용권은 뭐가 다른가요?",
-          "a": "둘 다 ¥98이에요. 연간 요금제는 해마다 갱신돼요. 1년 이용권은 한 번만 내고 갱신되지 않아요."
+          "a": "둘 다 {cnyYearly}이에요. 연간 요금제는 해마다 갱신돼요. 1년 이용권은 한 번만 내고 갱신되지 않아요."
         },
         {
           "q": "Study Brew를 중국어로 쓸 수 있나요?",
@@ -961,8 +962,8 @@ export const ko: Dict = {
         },
         {
           "word": "요금은 하나",
-          "title": "Plus 1년에 $19",
-          "body": "모든 기능이 한 달에 약 $1.60이에요. 무료로 시작하고 카드도 필요 없어요."
+          "title": "Plus 1년에 {plusYearly}",
+          "body": "모든 기능이 한 달에 약 {plusMonthly}이에요. 무료로 시작하고 카드도 필요 없어요."
         },
         {
           "word": "어떤 이메일이든",
@@ -1011,7 +1012,7 @@ export const ko: Dict = {
         },
         {
           "q": "무료인가요?",
-          "a": "네. 모든 이야기가 무료이고, 단어를 100개까지 저장할 수 있어요. 1년에 $19인 Plus에서는 단어, 공책, 단어장이 무제한이에요.",
+          "a": "네. 모든 이야기가 무료이고, 단어를 100개까지 저장할 수 있어요. 1년에 {plusYearly}인 Plus에서는 단어, 공책, 단어장이 무제한이에요.",
           "link": {
             "href": "/pricing",
             "label": "요금제 비교하기"
@@ -1205,7 +1206,7 @@ export const ko: Dict = {
           "body": "모든 공책을 몇 초 만에 검색해요."
         },
         {
-          "word": "$19",
+          "word": "{plusYearly}",
           "title": "Plus 1년",
           "body": "무료 요금제로 공책 1권과 단어 100개까지 계속 써도 돼요."
         }

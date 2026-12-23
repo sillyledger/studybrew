@@ -391,6 +391,7 @@ export const zhTW: Dict = {
       "name": "免費",
       "tagline": "用我們的故事學英文。",
       "period": "永久",
+      "billed": "不用綁卡",
       "cta": "免費註冊",
       "features": [
         {
@@ -618,8 +619,8 @@ export const zhTW: Dict = {
     "errorTitle": "結算頁沒能開啟",
     "errorBody": "請稍後再試。",
     "chooseTitle": "選擇付款方式",
-    "yearlyPlan": "按年訂閱 · ¥98，每年自動續費",
-    "oneYear": "1 年 · ¥98，只付一次，不續費",
+    "yearlyPlan": "按年訂閱 · {cnyYearly}，每年自動續費",
+    "oneYear": "1 年 · {cnyYearly}，只付一次，不續費",
     "payNote": "下一步可以用支付寶或銀行卡付款。",
     "openingTitle": "正在開啟結算頁…",
     "openingBody": "需要幾秒鐘。"
@@ -677,9 +678,9 @@ export const zhTW: Dict = {
           "body": "學習前，不用先開啟別的軟體。"
         },
         {
-          "word": "¥98",
+          "word": "{cnyYearly}",
           "title": "用人民幣標價",
-          "body": "Plus 每年 ¥98。不用擔心匯率變化。"
+          "body": "Plus 每年 {cnyYearly}。不用擔心匯率變化。"
         },
         {
           "word": "支付寶",
@@ -726,7 +727,7 @@ export const zhTW: Dict = {
         {
           "label": "價格",
           "usual": "用美元標價",
-          "ours": "每年 ¥98"
+          "ours": "每年 {cnyYearly}"
         },
         {
           "label": "收聽",
@@ -748,7 +749,7 @@ export const zhTW: Dict = {
         },
         {
           "q": "“按年訂閱”和“1 年”有什麼不同？",
-          "a": "兩個都是 ¥98。按年訂閱會每年自動續費。“1 年”只付一次，不會續費。"
+          "a": "兩個都是 {cnyYearly}。按年訂閱會每年自動續費。“1 年”只付一次，不會續費。"
         },
         {
           "q": "Study Brew 有中文嗎？",
@@ -958,8 +959,8 @@ export const zhTW: Dict = {
         },
         {
           "word": "一個價格",
-          "title": "Plus 每年 $19",
-          "body": "所有功能平均每月約 $1.60。免費開始，不用綁卡。"
+          "title": "Plus 每年 {plusYearly}",
+          "body": "所有功能平均每月約 {plusMonthly}。免費開始，不用綁卡。"
         },
         {
           "word": "任何電子信箱",
@@ -1008,7 +1009,7 @@ export const zhTW: Dict = {
         },
         {
           "q": "免費嗎？",
-          "a": "免費。所有故事都能聽，還能收藏 100 個單字。Plus 每年 $19，單字、筆記本和單字卡不限量。",
+          "a": "免費。所有故事都能聽，還能收藏 100 個單字。Plus 每年 {plusYearly}，單字、筆記本和單字卡不限量。",
           "link": {
             "href": "/pricing",
             "label": "比較方案"
@@ -1202,7 +1203,7 @@ export const zhTW: Dict = {
           "body": "幾秒鐘搜完所有筆記本。"
         },
         {
-          "word": "$19",
+          "word": "{plusYearly}",
           "title": "一年 Plus",
           "body": "也可以繼續免費用 1 個筆記本和 100 個單字。"
         }

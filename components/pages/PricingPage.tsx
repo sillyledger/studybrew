@@ -2,10 +2,10 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import Nav from "@/components/Nav";
 import WaitlistForm from "@/components/WaitlistForm";
-import PricePeriod from "@/components/PricePeriod";
+import PlanPrice from "@/components/PlanPrice";
 import { CheckIcon } from "@/components/Icons";
 import { SIGNUPS_OPEN, APP_WELCOME_URL, APP_UPGRADE_URL } from "@/lib/site";
-import { FREE_WORD_LIMIT, pricingForCountry } from "@/lib/pricing";
+import { FREE_WORD_LIMIT, money, pricingForCountry } from "@/lib/pricing";
 import { fmt, getDict, type Locale } from "@/lib/i18n";
 import { breaks } from "@/lib/i18n/render";
 import { dutchSpace } from "@/lib/i18n/helpers";
@@ -19,8 +19,17 @@ type Cell = { text: string; note?: string };
 
 /* ---------- Small building blocks ---------- */
 
+// From lg the three cards share the same five rows (name, tagline, price, small
+// line, then button and features), so the parts line up whatever the text
+// length. The features follow their own card's button: the Tutor form is taller.
+const CARD = "flex flex-col rounded-[18px] border bg-panel-2 p-6 md:p-8 lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:items-start lg:gap-y-0";
+const CARD_HEAD = "flex min-h-[1.75rem] items-center justify-between gap-4";
+const TAGLINE = "mt-2 text-[0.95rem] leading-[1.5] text-text-muted";
+const SMALL_LINE = "mt-2 text-[0.78rem] text-text-muted-2";
+const AMOUNT = "text-[2.8rem] leading-none tracking-[-0.04em]";
+
 const BTN =
-  "inline-flex items-center justify-center rounded-[9px] font-semibold transition-opacity hover:opacity-90";
+  "inline-flex items-center justify-center text-center rounded-[9px] font-semibold transition-opacity hover:opacity-90";
 
 function SignupButton({
   openLabel,
@@ -45,6 +54,11 @@ function SignupButton({
   );
 }
 
+/** The note may wrap, but a number stays with its unit ("25 MB", "10 pages"). */
+function keepUnits(note: string): string {
+  return note.replace(/(\d) (?=\S)/g, "$1\u00a0");
+}
+
 function FeatureList({
   features,
   tone = "teal",
@@ -66,8 +80,8 @@ function FeatureList({
             <CheckIcon className="h-3.5 w-3.5" />
           </span>
           <span>
-            {f.text}
-            {f.note && <span className="whitespace-nowrap text-text-muted-2"> {f.note}</span>}
+            {f.text}{" "}
+            {f.note && <span className="text-text-muted-2">{keepUnits(f.note)}</span>}
           </span>
         </li>
       ))}
@@ -128,90 +142,87 @@ export default async function PricingPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* Plans */}
-        <section aria-label={p.plansAria} className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <section aria-label={p.plansAria} className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:grid-rows-[repeat(5,auto)] lg:gap-y-0">
           {/* Free */}
-          <div className="flex flex-col rounded-[18px] border border-line bg-panel-2 p-6 md:p-8">
-            <PlanName name={p.free.name} />
-            <p className="mt-3 text-[0.95rem] leading-[1.5] text-text-muted">
+          <div className={`${CARD} border-line`}>
+            <div className={CARD_HEAD}>
+              <PlanName name={p.free.name} />
+            </div>
+            <p className={TAGLINE}>
               {p.free.tagline}
             </p>
-            <div className="mt-6 flex min-h-[4.2rem] items-baseline">
-              <span className="whitespace-nowrap text-[2.6rem] font-bold sm:text-[3.4rem] lg:text-[2.6rem] xl:text-[2.8rem] leading-none tracking-[-0.04em]">
-                {price.symbol}
-                {price.free}
-                <PricePeriod period={p.free.period} />
-              </span>
+            <div className="mt-6">
+              <PlanPrice amount={money(price, "free")} period={p.free.period} className={AMOUNT} />
             </div>
-            <p className="mt-1.5 min-h-[1.2rem] text-[0.78rem] text-text-muted-2" aria-hidden="true">
-              &nbsp;
-            </p>
-            <SignupButton
-              openLabel={p.free.cta}
-              closedLabel={closedLabel}
-              className={`${BTN} mt-6 w-full border border-line-strong px-4 py-3 text-[0.9rem] text-text-primary hover:bg-panel-hover hover:opacity-100`}
-            />
-            <FeatureList features={p.free.features.map(fill)} />
+            <p className={SMALL_LINE}>{p.free.billed}</p>
+            <div>
+              <SignupButton
+                openLabel={p.free.cta}
+                closedLabel={closedLabel}
+                className={`${BTN} mt-6 w-full border border-line-strong px-2 py-3 text-[0.9rem] text-text-primary hover:bg-panel-hover hover:opacity-100`}
+              />
+              <FeatureList features={p.free.features.map(fill)} />
+            </div>
           </div>
 
           {/* Plus */}
-          <div className="flex flex-col rounded-[18px] border border-teal/55 bg-panel-2 bg-gradient-to-b from-teal/[0.07] to-transparent to-55% p-6 md:p-8">
-            <div className="flex items-center justify-between gap-4">
+          <div className={`${CARD} border-teal/55 bg-gradient-to-b from-teal/[0.07] to-transparent to-55%`}>
+            <div className={CARD_HEAD}>
               <PlanName name={p.plus.name} accent />
               <span className="rounded-full border border-teal/30 bg-teal/10 px-2.5 py-0.5 text-[0.72rem] font-semibold text-teal">
                 {p.plus.badge}
               </span>
             </div>
-            <p className="mt-3 text-[0.95rem] leading-[1.5] text-text-muted">
+            <p className={TAGLINE}>
               {p.plus.tagline}
             </p>
-            <div className="mt-6 flex min-h-[4.2rem] items-baseline">
-              <span className="whitespace-nowrap text-[2.6rem] font-bold sm:text-[3.4rem] lg:text-[2.6rem] xl:text-[2.8rem] leading-none tracking-[-0.04em]">
-                {price.symbol}
-                {price.plusYearly}
-                <PricePeriod period={p.plus.period} />
-              </span>
+            <div className="mt-6">
+              <PlanPrice amount={money(price, "plusYearly")} period={p.plus.period} className={AMOUNT} />
             </div>
-            <p className="mt-1.5 min-h-[1.2rem] text-[0.78rem] text-text-muted-2">
-              {fmt(p.plus.billed, { price: `${price.symbol}${price.plusMonthly}` })}
+            <p className={SMALL_LINE}>
+              {fmt(p.plus.billed, { price: money(price, "plusMonthly") })}
             </p>
-            <a
-              href={APP_UPGRADE_URL}
-              className={`${BTN} mt-6 w-full border border-teal bg-teal px-4 py-3 text-[0.9rem] text-teal-ink`}
-            >
-              {p.plus.cta}
-            </a>
-            <FeatureList features={p.plus.features.map(fill)} />
+            <div>
+              <a
+                href={APP_UPGRADE_URL}
+                className={`${BTN} mt-6 w-full border border-teal bg-teal px-2 py-3 text-[0.9rem] text-teal-ink`}
+              >
+                {p.plus.cta}
+              </a>
+              <FeatureList features={p.plus.features.map(fill)} />
+            </div>
           </div>
 
           {/* Tutor */}
-          <div className="flex flex-col rounded-[18px] border border-dashed border-line-strong bg-panel-2 p-6 md:p-8">
-            <div className="flex items-center justify-between gap-4">
+          <div className={`${CARD} border-dashed border-line-strong`}>
+            <div className={CARD_HEAD}>
               <PlanName name={p.tutor.name} />
               <span className="rounded-full border border-blue/30 bg-blue/10 px-2.5 py-0.5 text-[0.72rem] font-semibold text-blue">
                 {p.tutor.badge}
               </span>
             </div>
-            <p className="mt-3 text-[0.95rem] leading-[1.5] text-text-muted">
+            <p className={TAGLINE}>
               {p.tutor.tagline}
             </p>
-            <div className="mt-6 flex min-h-[4.2rem] items-baseline">
-              <span className="text-[2rem] font-bold leading-none tracking-[-0.03em] text-text-muted">
-                {p.tutor.headline}
-              </span>
-            </div>
-            <p className="mt-1.5 min-h-[1.2rem] text-[0.78rem] text-text-muted-2">
+            <p className="mt-6 text-[1.35rem] font-bold leading-[1.25] tracking-[-0.02em] text-text-muted">
+              {p.tutor.headline}
+            </p>
+            <p className={SMALL_LINE}>
               {p.tutor.sub}
             </p>
-            <WaitlistForm
-              list="tutor"
-              tone="light"
-              submitLabel={p.tutor.join}
-              text={locale === "en" ? undefined : t.waitlist}
-              locale={locale}
-              note={null}
-              className="mt-6 w-full"
-            />
-            <FeatureList features={p.tutor.features} tone="blue" className="mt-6" />
+            <div>
+              <WaitlistForm
+                list="tutor"
+                tone="light"
+                stacked
+                submitLabel={p.tutor.join}
+                text={locale === "en" ? undefined : t.waitlist}
+                locale={locale}
+                note={null}
+                className="mt-6 w-full"
+              />
+              <FeatureList features={p.tutor.features} tone="blue" className="mt-6" />
+            </div>
           </div>
         </section>
 

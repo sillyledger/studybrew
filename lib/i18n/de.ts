@@ -394,6 +394,7 @@ export const de: Dict = {
       "name": "Kostenlos",
       "tagline": "Zum Lernen mit unseren Geschichten.",
       "period": "für immer",
+      "billed": "Keine Karte nötig",
       "cta": "Kostenlos registrieren",
       "features": [
         {
@@ -621,8 +622,8 @@ export const de: Dict = {
     "errorTitle": "Die Kasse wurde nicht geladen",
     "errorBody": "Bitte versuch es gleich noch einmal.",
     "chooseTitle": "Wähle, wie du zahlen willst",
-    "yearlyPlan": "Jahresabo · ¥98, verlängert sich jedes Jahr",
-    "oneYear": "1 Jahr · ¥98, einmal zahlen, keine Verlängerung",
+    "yearlyPlan": "Jahresabo · {cnyYearly}, verlängert sich jedes Jahr",
+    "oneYear": "1 Jahr · {cnyYearly}, einmal zahlen, keine Verlängerung",
     "payNote": "Im nächsten Schritt zahlst du mit Alipay oder Karte.",
     "openingTitle": "Kasse wird geöffnet …",
     "openingBody": "Das dauert ein paar Sekunden."
@@ -680,9 +681,9 @@ export const de: Dict = {
           "body": "Keine Extra-App, die du vor dem Lernen einschalten musst."
         },
         {
-          "word": "¥98",
+          "word": "{cnyYearly}",
           "title": "Ein Preis in Yuan",
-          "body": "Plus kostet ¥98 im Jahr. Keine Überraschungen beim Wechselkurs."
+          "body": "Plus kostet {cnyYearly} im Jahr. Keine Überraschungen beim Wechselkurs."
         },
         {
           "word": "Alipay",
@@ -729,7 +730,7 @@ export const de: Dict = {
         {
           "label": "Preis",
           "usual": "In Dollar",
-          "ours": "¥98 im Jahr"
+          "ours": "{cnyYearly} im Jahr"
         },
         {
           "label": "Hören",
@@ -751,7 +752,7 @@ export const de: Dict = {
         },
         {
           "q": "Was ist der Unterschied zwischen dem Jahresabo und 1 Jahr?",
-          "a": "Beide kosten ¥98. Das Jahresabo verlängert sich jedes Jahr. 1 Jahr zahlst du einmal, und es verlängert sich nicht."
+          "a": "Beide kosten {cnyYearly}. Das Jahresabo verlängert sich jedes Jahr. 1 Jahr zahlst du einmal, und es verlängert sich nicht."
         },
         {
           "q": "Gibt es Study Brew auf Chinesisch?",
@@ -961,8 +962,8 @@ export const de: Dict = {
         },
         {
           "word": "Ein Preis",
-          "title": "19 $ im Jahr für Plus",
-          "body": "Etwa 1,60 $ im Monat für alles. Kostenlos starten, keine Karte nötig."
+          "title": "{plusYearly} im Jahr für Plus",
+          "body": "Etwa {plusMonthly} im Monat für alles. Kostenlos starten, keine Karte nötig."
         },
         {
           "word": "Jede E-Mail",
@@ -1011,7 +1012,7 @@ export const de: Dict = {
         },
         {
           "q": "Ist es kostenlos?",
-          "a": "Ja. Jede Geschichte ist kostenlos, und du kannst bis zu 100 Wörter speichern. Mit Plus bekommst du unbegrenzt Wörter, Notizbücher und Stapel für 19 $ im Jahr.",
+          "a": "Ja. Jede Geschichte ist kostenlos, und du kannst bis zu 100 Wörter speichern. Mit Plus bekommst du unbegrenzt Wörter, Notizbücher und Stapel für {plusYearly} im Jahr.",
           "link": {
             "href": "/pricing",
             "label": "Tarife vergleichen"
@@ -1205,7 +1206,7 @@ export const de: Dict = {
           "body": "Durchsuche alle Notizbücher in Sekunden."
         },
         {
-          "word": "19 $",
+          "word": "{plusYearly}",
           "title": "Ein Jahr Plus",
           "body": "Oder bleib kostenlos mit 1 Notizbuch und 100 Wörtern."
         }

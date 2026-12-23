@@ -394,6 +394,7 @@ export const es: Dict = {
       "name": "Gratis",
       "tagline": "Para aprender con nuestras historias.",
       "period": "siempre",
+      "billed": "Sin tarjeta",
       "cta": "Crear cuenta gratis",
       "features": [
         {
@@ -621,8 +622,8 @@ export const es: Dict = {
     "errorTitle": "El pago no se cargó",
     "errorBody": "Inténtalo de nuevo en un momento.",
     "chooseTitle": "Elige cómo pagar",
-    "yearlyPlan": "Plan anual · ¥98, se renueva cada año",
-    "oneYear": "1 año · ¥98, un solo pago, sin renovación",
+    "yearlyPlan": "Plan anual · {cnyYearly}, se renueva cada año",
+    "oneYear": "1 año · {cnyYearly}, un solo pago, sin renovación",
     "payNote": "Paga con Alipay o tarjeta en el siguiente paso.",
     "openingTitle": "Abriendo el pago…",
     "openingBody": "Tarda unos segundos."
@@ -680,9 +681,9 @@ export const es: Dict = {
           "body": "Sin otra app que activar antes de estudiar."
         },
         {
-          "word": "¥98",
+          "word": "{cnyYearly}",
           "title": "Un precio en yuanes",
-          "body": "Plus cuesta ¥98 al año. Sin sorpresas con el tipo de cambio."
+          "body": "Plus cuesta {cnyYearly} al año. Sin sorpresas con el tipo de cambio."
         },
         {
           "word": "Alipay",
@@ -729,7 +730,7 @@ export const es: Dict = {
         {
           "label": "Precio",
           "usual": "En dólares",
-          "ours": "¥98 al año"
+          "ours": "{cnyYearly} al año"
         },
         {
           "label": "Escuchar",
@@ -751,7 +752,7 @@ export const es: Dict = {
         },
         {
           "q": "¿Qué diferencia hay entre el plan anual y 1 año?",
-          "a": "Los dos cuestan ¥98. El plan anual se renueva cada año. La opción de 1 año se paga una vez y no se renueva."
+          "a": "Los dos cuestan {cnyYearly}. El plan anual se renueva cada año. La opción de 1 año se paga una vez y no se renueva."
         },
         {
           "q": "¿Study Brew está en chino?",
@@ -961,8 +962,8 @@ export const es: Dict = {
         },
         {
           "word": "Un solo precio",
-          "title": "Plus cuesta US$19 al año",
-          "body": "Cerca de US$1.60 al mes por todo. Empieza gratis, sin tarjeta."
+          "title": "Plus cuesta {plusYearly} al año",
+          "body": "Cerca de {plusMonthly} al mes por todo. Empieza gratis, sin tarjeta."
         },
         {
           "word": "Cualquier correo",
@@ -1011,7 +1012,7 @@ export const es: Dict = {
         },
         {
           "q": "¿Es gratis?",
-          "a": "Sí. Todas las historias son gratis y puedes guardar hasta 100 palabras. Plus añade palabras, cuadernos y mazos ilimitados por US$19 al año.",
+          "a": "Sí. Todas las historias son gratis y puedes guardar hasta 100 palabras. Plus añade palabras, cuadernos y mazos ilimitados por {plusYearly} al año.",
           "link": {
             "href": "/pricing",
             "label": "Comparar planes"
@@ -1205,7 +1206,7 @@ export const es: Dict = {
           "body": "Busca en todos tus cuadernos en segundos."
         },
         {
-          "word": "US$19",
+          "word": "{plusYearly}",
           "title": "Un año de Plus",
           "body": "O quédate en el plan gratis con 1 cuaderno y 100 palabras."
         }

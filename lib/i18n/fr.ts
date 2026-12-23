@@ -394,6 +394,7 @@ export const fr: Dict = {
       "name": "Gratuit",
       "tagline": "Pour apprendre avec nos histoires.",
       "period": "pour toujours",
+      "billed": "Sans carte bancaire",
       "cta": "S’inscrire gratuitement",
       "features": [
         {
@@ -621,8 +622,8 @@ export const fr: Dict = {
     "errorTitle": "Le paiement ne s’est pas chargé",
     "errorBody": "Réessaie dans un instant.",
     "chooseTitle": "Choisis comment payer",
-    "yearlyPlan": "Abonnement annuel · ¥98, renouvelé chaque année",
-    "oneYear": "1 an · ¥98, un seul paiement, sans renouvellement",
+    "yearlyPlan": "Abonnement annuel · {cnyYearly}, renouvelé chaque année",
+    "oneYear": "1 an · {cnyYearly}, un seul paiement, sans renouvellement",
     "payNote": "Paie avec Alipay ou par carte à l’étape suivante.",
     "openingTitle": "Ouverture du paiement…",
     "openingBody": "Ça prend quelques secondes."
@@ -680,9 +681,9 @@ export const fr: Dict = {
           "body": "Aucune autre appli à activer avant d’étudier."
         },
         {
-          "word": "¥98",
+          "word": "{cnyYearly}",
           "title": "Un prix en yuans",
-          "body": "Plus coûte ¥98 par an. Pas de surprise avec le taux de change."
+          "body": "Plus coûte {cnyYearly} par an. Pas de surprise avec le taux de change."
         },
         {
           "word": "Alipay",
@@ -729,7 +730,7 @@ export const fr: Dict = {
         {
           "label": "Prix",
           "usual": "Affiché en dollars",
-          "ours": "¥98 par an"
+          "ours": "{cnyYearly} par an"
         },
         {
           "label": "Écouter",
@@ -751,7 +752,7 @@ export const fr: Dict = {
         },
         {
           "q": "Quelle est la différence entre l’abonnement annuel et 1 an ?",
-          "a": "Les deux coûtent ¥98. L’abonnement annuel se renouvelle chaque année. L’option 1 an se paie une fois et ne se renouvelle pas."
+          "a": "Les deux coûtent {cnyYearly}. L’abonnement annuel se renouvelle chaque année. L’option 1 an se paie une fois et ne se renouvelle pas."
         },
         {
           "q": "Study Brew existe-t-il en chinois ?",
@@ -961,8 +962,8 @@ export const fr: Dict = {
         },
         {
           "word": "Un seul prix",
-          "title": "19 $ par an pour Plus",
-          "body": "Environ 1,60 $ par mois pour tout. Gratuit pour commencer, sans carte."
+          "title": "{plusYearly} par an pour Plus",
+          "body": "Environ {plusMonthly} par mois pour tout. Gratuit pour commencer, sans carte."
         },
         {
           "word": "Toutes les adresses",
@@ -1011,7 +1012,7 @@ export const fr: Dict = {
         },
         {
           "q": "Est-ce gratuit ?",
-          "a": "Oui. Toutes les histoires sont gratuites, et tu peux enregistrer jusqu’à 100 mots. Plus ajoute des mots, carnets et paquets illimités pour 19 $ par an.",
+          "a": "Oui. Toutes les histoires sont gratuites, et tu peux enregistrer jusqu’à 100 mots. Plus ajoute des mots, carnets et paquets illimités pour {plusYearly} par an.",
           "link": {
             "href": "/pricing",
             "label": "Comparer les formules"
@@ -1205,7 +1206,7 @@ export const fr: Dict = {
           "body": "Cherche dans tous tes carnets en quelques secondes."
         },
         {
-          "word": "19 $",
+          "word": "{plusYearly}",
           "title": "Un an de Plus",
           "body": "Ou reste en gratuit avec 1 carnet et 100 mots."
         }

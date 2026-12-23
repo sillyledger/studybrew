@@ -314,6 +314,7 @@ export const en = {
       name: "Free",
       tagline: "For learning with our stories.",
       period: "forever",
+      billed: "No card needed",
       cta: "Sign up free",
       features: [
         { text: "Every story, read and practice game" },
@@ -423,8 +424,8 @@ export const en = {
     errorTitle: "Checkout didn't load",
     errorBody: "Please try again in a moment.",
     chooseTitle: "Choose how to pay",
-    yearlyPlan: "Yearly plan · ¥98, renews each year",
-    oneYear: "1 year · ¥98, pay once, no renewal",
+    yearlyPlan: "Yearly plan · {cnyYearly}, renews each year",
+    oneYear: "1 year · {cnyYearly}, pay once, no renewal",
     payNote: "Pay with Alipay or card at the next step.",
     openingTitle: "Opening checkout…",
     openingBody: "This takes a few seconds.",
@@ -473,7 +474,7 @@ export const en = {
       title: "What changes for you.",
       items: [
         { word: "No VPN", title: "Open it and start", body: "No extra app to switch on before you study." },
-        { word: "¥98", title: "A price in yuan", body: "Plus is ¥98 a year. No exchange rate surprises." },
+        { word: "{cnyYearly}", title: "A price in yuan", body: "Plus is {cnyYearly} a year. No exchange rate surprises." },
         { word: "Alipay", title: "Pay the usual way", body: "Alipay or card at checkout." },
         {
           word: "Your choice",
@@ -492,7 +493,7 @@ export const en = {
         { label: "Opening the app", usual: "Needs a VPN", ours: "Works without one" },
         { label: "Signing up", usual: "Google or Apple only", ours: "QQ Mail, 163 or any email" },
         { label: "Paying", usual: "Foreign card only", ours: "Alipay or card" },
-        { label: "Price", usual: "Shown in dollars", ours: "¥98 a year" },
+        { label: "Price", usual: "Shown in dollars", ours: "{cnyYearly} a year" },
         { label: "Listening", usual: "Spotify or YouTube", ours: "On the site and on 小宇宙" },
       ],
     },
@@ -503,7 +504,7 @@ export const en = {
         { q: "Can I pay with WeChat Pay?", a: "Not right now. You can pay with Alipay or a card." },
         {
           q: "What's the difference between the yearly plan and 1 year?",
-          a: "Both cost ¥98. The yearly plan renews each year. 1 year is paid once and doesn't renew.",
+          a: "Both cost {cnyYearly}. The yearly plan renews each year. 1 year is paid once and doesn't renew.",
         },
         {
           q: "Is Study Brew in Chinese?",
@@ -683,8 +684,8 @@ export const en = {
         },
         {
           "word": "One price",
-          "title": "$19 a year for Plus",
-          "body": "About $1.60 a month for everything. Free to start, no card needed."
+          "title": "{plusYearly} a year for Plus",
+          "body": "About {plusMonthly} a month for everything. Free to start, no card needed."
         },
         {
           "word": "Any email",
@@ -733,7 +734,7 @@ export const en = {
         },
         {
           "q": "Is it free?",
-          "a": "Yes. Every story is free, and you can save up to 100 words. Plus adds unlimited words, notebooks and decks for $19 a year.",
+          "a": "Yes. Every story is free, and you can save up to 100 words. Plus adds unlimited words, notebooks and decks for {plusYearly} a year.",
           "link": {
             "href": "/pricing",
             "label": "Compare plans"
@@ -927,7 +928,7 @@ export const en = {
           "body": "Search every notebook in seconds."
         },
         {
-          "word": "$19",
+          "word": "{plusYearly}",
           "title": "A year of Plus",
           "body": "Or stay on Free with 1 notebook and 100 words."
         }
