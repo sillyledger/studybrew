@@ -7,7 +7,7 @@ import StoryPage from "@/components/pages/StoryPage";
 import { shows } from "@/lib/shows";
 import { findPublicStory, mainCharacter, STORY_VALLEY_SHOW } from "@/lib/public-story";
 import { moreStories, storyStaticParams } from "@/lib/story-page-data";
-import { getDict } from "@/lib/i18n";
+import { getDict, withSuffix } from "@/lib/i18n";
 import { pageAlternates } from "@/lib/i18n/metadata";
 import { ECHO_ROOM_SLUG } from "@/lib/echo-room";
 
@@ -46,8 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: post?.seo_title
-      ? `${post.seo_title}${t.metaSuffix}`
-      : `${story.title}${t.metaSuffix}`,
+      ? withSuffix(post.seo_title, t.metaSuffix)
+      : withSuffix(story.title, t.metaSuffix),
     description: t.defaultDescription,
     alternates: pageAlternates(`/stories/${slug}`, "ja"),
   };

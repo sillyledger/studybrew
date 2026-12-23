@@ -352,7 +352,7 @@ export default function StoriesBrowser({
               value={f.q}
               onChange={(e) => update({ q: e.target.value })}
               placeholder={t.searchPlaceholder}
-              className="w-full rounded-[12px] border border-line bg-panel-2 py-2.5 pl-10 pr-3 text-[0.92rem] text-text-primary placeholder:text-text-muted-2 focus:border-line-strong focus:outline-none"
+              className="w-full rounded-[12px] border border-line bg-panel-2 py-2.5 pl-[38px] pr-2 text-[0.92rem] text-text-primary placeholder:text-text-muted-2 focus:border-line-strong focus:outline-none"
             />
           </label>
           <div role="radiogroup" aria-label={t.levelAria} className="inline-flex self-start rounded-[12px] border border-line bg-panel-2 p-1">

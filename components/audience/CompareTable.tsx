@@ -6,7 +6,8 @@ export type CompareRow = { label: string; usual: string; ours: string };
 export type CompareTableProps = {
   title: string;
   rows: CompareRow[];
-  headers?: { usual: string; ours: string };
+  /** Column headings, in the page's language. */
+  headers: { usual: string; ours: string };
   /** Colour of the Study Brew column. Default teal. */
   accent?: Accent;
 };
@@ -15,7 +16,7 @@ export type CompareTableProps = {
 export default function CompareTable({
   title,
   rows,
-  headers = { usual: "The usual way", ours: "With Study Brew" },
+  headers,
   accent = "teal",
 }: CompareTableProps) {
   const a = ACCENT[accent];
@@ -27,7 +28,7 @@ export default function CompareTable({
         <table className="w-full border-collapse text-left text-[0.95rem]">
           <thead>
             <tr className="border-b border-line text-[0.74rem] font-semibold uppercase tracking-[0.1em]">
-              <th className="w-[26%] px-6 py-4" aria-label="Task" />
+              <th className="w-[26%] px-6 py-4" aria-label={title} />
               <th scope="col" className="px-6 py-4 text-text-muted-2">{headers.usual}</th>
               <th scope="col" className={`${a.wash} px-6 py-4 ${a.text}`}>{headers.ours}</th>
             </tr>

@@ -25,7 +25,7 @@ export default function BenefitGrid({ title, items, label }: BenefitGridProps) {
       <ul className={`mt-9 grid gap-4 sm:grid-cols-2 ${items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         {items.map((b) => (
           <li key={b.word} className={CARD}>
-            <span className={`text-[1.7rem] font-bold leading-none tracking-[-0.03em] ${ACCENT[b.color].text}`}>{b.word}</span>
+            <span className={`text-[1.7rem] font-bold leading-[1.1] tracking-[-0.03em] hyphens-auto break-words [hyphenate-limit-chars:14_5_5] ${ACCENT[b.color].text}`}>{b.word}</span>
             <h3 className="mt-4 text-[1.05rem]">{b.title}</h3>
             <p className="mt-1.5 text-[0.88rem] leading-[1.6] text-text-muted">{b.body}</p>
           </li>

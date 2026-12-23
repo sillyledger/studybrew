@@ -319,7 +319,7 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
                 {t.allCharacters}
               </Link>
             </div>
-            <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((c) => {
                 const d = getDict(locale).characterDetails[c.slug as keyof ReturnType<typeof getDict>["characterDetails"]] as { role?: string } | undefined;
                 return (
@@ -330,15 +330,15 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
                     >
                       <PortraitAvatar character={c} size="h-14 w-14 shrink-0 rounded-full text-[1.4rem]" />
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                           <span className="text-[1rem] font-bold">{c.name}</span>
                           {c.comingSoon && (
-                            <span className="rounded-full border border-line-strong px-2 py-0.5 text-[0.66rem] font-medium leading-none text-text-muted-2">
+                            <span className="whitespace-nowrap rounded-full border border-line-strong px-2 py-0.5 text-[0.66rem] font-medium leading-none text-text-muted-2">
                               {isChineseLocale(locale) ? t.comingSoon : locale === "nl" || locale === "de" || locale === "fr" || locale === "ko" || locale === "ja" || locale === "es" ? comingSoonPillIn(c, t) : comingSoonPill(c)}
                             </span>
                           )}
                         </div>
-                        <div className="truncate text-[0.82rem] text-text-muted">{d?.role ?? c.role}</div>
+                        <div className="text-[0.82rem] leading-[1.4] text-text-muted">{d?.role ?? c.role}</div>
                       </div>
                       <span aria-hidden="true" className="text-text-muted-2 transition-colors group-hover:text-teal">
                         →

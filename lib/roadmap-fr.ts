@@ -19,6 +19,7 @@ export const FR_ROADMAP_COPY: Record<string, string> = {
   "Simplified Chinese": "Chinois simplifié",
   "The site and app, with Chinese meanings on tap.": "Le site et l’appli, avec la traduction en chinois quand tu touches un mot.",
   "Dec 12": "12 déc.",
+  "Dec 2": "2 déc.",
   "Dec 10": "10 déc.",
   "Dec 24, 2026": "24 déc. 2026",
   "● Brewing now": "● En préparation",

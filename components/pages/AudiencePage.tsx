@@ -67,9 +67,6 @@ export default async function AudiencePage({ locale, slug }: { locale: Locale; s
   const faq = p.faq.map((item: any) =>
     item.link ? { ...item, link: { ...item.link, href: localizeHref(locale, item.link.href) } } : item
   );
-  const compareHeaders =
-    "compareHeaders" in t && t.compareHeaders ? t.compareHeaders : undefined;
-
   let heroChildren: React.ReactNode;
   let heroActions: React.ReactNode | undefined;
   let heroAccent: Accent | undefined;
@@ -104,12 +101,13 @@ export default async function AudiencePage({ locale, slug }: { locale: Locale; s
         title={p.player.title}
         meta={p.player.meta}
         chips={p.player.chips}
+        labels={{ play: dict.product.demo.player.ariaPlay, pause: dict.product.demo.player.ariaPause, progress: dict.product.demo.player.ariaPosition }}
         cast={storyValleyCast.map((c) => ({ slug: c.slug, name: c.name }))}
       />
     );
   } else if (slug === "students") {
     heroAccent = "blue";
-    heroChildren = <StudyPipeline />;
+    heroChildren = <StudyPipeline text={dict.pictureLabels.student} />;
     secondary = { href: localizeHref(locale, p.secondary.href), label: p.secondary.label };
   } else {
     heroSoon = true;
@@ -148,7 +146,7 @@ export default async function AudiencePage({ locale, slug }: { locale: Locale; s
             label={p.previewLabel}
             note={<span className="text-[0.76rem] font-semibold text-yellow">{p.previewNote}</span>}
           >
-            <TutorBoard />
+            <TutorBoard locale={locale} />
           </AppWindowDemo>
         )}
 
@@ -169,7 +167,7 @@ export default async function AudiencePage({ locale, slug }: { locale: Locale; s
         <CompareTable
           accent={COMPARE_ACCENT[slug]}
           title={t.compareTitle}
-          headers={compareHeaders}
+          headers={t.compareHeaders}
           rows={t.compareRows}
         />
 

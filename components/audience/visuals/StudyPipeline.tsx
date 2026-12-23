@@ -4,11 +4,13 @@
 // fills when the row scrolls into view. Vertical on phones.
 
 import { FileIcon, PencilIcon, BookmarkIcon, CupIcon } from "@/components/Icons";
+import { fmt } from "@/lib/i18n/helpers";
+import type { Dict } from "@/lib/i18n/en";
 import { useInView } from "./useInView";
 
 const CARD = "relative z-10 flex flex-col rounded-[14px] border border-line bg-panel-2 p-4";
 
-export default function StudyPipeline() {
+export default function StudyPipeline({ text }: { text: Dict["pictureLabels"]["student"] }) {
   const [ref, on] = useInView<HTMLOListElement>();
   const steps = [
     {
@@ -16,7 +18,7 @@ export default function StudyPipeline() {
       body: (
         <>
           <span className="block truncate text-[0.88rem] font-semibold">Biology_Unit3.pdf</span>
-          <span className="mt-0.5 block text-[0.76rem] text-text-muted">pages 12 to 20</span>
+          <span className="mt-0.5 block text-[0.76rem] text-text-muted">{fmt(text.pages, { a: 12, b: 20 })}</span>
         </>
       ),
     },
@@ -37,7 +39,7 @@ export default function StudyPipeline() {
       body: (
         <>
           <span className="block text-[1.4rem] font-bold leading-none text-blue">14</span>
-          <span className="mt-1 block text-[0.78rem] text-text-muted">words saved</span>
+          <span className="mt-1 block text-[0.78rem] text-text-muted">{text.wordsSaved}</span>
         </>
       ),
     },
@@ -45,8 +47,8 @@ export default function StudyPipeline() {
       icon: <CupIcon className="h-4 w-4" />,
       body: (
         <>
-          <span className="block text-[0.88rem] font-semibold">Review</span>
-          <span className="mt-0.5 block text-[0.76rem] text-text-muted">5 minutes</span>
+          <span className="block text-[0.88rem] font-semibold">{text.review}</span>
+          <span className="mt-0.5 block text-[0.76rem] text-text-muted">{fmt(text.minutes, { n: 5 })}</span>
         </>
       ),
     },

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import FlashcardDeckPage from "@/components/pages/FlashcardDeckPage";
 import { getCategory } from "@/app/(en)/flashcards/english/data";
-import { getDict } from "@/lib/i18n";
+import { getDict, withSuffix } from "@/lib/i18n";
 import { pageAlternates } from "@/lib/i18n/metadata";
 
 interface Props {
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${category.name}${t.deckMetaSuffix}`,
+    title: withSuffix(category.name, t.deckMetaSuffix),
     description: category.description,
     alternates: pageAlternates(`/flashcards/english/${slug}`),
   };

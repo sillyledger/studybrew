@@ -977,6 +977,10 @@ export const ja: Dict = {
         }
       ],
       "compareTitle": "4つの​アプリか、​ひとつの​アプリか",
+      "compareHeaders": {
+        "usual": "いつもの方法",
+        "ours": "Study Brewなら"
+      },
       "compareRows": [
         {
           "label": "単語を調べる",
@@ -1675,7 +1679,7 @@ export const ja: Dict = {
     "listenRead": "▶ 聴く・読む",
     "moreWith": "{name}の​ほかの​ストーリー",
     "searchStories": "ストーリーを検索",
-    "searchPlaceholder": "タイトル、登場人物、単語で検索",
+    "searchPlaceholder": "タイトル、登場人物、単語",
     "levelAria": "レベル",
     "storiesAria": "ストーリー",
     "allLevels": "すべてのレベル",
@@ -1884,8 +1888,8 @@ export const ja: Dict = {
         {
           "label": "スターターデッキ",
           "values": [
-            "全員",
-            "全員"
+            "すべて",
+            "すべて"
           ]
         },
         {
@@ -1972,8 +1976,8 @@ export const ja: Dict = {
         {
           "label": "インポートの種類",
           "values": [
-            "全員",
-            "全員"
+            "すべて",
+            "すべて"
           ]
         },
         {
@@ -2292,7 +2296,7 @@ export const ja: Dict = {
         "search": "単語を検索",
         "export": "エクスポート",
         "filters": [
-          "全員",
+          "すべて",
           "新しい",
           "学習中",
           "覚えた"
@@ -3168,8 +3172,8 @@ export const ja: Dict = {
         "plans": [
           {
             "label": "ストーリー、読みもの、練習",
-            "free": "全員",
-            "plus": "全員"
+            "free": "すべて",
+            "plus": "すべて"
           },
           {
             "label": "毎日の復習",
@@ -3377,7 +3381,7 @@ export const ja: Dict = {
       "intro": "ネイティブスピーカーも子どものころからつまずいてきた、定番の英語の早口言葉30本です。ゆっくりはじめて、3回読んだら、速くしてみましょう。",
       "filterLabel": "難しさで絞り込む",
       "filters": {
-        "all": "全員",
+        "all": "すべて",
         "easy": "かんたん",
         "medium": "ふつう",
         "hard": "難しい"
@@ -3528,5 +3532,33 @@ export const ja: Dict = {
     "invalidHeading": "この​リンクは​無効か、​期限が​切れています",
     "invalidBody": "確認用のリンクは、48時間で期限が切れます。",
     "invalidLink": "もう一度試す"
+  },
+  "pictureLabels": {
+    "beta": {
+      "settings": "設定",
+      "account": "アカウント",
+      "plan": "プラン",
+      "haveCode": "コードをお持ちですか？",
+      "redeem": "適用"
+    },
+    "tutor": {
+      "classes": "クラス",
+      "class": "3B組",
+      "students": "生徒{n}人",
+      "private": "個人レッスン",
+      "group": "土曜グループ",
+      "lessonWords": "レッスン{n}の単語",
+      "send": "復習に送る",
+      "sharedDeck": "共有デッキ",
+      "unitWords": "ユニット{n}の単語",
+      "cards": "{n}枚"
+    },
+    "student": {
+      "pages": "{a}〜{b}ページ",
+      "wordsSaved": "保存した単語",
+      "review": "復習",
+      "minutes": "{n}分"
+    },
+    "pdfPages": "{n}ページ"
   }
 };

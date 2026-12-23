@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Cup from "@/components/Cup";
 import { BookIcon, BookmarkIcon, CupIcon, FolderIcon, HeadphonesIcon, HomeIcon } from "@/components/Icons";
-import { getDict, type Locale } from "@/lib/i18n";
+import { fmt, getDict, type Locale } from "@/lib/i18n";
 
 type Entry = { word: string; pos: string; def: string };
 
@@ -46,7 +46,8 @@ const NAV = [
 ];
 
 export default function TapWordDemo({ locale = "en" }: { locale?: Locale }) {
-  const t = getDict(locale).product.demo.tapWord;
+  const demo = getDict(locale).product.demo;
+  const t = demo.tapWord;
   const [open, setOpen] = useState<string | null>(null);
   const [saved, setSaved] = useState<string[]>([]); // newest first
   const [pos, setPos] = useState({ left: 0, top: 0 });
@@ -151,7 +152,7 @@ export default function TapWordDemo({ locale = "en" }: { locale?: Locale }) {
                   }}
                   type="button"
                   aria-expanded={on}
-                  aria-label={`${WORDS[key].word}: show meaning`}
+                  aria-label={fmt(demo.review.showMeaningAria, { word: WORDS[key].word })}
                   onClick={() => setOpen(on ? null : key)}
                   className={`rounded px-0.5 leading-[1.3] transition-colors ${
                     on ? "bg-teal/20 text-teal" : "hover:bg-teal-tint"
@@ -167,7 +168,7 @@ export default function TapWordDemo({ locale = "en" }: { locale?: Locale }) {
             <div
               ref={cardRef}
               role="dialog"
-              aria-label={`Meaning of ${entry.word}`}
+              aria-label={entry.word}
               className="home-pop absolute z-10 w-[min(280px,100%)] rounded-[12px] border border-line-strong bg-panel p-3.5 text-left leading-normal shadow-[0_18px_40px_-16px_rgba(0,0,0,0.7)]"
               style={{ left: pos.left, top: pos.top }}
             >
@@ -198,7 +199,7 @@ export default function TapWordDemo({ locale = "en" }: { locale?: Locale }) {
           <Cup
             id="tap-demo-cup"
             fraction={Math.min(count, CUP_FULL_AT) / CUP_FULL_AT}
-            ariaLabel={`A cup with ${count} saved words`}
+            ariaLabel={`${count} ${t.wordsInCup}`}
             className="home-demo-cup w-[56px] shrink-0"
           />
           <div aria-live="polite">

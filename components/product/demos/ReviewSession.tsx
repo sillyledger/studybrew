@@ -132,7 +132,7 @@ export default function ReviewSession({ locale = "en" }: { locale?: Locale }) {
         <Cup
           id="review-demo-cup"
           fraction={i / CARDS.length}
-          ariaLabel={`Cup ${Math.round((i / CARDS.length) * 100)}% full`}
+          ariaLabel={`${i} / ${CARDS.length} ${t.reviewedToday}`}
           className="home-demo-cup w-[70px] shrink-0 md:w-[110px]"
         />
         <div className="md:text-center">

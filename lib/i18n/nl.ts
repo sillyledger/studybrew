@@ -756,7 +756,7 @@ export const nl: Dict = {
         },
         {
           "q": "Is Study Brew in het Chinees?",
-          "a": "De belangrijkste pagina's van de website zijn in Vereenvoudigd Chinees: tik op 简体 in het menu om te wisselen. De app, de verhalen en de hulppagina's zijn voorlopig nog in het Engels. Een Chinese app en Chinese betekenissen staan op de roadmap.",
+          "a": "Ja. De website en de app zijn er allebei in vereenvoudigd en traditioneel Chinees. Wissel met de taalknop in het menu. Tik je op een woord, dan zie je ook de Chinese betekenis. De verhalen blijven in het Engels. Wat er nog komt, staat op de roadmap.",
           "link": {
             "href": "/roadmap",
             "label": "de roadmap"
@@ -977,6 +977,10 @@ export const nl: Dict = {
         }
       ],
       "compareTitle": "Vier apps, of één.",
+      "compareHeaders": {
+        "usual": "Zoals het meestal gaat",
+        "ours": "Met Study Brew"
+      },
       "compareRows": [
         {
           "label": "Een woord opzoeken",
@@ -1675,7 +1679,7 @@ export const nl: Dict = {
     "listenRead": "▶ Luisteren en lezen",
     "moreWith": "Meer met {name}",
     "searchStories": "Verhalen zoeken",
-    "searchPlaceholder": "Zoek een titel, personage of woord",
+    "searchPlaceholder": "Titel, personage of woord",
     "levelAria": "Niveau",
     "storiesAria": "Verhalen",
     "allLevels": "Alle niveaus",
@@ -1771,7 +1775,7 @@ export const nl: Dict = {
     "relatedFallback": "Past goed bij",
     "hub": {
       "metaTitle": "Functies | Study Brew",
-      "metaDescription": "Alles in Study Brew: tik op een woord, de woordenlijst, notities en importeren, woorden en herhaling, flashcards, en verhalen en leesteksten.",
+      "metaDescription": "Alles in Study Brew: tik op een woord, het woordenboek, notities en importeren, woorden en herhaling, flashcards, en verhalen en leesteksten.",
       "title": "Alles in Study Brew",
       "line": "Zes tools om Engelse woorden te lezen, opslaan en houden.",
       "learnMore": "Meer weten →",
@@ -1779,11 +1783,11 @@ export const nl: Dict = {
       "ctaSub": "Gratis beginnen."
     },
     "dictionary": {
-      "metaTitle": "Woordenlijst | Study Brew",
-      "metaDescription": "De eigen woordenlijst van Study Brew, gevormd door leerders: een eenvoudige en een uitgebreide betekenis per woord, en de betekenissen die leerders het vaakst kiezen staan bovenaan. Niets wordt live gegenereerd.",
-      "eyebrow": "Woordenlijst",
-      "title": "Een woordenlijst gevormd door leerders.",
-      "lead": "Study Brew bouwt zijn eigen woordenlijst. Betekenissen worden nooit ter plekke verzonnen, en degene die leerders het vaakst kiezen schuiven naar boven.",
+      "metaTitle": "Woordenboek | Study Brew",
+      "metaDescription": "Het eigen woordenboek van Study Brew, gevormd door leerders: een eenvoudige en een uitgebreide betekenis per woord, en de betekenissen die leerders het vaakst kiezen staan bovenaan. Niets wordt live gegenereerd.",
+      "eyebrow": "Woordenboek",
+      "title": "Een woordenboek gevormd door leerders.",
+      "lead": "Study Brew bouwt zijn eigen woordenboek. Betekenissen worden nooit ter plekke verzonnen, en degene die leerders het vaakst kiezen schuiven naar boven.",
       "secondary": "Probeer het voorbeeld",
       "tags": [
         "Eenvoudige en uitgebreide betekenissen",
@@ -2173,7 +2177,7 @@ export const nl: Dict = {
           },
           {
             "name": "Uitgebreid",
-            "text": "De volledige woordenlijst."
+            "text": "Het volledige woordenboek."
           }
         ]
       },
@@ -2191,7 +2195,7 @@ export const nl: Dict = {
             "name": "Uitgebreid",
             "tag": null,
             "points": [
-              "Betekenissen uit de volledige woordenlijst.",
+              "Betekenissen uit het volledige woordenboek.",
               "Meer detail en meer betekenissen om uit te kiezen."
             ]
           }
@@ -2477,8 +2481,8 @@ export const nl: Dict = {
       "metaTitle": "Hulp | Study Brew",
       "metaDescription": "Korte gidsen voor notities, woorden, herhaling, verhalen en je account, met voorbeelden van waar alles in de app zit.",
       "heroEyebrow": "Helpcentrum",
-      "heroTitle1": "Waarmee kunnen we je ",
-      "heroTitle2": "helpen?",
+      "heroTitle1": "Waarmee kunnen ",
+      "heroTitle2": "we je helpen?",
       "heroIntro": "Kies een onderwerp en zie de antwoorden in context, met kleine voorbeelden van waar alles in de app zit.",
       "chips": {
         "import": "Een notitie importeren",
@@ -2986,7 +2990,7 @@ export const nl: Dict = {
         "menu": [
           {
             "title": "Betekenis wijzigen:",
-            "body": "kies een andere betekenis uit de woordenlijst"
+            "body": "kies een andere betekenis uit het woordenboek"
           },
           {
             "title": "Naar een stapel verplaatsen",
@@ -3528,5 +3532,33 @@ export const nl: Dict = {
     "invalidHeading": "Deze link is ongeldig of verlopen.",
     "invalidBody": "Bevestigingslinks verlopen na 48 uur.",
     "invalidLink": "Opnieuw proberen"
+  },
+  "pictureLabels": {
+    "beta": {
+      "settings": "Instellingen",
+      "account": "Account",
+      "plan": "Abonnement",
+      "haveCode": "Heb je een code?",
+      "redeem": "Toepassen"
+    },
+    "tutor": {
+      "classes": "Klassen",
+      "class": "Klas 3B",
+      "students": "{n} leerlingen",
+      "private": "privé",
+      "group": "Zaterdaggroep",
+      "lessonWords": "Woorden van les {n}",
+      "send": "Naar herhaling sturen",
+      "sharedDeck": "Gedeelde stapel",
+      "unitWords": "Woorden van unit {n}",
+      "cards": "{n} kaarten"
+    },
+    "student": {
+      "pages": "pagina's {a} tot {b}",
+      "wordsSaved": "woorden opgeslagen",
+      "review": "Herhalen",
+      "minutes": "{n} minuten"
+    },
+    "pdfPages": "{n} pagina's"
   }
 };

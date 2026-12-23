@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import { getDict } from "@/lib/i18n";
+import { notFoundMetadata } from "@/lib/i18n/metadata";
+
+export const metadata: Metadata = notFoundMetadata("nl");
 
 // The 404 page for URLs under /nl-tw that don't exist (shown by the catch-all page next to this file).
 export default function NotFound() {

@@ -227,7 +227,7 @@ export function TappableText({ children, canSave = true, locale = "en" }: { chil
               {def.es}
             </p>
           )}
-          <div className="mt-3.5 flex gap-2">
+          <div className="mt-3.5 flex flex-wrap gap-2">
             {save && def && (
               <button
                 type="button"
@@ -235,7 +235,7 @@ export function TappableText({ children, canSave = true, locale = "en" }: { chil
                   save({ word: open.key, meaning: def.meaning });
                   close();
                 }}
-                className="inline-flex h-9 items-center rounded-[10px] bg-accent px-3.5 text-[0.82rem] font-semibold text-teal-ink hover:opacity-90"
+                className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-[10px] bg-accent px-3.5 text-[0.82rem] font-semibold text-teal-ink hover:opacity-90"
               >
                 {isSaved ? t.saved : t.saveWord}
               </button>
@@ -243,7 +243,7 @@ export function TappableText({ children, canSave = true, locale = "en" }: { chil
             <button
               type="button"
               onClick={close}
-              className="inline-flex h-9 items-center rounded-[10px] border border-line-strong px-3.5 text-[0.82rem] font-semibold text-text-primary hover:bg-panel-hover"
+              className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-[10px] border border-line-strong px-3.5 text-[0.82rem] font-semibold text-text-primary hover:bg-panel-hover"
             >
               {t.close}
             </button>

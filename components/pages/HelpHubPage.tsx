@@ -365,7 +365,7 @@ export default function HelpHubPage({ locale }: { locale: Locale }) {
                       </span>
                       <h3 className="text-[0.94rem] font-bold tracking-[-0.02em]">{topic.title}</h3>
                       <p className="mb-0 mt-1 min-h-[3.4em] text-[0.78rem] leading-[1.45] text-text-muted">{topic.body}</p>
-                      <div className="mt-3 h-[78px] overflow-hidden rounded-[9px] border border-line bg-panel p-2.5">
+                      <div className="mt-3 min-h-[84px] overflow-hidden rounded-[9px] border border-line bg-panel p-2.5">
                         <TopicDemo kind={topic.demo} text={t.demo} locale={locale} />
                       </div>
                       <span className="mt-3 inline-flex gap-1.5 text-[0.74rem] font-semibold text-teal">

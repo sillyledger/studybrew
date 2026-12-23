@@ -32,7 +32,7 @@ export default function AppMerge({
   const [merged, setMerged] = useState(true);
   return (
     <div>
-      <div className="grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)]">
+      <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)]">
         <ul className="grid gap-3 sm:grid-cols-2">
           {apps.map(({ icon, name, line }) => (
             <li
@@ -44,7 +44,7 @@ export default function AppMerge({
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-panel-hover text-text-muted">
                 {icon}
               </span>
-              <span className="min-w-0">
+              <span className="min-w-0 hyphens-auto break-words [hyphenate-limit-chars:14_5_5]">
                 <span className="block text-[0.92rem] font-bold">{name}</span>
                 <span className="mt-0.5 block text-[0.8rem] leading-[1.45] text-text-muted">{line}</span>
               </span>
@@ -53,7 +53,7 @@ export default function AppMerge({
         </ul>
 
         <div className="flex justify-center text-teal" aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="h-8 w-8 rotate-90 md:rotate-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 24 24" className="h-8 w-8 rotate-90 lg:rotate-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 12h16M14 6l6 6-6 6" />
           </svg>
         </div>
@@ -83,7 +83,7 @@ export default function AppMerge({
         </div>
       </div>
 
-      <div role="radiogroup" aria-label="Compare" className="mx-auto mt-8 flex w-fit rounded-[12px] border border-line bg-panel-2 p-1">
+      <div role="radiogroup" aria-label={`${labels.apps} / ${labels.merged}`} className="mx-auto mt-8 flex w-fit rounded-[12px] border border-line bg-panel-2 p-1">
         {[
           { on: false, label: labels.apps },
           { on: true, label: labels.merged },

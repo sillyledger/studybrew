@@ -756,7 +756,7 @@ export const de: Dict = {
         },
         {
           "q": "Gibt es Study Brew auf Chinesisch?",
-          "a": "Die wichtigsten Seiten der Website gibt es auf vereinfachtem Chinesisch: Tippe im Menü auf 简体, um zu wechseln. Die App, die Geschichten und die Hilfeseiten sind vorerst noch auf Englisch. Eine chinesische App und chinesische Wortbedeutungen stehen auf der Roadmap.",
+          "a": "Ja. Die Website und die App gibt es auf vereinfachtem und traditionellem Chinesisch. Wechsle über die Sprachauswahl im Menü. Wenn du auf ein Wort tippst, siehst du auch die chinesische Bedeutung. Die Geschichten bleiben auf Englisch. Was als Nächstes kommt, siehst du auf der Roadmap.",
           "link": {
             "href": "/roadmap",
             "label": "der Roadmap"
@@ -977,6 +977,10 @@ export const de: Dict = {
         }
       ],
       "compareTitle": "Vier Apps oder eine.",
+      "compareHeaders": {
+        "usual": "Wie es meistens läuft",
+        "ours": "Mit Study Brew"
+      },
       "compareRows": [
         {
           "label": "Ein Wort nachschlagen",
@@ -1675,7 +1679,7 @@ export const de: Dict = {
     "listenRead": "▶ Hören & lesen",
     "moreWith": "Mehr mit {name}",
     "searchStories": "Geschichten suchen",
-    "searchPlaceholder": "Suche Titel, Figur oder Wort",
+    "searchPlaceholder": "Titel, Figur oder Wort",
     "levelAria": "Niveau",
     "storiesAria": "Geschichten",
     "allLevels": "Alle Niveaus",
@@ -3528,5 +3532,33 @@ export const de: Dict = {
     "invalidHeading": "Dieser Link ist ungültig oder abgelaufen.",
     "invalidBody": "Bestätigungslinks laufen nach 48 Stunden ab.",
     "invalidLink": "Nochmal versuchen"
+  },
+  "pictureLabels": {
+    "beta": {
+      "settings": "Einstellungen",
+      "account": "Konto",
+      "plan": "Tarif",
+      "haveCode": "Hast du einen Code?",
+      "redeem": "Anwenden"
+    },
+    "tutor": {
+      "classes": "Klassen",
+      "class": "Klasse 3B",
+      "students": "{n} Lernende",
+      "private": "Einzelunterricht",
+      "group": "Samstagsgruppe",
+      "lessonWords": "Wörter aus Stunde {n}",
+      "send": "In die Wiederholung",
+      "sharedDeck": "Gemeinsamer Stapel",
+      "unitWords": "Wörter aus Unit {n}",
+      "cards": "{n} Karten"
+    },
+    "student": {
+      "pages": "Seiten {a} bis {b}",
+      "wordsSaved": "Wörter gespeichert",
+      "review": "Wiederholen",
+      "minutes": "{n} Minuten"
+    },
+    "pdfPages": "{n} Seiten"
   }
 };

@@ -29,6 +29,7 @@ export const KO_ROADMAP_COPY: Record<string, string> = {
   "Simplified Chinese": "중국어 간체",
   "The site and app, with Chinese meanings on tap.": "사이트와 앱에서 쓸 수 있고, 단어를 누르면 중국어 뜻이 나와요.",
   "Dec 12": "12월 12일",
+  "Dec 2": "12월 2일",
   "Dec 10": "12월 10일",
   "Dec 24, 2026": "2026년 12월 24일",
   "● Brewing now": "● 내리는 중",

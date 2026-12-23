@@ -508,7 +508,7 @@ export const en = {
         },
         {
           q: "Is Study Brew in Chinese?",
-          a: "The main pages of the website are in Simplified Chinese: tap 中 in the menu to switch. The app, the stories and the help pages are still in English for now. A Chinese app and Chinese word meanings are on the roadmap.",
+          a: "Yes. The website and the app are both in Simplified and Traditional Chinese. Switch with the language button in the menu. When you tap a word, you see its Chinese meaning too. The stories stay in English. See what's next on the roadmap.",
           link: { href: "/roadmap", label: "the roadmap" },
         },
         { q: "Can I listen without Spotify?", a: "Yes. Play every story on the site, or on 小宇宙." },
@@ -699,6 +699,10 @@ export const en = {
         }
       ],
       "compareTitle": "Four apps, or one.",
+      "compareHeaders": {
+        "usual": "The usual way",
+        "ours": "With Study Brew"
+      },
       "compareRows": [
         {
           "label": "Look up a word",
@@ -1388,7 +1392,7 @@ export const en = {
     "listenRead": "\u25b6 Listen & read",
     "moreWith": "More with {name}",
     "searchStories": "Search stories",
-    "searchPlaceholder": "Search a title, character or word",
+    "searchPlaceholder": "Title, character or word",
     "levelAria": "Level",
     "storiesAria": "Stories",
     "allLevels": "All levels",
@@ -2689,6 +2693,30 @@ export const en = {
     "invalidHeading": "This link is invalid or has expired.",
     "invalidBody": "Confirm links expire after 48 hours.",
     "invalidLink": "Try again"
+  },
+  /** Labels inside the preview pictures (beta steps, tutor board, student steps, PDF panel). */
+  pictureLabels: {
+    beta: {
+      settings: "Settings",
+      account: "Account",
+      plan: "Plan",
+      haveCode: "Have a code?",
+      redeem: "Redeem",
+    },
+    tutor: {
+      classes: "Classes",
+      class: "Class 3B",
+      students: "{n} students",
+      private: "private",
+      group: "Saturday group",
+      lessonWords: "Lesson {n} words",
+      send: "Send to review",
+      sharedDeck: "Shared deck",
+      unitWords: "Unit {n} words",
+      cards: "{n} cards",
+    },
+    student: { pages: "pages {a} to {b}", wordsSaved: "words saved", review: "Review", minutes: "{n} minutes" },
+    pdfPages: "{n} pages",
   },
 };
 

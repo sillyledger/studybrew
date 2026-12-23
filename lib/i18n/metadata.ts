@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getDict } from "./index";
+import { getDict, withSuffix } from "./index";
 import { isPublicLocale, languageAlternates, localizedPath, type Locale } from "./config";
 
 /** The site-wide metadata of a root layout (title, description, share defaults). */
@@ -39,4 +39,9 @@ export function pageAlternates(path: string, self?: Locale): NonNullable<Metadat
     ...(self ? { canonical: localizedPath(self, path) } : {}),
     languages: languageAlternates(path),
   };
+}
+
+/** The browser title of a 404 page, in the page's language. */
+export function notFoundMetadata(locale: Locale): Metadata {
+  return { title: withSuffix(getDict(locale).notFound.title, "| Study Brew") };
 }

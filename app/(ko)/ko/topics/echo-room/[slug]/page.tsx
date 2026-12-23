@@ -3,7 +3,7 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import EchoRoomEpisodePage from "@/components/pages/EchoRoomEpisodePage";
 import { getEchoRoomEpisode } from "@/lib/echo-room";
-import { getDict } from "@/lib/i18n";
+import { getDict, withSuffix } from "@/lib/i18n";
 import { pageAlternates } from "@/lib/i18n/metadata";
 
 // Rendered per request, like the story pages: the app's API (CDN-cached for
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!story) return { title: t.episodeNotFound };
   // The app sends the Studio teaser (the SEO description); the title gets the show name.
   return {
-    title: `${story.title}${t.episodeMetaSuffix}`,
+    title: withSuffix(story.title, t.episodeMetaSuffix),
     description: story.teaser?.trim() || t.episodeDescription,
     alternates: pageAlternates(`/topics/echo-room/${slug}`, "ko"),
   };

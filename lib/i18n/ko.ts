@@ -756,7 +756,7 @@ export const ko: Dict = {
         },
         {
           "q": "Study Brew를 중국어로 쓸 수 있나요?",
-          "a": "네. 언어 메뉴에서 简体를 누르면 웹사이트와 앱이 중국어 간체로 바뀌고, 단어를 누르면 중국어 뜻도 나와요. 이야기는 영어예요. 앞으로의 계획은 로드맵에서 볼 수 있어요.",
+          "a": "네. 웹사이트와 앱 모두 중국어 간체와 번체로 쓸 수 있어요. 메뉴의 언어 버튼에서 바꾸세요. 단어를 누르면 중국어 뜻도 나와요. 이야기는 영어 그대로예요. 앞으로의 계획은 로드맵에서 볼 수 있어요.",
           "link": {
             "href": "/roadmap",
             "label": "로드맵"
@@ -977,6 +977,10 @@ export const ko: Dict = {
         }
       ],
       "compareTitle": "앱 네 개, 아니면 하나.",
+      "compareHeaders": {
+        "usual": "보통 하는 방법",
+        "ours": "Study Brew에서는"
+      },
       "compareRows": [
         {
           "label": "단어 찾기",
@@ -1675,7 +1679,7 @@ export const ko: Dict = {
     "listenRead": "▶ 듣고 읽기",
     "moreWith": "{name}의 다른 이야기",
     "searchStories": "이야기 검색",
-    "searchPlaceholder": "제목, 등장인물, 단어로 검색",
+    "searchPlaceholder": "제목, 등장인물, 단어",
     "levelAria": "레벨",
     "storiesAria": "이야기",
     "allLevels": "모든 레벨",
@@ -3528,5 +3532,33 @@ export const ko: Dict = {
     "invalidHeading": "올바르지 않거나 만료된 링크예요.",
     "invalidBody": "확인 링크는 48시간이 지나면 만료돼요.",
     "invalidLink": "다시 시도"
+  },
+  "pictureLabels": {
+    "beta": {
+      "settings": "설정",
+      "account": "계정",
+      "plan": "요금제",
+      "haveCode": "코드가 있으세요?",
+      "redeem": "적용"
+    },
+    "tutor": {
+      "classes": "반",
+      "class": "3B반",
+      "students": "학생 {n}명",
+      "private": "일대일",
+      "group": "토요일 그룹",
+      "lessonWords": "{n}과 단어",
+      "send": "복습으로 보내기",
+      "sharedDeck": "함께 쓰는 단어장",
+      "unitWords": "{n}단원 단어",
+      "cards": "카드 {n}장"
+    },
+    "student": {
+      "pages": "{a}~{b}쪽",
+      "wordsSaved": "저장한 단어",
+      "review": "복습",
+      "minutes": "{n}분"
+    },
+    "pdfPages": "{n}쪽"
   }
 };

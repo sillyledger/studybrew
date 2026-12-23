@@ -11,6 +11,8 @@ export type KidsPlayerProps = {
   cast: { slug: string; name: string }[];
   meta: string;
   chips: string[];
+  /** Names of the controls for screen readers. */
+  labels: { play: string; pause: string; progress: string };
   /** Length in seconds for the pretend timer. */
   length?: number;
 };
@@ -22,7 +24,7 @@ const STARS = [
 
 const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-export default function KidsPlayer({ title, cast, meta, chips, length = 240 }: KidsPlayerProps) {
+export default function KidsPlayer({ title, cast, meta, chips, labels, length = 240 }: KidsPlayerProps) {
   const [playing, setPlaying] = useState(false);
   const [pos, setPos] = useState(0);
 
@@ -65,7 +67,7 @@ export default function KidsPlayer({ title, cast, meta, chips, length = 240 }: K
                 if (pos >= length) setPos(0);
                 setPlaying(!playing);
               }}
-              aria-label={playing ? "Pause" : "Play"}
+              aria-label={playing ? labels.pause : labels.play}
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-teal text-teal-ink transition-opacity hover:opacity-90"
             >
               {playing ? (
@@ -84,7 +86,7 @@ export default function KidsPlayer({ title, cast, meta, chips, length = 240 }: K
               <div className="mt-0.5 text-[0.78rem] text-yellow">{meta}</div>
             </div>
           </div>
-          <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={length} aria-valuenow={Math.round(pos)}>
+          <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label={labels.progress} aria-valuemin={0} aria-valuemax={length} aria-valuenow={Math.round(pos)}>
             <div className="h-full rounded-full bg-yellow" style={{ width: `${(pos / length) * 100}%` }} />
           </div>
           <div className="mt-1.5 flex justify-between text-[0.7rem] tabular-nums text-cream/60">

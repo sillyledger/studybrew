@@ -29,6 +29,7 @@ export const JA_ROADMAP_COPY: Record<string, string> = {
   "Simplified Chinese": "簡体字中国語",
   "The site and app, with Chinese meanings on tap.": "サイトとアプリで使えます。単語をタップすると、中国語の意味が表示されます。",
   "Dec 12": "12月12日",
+  "Dec 2": "12月2日",
   "Dec 10": "12月10日",
   "Dec 24, 2026": "2026年12月24日",
   "● Brewing now": "● ドリップ中",

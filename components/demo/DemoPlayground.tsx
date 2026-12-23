@@ -207,7 +207,7 @@ export default function DemoPlayground({ locale, text }: { locale: Locale; text:
       {/* The app */}
       <section
         aria-label={text.appAria}
-        className="mt-6 overflow-clip rounded-[22px] border border-line-strong bg-background text-left md:grid md:grid-cols-[216px_minmax(0,1fr)]"
+        className="mt-6 overflow-clip rounded-[22px] border border-line-strong bg-background text-left md:grid md:grid-cols-[228px_minmax(0,1fr)]"
       >
         <nav aria-label={text.navAria} className="min-w-0 border-b border-line bg-panel-2 md:border-b-0 md:border-r md:px-3.5 md:py-5">
           <div className="hidden items-center gap-2.5 px-2 pb-5 text-[0.9rem] font-bold md:flex">
@@ -384,7 +384,7 @@ function NavItem({
   count?: number;
   onClick?: () => void;
 }) {
-  const base = "flex min-h-[44px] items-center gap-2.5 whitespace-nowrap rounded-lg px-3 text-[0.84rem] md:min-h-[40px]";
+  const base = "flex min-h-[44px] items-center gap-2.5 whitespace-nowrap rounded-lg px-3 text-left text-[0.84rem] md:min-h-[40px] md:whitespace-normal md:leading-[1.3]";
   const body = (
     <>
       <Icon className="hidden h-4 w-4 shrink-0 md:block" />

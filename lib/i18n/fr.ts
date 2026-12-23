@@ -756,7 +756,7 @@ export const fr: Dict = {
         },
         {
           "q": "Study Brew existe-t-il en chinois ?",
-          "a": "Les pages principales du site sont en chinois simplifié : touche 简体 dans le menu pour changer. L’appli, les histoires et les pages d’aide sont encore en anglais pour le moment. Une appli en chinois et des définitions en chinois sont sur la feuille de route.",
+          "a": "Oui. Le site et l’appli existent en chinois simplifié et en chinois traditionnel. Change de langue avec le bouton de langue du menu. Quand tu touches un mot, tu vois aussi sa traduction en chinois. Les histoires restent en anglais. Pour voir la suite, consulte la feuille de route.",
           "link": {
             "href": "/roadmap",
             "label": "la feuille de route"
@@ -977,6 +977,10 @@ export const fr: Dict = {
         }
       ],
       "compareTitle": "Quatre applis, ou une seule.",
+      "compareHeaders": {
+        "usual": "D’habitude",
+        "ours": "Avec Study Brew"
+      },
       "compareRows": [
         {
           "label": "Chercher un mot",
@@ -1675,7 +1679,7 @@ export const fr: Dict = {
     "listenRead": "▶ Écouter & lire",
     "moreWith": "D’autres histoires avec {name}",
     "searchStories": "Chercher une histoire",
-    "searchPlaceholder": "Cherche un titre, un personnage ou un mot",
+    "searchPlaceholder": "Titre, personnage ou mot",
     "levelAria": "Niveau",
     "storiesAria": "Histoires",
     "allLevels": "Tous les niveaux",
@@ -3528,5 +3532,33 @@ export const fr: Dict = {
     "invalidHeading": "Ce lien n’est pas valable ou a expiré.",
     "invalidBody": "Les liens de confirmation expirent après 48 heures.",
     "invalidLink": "Réessayer"
+  },
+  "pictureLabels": {
+    "beta": {
+      "settings": "Réglages",
+      "account": "Compte",
+      "plan": "Formule",
+      "haveCode": "Tu as un code ?",
+      "redeem": "Activer"
+    },
+    "tutor": {
+      "classes": "Classes",
+      "class": "Classe 3B",
+      "students": "{n} élèves",
+      "private": "cours particulier",
+      "group": "Groupe du samedi",
+      "lessonWords": "Mots du cours {n}",
+      "send": "Envoyer en révision",
+      "sharedDeck": "Paquet partagé",
+      "unitWords": "Mots de l’unité {n}",
+      "cards": "{n} cartes"
+    },
+    "student": {
+      "pages": "pages {a} à {b}",
+      "wordsSaved": "mots enregistrés",
+      "review": "Révision",
+      "minutes": "{n} minutes"
+    },
+    "pdfPages": "{n} pages"
   }
 };

@@ -522,7 +522,7 @@ export const zhCN: Dict = {
         },
         {
           q: "Study Brew 有中文吗？",
-          a: "网站的主要页面有简体中文：点菜单里的“中”就能切换。App、故事和帮助页面暂时还是英文。中文 App 和中文释义，已经在路线图里了。",
+          a: "是的。网站和 App 都有简体中文和繁体中文，点菜单里的语言按钮就能切换。点一下单词，还能看到中文意思。故事本身还是英文。接下来的计划可以看路线图。",
           link: { href: "/roadmap", label: "路线图" },
         },
         { q: "不用 Spotify 也能听吗？", a: "可以。你可以在网站上播放每个故事，或在小宇宙上收听。" },
@@ -706,6 +706,10 @@ export const zhCN: Dict = {
         }
       ],
       "compareTitle": "四个 App，还是一个。",
+      "compareHeaders": {
+        "usual": "平常的做法",
+        "ours": "用 Study Brew"
+      },
       "compareRows": [
         {
           "label": "查单词",
@@ -2696,5 +2700,29 @@ export const zhCN: Dict = {
     "invalidHeading": "这个链接无效或已过期。",
     "invalidBody": "确认链接 48 小时后过期。",
     "invalidLink": "再试一次"
+  },
+  /** Labels inside the preview pictures (beta steps, tutor board, student steps, PDF panel). */
+  pictureLabels: {
+    beta: {
+      settings: "设置",
+      account: "账号",
+      plan: "方案",
+      haveCode: "有兑换码？",
+      redeem: "使用",
+    },
+    tutor: {
+      classes: "班级",
+      class: "3B 班",
+      students: "{n} 位学生",
+      private: "一对一",
+      group: "周六小组",
+      lessonWords: "第 {n} 课的单词",
+      send: "送进复习",
+      sharedDeck: "共享卡组",
+      unitWords: "第 {n} 单元的单词",
+      cards: "{n} 张卡片",
+    },
+    student: { pages: "第 {a} 到 {b} 页", wordsSaved: "个单词已收藏", review: "复习", minutes: "{n} 分钟" },
+    pdfPages: "{n} 页",
   },
 };

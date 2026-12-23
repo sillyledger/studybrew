@@ -6,7 +6,7 @@ import StoryValleyEpisodePage from "@/components/pages/StoryValleyEpisodePage";
 import { getPublicStory, STORY_VALLEY_SHOW } from "@/lib/public-story";
 import { createClient } from "@/lib/supabase";
 import { storyValleyStaticParams } from "@/lib/story-page-data";
-import { getDict } from "@/lib/i18n";
+import { getDict, withSuffix } from "@/lib/i18n";
 import { pageAlternates } from "@/lib/i18n/metadata";
 
 export const revalidate = 300;
@@ -46,11 +46,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { story, post } = episode;
   const name = story?.title ?? post?.title ?? "";
   return {
-    title: post?.seo_title ? `${post.seo_title}${t.metaSuffix}` : `${name}${t.metaSuffix}`,
+    title: post?.seo_title ? withSuffix(post.seo_title, t.metaSuffix) : withSuffix(name, t.metaSuffix),
     description: t.defaultDescription,
     alternates: pageAlternates(`/stories/story-valley/${slug}`, "ko"),
     openGraph: {
-      title: `${name}${t.metaSuffix}`,
+      title: withSuffix(name, t.metaSuffix),
       description: t.defaultDescription,
       url: `https://studybrew.co/ko/stories/story-valley/${slug}`,
       siteName: "Study Brew",

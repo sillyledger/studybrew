@@ -126,7 +126,7 @@ function DropdownPanel({
 }
 
 const navLinkClass = (active: boolean) =>
-  `border-b-2 pb-1 transition-colors ${
+  `whitespace-nowrap border-b-2 pb-1 transition-colors ${
     active ? "border-teal text-teal" : "border-transparent text-text-muted hover:text-text-primary"
   }`;
 
@@ -482,7 +482,7 @@ export default function Nav() {
       className="sticky top-0 z-20 bg-background/90 backdrop-blur-md"
     >
       <div
-        className={`flex items-center justify-between gap-3 px-4 py-5 min-[360px]:px-5 min-[440px]:px-6 md:px-14 ${NAV_AT[locale].px} min-[1440px]:px-14 ${NAV_AT[locale].gap}`}
+        className={`flex items-center justify-between gap-3 px-4 py-5 min-[360px]:px-5 min-[440px]:px-6 md:px-14 ${NAV_AT[locale].px} ${NAV_AT[locale].wide} ${NAV_AT[locale].gap}`}
       >
         <SiteLink href={localizeHref(locale, "/")} className="flex min-w-0 shrink-0 items-center gap-2 min-[440px]:gap-3">
           <img src="/studybrew-logo.svg" alt={nav.logoAlt} width={26} height={26} className="shrink-0" />
@@ -495,7 +495,7 @@ export default function Nav() {
           </span>
         </SiteLink>
 
-        <div className={`hidden items-center gap-3 font-medium text-[0.84rem] ${NAV_AT[locale].flex} min-[1280px]:gap-4 min-[1536px]:gap-7`}>
+        <div className={`hidden items-center gap-3 font-medium text-[0.84rem] ${NAV_AT[locale].flex} min-[1280px]:gap-4 min-[1640px]:gap-7`}>
           <MegaTrigger
             label={nav.product}
             controls="menu-product"

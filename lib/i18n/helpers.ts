@@ -8,6 +8,12 @@ export function fmt(template: string, vars: Record<string, string | number>): st
   return template.replace(/\{(\w+)\}/g, (m, key: string) => (key in vars ? String(vars[key]) : m));
 }
 
+/** A browser title: the page's own title, then a "| …" suffix, always with one space between.
+ *  Japanese line-break marks (zero-width spaces) don't belong in a title. */
+export function withSuffix(title: string, suffix: string): string {
+  return `${title.trimEnd()} ${suffix.trimStart()}`.replace(/\u200b/g, "");
+}
+
 /** Gap between pieces of one sentence. Chinese and Japanese need none; English, Dutch, German, French, Korean and Spanish do. */
 export function segmentSpace(locale: Locale): string {
   return locale === "zh-CN" || locale === "zh-TW" || locale === "ja" ? "" : " ";

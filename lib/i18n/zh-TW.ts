@@ -753,7 +753,7 @@ export const zhTW: Dict = {
         },
         {
           "q": "Study Brew 有中文嗎？",
-          "a": "網站的主要頁面有簡體中文：點選單裡的“中”就能切換。App、故事和幫助頁面暫時還是英文。中文 App 和中文釋義，已經在路線圖裡了。",
+          "a": "是的。網站和 App 都有簡體中文和繁體中文，點選單裡的語言按鈕就能切換。點一下單字，還能看到中文意思。故事本身還是英文。接下來的計畫可以看路線圖。",
           "link": {
             "href": "/roadmap",
             "label": "路線圖"
@@ -974,6 +974,10 @@ export const zhTW: Dict = {
         }
       ],
       "compareTitle": "四個 App，還是一個。",
+      "compareHeaders": {
+        "usual": "平常的做法",
+        "ours": "用 Study Brew"
+      },
       "compareRows": [
         {
           "label": "查單字",
@@ -2515,7 +2519,7 @@ export const zhTW: Dict = {
         }
       ],
       "pickHeading": "選一個話題",
-      "pickSub": "每張單字卡都會告訴你，答案在 App 的哪裡。",
+      "pickSub": "每張卡片都會告訴你，答案在 App 的哪裡。",
       "topicCards": {
         "getting-started": {
           "body": "頭五分鐘、遊客模式、註冊帳號。"
@@ -3525,5 +3529,29 @@ export const zhTW: Dict = {
     "invalidHeading": "這個連結無效或已過期。",
     "invalidBody": "確認連結 48 小時後過期。",
     "invalidLink": "再試一次"
-  }
+  },
+  /** Labels inside the preview pictures (beta steps, tutor board, student steps, PDF panel). */
+  pictureLabels: {
+    beta: {
+      settings: "設定",
+      account: "帳號",
+      plan: "方案",
+      haveCode: "有兌換碼？",
+      redeem: "使用",
+    },
+    tutor: {
+      classes: "班級",
+      class: "3B 班",
+      students: "{n} 位學生",
+      private: "一對一",
+      group: "週六小組",
+      lessonWords: "第 {n} 課的單字",
+      send: "送進複習",
+      sharedDeck: "共享卡組",
+      unitWords: "第 {n} 單元的單字",
+      cards: "{n} 張卡片",
+    },
+    student: { pages: "第 {a} 到 {b} 頁", wordsSaved: "個單字已收藏", review: "複習", minutes: "{n} 分鐘" },
+    pdfPages: "{n} 頁",
+  },
 };

@@ -123,16 +123,6 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     stage: "next",
-    title: "Sign in with an email code",
-    zhTitle: "用邮箱验证码登录",
-    description:
-      "No password needed. Type your email, get a 6-digit code, and you're in. Works with QQ Mail too.",
-    zhDescription: "不用记密码。输入邮箱，收到 6 位验证码就能登录。QQ 邮箱也可以用。",
-    date: "Planned",
-    zhDate: "计划中",
-  },
-  {
-    stage: "next",
     title: "An editor for the German dictionary",
     zhTitle: "德语词典的编辑工具",
     description: "So we can correct and add German meanings ourselves.",
@@ -295,6 +285,16 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
     zhDescription: "在中国大陆可以用支付宝买 Plus，按年订阅或买不续费的 1 年都可以。银行卡也能用。",
     date: "Dec 6",
     zhDate: "12 月 6 日",
+  },
+  {
+    stage: "served",
+    title: "Sign in with an email code",
+    zhTitle: "用邮箱验证码登录",
+    description:
+      "No password needed. Type your email, get a 6-digit code, and you're in. Works with QQ Mail too.",
+    zhDescription: "不用记密码。输入邮箱，收到 6 位验证码就能登录。QQ 邮箱也可以用。",
+    date: "Dec 2",
+    zhDate: "12 月 2 日",
   },
   {
     stage: "served",

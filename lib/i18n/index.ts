@@ -15,7 +15,7 @@ import { es } from "./es";
 import type { Locale } from "./config";
 
 export type { Dict } from "./en";
-export { fmt, segmentSpace, dutchSpace } from "./helpers";
+export { fmt, segmentSpace, dutchSpace, withSuffix } from "./helpers";
 export * from "./config";
 
 const DICTS: Record<Locale, Dict> = { en, "zh-CN": zhCN, "zh-TW": zhTW, nl, de, fr, ko, ja, es };

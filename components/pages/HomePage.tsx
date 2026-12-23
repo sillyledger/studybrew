@@ -27,8 +27,11 @@ const BTN_GHOST = `${BTN_LG} border-line-strong text-text-primary hover:bg-panel
 
 const CARD = "flex flex-col rounded-[18px] border border-line bg-panel-2 p-[22px]";
 const VIS =
-  "mt-5 overflow-hidden rounded-[12px] border border-line bg-background p-3.5 text-[0.74rem]";
-const VIS_LINK = `${VIS} block transition-colors hover:border-line-strong`;
+  "overflow-hidden rounded-[12px] border border-line bg-background p-3.5 text-[0.74rem]";
+// The preview grows with its content, so nothing in it is cut off. mt-auto keeps
+// the four previews level when one title or text needs an extra line.
+const STEP_VIS = `${VIS} mt-auto min-h-[212px]`;
+const STEP_LINK = `${STEP_VIS} block transition-colors hover:border-line-strong`;
 const MORE =
   "mt-7 inline-block text-[0.84rem] font-semibold text-teal underline-offset-4 hover:underline";
 
@@ -84,7 +87,7 @@ function Step({ num, title, body, children }: {
     <li className={`${CARD} min-w-0`}>
       <span className="text-[0.7rem] font-bold text-text-muted-2">{num}</span>
       <h3 className="mt-2 text-[1.05rem]">{title}</h3>
-      <p className="mt-1.5 text-[0.8rem] leading-[1.55] text-text-muted">{body}</p>
+      <p className="mb-5 mt-1.5 text-[0.8rem] leading-[1.55] text-text-muted">{body}</p>
       {children}
     </li>
   );
@@ -98,7 +101,7 @@ function Steps({ t }: { t: Dict["home"]["how"] }) {
         <Link
           href="/help/notes-notebooks/import-into-a-note"
           aria-label={s1.aria}
-          className={`${VIS_LINK} h-[172px]`}
+          className={STEP_LINK}
         >
           <div aria-hidden="true">
             <div className="mb-3 flex gap-[5px] text-[0.62rem]">
@@ -122,7 +125,7 @@ function Steps({ t }: { t: Dict["home"]["how"] }) {
         <Link
           href="/help/words-review/tap-a-word-save-it"
           aria-label={s2.aria}
-          className={`${VIS_LINK} h-[172px]`}
+          className={STEP_LINK}
         >
           <div aria-hidden="true">
             One <span className="border-b-2 border-teal">theory</span> says the brain…
@@ -139,7 +142,7 @@ function Steps({ t }: { t: Dict["home"]["how"] }) {
       </Step>
 
       <Step num="03" title={s3.title} body={s3.body}>
-        <div className={`${VIS} flex h-[172px] items-center gap-3.5`}>
+        <div className={`${STEP_VIS} flex items-center gap-3.5`}>
           <Cup id="home-step-cup" fraction={0.55} ariaLabel={t.cupAria} className="w-[76px] shrink-0" />
           <div>
             <div className="text-[1.6rem] font-bold leading-tight">12</div>
@@ -153,7 +156,7 @@ function Steps({ t }: { t: Dict["home"]["how"] }) {
         <Link
           href="/help/words-review/how-reviewing-works"
           aria-label={s4.aria}
-          className={`${VIS_LINK} h-[172px]`}
+          className={STEP_LINK}
         >
           <div aria-hidden="true">
             <div className="mt-1 -rotate-[1.5deg] rounded-md bg-cream px-3.5 py-3 text-cream-ink">
@@ -164,9 +167,9 @@ function Steps({ t }: { t: Dict["home"]["how"] }) {
               <div className="mt-0.5 text-[0.66rem]">an idea that explains something</div>
             </div>
             <div className="mt-3 flex gap-1.5 text-center text-[0.62rem] font-semibold">
-              <span className="flex-1 rounded-[7px] border-[1.5px] border-coral py-[5px]">{t.again}</span>
-              <span className="flex-1 rounded-[7px] border-[1.5px] border-teal bg-teal py-[5px] text-teal-ink">{t.good}</span>
-              <span className="flex-1 rounded-[7px] border-[1.5px] border-blue py-[5px]">{t.easy}</span>
+              <span className="flex-auto whitespace-nowrap rounded-[7px] border-[1.5px] px-1 border-coral py-[5px]">{t.again}</span>
+              <span className="flex-auto whitespace-nowrap rounded-[7px] border-[1.5px] px-1 border-teal bg-teal py-[5px] text-teal-ink">{t.good}</span>
+              <span className="flex-auto whitespace-nowrap rounded-[7px] border-[1.5px] px-1 border-blue py-[5px]">{t.easy}</span>
             </div>
           </div>
         </Link>

@@ -756,7 +756,7 @@ export const es: Dict = {
         },
         {
           "q": "¿Study Brew está en chino?",
-          "a": "Las páginas principales del sitio están en chino simplificado: elige 简体中文 en el menú de idiomas. La app, las historias y las páginas de ayuda todavía están en inglés por ahora. Una app en chino y significados en chino están en la hoja de ruta.",
+          "a": "Sí. El sitio y la app están en chino simplificado y en chino tradicional. Cambia con el botón de idioma del menú. Cuando tocas una palabra, también ves su significado en chino. Las historias siguen en inglés. Lo que viene después está en la hoja de ruta.",
           "link": {
             "href": "/roadmap",
             "label": "la hoja de ruta"
@@ -977,6 +977,10 @@ export const es: Dict = {
         }
       ],
       "compareTitle": "Cuatro apps o una sola.",
+      "compareHeaders": {
+        "usual": "Lo de siempre",
+        "ours": "Con Study Brew"
+      },
       "compareRows": [
         {
           "label": "Buscar una palabra",
@@ -1675,7 +1679,7 @@ export const es: Dict = {
     "listenRead": "▶ Escuchar y leer",
     "moreWith": "Más con {name}",
     "searchStories": "Buscar historias",
-    "searchPlaceholder": "Busca un título, un personaje o una palabra",
+    "searchPlaceholder": "Título, personaje o palabra",
     "levelAria": "Nivel",
     "storiesAria": "Historias",
     "allLevels": "Todos los niveles",
@@ -3528,5 +3532,33 @@ export const es: Dict = {
     "invalidHeading": "Este enlace no es válido o caducó.",
     "invalidBody": "Los enlaces de confirmación caducan después de 48 horas.",
     "invalidLink": "Intentar de nuevo"
+  },
+  "pictureLabels": {
+    "beta": {
+      "settings": "Ajustes",
+      "account": "Cuenta",
+      "plan": "Plan",
+      "haveCode": "¿Tienes un código?",
+      "redeem": "Aplicar"
+    },
+    "tutor": {
+      "classes": "Clases",
+      "class": "Clase 3B",
+      "students": "{n} estudiantes",
+      "private": "particular",
+      "group": "Grupo del sábado",
+      "lessonWords": "Palabras de la clase {n}",
+      "send": "Enviar al repaso",
+      "sharedDeck": "Mazo compartido",
+      "unitWords": "Palabras de la unidad {n}",
+      "cards": "{n} tarjetas"
+    },
+    "student": {
+      "pages": "páginas {a} a {b}",
+      "wordsSaved": "palabras guardadas",
+      "review": "Repaso",
+      "minutes": "{n} minutos"
+    },
+    "pdfPages": "{n} páginas"
   }
 };

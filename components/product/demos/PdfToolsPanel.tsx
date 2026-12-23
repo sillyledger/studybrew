@@ -4,10 +4,11 @@
 
 import { useState } from "react";
 import { FileIcon } from "@/components/Icons";
-import { getDict, type Locale } from "@/lib/i18n";
+import { fmt, getDict, type Locale } from "@/lib/i18n";
 
 export default function PdfToolsPanel({ locale = "en" }: { locale?: Locale }) {
-  const t = getDict(locale).product.demo.pdf;
+  const dict = getDict(locale);
+  const t = dict.product.demo.pdf;
   const [split, setSplit] = useState(true);
   return (
     <div className="rounded-[18px] border border-line bg-panel-2 p-6 sm:p-7">
@@ -17,7 +18,7 @@ export default function PdfToolsPanel({ locale = "en" }: { locale?: Locale }) {
         </span>
         <div className="min-w-0">
           <div className="truncate text-[0.95rem] font-semibold">Biology_Unit3.pdf</div>
-          <div className="text-[0.78rem] text-text-muted">48 pages</div>
+          <div className="text-[0.78rem] text-text-muted">{fmt(dict.pictureLabels.pdfPages, { n: 48 })}</div>
         </div>
       </div>
 

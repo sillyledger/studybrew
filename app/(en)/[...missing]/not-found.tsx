@@ -2,7 +2,11 @@
 // two root layouts), so English 404s keep the same text and look. It is
 // imported from Next's internals on purpose: if a Next upgrade moves it, the
 // build fails here, and the fix is to import the new path.
+import type { Metadata } from "next";
+import { notFoundMetadata } from "@/lib/i18n/metadata";
 import NotFoundError from "next/dist/client/components/not-found-error";
+
+export const metadata: Metadata = notFoundMetadata("en");
 
 // The 404 page for every English URL that doesn't exist (shown by the catch-all
 // page next to this file). It renders inside the English layout, as before.
