@@ -283,8 +283,8 @@ export default function HelpHubPage({ locale }: { locale: Locale }) {
                 const inner = (
                   <>
                     <span aria-hidden="true" className={`h-[7px] w-[7px] shrink-0 rounded-full ${item.color}`} />
-                    <span className="truncate">{item.label}</span>
-                    <span className="ml-auto text-[0.7rem] text-text-muted-2">{item.count}</span>
+                    <span className="min-w-0 leading-[1.35]">{item.label}</span>
+                    <span className="ml-auto shrink-0 text-[0.7rem] text-text-muted-2">{item.count}</span>
                   </>
                 );
                 return item.href.startsWith("#") ? (

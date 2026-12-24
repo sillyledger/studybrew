@@ -32,7 +32,8 @@ type Props = {
   /** "light" matches the site's light buttons; default is the teal pill. */
   tone?: "teal" | "light";
   submitLabel?: string;
-  /** Field above a full-width button, for narrow places such as a pricing card. */
+  /** Field above a full-width button at every width, for narrow places such as a
+   *  pricing card. Without it the form is stacked on phones only. */
   stacked?: boolean;
   /** Small line under the form; null hides it. */
   note?: string | null;
@@ -99,7 +100,7 @@ export default function WaitlistForm({
     <div className={className}>
       <form
         onSubmit={handleSubmit}
-        className={stacked ? "flex flex-col gap-2.5" : `flex rounded-full border p-[5px] ${border}`}
+        className={stacked ? "flex flex-col gap-2.5" : `flex flex-col gap-2.5 sm:flex-row sm:gap-0 sm:rounded-full sm:border sm:p-[5px] ${border}`}
       >
         <label htmlFor={fieldId} className="sr-only">
           {text.emailLabel}
@@ -112,14 +113,18 @@ export default function WaitlistForm({
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className={`min-w-0 bg-transparent px-4 font-sans text-[0.88rem] text-text-primary outline-none placeholder:text-text-muted ${
-            stacked ? `w-full rounded-[9px] border py-3 focus-visible:border-text-muted ${border}` : "flex-1 border-none py-2.5"
+            stacked
+              ? `w-full rounded-[9px] border py-3 focus-visible:border-text-muted ${border}`
+              : `w-full rounded-[9px] border py-3 max-sm:focus-visible:border-text-muted sm:w-auto sm:flex-1 sm:border-none sm:py-2.5 ${border}`
           }`}
         />
         <button
           type="submit"
           disabled={status === "loading"}
           className={`font-bold hover:opacity-90 disabled:opacity-60 ${
-            stacked ? "w-full rounded-[9px] px-2 py-3 text-[0.9rem]" : "whitespace-nowrap rounded-full px-5 py-2.5 text-[0.8rem]"
+            stacked
+              ? "w-full rounded-[9px] px-2 py-3 text-[0.9rem]"
+              : "w-full rounded-[9px] px-2 py-3 text-[0.9rem] sm:w-auto sm:whitespace-nowrap sm:rounded-full sm:px-5 sm:py-2.5 sm:text-[0.8rem]"
           } ${
             tone === "light" ? "bg-text-primary text-background" : "bg-teal text-teal-ink"
           }`}
