@@ -10,6 +10,10 @@ const OLD_CATEGORY_PAGES = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Keep the title, description, canonical and hreflang in <head> for everyone.
+  // Next 15.5 otherwise streams them into <body> on dynamic pages, for browsers
+  // and Googlebot alike.
+  htmlLimitedBots: /.*/,
   // Share images (lib/og.tsx) read fonts and SVGs from disk: ship them with
   // those routes.
   outputFileTracingIncludes: {

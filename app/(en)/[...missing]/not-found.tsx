@@ -4,7 +4,8 @@
 // build fails here, and the fix is to import the new path.
 import type { Metadata } from "next";
 import { notFoundMetadata } from "@/lib/i18n/metadata";
-import NotFoundError from "next/dist/client/components/not-found-error";
+// Next 15.5 moved this file into "builtin"; the old path no longer exists.
+import NotFoundError from "next/dist/client/components/builtin/not-found";
 
 export const metadata: Metadata = notFoundMetadata("en");
 

@@ -1,0 +1,19 @@
+/* The fallback next/font/google made for DM Sans and DM Mono: Arial, resized to
+   match. It shows while the font loads and draws characters the fonts don't have
+   (such as →). next/font/local would calculate other sizes, which moves lines. */
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial");
+  ascent-override: 94.9%;
+  descent-override: 29.66%;
+  line-gap-override: 0%;
+  size-adjust: 104.53%;
+}
+@font-face {
+  font-family: "DM Mono Fallback";
+  src: local("Arial");
+  ascent-override: 73.71%;
+  descent-override: 23.03%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}

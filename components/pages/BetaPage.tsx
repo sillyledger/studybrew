@@ -1,13 +1,43 @@
-import { DM_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Nav from "@/components/Nav";
 import CopyCode from "@/components/beta/CopyCode";
 import { APP_LOGIN_URL, APP_WELCOME_URL, BETA_CODE } from "@/lib/site";
 import { getDict, segmentSpace, type Dict } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 
-// Self-hosted by next/font at build time: no request to Google at runtime,
-// so the page works in mainland China. Only this page loads it.
-const dmMono = DM_Mono({ subsets: ["latin"], weight: "500", display: "swap" });
+// DM Mono 500, served from this site (lib/fonts): no request to Google, so the
+// page works in mainland China. Only this page loads it. Latin and latin-ext are
+// two calls, as for DM Sans: see lib/fonts.ts (keep the name "dmMonoLatin").
+const dmMonoLatin = localFont({
+  src: "../../lib/fonts/dm-mono-latin-500-normal.woff2",
+  weight: "500",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
+});
+const dmMono = localFont({
+  src: "../../lib/fonts/dm-mono-latin-ext-500-normal.woff2",
+  weight: "500",
+  style: "normal",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  fallback: ["dmMonoLatin", "'DM Mono Fallback'"],
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    },
+  ],
+});
 
 /* ---------- Small app-like illustrations (HTML, no images) ---------- */
 
