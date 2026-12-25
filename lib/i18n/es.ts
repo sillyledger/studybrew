@@ -203,7 +203,7 @@ export const es: Dict = {
     "heroLead": "Toca una palabra que no conozcas.",
     "heroLeadUnderlined": "Su significado aparece justo debajo.",
     "heroPoints": [
-      "Funciona en China, con pago por Alipay",
+      "Toca una palabra y mírala en español",
       "Funciona en tu teléfono, sin descargar nada",
       "Regístrate con Gmail o cualquier otro correo",
       "Nada se genera al momento, sin anuncios"
@@ -973,7 +973,7 @@ export const es: Dict = {
         {
           "word": "Paga como quieras",
           "title": "Paga como ya pagas siempre",
-          "body": "Tarjeta, PayPal, Apple Pay, Google Pay o Alipay."
+          "body": "Paga en línea de forma segura."
         }
       ],
       "compareTitle": "Cuatro apps o una sola.",
@@ -1100,7 +1100,7 @@ export const es: Dict = {
         {
           "word": "Donde quieras",
           "title": "Tu app de podcasts",
-          "body": "También en Spotify, Apple y 小宇宙."
+          "body": "También en Spotify y Apple."
         }
       ],
       "compareTitle": "Videos infantiles y una historia de Study Brew.",
@@ -1146,7 +1146,7 @@ export const es: Dict = {
         },
         {
           "q": "¿Dónde podemos escucharlas?",
-          "a": "En este sitio y en Spotify, Apple y 小宇宙."
+          "a": "En este sitio, en Spotify y en Apple."
         },
         {
           "q": "¿Puedo aprender inglés en familia?",
@@ -1735,7 +1735,7 @@ export const es: Dict = {
     "steps": [
       {
         "title": "Escucha en familia",
-        "text": "Pon la historia en esta misma página y disfrútala en familia. Sin anuncios, sin registro, y funciona también en China."
+        "text": "Pon la historia en esta misma página y disfrútala en familia. Sin anuncios y sin registro."
       },
       {
         "title": "Sigue el texto",
@@ -2098,17 +2098,12 @@ export const es: Dict = {
         {
           "label": "Palabras guardadas",
           "value": "100 en Gratis, ilimitadas en Plus"
-        },
-        {
-          "label": "China continental",
-          "value": "Funciona sin VPN"
-        },
-        {
-          "label": "Significados en chino",
-          "value": "Tradicional y simplificado",
-          "soon": true
         }
       ],
+      "ownLanguageRow": {
+        "label": "Significados en español",
+        "value": "Justo debajo del significado en inglés"
+      },
       "ctaTitle": "Tu próxima palabra está a un toque.",
       "ctaSub": "Empieza gratis. Sin IA y sin anuncios."
     },

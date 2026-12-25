@@ -200,7 +200,7 @@ export const zhTW: Dict = {
     "heroLead": "點一下不認識的單字。",
     "heroLeadUnderlined": "意思就顯示在它下面。",
     "heroPoints": [
-      "在中國能用，支援支付寶付款",
+      "點一下單字，就能看到中文意思",
       "用手機就能用，不用下載",
       "用 Gmail 或其他任何電子信箱註冊",
       "內容不是 AI 即時生成的，也沒有廣告"
@@ -970,7 +970,7 @@ export const zhTW: Dict = {
         {
           "word": "多種付款",
           "title": "用你習慣的方式付款",
-          "body": "銀行卡、PayPal、Apple Pay、Google Pay 或支付寶。"
+          "body": "線上安全付款。"
         }
       ],
       "compareTitle": "四個 App，還是一個。",
@@ -1097,7 +1097,7 @@ export const zhTW: Dict = {
         {
           "word": "到處都能聽",
           "title": "你的播客 App",
-          "body": "Spotify、Apple 和小宇宙上也有。"
+          "body": "Spotify 和 Apple 上也有。"
         }
       ],
       "compareTitle": "孩子看的影片，和 Study Brew 的故事。",
@@ -1143,7 +1143,7 @@ export const zhTW: Dict = {
         },
         {
           "q": "可以在哪裡聽？",
-          "a": "在這個網站上，還有 Spotify、Apple 和小宇宙。"
+          "a": "在這個網站上，還有 Spotify 和 Apple。"
         },
         {
           "q": "我可以和孩子一起學英文嗎？",
@@ -1732,7 +1732,7 @@ export const zhTW: Dict = {
     "steps": [
       {
         "title": "一起聽",
-        "text": "直接在這個頁面按播放，和孩子一起聽。沒有廣告，不用註冊，在中國也能聽。"
+        "text": "直接在這個頁面按播放，和孩子一起聽。沒有廣告，不用註冊。"
       },
       {
         "title": "跟著讀",
@@ -2095,17 +2095,12 @@ export const zhTW: Dict = {
         {
           "label": "可存單字",
           "value": "免費版 100 個，Plus 不限"
-        },
-        {
-          "label": "中國大陸",
-          "value": "不用 VPN 也能用"
-        },
-        {
-          "label": "中文釋義",
-          "value": "繁體和簡體",
-          "soon": true
         }
       ],
+      "ownLanguageRow": {
+        "label": "中文意思",
+        "value": "就在英文釋義下面"
+      },
       "ctaTitle": "下一個單字，只差一次點選。",
       "ctaSub": "可以免費開始。沒有 AI，沒有廣告。"
     },

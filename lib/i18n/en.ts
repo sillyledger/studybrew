@@ -161,7 +161,7 @@ export const en = {
     heroLead: "Tap a word you don't know.",
     heroLeadUnderlined: "Its meaning shows right under it.",
     heroPoints: [
-      "Works in China, pay with Alipay",
+      "Tap a word, see what it means",
       "Works on your phone, no download needed",
       "Sign up with Gmail or any other email",
       "Nothing generated live, no ads",
@@ -695,7 +695,7 @@ export const en = {
         {
           "word": "Any way to pay",
           "title": "Pay the way you already do",
-          "body": "Card, PayPal, Apple Pay, Google Pay or Alipay."
+          "body": "Pay safely online."
         }
       ],
       "compareTitle": "Four apps, or one.",
@@ -822,7 +822,7 @@ export const en = {
         {
           "word": "Anywhere",
           "title": "Your podcast app",
-          "body": "Also on Spotify, Apple and 小宇宙."
+          "body": "Also on Spotify and Apple."
         }
       ],
       "compareTitle": "Kids' videos vs a Study Brew story.",
@@ -868,7 +868,7 @@ export const en = {
         },
         {
           "q": "Where can we listen?",
-          "a": "On this site, and on Spotify, Apple and 小宇宙."
+          "a": "On this site, and on Spotify and Apple."
         },
         {
           "q": "Can I learn English with my child?",
@@ -1437,7 +1437,7 @@ export const en = {
     ],
     "howTitle": "How it works",
     "steps": [
-      { "title": "Listen together", "text": "Press play right on this page and listen with your child. No ads, no sign-up, and it works in China too." },
+      { "title": "Listen together", "text": "Press play right on this page and listen with your child. No ads and no sign-up." },
       { "title": "Read along", "text": "Every story has its full text, so you can follow every word as you listen, and read it again later." },
       { "title": "Keep the words", "text": "Every story has its full text and words to know. With a Study Brew account, the words you save come back in a daily review." }
     ],
@@ -1627,10 +1627,11 @@ export const en = {
         { "label": "Meanings from", "value": "Simple Wiktionary, WordNet and Study Brew's own meanings" },
         { "label": "Words covered", "value": "About 156,000" },
         { "label": "Meaning levels", "value": "Simple and Advanced" },
-        { "label": "Saved words", "value": "100 on Free, unlimited on Plus" },
-        { "label": "Mainland China", "value": "Works without a VPN" },
-        { "label": "Chinese meanings", "value": "Traditional and Simplified", "soon": true }
-      ],
+        { "label": "Saved words", "value": "100 on Free, unlimited on Plus" }
+      ] as { label: string; value: string; soon?: boolean }[],
+      // Last row of the table in every language except English and Simplified
+      // Chinese (TapAWordPage). Name the language itself: "Deutsche Bedeutungen".
+      "ownLanguageRow": { "label": "Meanings in your language", "value": "Right under the English meaning" },
       "ctaTitle": "Your next word is one tap away.",
       "ctaSub": "Free to start. No AI, no ads."
     },

@@ -203,7 +203,7 @@ export const ko: Dict = {
     "heroLead": "모르는 단어를 눌러 보세요.",
     "heroLeadUnderlined": "바로 아래에 뜻이 나와요.",
     "heroPoints": [
-      "중국에서도 돼요, Alipay로 결제",
+      "단어를 누르면 한국어 뜻이 보여요",
       "휴대폰에서도 돼요, 설치가 필요 없어요",
       "네이버, Gmail 등 어떤 이메일로든 가입",
       "실시간 AI 생성 없음, 광고 없음"
@@ -973,7 +973,7 @@ export const ko: Dict = {
         {
           "word": "어떤 결제든",
           "title": "늘 쓰던 방법으로 결제",
-          "body": "카드, PayPal, Apple Pay, Google Pay, Alipay."
+          "body": "온라인으로 안전하게 결제하세요."
         }
       ],
       "compareTitle": "앱 네 개, 아니면 하나.",
@@ -1100,7 +1100,7 @@ export const ko: Dict = {
         {
           "word": "어디서나",
           "title": "쓰던 팟캐스트 앱에서",
-          "body": "Spotify, Apple, 小宇宙에도 있어요."
+          "body": "Spotify와 Apple에도 있어요."
         }
       ],
       "compareTitle": "어린이 영상과 Study Brew 이야기 비교",
@@ -1146,7 +1146,7 @@ export const ko: Dict = {
         },
         {
           "q": "어디서 들을 수 있나요?",
-          "a": "이 사이트와 Spotify, Apple, 小宇宙에서 들을 수 있어요."
+          "a": "이 사이트와 Spotify, Apple에서 들을 수 있어요."
         },
         {
           "q": "아이와 함께 저도 영어를 배울 수 있나요?",
@@ -2098,17 +2098,12 @@ export const ko: Dict = {
         {
           "label": "저장한 단어",
           "value": "무료 100개, Plus 무제한"
-        },
-        {
-          "label": "중국 본토",
-          "value": "VPN 없이도 돼요"
-        },
-        {
-          "label": "중국어 뜻",
-          "value": "번체와 간체",
-          "soon": true
         }
       ],
+      "ownLanguageRow": {
+        "label": "한국어 뜻",
+        "value": "영어 뜻 바로 아래에 나와요"
+      },
       "ctaTitle": "한 번만 누르면 다음 단어를 만나요.",
       "ctaSub": "무료로 시작하세요. AI도 광고도 없어요."
     },

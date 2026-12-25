@@ -29,6 +29,13 @@ const rules = [
   // only. After the 電子信箱 rule above, so match its result.
   ["用 Gmail、QQ 電子信箱、163 電子信箱或任何電子信箱註冊", "用 Gmail 或其他任何電子信箱註冊"],
   ["Gmail、Outlook、QQ 電子信箱、163 電子信箱，或你自己的電子信箱。", "Gmail、Outlook，或你自己的電子信箱。"],
+  // Same for the other China texts. The two China rows of the tap-a-word table
+  // (中國大陸, 中文釋義) also have to be taken out by hand.
+  ["在中國能用，支援支付寶付款", "點一下單字，就能看到中文意思"],
+  ["銀行卡、PayPal、Apple Pay、Google Pay 或支付寶。", "線上安全付款。"],
+  ["Spotify、Apple 和小宇宙上也有。", "Spotify 和 Apple 上也有。"],
+  ["在這個網站上，還有 Spotify、Apple 和小宇宙。", "在這個網站上，還有 Spotify 和 Apple。"],
+  ["直接在這個頁面按播放，和孩子一起聽。沒有廣告，不用註冊，在中國也能聽。", "直接在這個頁面按播放，和孩子一起聽。沒有廣告，不用註冊。"],
   ["QQ 電子信箱、163、Gmail、Outlook 都能用。", "Gmail、Outlook 或其他任何電子信箱都能用。"],
 ];
 

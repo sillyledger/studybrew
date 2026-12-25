@@ -75,7 +75,7 @@ export default function StoryPage({
               audioUrl={story.audio_url}
               spotifyEmbed={inChina ? null : spotifyEmbedUrl(story.spotify_url)}
               appleEmbed={inChina ? null : appleEmbedUrl(story.apple_url)}
-              links={xiaoyuzhouLink(story.xiaoyuzhou_url, show)}
+              links={xiaoyuzhouLink(story.xiaoyuzhou_url, show, locale)}
               locale={locale}
             />
 

@@ -203,7 +203,7 @@ export const de: Dict = {
     "heroLead": "Tippe auf ein Wort, das du nicht kennst.",
     "heroLeadUnderlined": "Die Bedeutung steht direkt darunter.",
     "heroPoints": [
-      "Funktioniert in China, Zahlung mit Alipay",
+      "Tippe auf ein Wort und sieh es auf Deutsch",
       "Läuft auf deinem Handy, ganz ohne Download",
       "Mit Gmail oder anderer E-Mail registrieren",
       "Nichts wird live generiert, keine Werbung"
@@ -973,7 +973,7 @@ export const de: Dict = {
         {
           "word": "Jede Zahlungsart",
           "title": "Zahle so, wie du es gewohnt bist",
-          "body": "Karte, PayPal, Apple Pay, Google Pay oder Alipay."
+          "body": "Zahle sicher online."
         }
       ],
       "compareTitle": "Vier Apps oder eine.",
@@ -1100,7 +1100,7 @@ export const de: Dict = {
         {
           "word": "Überall",
           "title": "Deine Podcast-App",
-          "body": "Auch auf Spotify, Apple und 小宇宙."
+          "body": "Auch auf Spotify und Apple."
         }
       ],
       "compareTitle": "Kindervideos und Study Brew im Vergleich.",
@@ -1146,7 +1146,7 @@ export const de: Dict = {
         },
         {
           "q": "Wo können wir sie hören?",
-          "a": "Auf dieser Website und auf Spotify, Apple und 小宇宙."
+          "a": "Auf dieser Website, bei Spotify und bei Apple."
         },
         {
           "q": "Kann ich mit meinem Kind zusammen Englisch lernen?",
@@ -1735,7 +1735,7 @@ export const de: Dict = {
     "steps": [
       {
         "title": "Gemeinsam zuhören",
-        "text": "Drück direkt auf dieser Seite auf Play und hör mit deinem Kind zu. Keine Werbung, keine Registrierung, und es funktioniert auch in China."
+        "text": "Drück direkt auf dieser Seite auf Play und hör mit deinem Kind zu. Keine Werbung und keine Registrierung."
       },
       {
         "title": "Mitlesen",
@@ -2098,17 +2098,12 @@ export const de: Dict = {
         {
           "label": "Gespeicherte Wörter",
           "value": "100 kostenlos, unbegrenzt mit Plus"
-        },
-        {
-          "label": "Festlandchina",
-          "value": "Funktioniert ohne VPN"
-        },
-        {
-          "label": "Chinesische Bedeutungen",
-          "value": "Traditionell und vereinfacht",
-          "soon": true
         }
       ],
+      "ownLanguageRow": {
+        "label": "Deutsche Bedeutungen",
+        "value": "Direkt unter der englischen Bedeutung"
+      },
       "ctaTitle": "Dein nächstes Wort ist nur einen Tipp entfernt.",
       "ctaSub": "Kostenlos starten. Keine KI, keine Werbung."
     },

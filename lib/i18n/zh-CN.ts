@@ -1638,6 +1638,8 @@ export const zhCN: Dict = {
         { "label": "中国大陆", "value": "不用 VPN 也能用" },
         { "label": "中文释义", "value": "繁体和简体", "soon": true }
       ],
+      // Not shown here: this page has its own last rows. Source for zh-TW.
+      "ownLanguageRow": { "label": "中文意思", "value": "就在英文释义下面" },
       "ctaTitle": "下一个单词，只差一次点击。",
       "ctaSub": "可以免费开始。没有 AI，没有广告。"
     },

@@ -50,7 +50,7 @@ export default function TapAWordPage({ locale }: { locale: Locale }) {
 
         <SpecTable
           title={t.specTitle}
-          rows={t.specRows}
+          rows={locale === "en" || locale === "zh-CN" ? t.specRows : [...t.specRows, t.ownLanguageRow]}
           soonLabel={getDict(locale).common.soon}
           spaceBeforeSoon={dutchSpace(locale)}
         />

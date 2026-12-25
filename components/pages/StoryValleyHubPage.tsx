@@ -25,9 +25,9 @@ const PAGE_SIZE = 12;
 const AUDIENCE_ICONS = [HeartIcon, SproutIcon, BookIcon];
 
 /** Every Story Valley platform in PLATFORMS order: plain links, no embeds. */
-function alsoOn() {
+function alsoOn(locale: Locale) {
   const show = shows.find((s) => s.id === "kids");
-  return show ? showLinks(show) : [];
+  return show ? showLinks(show, locale) : [];
 }
 
 /* ---------- Hero valley ---------- */
@@ -133,7 +133,7 @@ export default async function StoryValleyHubPage({
   page?: string;
 }) {
   const t = getDict(locale).storyValleyHub;
-  const links = alsoOn();
+  const links = alsoOn(locale);
   const base = localizeHref(locale, "/stories/story-valley");
 
   // ?character= is case-insensitive (existing links use ?character=Sara).

@@ -22,14 +22,14 @@ function valleyCharacter(story: PublicStory) {
   return { slug: c.slug, name: c.name, avatar: known ? `/characters/${known.slug}.svg` : null };
 }
 
-function listenLinks(story: PublicStory, inChina: boolean): { label: string; href: string }[] {
+function listenLinks(story: PublicStory, inChina: boolean, locale: Locale): { label: string; href: string }[] {
   const links = inChina
     ? []
     : [
         { label: "Spotify", href: story.spotify_url || KIDS?.spotifyUrl },
         { label: "Apple", href: story.apple_url || KIDS?.appleUrl },
       ].filter((l): l is { label: string; href: string } => Boolean(l.href));
-  return [...links, ...xiaoyuzhouLink(story.xiaoyuzhou_url, KIDS)];
+  return [...links, ...xiaoyuzhouLink(story.xiaoyuzhou_url, KIDS, locale)];
 }
 
 async function moreEpisodes(story: PublicStory, characterSlug: string | null): Promise<{ items: MoreItem[]; sameCharacter: boolean }> {
@@ -78,7 +78,7 @@ export default async function StoryValleyEpisodePage({ locale, story }: { locale
             audioUrl={story.audio_url}
             spotifyEmbed={null}
             appleEmbed={null}
-            links={listenLinks(story, inChina)}
+            links={listenLinks(story, inChina, locale)}
             locale={locale}
           />
 

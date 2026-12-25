@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { getDict } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
+import { showsXiaoyuzhou } from "@/lib/shows";
 
 // "Listen to this story" on story pages: ▶ Play here (our own player for the
 // story's audio file), Spotify, Apple and 小宇宙. The Spotify and Apple iframes
 // are only rendered after their tab is clicked, so nothing from Spotify or
 // Apple loads on a page view. Only the audio file's length is read on page
 // load (preload="metadata"), not the whole file, until play is pressed. The page leaves out the Spotify/Apple URLs in
-// mainland China, so only Play here and 小宇宙 show there.
+// mainland China, so only Play here shows there (and 小宇宙 on the Simplified Chinese pages).
 //
 // Once Play here has been started and scrolls out of view, a compact bar
 // (play/pause, title, time, a thin progress line) is pinned to the top of the
@@ -19,7 +20,7 @@ import type { Locale } from "@/lib/i18n/config";
 // popover (z-30) and the word sheet (z-50). Not for the Spotify/Apple embeds.
 //
 // `links` are plain outline pills that open in a new tab (no iframes, nothing
-// loads from them on the page): 小宇宙 everywhere, and on Story Valley also
+// loads from them on the page): 小宇宙 in Simplified Chinese, and on Story Valley also
 // Spotify and Apple (it passes no embeds).
 
 type Tab = "here" | "spotify" | "apple";
@@ -59,13 +60,16 @@ export default function ListenBox({
   // Only Play here can be selected on load: an embed waits for its click.
   const [selected, setSelected] = useState<Tab | null>(audioUrl ? "here" : null);
   if (!tabs.length && !links.length) return null;
+  // Three options on a phone: Play here on its own row, the other two side by
+  // side under it, so none is left alone on a row. Simplified Chinese has 小宇宙 too.
+  const even = tabs.length + links.length === 3 && !showsXiaoyuzhou(locale);
 
   return (
     <section aria-labelledby="listen" className="mt-8 rounded-[20px] bg-panel p-5 sm:p-6">
       <h2 id="listen" className="text-[1rem] font-bold tracking-[-0.02em]">
         {t.listenTitle}
       </h2>
-      <div role="group" aria-label={t.where} className="mt-3.5 flex flex-wrap gap-1.5 sm:gap-2">
+      <div role="group" aria-label={t.where} className={`mt-3.5 flex flex-wrap gap-1.5 sm:gap-2 ${even ? "max-sm:grid max-sm:grid-cols-2 max-sm:[&>*]:justify-center max-sm:[&>:first-child]:col-span-2" : ""}`}>
         {tabs.map((tab) => {
           const on = selected === tab.value;
           return (

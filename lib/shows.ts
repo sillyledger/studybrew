@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n/config";
+
 export interface Show {
   id: "study" | "story" | "kids" | "why";
   name: string;
@@ -90,9 +92,19 @@ export interface ShowLink {
   ariaLabel: string;
 }
 
+/** 小宇宙 is a Chinese podcast app: only the Simplified Chinese pages show it. */
+export function showsXiaoyuzhou(locale: Locale): boolean {
+  return locale === "zh-CN";
+}
+
+/** The platforms the pages in this language show. */
+export function platformsFor(locale: Locale) {
+  return PLATFORMS.filter((p) => p.key !== "xiaoyuzhouUrl" || showsXiaoyuzhou(locale));
+}
+
 /** The show's listening links that have a URL, in platform order. */
-export function showLinks(show: Show): ShowLink[] {
-  return PLATFORMS.flatMap(({ key, label, ariaLabel }) => {
+export function showLinks(show: Show, locale: Locale): ShowLink[] {
+  return platformsFor(locale).flatMap(({ key, label, ariaLabel }) => {
     const href = show[key];
     return href ? [{ href, label, ariaLabel }] : [];
   });

@@ -1,4 +1,4 @@
-import { PLATFORMS, type Show } from "@/lib/shows";
+import { PLATFORMS, showsXiaoyuzhou, type Show } from "@/lib/shows";
 import { getDict } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -40,8 +40,10 @@ export default function AlsoOn({ show, locale = "en" }: { show: Show | undefined
 }
 
 /** The 小宇宙 link for one story: its own /episode/ link, else the show's,
-    without the ?s= share parameter (it tags who shared the link). */
-export function xiaoyuzhouLink(storyUrl: string | null | undefined, show: Show | undefined) {
+    without the ?s= share parameter (it tags who shared the link). Only on the
+    Simplified Chinese pages. */
+export function xiaoyuzhouLink(storyUrl: string | null | undefined, show: Show | undefined, locale: Locale) {
+  if (!showsXiaoyuzhou(locale)) return [];
   const href = withoutShareParam(storyUrl?.trim() || show?.xiaoyuzhouUrl);
   return href ? [{ label: "小宇宙", href }] : [];
 }

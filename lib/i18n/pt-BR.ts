@@ -203,7 +203,7 @@ export const ptBR: Dict = {
     "heroLead": "Toque em uma palavra que você não conhece.",
     "heroLeadUnderlined": "O significado aparece logo embaixo.",
     "heroPoints": [
-      "Funciona na China, com pagamento por Alipay",
+      "Toque em uma palavra e veja em português",
       "Funciona no celular, sem baixar nada",
       "Cadastre-se com Gmail ou outro e-mail",
       "Nada é gerado na hora, sem anúncios"
@@ -973,7 +973,7 @@ export const ptBR: Dict = {
         {
           "word": "Pague como quiser",
           "title": "Pague do jeito que você já paga",
-          "body": "Cartão, PayPal, Apple Pay, Google Pay ou Alipay."
+          "body": "Pague online com segurança."
         }
       ],
       "compareTitle": "Quatro apps ou um só.",
@@ -1100,7 +1100,7 @@ export const ptBR: Dict = {
         {
           "word": "Em qualquer lugar",
           "title": "Seu app de podcasts",
-          "body": "Também no Spotify, na Apple e no 小宇宙."
+          "body": "Também no Spotify e na Apple."
         }
       ],
       "compareTitle": "Vídeos infantis e uma história do Study Brew.",
@@ -1146,7 +1146,7 @@ export const ptBR: Dict = {
         },
         {
           "q": "Onde podemos ouvir?",
-          "a": "Neste site e no Spotify, na Apple e no 小宇宙."
+          "a": "Neste site, no Spotify e na Apple."
         },
         {
           "q": "Posso aprender inglês com as crianças?",
@@ -1735,7 +1735,7 @@ export const ptBR: Dict = {
     "steps": [
       {
         "title": "Ouça em família",
-        "text": "Aperte o play nesta página e ouça com as crianças. Sem anúncios, sem cadastro, e funciona na China também."
+        "text": "Aperte o play nesta página e ouça com as crianças. Sem anúncios e sem cadastro."
       },
       {
         "title": "Acompanhe o texto",
@@ -2098,17 +2098,12 @@ export const ptBR: Dict = {
         {
           "label": "Palavras salvas",
           "value": "100 no Grátis, ilimitadas no Plus"
-        },
-        {
-          "label": "China continental",
-          "value": "Funciona sem VPN"
-        },
-        {
-          "label": "Significados em chinês",
-          "value": "Tradicional e simplificado",
-          "soon": true
         }
       ],
+      "ownLanguageRow": {
+        "label": "Significados em português",
+        "value": "Logo abaixo do significado em inglês"
+      },
       "ctaTitle": "Sua próxima palavra está a um toque.",
       "ctaSub": "Comece grátis. Sem IA, sem anúncios."
     },

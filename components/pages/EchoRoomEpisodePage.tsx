@@ -54,7 +54,7 @@ export default async function EchoRoomEpisodePage({ locale, story }: { locale: L
               audioUrl={story.audio_url}
               spotifyEmbed={inChina ? null : spotifyEmbedUrl(story.spotify_url)}
               appleEmbed={inChina ? null : appleEmbedUrl(story.apple_url)}
-              links={xiaoyuzhouLink(story.xiaoyuzhou_url, undefined)}
+              links={xiaoyuzhouLink(story.xiaoyuzhou_url, undefined, locale)}
               locale={locale}
             />
 

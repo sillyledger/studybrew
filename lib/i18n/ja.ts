@@ -203,7 +203,7 @@ export const ja: Dict = {
     "heroLead": "知らない単語をタップすると、",
     "heroLeadUnderlined": "すぐ下に意味が表示されます。",
     "heroPoints": [
-      "中国でも使えて、Alipayで支払えます",
+      "単語をタップすると日本語の意味が出ます",
       "スマホでそのまま使えます。ダウンロードは不要です",
       "Gmail、Yahoo!メールなど、どのメールでも登録できます",
       "その場での自動生成も、広告もありません"
@@ -973,7 +973,7 @@ export const ja: Dict = {
         {
           "word": "支払い方法いろいろ",
           "title": "いつもの​方法で​支払える",
-          "body": "カード、PayPal、Apple Pay、Google Pay、Alipayが使えます。"
+          "body": "オンラインで安全に支払えます。"
         }
       ],
       "compareTitle": "4つの​アプリか、​ひとつの​アプリか",
@@ -1100,7 +1100,7 @@ export const ja: Dict = {
         {
           "word": "どこでも",
           "title": "いつもの​ポッドキャストアプリで",
-          "body": "Spotify、Apple、小宇宙でも聴けます。"
+          "body": "SpotifyとAppleでも聴けます。"
         }
       ],
       "compareTitle": "子ども向け動画と​Study Brewの​ストーリー",
@@ -1146,7 +1146,7 @@ export const ja: Dict = {
         },
         {
           "q": "どこで​聴けますか？",
-          "a": "このサイトのほか、Spotify、Apple、小宇宙で聴けます。"
+          "a": "このサイトのほか、SpotifyとAppleで聴けます。"
         },
         {
           "q": "子どもと​一緒に​英語を​学べますか？",
@@ -1735,7 +1735,7 @@ export const ja: Dict = {
     "steps": [
       {
         "title": "一緒に​聴く",
-        "text": "このページで再生を押して、お子さんと聴いてみましょう。広告も登録もなく、中国でも聴けます。"
+        "text": "このページで再生を押して、お子さんと聴いてみましょう。広告も登録もありません。"
       },
       {
         "title": "一緒に​読む",
@@ -2098,17 +2098,12 @@ export const ja: Dict = {
         {
           "label": "保存できる単語",
           "value": "無料は100語、Plusは無制限"
-        },
-        {
-          "label": "中国本土",
-          "value": "VPNなしで使える"
-        },
-        {
-          "label": "中国語の意味",
-          "value": "繁体字と簡体字",
-          "soon": true
         }
       ],
+      "ownLanguageRow": {
+        "label": "日本語の意味",
+        "value": "英語の意味のすぐ下に表示"
+      },
       "ctaTitle": "次の​単語は、​タップひとつで",
       "ctaSub": "無料で​はじめられます。​AIも​広告も​ありません。"
     },

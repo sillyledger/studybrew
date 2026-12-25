@@ -203,7 +203,7 @@ export const fr: Dict = {
     "heroLead": "Touche un mot que tu ne connais pas.",
     "heroLeadUnderlined": "Sa définition s’affiche juste en dessous.",
     "heroPoints": [
-      "Marche en Chine, paiement avec Alipay",
+      "Touche un mot et vois-le en français",
       "Marche sur ton téléphone, sans rien télécharger",
       "Inscription avec Gmail ou une autre adresse",
       "Rien n’est généré en direct, sans pub"
@@ -973,7 +973,7 @@ export const fr: Dict = {
         {
           "word": "Tous les paiements",
           "title": "Paie comme tu en as l’habitude",
-          "body": "Carte, PayPal, Apple Pay, Google Pay ou Alipay."
+          "body": "Paie en ligne en toute sécurité."
         }
       ],
       "compareTitle": "Quatre applis, ou une seule.",
@@ -1100,7 +1100,7 @@ export const fr: Dict = {
         {
           "word": "Partout",
           "title": "Ton appli de podcasts",
-          "body": "Aussi sur Spotify, Apple et 小宇宙."
+          "body": "Aussi sur Spotify et Apple."
         }
       ],
       "compareTitle": "Vidéos pour enfants ou histoire Study Brew.",
@@ -1146,7 +1146,7 @@ export const fr: Dict = {
         },
         {
           "q": "Où peut-on écouter ?",
-          "a": "Sur ce site, et sur Spotify, Apple et 小宇宙."
+          "a": "Sur ce site, et sur Spotify et Apple."
         },
         {
           "q": "Est-ce que je peux apprendre l’anglais avec mon enfant ?",
@@ -1735,7 +1735,7 @@ export const fr: Dict = {
     "steps": [
       {
         "title": "Écoutez ensemble",
-        "text": "Lance la lecture sur cette page et écoute avec ton enfant. Pas de pub, pas d’inscription, et ça marche aussi en Chine."
+        "text": "Lance la lecture sur cette page et écoute avec ton enfant. Pas de pub, pas d’inscription."
       },
       {
         "title": "Lis en même temps",
@@ -2098,17 +2098,12 @@ export const fr: Dict = {
         {
           "label": "Mots enregistrés",
           "value": "100 en gratuit, illimités avec Plus"
-        },
-        {
-          "label": "Chine continentale",
-          "value": "Marche sans VPN"
-        },
-        {
-          "label": "Définitions en chinois",
-          "value": "Traditionnel et simplifié",
-          "soon": true
         }
       ],
+      "ownLanguageRow": {
+        "label": "Définitions en français",
+        "value": "Juste sous la définition anglaise"
+      },
       "ctaTitle": "Ton prochain mot est à portée de doigt.",
       "ctaSub": "Gratuit pour commencer. Sans IA, sans pub."
     },

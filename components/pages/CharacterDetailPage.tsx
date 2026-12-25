@@ -11,7 +11,7 @@ import {
   getCharacter,
   type Character,
 } from "@/lib/characters";
-import { PLATFORMS, shows } from "@/lib/shows";
+import { platformsFor, shows } from "@/lib/shows";
 import { STORY_SHOWS, getStoryList } from "@/lib/stories-list";
 import { APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
 import { fmt, getDict, localizeHref } from "@/lib/i18n";
@@ -19,10 +19,10 @@ import { isChineseLocale, type Locale } from "@/lib/i18n/config";
 
 const SHOW_KEY = { study: "study-brew", story: "story-brew" } as const;
 
-function alsoOn(character: Character) {
+function alsoOn(character: Character, locale: Locale) {
   const show = shows.find((s) => s.id === character.show);
   if (!show) return [];
-  return PLATFORMS.filter((p) => p.key !== "castboxUrl").flatMap((p) => {
+  return platformsFor(locale).filter((p) => p.key !== "castboxUrl").flatMap((p) => {
     const href = show[p.key];
     return href ? [{ href, label: p.label, ariaLabel: p.ariaLabel }] : [];
   });
@@ -64,7 +64,7 @@ export default async function CharacterDetailPage({ locale, slug }: { locale: Lo
   const avgMinutes = hasStories
     ? Math.round(stories.reduce((sum, s) => sum + s.minutes, 0) / stories.length)
     : 0;
-  const links = alsoOn(character);
+  const links = alsoOn(character, locale);
   const others = characters
     .filter((c) => c.show === character.show && c.slug !== character.slug)
     .slice(0, 3);

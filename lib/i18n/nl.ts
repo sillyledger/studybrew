@@ -203,7 +203,7 @@ export const nl: Dict = {
     "heroLead": "Tik op een woord dat je niet kent.",
     "heroLeadUnderlined": "De betekenis verschijnt er direct onder.",
     "heroPoints": [
-      "Werkt in China, betalen met Alipay",
+      "Tik op een woord en zie het in het Nederlands",
       "Werkt op je telefoon, geen download nodig",
       "Registreren met Gmail of een ander adres",
       "Niets live gegenereerd, geen advertenties"
@@ -973,7 +973,7 @@ export const nl: Dict = {
         {
           "word": "Elke betaalmethode",
           "title": "Betaal zoals je gewend bent",
-          "body": "Kaart, PayPal, Apple Pay, Google Pay of Alipay."
+          "body": "Betaal veilig online."
         }
       ],
       "compareTitle": "Vier apps, of één.",
@@ -1100,7 +1100,7 @@ export const nl: Dict = {
         {
           "word": "Overal",
           "title": "In je podcast-app",
-          "body": "Ook op Spotify, Apple en 小宇宙."
+          "body": "Ook op Spotify en Apple."
         }
       ],
       "compareTitle": "Kinderfilmpjes versus een Study Brew-verhaal.",
@@ -1146,7 +1146,7 @@ export const nl: Dict = {
         },
         {
           "q": "Waar kunnen we luisteren?",
-          "a": "Op deze site en op Spotify, Apple en 小宇宙."
+          "a": "Op deze site en op Spotify en Apple."
         },
         {
           "q": "Kan ik zelf Engels leren met mijn kind?",
@@ -1735,7 +1735,7 @@ export const nl: Dict = {
     "steps": [
       {
         "title": "Luister samen",
-        "text": "Druk hier op de pagina op afspelen en luister met je kind. Geen advertenties, geen registratie, en het werkt ook in China."
+        "text": "Druk hier op de pagina op afspelen en luister met je kind. Geen advertenties en geen registratie."
       },
       {
         "title": "Lees mee",
@@ -2098,17 +2098,12 @@ export const nl: Dict = {
         {
           "label": "Opgeslagen woorden",
           "value": "100 op Gratis, onbeperkt op Plus"
-        },
-        {
-          "label": "Mainland China",
-          "value": "Werkt zonder vpn"
-        },
-        {
-          "label": "Chinese betekenissen",
-          "value": "Traditioneel en vereenvoudigd",
-          "soon": true
         }
       ],
+      "ownLanguageRow": {
+        "label": "Nederlandse betekenissen",
+        "value": "Direct onder de Engelse betekenis"
+      },
       "ctaTitle": "Je volgende woord is één tik weg.",
       "ctaSub": "Gratis beginnen. Geen AI, geen advertenties."
     },

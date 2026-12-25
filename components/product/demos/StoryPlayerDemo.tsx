@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from "react";
 import { fmt, getDict, type Locale } from "@/lib/i18n";
+import { showsXiaoyuzhou } from "@/lib/shows";
 
 const LENGTH = 372; // 6:12
 const SPEEDS = [0.75, 1, 1.25];
@@ -125,7 +126,7 @@ export default function StoryPlayerDemo({ locale = "en" }: { locale?: Locale }) 
 
         <p className="mt-4 text-[0.8rem] text-text-muted">{t.download}</p>
         <ul className="mt-2.5 flex flex-wrap gap-2" aria-label={t.ariaAlsoOn}>
-          {["Spotify", "Apple", "小宇宙"].map((c) => (
+          {["Spotify", "Apple", ...(showsXiaoyuzhou(locale) ? ["小宇宙"] : [])].map((c) => (
             <li key={c} className="rounded-full border border-line-strong px-3 py-1 text-[0.74rem] font-medium">
               {c}
             </li>

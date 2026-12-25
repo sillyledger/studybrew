@@ -12,9 +12,9 @@ import { STORY_SHOWS, getStoryList } from "@/lib/stories-list";
 import { getDict, localizeHref } from "@/lib/i18n";
 import { isChineseLocale, type Locale } from "@/lib/i18n/config";
 
-const linksFor = (id: "study" | "story") => {
+const linksFor = (id: "study" | "story", locale: Locale) => {
   const show = shows.find((s) => s.id === id);
-  return show ? showLinks(show) : [];
+  return show ? showLinks(show, locale) : [];
 };
 
 /** Shared by app/(en)/stories/page.tsx and app/(zh)/zh/stories/page.tsx. */
@@ -38,7 +38,7 @@ export default async function StoriesHubPage({ locale }: { locale: Locale }) {
         { slug: "lisa", name: "Lisa" },
         { slug: "chloe", name: "Chloe" },
       ],
-      links: linksFor("study"),
+      links: linksFor("study", locale),
     },
     {
       key: "story-brew",
@@ -51,7 +51,7 @@ export default async function StoriesHubPage({ locale }: { locale: Locale }) {
         { slug: "princess-maja", name: "Princess Maja" },
         { slug: "caspian", name: "Caspian" },
       ],
-      links: linksFor("story"),
+      links: linksFor("story", locale),
     },
     {
       key: "story-valley",
