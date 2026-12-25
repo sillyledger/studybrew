@@ -4,6 +4,7 @@ import { getDict, localizeHref } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 
 const DRILLS = [
+  { slug: "word-game", tab: "bg-coral" },
   { slug: "tongue-twisters", tab: "bg-teal" },
   { slug: "minimal-pairs", tab: "bg-blue" },
 ];

@@ -44,6 +44,10 @@ export const zhTW: Dict = {
     "soon": "即將推出",
     "language": "語言",
     "practiceItems": {
+      "wordGame": {
+        "label": "猜字遊戲",
+        "sub": "找出缺少的單字"
+      },
       "flashcards": {
         "label": "單字卡",
         "sub": "免費卡組，先熱熱身"
@@ -3300,6 +3304,11 @@ export const zhTW: Dict = {
       "title": "練習",
       "intro": "練耳朵、練發音的小練習。隨便看看，不用註冊。",
       "drills": {
+        "word-game": {
+          "name": "找出缺少的單字",
+          "description": "一句英文裡少了一個單字，六次機會把它猜出來。",
+          "count": "500 個單字，每天一個新的每日單字"
+        },
         "tongue-twisters": {
           "name": "繞口令",
           "description": "經典的英文繞口令，練清楚發音。",
@@ -3311,6 +3320,37 @@ export const zhTW: Dict = {
           "count": "5 組對比，共 25 對詞"
         }
       }
+    },
+    "wordGame": {
+      "metaTitle": "找出缺少的單字：英文猜字遊戲 | Study Brew",
+      "metaDescription": "免費的英文猜字遊戲。讀一句英文，用六次機會猜出缺少的五字母單字。每天一個新的每日單字，不用註冊。",
+      "title": "找出缺少的單字",
+      "intro": "讀句子，用六次機會猜出這個五字母單字。",
+      "missingWord": "缺少的單字",
+      "daily": "每日單字",
+      "extra": "加練單字",
+      "tryCount": "第 {n} 次，共 {total} 次",
+      "board": "你猜的單字",
+      "keyboard": "鍵盤",
+      "enter": "確定",
+      "deleteLetter": "刪除字母",
+      "right": "字母對，位置也對",
+      "misplaced": "字母對，位置不對",
+      "absent": "單字裡沒有",
+      "tooShort": "請先輸入五個字母。",
+      "notInList": "單字表裡沒有這個單字。",
+      "won": "你猜對了！",
+      "lost": "次數用完了。這個單字是：",
+      "next": "下一個單字",
+      "share": "分享結果",
+      "copied": "已複製",
+      "copyFailed": "複製沒有成功，請再試一次。",
+      "save": "收藏這個單字",
+      "saveNote": "收藏單字需要一個免費帳號。",
+      "readStory": "閱讀這個故事",
+      "finishedTitle": "所有單字都玩過了",
+      "finishedText": "明天會有新的每日單字。你也可以把其他單字再玩一遍。",
+      "replay": "再玩一遍"
     },
     "minimalPairs": {
       "metaTitle": "相近發音練習 | Study Brew",

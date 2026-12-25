@@ -47,6 +47,10 @@ export const fr: Dict = {
     "soon": "Bientôt",
     "language": "Langue",
     "practiceItems": {
+      "wordGame": {
+        "label": "Jeu de mots",
+        "sub": "Trouve le mot manquant"
+      },
       "flashcards": {
         "label": "Cartes",
         "sub": "Des paquets gratuits pour s’échauffer"
@@ -3303,6 +3307,11 @@ export const fr: Dict = {
       "title": "S’entraîner",
       "intro": "Des exercices pour affiner ton oreille et ta prononciation. Gratuits et sans compte.",
       "drills": {
+        "word-game": {
+          "name": "Trouve le mot manquant",
+          "description": "Il manque un mot dans une phrase en anglais. Devine-le en six essais.",
+          "count": "500 mots, avec un nouveau mot du jour chaque jour"
+        },
         "tongue-twisters": {
           "name": "Virelangues",
           "description": "Des virelangues anglais classiques pour affiner la prononciation.",
@@ -3314,6 +3323,37 @@ export const fr: Dict = {
           "count": "25 paires pour 5 contrastes de sons"
         }
       }
+    },
+    "wordGame": {
+      "metaTitle": "Trouve le mot manquant : jeu de mots en anglais | Study Brew",
+      "metaDescription": "Un jeu de mots gratuit en anglais. Lis une phrase et devine le mot manquant de cinq lettres en six essais. Un nouveau mot du jour chaque jour, sans compte.",
+      "title": "Trouve le mot manquant",
+      "intro": "Lis la phrase et devine le mot de cinq lettres en six essais.",
+      "missingWord": "mot manquant",
+      "daily": "Mot du jour",
+      "extra": "Mot en plus",
+      "tryCount": "Essai {n} sur {total}",
+      "board": "Tes essais",
+      "keyboard": "Clavier",
+      "enter": "Entrée",
+      "deleteLetter": "Effacer la lettre",
+      "right": "Bonne lettre, bonne place",
+      "misplaced": "Bonne lettre, mauvaise place",
+      "absent": "Pas dans le mot",
+      "tooShort": "Tape d’abord cinq lettres.",
+      "notInList": "Ce mot n’est pas dans notre liste.",
+      "won": "Tu as trouvé le mot !",
+      "lost": "Plus d’essais. Le mot était :",
+      "next": "Mot suivant",
+      "share": "Partager le résultat",
+      "copied": "Copié",
+      "copyFailed": "La copie n’a pas marché. Essaie encore une fois.",
+      "save": "Enregistrer ce mot",
+      "saveNote": "Il faut un compte gratuit pour enregistrer des mots.",
+      "readStory": "Lire l’histoire",
+      "finishedTitle": "Tu as joué tous les mots",
+      "finishedText": "Un nouveau mot du jour t’attend demain. Tu peux aussi rejouer tous les autres mots.",
+      "replay": "Rejouer"
     },
     "minimalPairs": {
       "metaTitle": "Paires minimales en anglais | Study Brew",

@@ -47,6 +47,10 @@ export const es: Dict = {
     "soon": "Pronto",
     "language": "Idioma",
     "practiceItems": {
+      "wordGame": {
+        "label": "Juego de palabras",
+        "sub": "Encuentra la palabra que falta"
+      },
       "flashcards": {
         "label": "Tarjetas",
         "sub": "Mazos gratis para calentar"
@@ -3303,6 +3307,11 @@ export const es: Dict = {
       "title": "Practicar",
       "intro": "Ejercicios para afinar tu oído y tu pronunciación. Gratis y sin cuenta.",
       "drills": {
+        "word-game": {
+          "name": "Encuentra la palabra que falta",
+          "description": "En una frase en inglés falta una palabra. Adivínala en seis intentos.",
+          "count": "500 palabras, con una nueva palabra del día cada día"
+        },
         "tongue-twisters": {
           "name": "Trabalenguas",
           "description": "Trabalenguas clásicos en inglés para afinar la pronunciación.",
@@ -3314,6 +3323,37 @@ export const es: Dict = {
           "count": "25 pares en 5 contrastes de sonido"
         }
       }
+    },
+    "wordGame": {
+      "metaTitle": "Encuentra la palabra que falta: juego en inglés | Study Brew",
+      "metaDescription": "Un juego gratis de palabras en inglés. Lee una frase y adivina la palabra de cinco letras que falta en seis intentos. Una nueva palabra del día cada día, sin cuenta.",
+      "title": "Encuentra la palabra que falta",
+      "intro": "Lee la frase y adivina la palabra de cinco letras en seis intentos.",
+      "missingWord": "palabra que falta",
+      "daily": "Palabra del día",
+      "extra": "Palabra extra",
+      "tryCount": "Intento {n} de {total}",
+      "board": "Tus intentos",
+      "keyboard": "Teclado",
+      "enter": "Enviar",
+      "deleteLetter": "Borrar letra",
+      "right": "Letra correcta, lugar correcto",
+      "misplaced": "Letra correcta, otro lugar",
+      "absent": "No está en la palabra",
+      "tooShort": "Escribe primero cinco letras.",
+      "notInList": "Esa palabra no está en nuestra lista.",
+      "won": "¡Encontraste la palabra!",
+      "lost": "No quedan intentos. La palabra era:",
+      "next": "Siguiente palabra",
+      "share": "Compartir resultado",
+      "copied": "Copiado",
+      "copyFailed": "No se pudo copiar. Inténtalo otra vez.",
+      "save": "Guardar esta palabra",
+      "saveNote": "Para guardar palabras necesitas una cuenta gratis.",
+      "readStory": "Leer la historia",
+      "finishedTitle": "Ya jugaste todas las palabras",
+      "finishedText": "Mañana te espera una nueva palabra del día. También puedes volver a jugar todas las demás.",
+      "replay": "Jugar otra vez"
     },
     "minimalPairs": {
       "metaTitle": "Práctica de pares mínimos | Study Brew",

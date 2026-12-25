@@ -51,6 +51,7 @@ export const zhCN: Dict = {
     soon: "即将推出",
     language: "语言",
     practiceItems: {
+      wordGame: { label: "猜词游戏", sub: "找出缺少的单词" },
       flashcards: { label: "单词卡", sub: "免费卡组，先热热身" },
       tongueTwisters: { label: "绕口令", sub: "30 个经典练习" },
       minimalPairs: { label: "相近发音", sub: "听出细微的不同" },
@@ -2491,6 +2492,11 @@ export const zhCN: Dict = {
       "title": "练习",
       "intro": "练耳朵、练发音的小练习。随便看看，不用注册。",
       "drills": {
+        "word-game": {
+          "name": "找出缺少的单词",
+          "description": "一句英语里少了一个单词，六次机会把它猜出来。",
+          "count": "500 个单词，每天一个新的每日单词"
+        },
         "tongue-twisters": {
           "name": "绕口令",
           "description": "经典的英语绕口令，练清楚发音。",
@@ -2502,6 +2508,37 @@ export const zhCN: Dict = {
           "count": "5 组对比，共 25 对词"
         }
       }
+    },
+    "wordGame": {
+      "metaTitle": "找出缺少的单词：英语猜词游戏 | Study Brew",
+      "metaDescription": "免费的英语猜词游戏。读一句英语，用六次机会猜出缺少的五字母单词。每天一个新的每日单词，不用注册。",
+      "title": "找出缺少的单词",
+      "intro": "读句子，用六次机会猜出这个五字母单词。",
+      "missingWord": "缺少的单词",
+      "daily": "每日单词",
+      "extra": "加练单词",
+      "tryCount": "第 {n} 次，共 {total} 次",
+      "board": "你猜的单词",
+      "keyboard": "键盘",
+      "enter": "确定",
+      "deleteLetter": "删除字母",
+      "right": "字母对，位置也对",
+      "misplaced": "字母对，位置不对",
+      "absent": "单词里没有",
+      "tooShort": "请先输入五个字母。",
+      "notInList": "词表里没有这个单词。",
+      "won": "你猜对了！",
+      "lost": "次数用完了。这个单词是：",
+      "next": "下一个单词",
+      "share": "分享结果",
+      "copied": "已复制",
+      "copyFailed": "复制没成功，请再试一次。",
+      "save": "收藏这个单词",
+      "saveNote": "收藏单词需要一个免费账号。",
+      "readStory": "阅读这个故事",
+      "finishedTitle": "所有单词都玩过了",
+      "finishedText": "明天会有新的每日单词。你也可以把其他单词再玩一遍。",
+      "replay": "再玩一遍"
     },
     "minimalPairs": {
       "metaTitle": "相近发音练习 | Study Brew",

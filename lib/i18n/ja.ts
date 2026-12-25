@@ -47,6 +47,10 @@ export const ja: Dict = {
     "soon": "準備中",
     "language": "言語",
     "practiceItems": {
+      "wordGame": {
+        "label": "単語ゲーム",
+        "sub": "抜けた単語を見つける"
+      },
       "flashcards": {
         "label": "単語カード",
         "sub": "無料のデッキでウォーミングアップ"
@@ -3303,6 +3307,11 @@ export const ja: Dict = {
       "title": "練習",
       "intro": "耳と発音をきたえる練習です。無料で使えて、アカウントは不要です。",
       "drills": {
+        "word-game": {
+          "name": "抜けた単語を​見つけよう",
+          "description": "英語の文から単語がひとつ抜けています。6回以内に当ててみましょう。",
+          "count": "500語、毎日新しい「今日の単語」"
+        },
         "tongue-twisters": {
           "name": "早口言葉",
           "description": "発音をきたえる、定番の英語の早口言葉です。",
@@ -3314,6 +3323,37 @@ export const ja: Dict = {
           "count": "5種類の音の違い、25組"
         }
       }
+    },
+    "wordGame": {
+      "metaTitle": "抜けた単語を見つけよう：英単語ゲーム | Study Brew",
+      "metaDescription": "無料の英単語ゲームです。文を読んで、抜けている5文字の単語を6回以内に当てましょう。毎日新しい「今日の単語」があり、登録は不要です。",
+      "title": "抜けた単語を​見つけよう",
+      "intro": "文を読んで、5文字の単語を6回以内に当てましょう。",
+      "missingWord": "抜けている単語",
+      "daily": "今日の単語",
+      "extra": "追加の単語",
+      "tryCount": "{total}回中{n}回目",
+      "board": "入力した単語",
+      "keyboard": "キーボード",
+      "enter": "決定",
+      "deleteLetter": "1文字消す",
+      "right": "文字も場所も正しい",
+      "misplaced": "文字は正しいが、場所が違う",
+      "absent": "単語に入っていない",
+      "tooShort": "先に5文字を入力してください。",
+      "notInList": "その単語はリストにありません。",
+      "won": "単語が見つかりました！",
+      "lost": "回数を使い切りました。正解はこの単語です：",
+      "next": "次の単語",
+      "share": "結果をシェア",
+      "copied": "コピーしました",
+      "copyFailed": "コピーできませんでした。もう一度お試しください。",
+      "save": "この単語を保存",
+      "saveNote": "単語の保存には無料のアカウントが必要です。",
+      "readStory": "ストーリーを読む",
+      "finishedTitle": "すべての単語を​プレイしました",
+      "finishedText": "明日、新しい「今日の単語」が出ます。ほかの単語をもう一度プレイすることもできます。",
+      "replay": "もう一度プレイ"
     },
     "minimalPairs": {
       "metaTitle": "ミニマルペアの練習 | Study Brew",

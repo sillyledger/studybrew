@@ -15,12 +15,13 @@ import { FULL_NAV_MIN_WIDTH, NAV_AT } from "@/components/nav-layout";
 type MenuKey = "product" | "audience" | "practice";
 
 function usePracticeItems() {
-  const { nav } = useLocaleText();
+  const { locale, nav } = useLocaleText();
   const p = nav.practiceItems;
   return [
-    { href: "/flashcards", label: p.flashcards.label, sub: p.flashcards.sub, tab: "bg-yellow", available: true },
-    { href: "/practice/tongue-twisters", label: p.tongueTwisters.label, sub: p.tongueTwisters.sub, tab: "bg-teal", available: true },
-    { href: "/practice/minimal-pairs", label: p.minimalPairs.label, sub: p.minimalPairs.sub, tab: "bg-blue", available: true },
+    { href: localizeHref(locale, "/flashcards"), label: p.flashcards.label, sub: p.flashcards.sub, tab: "bg-yellow", available: true },
+    { href: localizeHref(locale, "/practice/word-game"), label: p.wordGame.label, sub: p.wordGame.sub, tab: "bg-coral", available: true },
+    { href: localizeHref(locale, "/practice/tongue-twisters"), label: p.tongueTwisters.label, sub: p.tongueTwisters.sub, tab: "bg-teal", available: true },
+    { href: localizeHref(locale, "/practice/minimal-pairs"), label: p.minimalPairs.label, sub: p.minimalPairs.sub, tab: "bg-blue", available: true },
   ];
 }
 

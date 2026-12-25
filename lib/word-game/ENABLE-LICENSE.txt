@@ -1,0 +1,14 @@
+ENABLE (Enhanced North American Benchmark LExicon)
+
+words.json contains the 8,636 five-letter words of the ENABLE word list
+(enable1.txt), downloaded from https://norvig.com/ngrams/enable1.txt.
+
+The ENABLE word list is in the public domain. It may be used, changed and
+shared for any purpose, without permission or credit.
+
+Its status is confirmed in the copyright file of the English Speller Database
+(formerly SCOWL), https://github.com/en-wl/wordlist, which is based on it:
+
+  "The primary source of words for ESDB comes from 12dicts and ENABLE2K.  Both
+  are in the Public Domain, but Alan Beale <biljir@pobox.com> deserves special
+  credit as he is the author of 12dicts and a major contributor to ENABLE2K."

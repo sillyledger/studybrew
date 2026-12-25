@@ -47,6 +47,10 @@ export const nl: Dict = {
     "soon": "Binnenkort",
     "language": "Taal",
     "practiceItems": {
+      "wordGame": {
+        "label": "Woordspel",
+        "sub": "Vind het ontbrekende woord"
+      },
       "flashcards": {
         "label": "Flashcards",
         "sub": "Gratis stapels om op te warmen"
@@ -3303,6 +3307,11 @@ export const nl: Dict = {
       "title": "Oefenen",
       "intro": "Oefeningen om je gehoor en uitspraak te scherpen. Gratis om te bekijken. Geen account nodig.",
       "drills": {
+        "word-game": {
+          "name": "Vind het ontbrekende woord",
+          "description": "In een Engelse zin ontbreekt een woord. Raad het in zes pogingen.",
+          "count": "500 woorden, met elke dag een nieuw dagwoord"
+        },
         "tongue-twisters": {
           "name": "Tongtwisters",
           "description": "Klassieke Engelse tongtwisters om je uitspraak te scherpen.",
@@ -3314,6 +3323,37 @@ export const nl: Dict = {
           "count": "25 paren in 5 klankverschillen"
         }
       }
+    },
+    "wordGame": {
+      "metaTitle": "Vind het ontbrekende woord: Engels woordspel | Study Brew",
+      "metaDescription": "Een gratis Engels woordspel. Lees een zin en raad het ontbrekende woord van vijf letters in zes pogingen. Elke dag een nieuw dagwoord, zonder account.",
+      "title": "Vind het ontbrekende woord",
+      "intro": "Lees de zin en raad het woord van vijf letters in zes pogingen.",
+      "missingWord": "ontbrekend woord",
+      "daily": "Dagwoord",
+      "extra": "Extra woord",
+      "tryCount": "Poging {n} van {total}",
+      "board": "Jouw pogingen",
+      "keyboard": "Toetsenbord",
+      "enter": "Enter",
+      "deleteLetter": "Letter wissen",
+      "right": "Juiste letter, juiste plek",
+      "misplaced": "Juiste letter, verkeerde plek",
+      "absent": "Zit niet in het woord",
+      "tooShort": "Typ eerst vijf letters.",
+      "notInList": "Dat woord staat niet in onze woordenlijst.",
+      "won": "Je hebt het woord gevonden!",
+      "lost": "Geen pogingen meer. Dit was het woord:",
+      "next": "Volgend woord",
+      "share": "Resultaat delen",
+      "copied": "Gekopieerd",
+      "copyFailed": "Kopiëren is niet gelukt. Probeer het nog eens.",
+      "save": "Dit woord opslaan",
+      "saveNote": "Om woorden op te slaan heb je een gratis account nodig.",
+      "readStory": "Lees het verhaal",
+      "finishedTitle": "Je hebt alle woorden gespeeld",
+      "finishedText": "Morgen staat er een nieuw dagwoord klaar. Je kunt ook alle andere woorden opnieuw spelen.",
+      "replay": "Opnieuw spelen"
     },
     "minimalPairs": {
       "metaTitle": "Minimale paren oefenen | Study Brew",

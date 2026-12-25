@@ -47,6 +47,10 @@ export const ko: Dict = {
     "soon": "준비 중",
     "language": "언어",
     "practiceItems": {
+      "wordGame": {
+        "label": "단어 게임",
+        "sub": "빠진 단어 찾기"
+      },
       "flashcards": {
         "label": "플래시카드",
         "sub": "가볍게 시작하는 무료 카드"
@@ -3303,6 +3307,11 @@ export const ko: Dict = {
       "title": "연습",
       "intro": "귀와 발음을 다듬는 연습이에요. 무료이고 계정이 필요 없어요.",
       "drills": {
+        "word-game": {
+          "name": "빠진 단어 찾기",
+          "description": "영어 문장에서 단어 하나가 빠졌어요. 여섯 번 안에 맞혀 보세요.",
+          "count": "단어 500개, 매일 새로운 오늘의 단어"
+        },
         "tongue-twisters": {
           "name": "잰말놀이",
           "description": "발음을 다듬는 고전 영어 잰말놀이예요.",
@@ -3314,6 +3323,37 @@ export const ko: Dict = {
           "count": "다섯 가지 소리 차이, 25쌍"
         }
       }
+    },
+    "wordGame": {
+      "metaTitle": "빠진 단어 찾기: 영어 단어 게임 | Study Brew",
+      "metaDescription": "무료 영어 단어 게임이에요. 문장을 읽고 빠진 다섯 글자 영어 단어를 여섯 번 안에 맞혀 보세요. 매일 새로운 오늘의 단어가 있고, 계정이 필요 없어요.",
+      "title": "빠진 단어 찾기",
+      "intro": "문장을 읽고 알파벳 다섯 글자 단어를 여섯 번 안에 맞혀 보세요.",
+      "missingWord": "빠진 단어",
+      "daily": "오늘의 단어",
+      "extra": "추가 단어",
+      "tryCount": "{total}번 중 {n}번째",
+      "board": "입력한 단어",
+      "keyboard": "키보드",
+      "enter": "입력",
+      "deleteLetter": "글자 지우기",
+      "right": "글자와 자리가 모두 맞아요",
+      "misplaced": "글자는 맞지만 자리가 달라요",
+      "absent": "단어에 없는 글자예요",
+      "tooShort": "먼저 다섯 글자를 입력하세요.",
+      "notInList": "단어 목록에 없는 단어예요.",
+      "won": "단어를 찾았어요!",
+      "lost": "기회를 모두 썼어요. 정답은 이 단어예요:",
+      "next": "다음 단어",
+      "share": "결과 공유하기",
+      "copied": "복사했어요",
+      "copyFailed": "복사하지 못했어요. 다시 시도해 주세요.",
+      "save": "이 단어 저장",
+      "saveNote": "단어를 저장하려면 무료 계정이 필요해요.",
+      "readStory": "이야기 읽기",
+      "finishedTitle": "모든 단어를 다 풀었어요",
+      "finishedText": "내일 새로운 오늘의 단어가 나와요. 다른 단어들을 처음부터 다시 풀 수도 있어요.",
+      "replay": "다시 하기"
     },
     "minimalPairs": {
       "metaTitle": "최소 대립쌍 연습 | Study Brew",

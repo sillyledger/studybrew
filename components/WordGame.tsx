@@ -1,0 +1,444 @@
+"use client";
+
+// "Find the missing word" (/practice/word-game). The rules are in
+// lib/word-game/logic.ts, the rounds and the word list next to it. Progress is
+// kept in localStorage; when that is blocked, in this page's memory only.
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { define, localMeaning } from "@/lib/define-word";
+import { localizeHref, type Locale } from "@/lib/i18n/config";
+import type { Dict } from "@/lib/i18n/en";
+import { fmt } from "@/lib/i18n/helpers";
+import { SIGNUP } from "@/lib/site";
+import dailyData from "@/lib/word-game/daily.json";
+import {
+  GAP,
+  MAX_TRIES,
+  WORD_LENGTH,
+  dateKey,
+  isOver,
+  keyMarks,
+  nextRound,
+  openProgress,
+  readKey,
+  replay,
+  scoreGuess,
+  scoreText,
+  shareText,
+  type Game,
+  type KeyPress,
+  type Mark,
+  type Progress,
+  type Round,
+} from "@/lib/word-game/logic";
+import roundsData from "@/lib/word-game/rounds.json";
+import wordsData from "@/lib/word-game/words.json";
+
+const ROUNDS: Round[] = roundsData;
+const DAILY: string[] = dailyData;
+const WORDS = new Set(wordsData.split(" "));
+
+const STORAGE_KEY = "studybrew:word-game";
+const SITE = "https://studybrew.co";
+const KEY_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+
+const MARK_STYLE: Record<Mark, string> = {
+  right: "border-teal bg-teal text-teal-ink",
+  misplaced: "border-yellow bg-yellow text-ink",
+  absent: "border-line-strong bg-line-strong text-text-primary",
+};
+
+const BTN = "inline-flex min-h-[46px] items-center justify-center rounded-[12px] border px-4 py-2.5 text-center text-[0.9rem] font-semibold transition-[opacity,background-color]";
+const BTN_PRIMARY = `${BTN} border-teal bg-teal text-teal-ink hover:opacity-90`;
+const BTN_GHOST = `${BTN} border-line-strong text-text-primary hover:bg-panel-hover`;
+
+function load(): string | null {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null; // Storage blocked: the game still works until the page closes.
+  }
+}
+
+function store(progress: Progress) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // Storage blocked or full.
+  }
+}
+
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Older browsers and in-app browsers without the clipboard API.
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.readOnly = true;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    area.remove();
+    return ok;
+  }
+}
+
+export default function WordGame({ t, locale }: { t: Dict["practice"]["wordGame"]; locale: Locale }) {
+  // Null until the browser has read its date and saved progress.
+  const [progress, setProgress] = useState<Progress | null>(null);
+  const [message, setMessage] = useState("");
+  const [copy, setCopy] = useState<"idle" | "copied" | "failed">("idle");
+  // Always the newest progress, so fast key presses never work on an old one.
+  const latest = useRef<Progress | null>(null);
+  const topRef = useRef<HTMLDivElement>(null);
+
+  const update = useCallback((next: Progress) => {
+    latest.current = next;
+    setProgress(next);
+    store(next);
+  }, []);
+
+  useEffect(() => {
+    update(openProgress(load(), dateKey(new Date()), ROUNDS, DAILY));
+    // A tab left open overnight: show the new Daily word, unless the old one is under way.
+    const onShow = () => {
+      const p = latest.current;
+      const today = dateKey(new Date());
+      if (document.hidden || !p || p.date === today || p.view !== "daily") return;
+      if (p.daily.guesses.length === 0 && !p.daily.draft) update(openProgress(JSON.stringify(p), today, ROUNDS, DAILY));
+    };
+    document.addEventListener("visibilitychange", onShow);
+    return () => document.removeEventListener("visibilitychange", onShow);
+  }, [update]);
+
+  const press = useCallback(
+    (key: KeyPress) => {
+      const p = latest.current;
+      if (!p || !key || p.view === "finished") return;
+      const game = p.view === "extra" && p.extra ? p.extra : p.daily;
+      const round = ROUNDS.find((r) => r.id === game.id);
+      if (!round || isOver(game.guesses, round.word)) return;
+
+      const save = (changed: Game, played = p.played) =>
+        update({ ...p, played, ...(p.view === "extra" ? { extra: changed } : { daily: changed }) });
+
+      if (key === "backspace") {
+        setMessage("");
+        save({ ...game, draft: game.draft.slice(0, -1) });
+      } else if (key !== "enter") {
+        setMessage("");
+        if (game.draft.length < WORD_LENGTH) save({ ...game, draft: game.draft + key });
+      } else if (game.draft.length < WORD_LENGTH) {
+        setMessage(t.tooShort);
+      } else if (!WORDS.has(game.draft)) {
+        setMessage(t.notInList);
+      } else {
+        setMessage("");
+        const guesses = [...game.guesses, game.draft];
+        const over = isOver(guesses, round.word) && p.played.indexOf(round.id) === -1;
+        save({ ...game, guesses, draft: "" }, over ? [...p.played, round.id] : p.played);
+      }
+    },
+    [t, update],
+  );
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.("input, textarea, select, [contenteditable='true']")) return;
+      const key = readKey(e);
+      if (!key) return;
+      // Enter presses the focused button or link, as everywhere else.
+      if (key === "enter" && target?.closest?.("button, a")) return;
+      e.preventDefault();
+      if (e.repeat && key !== "backspace") return;
+      press(key);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [press]);
+
+  function goTo(next: Progress) {
+    setMessage("");
+    setCopy("idle");
+    update(next);
+    const top = topRef.current;
+    if (!top) return;
+    // The pressed button is gone now, so keyboard and screen reader users start at the new sentence.
+    top.focus({ preventScroll: true });
+    if (top.getBoundingClientRect().top < 0) top.scrollIntoView({ block: "start" });
+  }
+
+  if (progress?.view === "finished") {
+    return (
+      <div ref={topRef} tabIndex={-1} className="mt-6 rounded-[20px] bg-cream p-6 text-center text-cream-ink outline-none">
+        <h2 className="text-[1.4rem] font-bold leading-tight">{t.finishedTitle}</h2>
+        <p className="mx-auto mt-2 max-w-[42ch] text-[0.95rem] leading-[1.55] text-cream-muted">{t.finishedText}</p>
+        <button type="button" className={`${BTN_PRIMARY} mt-5`} onClick={() => goTo(replay(progress, ROUNDS, DAILY))}>
+          {t.replay}
+        </button>
+      </div>
+    );
+  }
+
+  const game = progress ? (progress.view === "extra" && progress.extra ? progress.extra : progress.daily) : null;
+  const round = game ? (ROUNDS.find((r) => r.id === game.id) ?? null) : null;
+  const guesses = game?.guesses ?? [];
+  const over = round !== null && isOver(guesses, round.word);
+  const won = round !== null && guesses.indexOf(round.word) !== -1;
+  const isDaily = progress?.view !== "extra";
+  const keys = round ? keyMarks(guesses, round.word) : {};
+  const markText: Record<Mark, string> = { right: t.right, misplaced: t.misplaced, absent: t.absent };
+
+  async function share() {
+    if (!progress || !round) return;
+    const [y, m, d] = progress.date.split("-").map(Number);
+    const date = new Date(y, m - 1, d).toLocaleDateString(locale === "en" ? "en-GB" : locale, {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+    const title = t.title.replace(/\u200b/g, "");
+    const heading = `${title}\n${isDaily ? `${t.daily}, ${date}` : t.extra}:`;
+    const url = SITE + localizeHref(locale, "/practice/word-game");
+    setCopy((await copyText(shareText(heading, guesses, round.word, url))) ? "copied" : "failed");
+  }
+
+  const [before, after] = round ? round.sentence.split(GAP) : ["", ""];
+  const last = guesses[guesses.length - 1];
+
+  return (
+    <div ref={topRef} tabIndex={-1} className="mt-4 scroll-mt-20 outline-none md:mt-8">
+      {/* The sentence */}
+      <div className="flex min-h-[6.6rem] flex-col justify-between gap-2 rounded-[20px] bg-cream px-5 py-3.5 text-cream-ink sm:px-7 sm:py-5">
+        <p lang="en" className="text-[clamp(1.08rem,4.4vw,1.35rem)] font-medium leading-[1.45] tracking-[-0.01em]">
+          {round && (
+            <>
+              {before}
+              {over ? (
+                <b className="rounded-[6px] bg-teal/30 px-1.5 py-0.5 font-bold">{round.word}</b>
+              ) : (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block w-[4.6em] border-b-[3px] border-cream-ink/60 align-baseline"
+                  >
+                    &nbsp;
+                  </span>
+                  <span className="sr-only" lang={locale}>
+                    ({t.missingWord})
+                  </span>
+                </>
+              )}
+              {after}
+            </>
+          )}
+        </p>
+        <p className="flex justify-between gap-3 text-[0.8rem] font-medium text-cream-muted">
+          <span>{round ? (isDaily ? t.daily : t.extra) : "\u00a0"}</span>
+          {round && !over && <span>{fmt(t.tryCount, { n: guesses.length + 1, total: MAX_TRIES })}</span>}
+        </p>
+      </div>
+
+      {/* The tiles */}
+      <div
+        role="group"
+        aria-label={t.board}
+        className="mx-auto mt-3 grid w-fit grid-cols-5 gap-1.5 [--tile:clamp(1.95rem,min(13vw,5.6dvh),3.2rem)] md:mt-6"
+      >
+        {Array.from({ length: MAX_TRIES * WORD_LENGTH }, (_, i) => {
+          const row = Math.floor(i / WORD_LENGTH);
+          const col = i % WORD_LENGTH;
+          const guess = guesses[row];
+          const letter = guess ? guess[col] : row === guesses.length && !over ? game?.draft[col] : undefined;
+          const mark = guess && round ? scoreGuess(guess, round.word)[col] : null;
+          return (
+            <span
+              key={i}
+              role={letter ? "img" : undefined}
+              aria-hidden={letter ? undefined : true}
+              aria-label={letter ? (mark ? `${letter.toUpperCase()}: ${markText[mark]}` : letter.toUpperCase()) : undefined}
+              data-mark={mark ?? undefined}
+              className={`grid h-[var(--tile)] w-[var(--tile)] place-items-center rounded-[9px] border-2 text-[1.35rem] font-bold uppercase leading-none transition-colors duration-200 motion-reduce:transition-none ${
+                mark ? MARK_STYLE[mark] : letter ? "border-text-muted-2 text-text-primary" : "border-line-strong"
+              }`}
+            >
+              {letter}
+            </span>
+          );
+        })}
+      </div>
+
+      <p role="status" className="flex min-h-[1.9rem] items-center justify-center py-1 text-center text-[0.88rem] font-medium text-yellow">
+        {message}
+        {!message && round && last && !over && (
+          <span className="sr-only">
+            {scoreGuess(last, round.word)
+              .map((m, i) => `${last[i].toUpperCase()}: ${markText[m]}`)
+              .join(". ")}
+          </span>
+        )}
+      </p>
+
+      {over && round ? (
+        <section aria-live="polite" className="rounded-[20px] border border-line bg-panel-2 p-5 sm:p-6">
+          <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[1rem] font-semibold">
+            <span>{won ? t.won : t.lost}</span>
+            <span className="tabular-nums text-text-muted">{scoreText(guesses, round.word)}</span>
+          </p>
+          <h2 lang="en" className="mt-3 text-[1.7rem] font-bold leading-tight text-teal">
+            {round.word}
+          </h2>
+          <p lang="en" className="mt-1 text-[0.98rem] leading-[1.5]">
+            {round.meaning}
+          </p>
+          <Translation key={round.word} word={round.word} locale={locale} />
+
+          <div className="mt-5 grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2">
+            <button
+              type="button"
+              className={BTN_PRIMARY}
+              onClick={() => latest.current && goTo(nextRound(latest.current, dateKey(new Date()), ROUNDS, DAILY))}
+            >
+              {t.next}
+            </button>
+            <button type="button" className={BTN_GHOST} onClick={() => void share()}>
+              {copy === "copied" ? t.copied : t.share}
+            </button>
+            <a href={SIGNUP.open ? SIGNUP.href : localizeHref(locale, SIGNUP.href)} className={`${BTN_GHOST} ${round.story ? "" : "min-[360px]:col-span-2"}`}>
+              {t.save}
+            </a>
+            {round.story && (
+              // A plain link: Story Valley pages always need a full page load.
+              <a href={localizeHref(locale, round.story)} className={BTN_GHOST}>
+                {t.readStory}
+              </a>
+            )}
+          </div>
+          <p className="mt-3 text-[0.82rem] text-text-muted">{t.saveNote}</p>
+          <p role="status" className="text-[0.85rem] text-coral">
+            {copy === "failed" ? t.copyFailed : ""}
+          </p>
+        </section>
+      ) : (
+        <>
+          <Keyboard t={t} marks={keys} markText={markText} onPress={press} disabled={!round} />
+          <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[0.8rem] text-text-muted">
+            {(["right", "misplaced", "absent"] as const).map((mark) => (
+              <li key={mark} className="flex items-center gap-2">
+                <span aria-hidden="true" className={`h-3.5 w-3.5 shrink-0 rounded-[4px] border ${MARK_STYLE[mark]}`} />
+                {markText[mark]}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Keyboard({
+  t,
+  marks,
+  markText,
+  onPress,
+  disabled,
+}: {
+  t: Dict["practice"]["wordGame"];
+  marks: Record<string, Mark>;
+  markText: Record<Mark, string>;
+  onPress: (key: KeyPress) => void;
+  disabled: boolean;
+}) {
+  const base =
+    "grid h-[clamp(2.45rem,6.4dvh,3.05rem)] min-w-0 touch-manipulation select-none place-items-center rounded-[8px] border text-text-primary transition-colors motion-reduce:transition-none";
+  const plain = "border-transparent bg-[#55555c] hover:bg-[#62626a]";
+  // Keeps the focus where it was, so Enter on a real keyboard still sends the word.
+  const keepFocus = (e: React.MouseEvent) => e.preventDefault();
+
+  return (
+    <div role="group" aria-label={t.keyboard} className="flex flex-col gap-1.5">
+      {KEY_ROWS.map((row, r) => (
+        <div key={row} className="flex justify-center gap-[clamp(3px,1vw,6px)]">
+          {r === 1 && <span aria-hidden="true" className="flex-[0.5]" />}
+          {r === 2 && (
+            <button
+              type="button"
+              disabled={disabled}
+              onMouseDown={keepFocus}
+              onClick={() => onPress("enter")}
+              className={`${base} ${plain} flex-[1.6] text-[0.72rem] font-semibold`}
+            >
+              {t.enter}
+            </button>
+          )}
+          {row.split("").map((letter) => {
+            const mark = marks[letter];
+            return (
+              <button
+                key={letter}
+                type="button"
+                disabled={disabled}
+                onMouseDown={keepFocus}
+                onClick={() => onPress(letter)}
+                data-key={letter}
+                aria-label={mark ? `${letter.toUpperCase()}: ${markText[mark]}` : letter.toUpperCase()}
+                className={`${base} flex-1 text-[1rem] font-semibold uppercase ${
+                  mark === "absent" ? "border-line bg-panel-hover !text-text-muted-2" : mark ? MARK_STYLE[mark] : plain
+                }`}
+              >
+                {letter}
+              </button>
+            );
+          })}
+          {r === 2 && (
+            <button
+              type="button"
+              disabled={disabled}
+              onMouseDown={keepFocus}
+              onClick={() => onPress("backspace")}
+              aria-label={t.deleteLetter}
+              className={`${base} ${plain} flex-[1.6]`}
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7 6-7ZM17 9.5l-5 5M12 9.5l5 5" />
+              </svg>
+            </button>
+          )}
+          {r === 1 && <span aria-hidden="true" className="flex-[0.5]" />}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** The word in the visitor's language, from the tap-a-word dictionary. Nothing when it has none. */
+function Translation({ word, locale }: { word: string; locale: Locale }) {
+  const [text, setText] = useState<string | null>(null);
+  useEffect(() => {
+    if (locale === "en") return;
+    let active = true;
+    void define(word, locale).then((def) => {
+      if (active) setText(localMeaning(def, locale));
+    });
+    return () => {
+      active = false;
+    };
+  }, [word, locale]);
+  if (!text) return null;
+  return (
+    <p data-translation className="mt-1.5 whitespace-pre-line break-words text-[0.95rem] leading-[1.5] text-text-muted">
+      {text}
+    </p>
+  );
+}

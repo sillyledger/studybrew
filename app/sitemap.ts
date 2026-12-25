@@ -79,6 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/stories/characters`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/stories/story-valley`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/practice`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE_URL}/practice/word-game`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE_URL}/practice/tongue-twisters`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/practice/minimal-pairs`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/product`, changeFrequency: "monthly", priority: 0.7 },

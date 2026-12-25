@@ -47,6 +47,10 @@ export const de: Dict = {
     "soon": "Bald",
     "language": "Sprache",
     "practiceItems": {
+      "wordGame": {
+        "label": "Wortspiel",
+        "sub": "Finde das fehlende Wort"
+      },
       "flashcards": {
         "label": "Karteikarten",
         "sub": "Kostenlose Stapel zum Aufwärmen"
@@ -3303,6 +3307,11 @@ export const de: Dict = {
       "title": "Üben",
       "intro": "Übungen für dein Gehör und deine Aussprache. Kostenlos und ohne Konto.",
       "drills": {
+        "word-game": {
+          "name": "Finde das fehlende Wort",
+          "description": "In einem englischen Satz fehlt ein Wort. Errate es in sechs Versuchen.",
+          "count": "500 Wörter, jeden Tag mit einem neuen Tageswort"
+        },
         "tongue-twisters": {
           "name": "Zungenbrecher",
           "description": "Klassische englische Zungenbrecher für eine bessere Aussprache.",
@@ -3314,6 +3323,37 @@ export const de: Dict = {
           "count": "25 Paare zu 5 Lautkontrasten"
         }
       }
+    },
+    "wordGame": {
+      "metaTitle": "Finde das fehlende Wort: englisches Wortspiel | Study Brew",
+      "metaDescription": "Ein kostenloses englisches Wortspiel. Lies einen Satz und errate das fehlende Wort mit fünf Buchstaben in sechs Versuchen. Jeden Tag ein neues Tageswort, ohne Konto.",
+      "title": "Finde das fehlende Wort",
+      "intro": "Lies den Satz und errate das Wort mit fünf Buchstaben in sechs Versuchen.",
+      "missingWord": "fehlendes Wort",
+      "daily": "Tageswort",
+      "extra": "Extrawort",
+      "tryCount": "Versuch {n} von {total}",
+      "board": "Deine Versuche",
+      "keyboard": "Tastatur",
+      "enter": "Enter",
+      "deleteLetter": "Buchstaben löschen",
+      "right": "Richtiger Buchstabe, richtiger Platz",
+      "misplaced": "Richtiger Buchstabe, falscher Platz",
+      "absent": "Nicht im Wort",
+      "tooShort": "Gib zuerst fünf Buchstaben ein.",
+      "notInList": "Dieses Wort steht nicht in unserer Wortliste.",
+      "won": "Du hast das Wort gefunden!",
+      "lost": "Keine Versuche mehr. Das war das Wort:",
+      "next": "Nächstes Wort",
+      "share": "Ergebnis teilen",
+      "copied": "Kopiert",
+      "copyFailed": "Das Kopieren hat nicht geklappt. Versuch es noch einmal.",
+      "save": "Dieses Wort speichern",
+      "saveNote": "Zum Speichern von Wörtern brauchst du ein kostenloses Konto.",
+      "readStory": "Geschichte lesen",
+      "finishedTitle": "Du hast alle Wörter gespielt",
+      "finishedText": "Morgen wartet ein neues Tageswort. Du kannst auch alle anderen Wörter noch einmal spielen.",
+      "replay": "Noch einmal spielen"
     },
     "minimalPairs": {
       "metaTitle": "Minimalpaare üben | Study Brew",

@@ -85,6 +85,7 @@ export const en = {
     soon: "Soon",
     language: "Language",
     practiceItems: {
+      wordGame: { label: "Word game", sub: "Find the missing word" },
       flashcards: { label: "Flashcards", sub: "Free decks to warm up" },
       tongueTwisters: { label: "Tongue twisters", sub: "30 classic drills" },
       minimalPairs: { label: "Minimal pairs", sub: "Hear the difference" },
@@ -2483,6 +2484,11 @@ export const en = {
       "title": "Practice",
       "intro": "Drills and exercises to sharpen your ear and pronunciation. Free to browse. No account needed.",
       "drills": {
+        "word-game": {
+          "name": "Find the missing word",
+          "description": "An English sentence has lost a word. Guess it in six tries.",
+          "count": "500 words, with a new Daily word every day"
+        },
         "tongue-twisters": {
           "name": "Tongue Twisters",
           "description": "Classic English tongue twisters to sharpen pronunciation.",
@@ -2494,6 +2500,37 @@ export const en = {
           "count": "25 pairs across 5 sound contrasts"
         }
       }
+    },
+    "wordGame": {
+      "metaTitle": "Find the Missing Word: English Word Game | Study Brew",
+      "metaDescription": "A free English word game. Read a sentence and guess the missing five-letter word in six tries. A new Daily word every day, no account needed.",
+      "title": "Find the missing word",
+      "intro": "Read the sentence and guess the five-letter word in six tries.",
+      "missingWord": "missing word",
+      "daily": "Daily word",
+      "extra": "Extra word",
+      "tryCount": "Try {n} of {total}",
+      "board": "Your guesses",
+      "keyboard": "Keyboard",
+      "enter": "Enter",
+      "deleteLetter": "Delete letter",
+      "right": "Right letter, right place",
+      "misplaced": "Right letter, wrong place",
+      "absent": "Not in the word",
+      "tooShort": "Type five letters first.",
+      "notInList": "That word is not in our word list.",
+      "won": "You found the word!",
+      "lost": "No tries left. This was the word:",
+      "next": "Next word",
+      "share": "Share result",
+      "copied": "Copied",
+      "copyFailed": "Copying did not work. Please try again.",
+      "save": "Save this word",
+      "saveNote": "You need a free account to save words.",
+      "readStory": "Read the story",
+      "finishedTitle": "You played every word",
+      "finishedText": "A new Daily word is waiting tomorrow. You can also play all the other words again.",
+      "replay": "Play again"
     },
     "minimalPairs": {
       "metaTitle": "Minimal Pairs Practice | Study Brew",
