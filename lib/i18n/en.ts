@@ -2502,8 +2502,8 @@ export const en = {
       }
     },
     "wordGame": {
-      "metaTitle": "Find the Missing Word: English Word Game | Study Brew",
-      "metaDescription": "A free English word game. Read a sentence and guess the missing five-letter word in six tries. A new Daily word every day, no account needed.",
+      "metaTitle": "Daily Word Game for English Learners | Study Brew",
+      "metaDescription": "Guess the missing five-letter word in an English sentence. A free word game with a new daily word and more to play. No sign-up needed.",
       "title": "Find the missing word",
       "intro": "Read the sentence and guess the five-letter word in six tries.",
       "missingWord": "missing word",
@@ -2514,6 +2514,7 @@ export const en = {
       "keyboard": "Keyboard",
       "enter": "Enter",
       "deleteLetter": "Delete letter",
+      "typeHint": "Type on your own keyboard, or click or tap the letters.",
       "right": "Right letter, right place",
       "misplaced": "Right letter, wrong place",
       "absent": "Not in the word",

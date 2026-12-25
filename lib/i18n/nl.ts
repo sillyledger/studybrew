@@ -3325,8 +3325,8 @@ export const nl: Dict = {
       }
     },
     "wordGame": {
-      "metaTitle": "Vind het ontbrekende woord: Engels woordspel | Study Brew",
-      "metaDescription": "Een gratis Engels woordspel. Lees een zin en raad het ontbrekende woord van vijf letters in zes pogingen. Elke dag een nieuw dagwoord, zonder account.",
+      "metaTitle": "Dagelijks woordspel om Engels te leren | Study Brew",
+      "metaDescription": "Raad het ontbrekende woord van vijf letters in een Engelse zin. Gratis woordspel met elke dag een nieuw woord en nog veel meer. Zonder aanmelden.",
       "title": "Vind het ontbrekende woord",
       "intro": "Lees de zin en raad het woord van vijf letters in zes pogingen.",
       "missingWord": "ontbrekend woord",
@@ -3337,6 +3337,7 @@ export const nl: Dict = {
       "keyboard": "Toetsenbord",
       "enter": "Enter",
       "deleteLetter": "Letter wissen",
+      "typeHint": "Typ op je eigen toetsenbord, of klik of tik op de letters.",
       "right": "Juiste letter, juiste plek",
       "misplaced": "Juiste letter, verkeerde plek",
       "absent": "Zit niet in het woord",

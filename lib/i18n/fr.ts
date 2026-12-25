@@ -3325,8 +3325,8 @@ export const fr: Dict = {
       }
     },
     "wordGame": {
-      "metaTitle": "Trouve le mot manquant : jeu de mots en anglais | Study Brew",
-      "metaDescription": "Un jeu de mots gratuit en anglais. Lis une phrase et devine le mot manquant de cinq lettres en six essais. Un nouveau mot du jour chaque jour, sans compte.",
+      "metaTitle": "Jeu de mots quotidien pour apprendre l’anglais | Study Brew",
+      "metaDescription": "Devine le mot de cinq lettres qui manque dans une phrase en anglais. Un jeu de mots gratuit, avec un nouveau mot chaque jour et bien d’autres. Sans inscription.",
       "title": "Trouve le mot manquant",
       "intro": "Lis la phrase et devine le mot de cinq lettres en six essais.",
       "missingWord": "mot manquant",
@@ -3337,6 +3337,7 @@ export const fr: Dict = {
       "keyboard": "Clavier",
       "enter": "Entrée",
       "deleteLetter": "Effacer la lettre",
+      "typeHint": "Utilise ton propre clavier, ou clique ou appuie sur les lettres.",
       "right": "Bonne lettre, bonne place",
       "misplaced": "Bonne lettre, mauvaise place",
       "absent": "Pas dans le mot",

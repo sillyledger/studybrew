@@ -3322,8 +3322,8 @@ export const zhTW: Dict = {
       }
     },
     "wordGame": {
-      "metaTitle": "找出缺少的單字：英文猜字遊戲 | Study Brew",
-      "metaDescription": "免費的英文猜字遊戲。讀一句英文，用六次機會猜出缺少的五字母單字。每天一個新的每日單字，不用註冊。",
+      "metaTitle": "每日英文猜單字遊戲，邊玩邊學英文 | Study Brew",
+      "metaDescription": "猜出英文句子裡缺少的五字母單字。免費的英文猜單字遊戲，每天一個新單字，還有更多題目可以玩。不用註冊。",
       "title": "找出缺少的單字",
       "intro": "讀句子，用六次機會猜出這個五字母單字。",
       "missingWord": "缺少的單字",
@@ -3334,6 +3334,7 @@ export const zhTW: Dict = {
       "keyboard": "鍵盤",
       "enter": "確定",
       "deleteLetter": "刪除字母",
+      "typeHint": "用你自己的鍵盤輸入，或點一下螢幕上的字母。",
       "right": "字母對，位置也對",
       "misplaced": "字母對，位置不對",
       "absent": "單字裡沒有",

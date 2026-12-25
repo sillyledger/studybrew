@@ -2510,8 +2510,8 @@ export const zhCN: Dict = {
       }
     },
     "wordGame": {
-      "metaTitle": "找出缺少的单词：英语猜词游戏 | Study Brew",
-      "metaDescription": "免费的英语猜词游戏。读一句英语，用六次机会猜出缺少的五字母单词。每天一个新的每日单词，不用注册。",
+      "metaTitle": "每日英语猜单词游戏，边玩边学英语 | Study Brew",
+      "metaDescription": "猜出英语句子里缺少的五字母单词。免费的英语猜单词游戏，每天一个新单词，还有更多题目可以玩。不用注册。",
       "title": "找出缺少的单词",
       "intro": "读句子，用六次机会猜出这个五字母单词。",
       "missingWord": "缺少的单词",
@@ -2522,6 +2522,7 @@ export const zhCN: Dict = {
       "keyboard": "键盘",
       "enter": "确定",
       "deleteLetter": "删除字母",
+      "typeHint": "用你自己的键盘输入，或者点击屏幕上的字母。",
       "right": "字母对，位置也对",
       "misplaced": "字母对，位置不对",
       "absent": "单词里没有",

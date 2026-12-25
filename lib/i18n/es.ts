@@ -3325,8 +3325,8 @@ export const es: Dict = {
       }
     },
     "wordGame": {
-      "metaTitle": "Encuentra la palabra que falta: juego en inglés | Study Brew",
-      "metaDescription": "Un juego gratis de palabras en inglés. Lee una frase y adivina la palabra de cinco letras que falta en seis intentos. Una nueva palabra del día cada día, sin cuenta.",
+      "metaTitle": "Juego de palabras diario para aprender inglés | Study Brew",
+      "metaDescription": "Adivina la palabra de cinco letras que falta en una frase en inglés. Juego de palabras gratis, con una palabra nueva cada día y muchas más. Sin registro.",
       "title": "Encuentra la palabra que falta",
       "intro": "Lee la frase y adivina la palabra de cinco letras en seis intentos.",
       "missingWord": "palabra que falta",
@@ -3337,6 +3337,7 @@ export const es: Dict = {
       "keyboard": "Teclado",
       "enter": "Enviar",
       "deleteLetter": "Borrar letra",
+      "typeHint": "Escribe con tu propio teclado, o haz clic o toca las letras.",
       "right": "Letra correcta, lugar correcto",
       "misplaced": "Letra correcta, otro lugar",
       "absent": "No está en la palabra",

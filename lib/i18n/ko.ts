@@ -3325,8 +3325,8 @@ export const ko: Dict = {
       }
     },
     "wordGame": {
-      "metaTitle": "빠진 단어 찾기: 영어 단어 게임 | Study Brew",
-      "metaDescription": "무료 영어 단어 게임이에요. 문장을 읽고 빠진 다섯 글자 영어 단어를 여섯 번 안에 맞혀 보세요. 매일 새로운 오늘의 단어가 있고, 계정이 필요 없어요.",
+      "metaTitle": "영어 학습자를 위한 매일 영어 단어 게임 | Study Brew",
+      "metaDescription": "영어 문장에서 빠진 다섯 글자 단어를 맞혀 보세요. 매일 새로운 단어가 나오는 무료 영어 단어 게임이에요. 다른 문제도 많고, 가입이 필요 없어요.",
       "title": "빠진 단어 찾기",
       "intro": "문장을 읽고 알파벳 다섯 글자 단어를 여섯 번 안에 맞혀 보세요.",
       "missingWord": "빠진 단어",
@@ -3337,6 +3337,7 @@ export const ko: Dict = {
       "keyboard": "키보드",
       "enter": "입력",
       "deleteLetter": "글자 지우기",
+      "typeHint": "키보드로 직접 입력하거나 글자를 클릭 또는 탭하세요.",
       "right": "글자와 자리가 모두 맞아요",
       "misplaced": "글자는 맞지만 자리가 달라요",
       "absent": "단어에 없는 글자예요",

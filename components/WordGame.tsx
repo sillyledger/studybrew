@@ -40,7 +40,14 @@ const WORDS = new Set(wordsData.split(" "));
 
 const STORAGE_KEY = "studybrew:word-game";
 const SITE = "https://studybrew.co";
-const KEY_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+// Laid out like a real keyboard. Widths and indents are in letter keys; Backspace and Enter fill rows 1 and 2.
+const ROW_UNITS = 11.25;
+const KEY_ROWS = [
+  { letters: "qwertyuiop", indent: 0 },
+  { letters: "asdfghjkl", indent: 0.25 },
+  { letters: "zxcvbnm", indent: 0.75 },
+];
+const keyWidth = (units: number) => `${(units / ROW_UNITS) * 100}%`;
 
 const MARK_STYLE: Record<Mark, string> = {
   right: "border-teal bg-teal text-teal-ink",
@@ -333,7 +340,8 @@ export default function WordGame({ t, locale }: { t: Dict["practice"]["wordGame"
       ) : (
         <>
           <Keyboard t={t} marks={keys} markText={markText} onPress={press} disabled={!round} />
-          <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[0.8rem] text-text-muted">
+          <p className="mt-3 text-center text-[0.8rem] leading-[1.45] text-text-muted [text-wrap:balance]">{t.typeHint}</p>
+          <ul className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[0.8rem] text-text-muted">
             {(["right", "misplaced", "absent"] as const).map((mark) => (
               <li key={mark} className="flex items-center gap-2">
                 <span aria-hidden="true" className={`h-3.5 w-3.5 shrink-0 rounded-[4px] border ${MARK_STYLE[mark]}`} />
@@ -360,62 +368,59 @@ function Keyboard({
   onPress: (key: KeyPress) => void;
   disabled: boolean;
 }) {
-  const base =
-    "grid h-[clamp(2.45rem,6.4dvh,3.05rem)] min-w-0 touch-manipulation select-none place-items-center rounded-[8px] border text-text-primary transition-colors motion-reduce:transition-none";
-  const plain = "border-transparent bg-[#55555c] hover:bg-[#62626a]";
-  // Keeps the focus where it was, so Enter on a real keyboard still sends the word.
-  const keepFocus = (e: React.MouseEvent) => e.preventDefault();
+  const plain = "border-transparent bg-[#55555c] group-hover:bg-[#62626a]";
+
+  // The button fills its whole cell, so a tap between two keys still counts. The visible key sits inside it.
+  const key = (press: KeyPress, units: number, label: string, look: string, face: React.ReactNode) => (
+    <button
+      key={press}
+      type="button"
+      disabled={disabled}
+      // Keeps the focus where it was, so Enter on a real keyboard still sends the word.
+      onMouseDown={(e) => e.preventDefault()}
+      onClick={() => onPress(press)}
+      data-key={press}
+      aria-label={label}
+      style={{ width: keyWidth(units) }}
+      className="group h-[clamp(2.8rem,7.2dvh,3.4rem)] shrink-0 touch-manipulation select-none rounded-[8px] p-[1.5px] py-[3px] sm:p-[3px]"
+    >
+      <span
+        className={`grid h-full w-full place-items-center rounded-[8px] border font-semibold transition-colors motion-reduce:transition-none ${look}`}
+      >
+        {face}
+      </span>
+    </button>
+  );
 
   return (
-    <div role="group" aria-label={t.keyboard} className="flex flex-col gap-1.5">
-      {KEY_ROWS.map((row, r) => (
-        <div key={row} className="flex justify-center gap-[clamp(3px,1vw,6px)]">
-          {r === 1 && <span aria-hidden="true" className="flex-[0.5]" />}
-          {r === 2 && (
-            <button
-              type="button"
-              disabled={disabled}
-              onMouseDown={keepFocus}
-              onClick={() => onPress("enter")}
-              className={`${base} ${plain} flex-[1.6] text-[0.72rem] font-semibold`}
-            >
-              {t.enter}
-            </button>
-          )}
-          {row.split("").map((letter) => {
+    // On phones the keyboard uses most of the page's side padding, for wider keys.
+    <div role="group" aria-label={t.keyboard} className="-mx-3 sm:mx-0">
+      {KEY_ROWS.map(({ letters, indent }, r) => (
+        <div key={letters} className="flex">
+          <span aria-hidden="true" className="shrink-0" style={{ width: keyWidth(indent) }} />
+          {letters.split("").map((letter) => {
             const mark = marks[letter];
-            return (
-              <button
-                key={letter}
-                type="button"
-                disabled={disabled}
-                onMouseDown={keepFocus}
-                onClick={() => onPress(letter)}
-                data-key={letter}
-                aria-label={mark ? `${letter.toUpperCase()}: ${markText[mark]}` : letter.toUpperCase()}
-                className={`${base} flex-1 text-[1rem] font-semibold uppercase ${
-                  mark === "absent" ? "border-line bg-panel-hover !text-text-muted-2" : mark ? MARK_STYLE[mark] : plain
-                }`}
-              >
-                {letter}
-              </button>
+            return key(
+              letter,
+              1,
+              mark ? `${letter.toUpperCase()}: ${markText[mark]}` : letter.toUpperCase(),
+              `text-[1rem] uppercase ${
+                mark === "absent" ? "border-line bg-panel-hover text-text-muted-2" : mark ? MARK_STYLE[mark] : `${plain} text-text-primary`
+              }`,
+              letter,
             );
           })}
-          {r === 2 && (
-            <button
-              type="button"
-              disabled={disabled}
-              onMouseDown={keepFocus}
-              onClick={() => onPress("backspace")}
-              aria-label={t.deleteLetter}
-              className={`${base} ${plain} flex-[1.6]`}
-            >
+          {r === 0 &&
+            key(
+              "backspace",
+              ROW_UNITS - 10,
+              t.deleteLetter,
+              `${plain} text-text-primary`,
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7 6-7ZM17 9.5l-5 5M12 9.5l5 5" />
-              </svg>
-            </button>
-          )}
-          {r === 1 && <span aria-hidden="true" className="flex-[0.5]" />}
+              </svg>,
+            )}
+          {r === 1 && key("enter", ROW_UNITS - 9 - indent, t.enter, `${plain} text-[0.76rem] text-text-primary`, t.enter)}
         </div>
       ))}
     </div>

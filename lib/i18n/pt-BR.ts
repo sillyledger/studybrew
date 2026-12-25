@@ -3325,8 +3325,8 @@ export const ptBR: Dict = {
       }
     },
     "wordGame": {
-      "metaTitle": "Encontre a palavra que falta: jogo em inglês | Study Brew",
-      "metaDescription": "Um jogo grátis de palavras em inglês. Leia uma frase e adivinhe a palavra de cinco letras que falta em seis tentativas. Uma nova palavra do dia todos os dias, sem conta.",
+      "metaTitle": "Jogo de palavras diário para aprender inglês | Study Brew",
+      "metaDescription": "Adivinhe a palavra de cinco letras que falta em uma frase em inglês. Jogo de palavras grátis, com uma palavra nova por dia e muitas outras. Sem cadastro.",
       "title": "Encontre a palavra que falta",
       "intro": "Leia a frase e adivinhe a palavra de cinco letras em seis tentativas.",
       "missingWord": "palavra que falta",
@@ -3337,6 +3337,7 @@ export const ptBR: Dict = {
       "keyboard": "Teclado",
       "enter": "Enviar",
       "deleteLetter": "Apagar letra",
+      "typeHint": "Digite no seu próprio teclado, ou clique ou toque nas letras.",
       "right": "Letra certa, lugar certo",
       "misplaced": "Letra certa, lugar errado",
       "absent": "Não está na palavra",

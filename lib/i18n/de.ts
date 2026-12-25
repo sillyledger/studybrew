@@ -3325,8 +3325,8 @@ export const de: Dict = {
       }
     },
     "wordGame": {
-      "metaTitle": "Finde das fehlende Wort: englisches Wortspiel | Study Brew",
-      "metaDescription": "Ein kostenloses englisches Wortspiel. Lies einen Satz und errate das fehlende Wort mit fünf Buchstaben in sechs Versuchen. Jeden Tag ein neues Tageswort, ohne Konto.",
+      "metaTitle": "Tägliches Wortspiel zum Englischlernen | Study Brew",
+      "metaDescription": "Errate das fehlende Wort mit fünf Buchstaben in einem englischen Satz. Kostenloses Wortspiel mit täglich neuem Wort und vielen weiteren. Ohne Anmeldung.",
       "title": "Finde das fehlende Wort",
       "intro": "Lies den Satz und errate das Wort mit fünf Buchstaben in sechs Versuchen.",
       "missingWord": "fehlendes Wort",
@@ -3337,6 +3337,7 @@ export const de: Dict = {
       "keyboard": "Tastatur",
       "enter": "Enter",
       "deleteLetter": "Buchstaben löschen",
+      "typeHint": "Nutze deine eigene Tastatur, oder klicke oder tippe auf die Buchstaben.",
       "right": "Richtiger Buchstabe, richtiger Platz",
       "misplaced": "Richtiger Buchstabe, falscher Platz",
       "absent": "Nicht im Wort",
