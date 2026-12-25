@@ -97,7 +97,7 @@ function DropdownPanel({
 }) {
   return (
     <div
-      className={`absolute left-1/2 top-[calc(100%+14px)] w-[300px] -translate-x-1/2 rounded-2xl border border-line-strong bg-panel p-[0.6rem] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] transition-opacity duration-150 ease-out ${
+      className={`absolute left-1/2 top-[calc(100%+14px)] grid w-max -translate-x-1/2 grid-cols-[repeat(2,minmax(13rem,auto))] gap-1 whitespace-nowrap rounded-2xl border border-line-strong bg-panel p-[0.6rem] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] transition-opacity duration-150 ease-out ${
         open ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
@@ -232,58 +232,18 @@ function NavDropdown({
   );
 }
 
-function MobileMenuSection({
-  label,
-  items,
-  onNavigate,
-}: {
-  label: string;
-  items: DropdownItem[];
-  onNavigate: () => void;
-}) {
-  return (
-    <div className="border-b border-line-soft py-4">
-      <span className="font-medium text-[0.74rem] text-text-muted-2">
-        {label}
-      </span>
-      <div className="mt-2 flex flex-col">
-        {items.map((item) =>
-          item.available && item.href ? (
-            <SiteLink
-              key={item.label}
-              href={item.href}
-              onClick={onNavigate}
-              className="flex items-center gap-[0.85rem] py-[0.6rem]"
-            >
-              <DropdownItemContent item={item} />
-            </SiteLink>
-          ) : (
-            <div key={item.label} className="flex items-center gap-[0.85rem] py-[0.6rem]">
-              <DropdownItemContent item={item} />
-            </div>
-          )
-        )}
-      </div>
-    </div>
-  );
-}
-
 /** Expandable group in the mobile menu (no previews). */
 function MobileMenuGroup({
   label,
   idKey,
-  items,
-  footer,
   active,
-  onNavigate,
+  children,
 }: {
   label: string;
   /** Part of the panel's id, the same in every language. */
   idKey: string;
-  items: MenuItem[];
-  footer?: { href: string; label: string };
   active: boolean;
-  onNavigate: () => void;
+  children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const id = `mobile-${idKey}`;
@@ -303,20 +263,20 @@ function MobileMenuGroup({
       </button>
       {open && (
         <div id={id} className="flex flex-col pb-3">
-          {items.map((item) => (
-            <SiteLink key={item.href} href={item.href} onClick={onNavigate} className="flex items-start gap-3 py-2.5">
-              <MenuItemContent item={item} />
-            </SiteLink>
-          ))}
-          {footer && (
-            <SiteLink href={footer.href} onClick={onNavigate} className="py-2.5 text-[0.9rem] font-semibold text-teal">
-              {footer.label}
-            </SiteLink>
-          )}
+          {children}
         </div>
       )}
     </div>
   );
+}
+
+/** The Product and Who it's for links inside their mobile group. */
+function MobileFeatureLinks({ items, onNavigate }: { items: MenuItem[]; onNavigate: () => void }) {
+  return items.map((item) => (
+    <SiteLink key={item.href} href={item.href} onClick={onNavigate} className="flex items-start gap-3 py-2.5">
+      <MenuItemContent item={item} />
+    </SiteLink>
+  ));
 }
 
 function MobileMenu({
@@ -346,21 +306,15 @@ function MobileMenu({
         open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
       }`}
     >
-      <MobileMenuGroup
-        label={nav.product}
-        idKey="product"
-        items={productItems}
-        footer={allFeatures}
-        active={pathname.startsWith("/product")}
-        onNavigate={onNavigate}
-      />
-      <MobileMenuGroup
-        label={nav.audience}
-        idKey="who-it-s-for"
-        items={audienceItems}
-        active={pathname.startsWith("/for/")}
-        onNavigate={onNavigate}
-      />
+      <MobileMenuGroup label={nav.product} idKey="product" active={pathname.startsWith("/product")}>
+        <MobileFeatureLinks items={productItems} onNavigate={onNavigate} />
+        <SiteLink href={allFeatures.href} onClick={onNavigate} className="py-2.5 text-[0.9rem] font-semibold text-teal">
+          {allFeatures.label}
+        </SiteLink>
+      </MobileMenuGroup>
+      <MobileMenuGroup label={nav.audience} idKey="who-it-s-for" active={pathname.startsWith("/for/")}>
+        <MobileFeatureLinks items={audienceItems} onNavigate={onNavigate} />
+      </MobileMenuGroup>
       <SiteLink
         href={localizeHref(locale, "/stories")}
         onClick={onNavigate}
@@ -376,7 +330,17 @@ function MobileMenu({
         {nav.topics}
       </SiteLink>
 
-      <MobileMenuSection label={nav.practice} items={practiceItems} onNavigate={onNavigate} />
+      <MobileMenuGroup
+        label={nav.practice}
+        idKey="practice"
+        active={pathname.startsWith("/practice") || pathname.startsWith("/flashcards")}
+      >
+        {practiceItems.map((item) => (
+          <SiteLink key={item.href} href={item.href} onClick={onNavigate} className="flex items-center gap-[0.85rem] py-2.5">
+            <DropdownItemContent item={item} />
+          </SiteLink>
+        ))}
+      </MobileMenuGroup>
 
       <SiteLink href={localizeHref(locale, "/pricing")} onClick={onNavigate} className={linkClass(pathname === "/pricing")}>
         {nav.pricing}
