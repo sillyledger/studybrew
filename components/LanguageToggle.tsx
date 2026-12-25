@@ -6,7 +6,7 @@
 // The href is the no-JavaScript fallback; the click handler writes the cookie
 // and navigates to the matching page, keeping the query string and hash.
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { CheckIcon, GlobeIcon } from "@/components/Icons";
@@ -19,6 +19,7 @@ import {
   type Locale,
 } from "@/lib/i18n/config";
 import { LANGUAGES, LIVE_LANGUAGES, SOON_LANGUAGES, type LanguageOption } from "@/lib/i18n/languages";
+import { menuColumns, menuRows, moveInMenu, twoColumnsFit } from "@/lib/i18n/language-menu";
 
 const YEAR = 60 * 60 * 24 * 365;
 
@@ -43,6 +44,7 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
 
   const [open, setOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [columns, setColumns] = useState(2);
   const [anchor, setAnchor] = useState({ top: 0, right: 0 });
   const [focusIndex, setFocusIndex] = useState(() => Math.max(0, LIVE_LANGUAGES.findIndex((l) => l.locale === locale)));
 
@@ -84,16 +86,20 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
   // The menu is portaled to the body (the nav has a backdrop filter, which
   // would otherwise trap a fixed bottom sheet). Measure the button so the
   // desktop panel still sits under it.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     const measure = () => {
       const rect = buttonRef.current?.getBoundingClientRect();
-      if (!rect) return;
+      const menu = menuRef.current;
+      if (!rect || !menu) return;
+      setColumns(menuColumns(LIVE_LANGUAGES.length, window.innerWidth, twoColumnsFit(menu)));
       // Under the button, or higher when the list would run off the screen,
       // so every language shows without scrolling.
-      const height = menuRef.current?.offsetHeight ?? 0;
-      const top = Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - height - 8));
-      setAnchor({ top, right: Math.max(8, window.innerWidth - rect.right) });
+      const top = Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - menu.offsetHeight - 8));
+      // The page width without its scrollbar, which is what `right` counts from.
+      const width = document.documentElement.clientWidth;
+      const right = Math.max(8, Math.min(width - rect.right, width - menu.offsetWidth - 8));
+      setAnchor({ top, right });
     };
     measure();
     window.addEventListener("resize", measure);
@@ -102,7 +108,7 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", measure, true);
     };
-  }, [open]);
+  }, [open, columns]);
 
   useEffect(() => {
     if (!open) return;
@@ -119,18 +125,17 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
     if (event.key === "Escape") {
       event.preventDefault();
       close();
-    } else if (event.key === "ArrowDown") {
+    } else if (event.key === "Tab") {
+      // Tab steps through the languages; past either end it closes the menu.
       event.preventDefault();
-      setFocusIndex((i) => (i + 1) % LIVE_LANGUAGES.length);
-    } else if (event.key === "ArrowUp") {
+      const next = focusIndex + (event.shiftKey ? -1 : 1);
+      if (next < 0 || next >= LIVE_LANGUAGES.length) close();
+      else setFocusIndex(next);
+    } else {
+      const next = moveInMenu(event.key, focusIndex, LIVE_LANGUAGES.length, columns);
+      if (next === null) return;
       event.preventDefault();
-      setFocusIndex((i) => (i - 1 + LIVE_LANGUAGES.length) % LIVE_LANGUAGES.length);
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      setFocusIndex(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      setFocusIndex(LIVE_LANGUAGES.length - 1);
+      setFocusIndex(next);
     }
   }
 
@@ -158,6 +163,11 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
     if (target === pathname) return;
     window.location.assign(`${target}${window.location.search}${window.location.hash}`);
   }
+
+  const gridStyle = (count: number): React.CSSProperties => ({
+    gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+    gridTemplateRows: `repeat(${menuRows(count, columns)}, auto)`,
+  });
 
   return (
     <>
@@ -213,13 +223,20 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
                 {
                   "--menu-top": `${anchor.top}px`,
                   "--menu-right": `${anchor.right}px`,
+                  "--menu-min": `${columns * 200}px`,
                 } as React.CSSProperties
               }
-              className="fixed bottom-0 left-0 right-0 z-[100] max-h-[80vh] overflow-y-auto rounded-t-[18px] border border-line-strong bg-panel shadow-xl lg:bottom-auto lg:left-auto lg:right-[var(--menu-right)] lg:top-[var(--menu-top)] lg:max-h-[calc(100vh-16px)] lg:w-[230px] lg:rounded-[12px]"
+              className="fixed bottom-0 left-0 right-0 z-[100] max-h-[80vh] overflow-y-auto rounded-t-[18px] border border-line-strong bg-panel shadow-xl lg:bottom-auto lg:left-auto lg:right-[var(--menu-right)] lg:top-[var(--menu-top)] lg:max-h-[calc(100vh-16px)] lg:w-max lg:min-w-[var(--menu-min)] lg:max-w-[calc(100vw-16px)] lg:rounded-[12px]"
             >
               <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 rounded-full bg-line-strong lg:hidden" />
 
-              <div id={listId} role="listbox" aria-label={nav.language} className="p-1.5 lg:p-1">
+              <div
+                id={listId}
+                role="listbox"
+                aria-label={nav.language}
+                style={gridStyle(LIVE_LANGUAGES.length)}
+                className="grid grid-flow-col gap-x-1 p-1.5 lg:p-1"
+              >
                 {LIVE_LANGUAGES.map((language, i) => {
                   const selected = language.locale === locale;
                   return (
@@ -229,6 +246,7 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
                         optionRefs.current[i] = el;
                       }}
                       role="option"
+                      data-language-row
                       aria-checked={selected}
                       tabIndex={-1}
                       href={togglePath(language.locale as Locale, pathname)}
@@ -238,11 +256,11 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
                         event.preventDefault();
                         choose(language);
                       }}
-                      className={`flex min-h-[44px] items-center justify-between gap-3 rounded-[9px] px-3.5 py-2 text-[0.9rem] text-text-primary transition-colors hover:bg-panel-hover ${
+                      className={`flex min-h-[44px] items-center justify-between gap-3 rounded-[9px] px-3.5 py-2 max-md:gap-2 max-md:px-2.5 text-[0.9rem] text-text-primary transition-colors hover:bg-panel-hover ${
                         selected ? "bg-panel-hover" : ""
                       }`}
                     >
-                      <span className="flex min-w-0 flex-col">
+                      <span className="flex min-w-0 flex-col whitespace-nowrap">
                         <span lang={language.lang}>{language.name}</span>
                         {language.englishName && (
                           <span className="mt-0.5 text-[0.72rem] leading-none text-text-muted-2">
@@ -257,25 +275,28 @@ export default function LanguageToggle({ className = "", compact = false }: { cl
               </div>
 
               {SOON_LANGUAGES.length > 0 && (
-              <div className="border-t border-line px-3.5 pb-2 pt-3">
-                <div className="pb-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-text-muted-2">
+              <div className="border-t border-line pb-2 pt-3">
+                <div className="px-[18px] pb-1 max-md:px-4 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-text-muted-2">
                   Coming soon
                 </div>
-                {SOON_LANGUAGES.map((language) => (
-                  <div
-                    key={language.code}
-                    aria-disabled="true"
-                    className="flex min-h-[44px] cursor-not-allowed items-center justify-between gap-3 py-2 text-text-muted-2 opacity-60"
-                  >
-                    <span className="flex min-w-0 flex-col">
-                      <span lang={language.lang}>{language.name}</span>
-                      <span className="mt-0.5 text-[0.72rem] leading-none">{language.englishName}</span>
-                    </span>
-                    <span className="shrink-0 rounded-full border border-line px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide">
-                      Soon
-                    </span>
-                  </div>
-                ))}
+                <div style={gridStyle(SOON_LANGUAGES.length)} className="grid grid-flow-col gap-x-1 px-1.5 lg:px-1">
+                  {SOON_LANGUAGES.map((language) => (
+                    <div
+                      key={language.code}
+                      aria-disabled="true"
+                      data-language-row
+                      className="flex min-h-[44px] cursor-not-allowed items-center justify-between gap-3 px-3.5 py-2 max-md:gap-2 max-md:px-2.5 text-text-muted-2 opacity-60"
+                    >
+                      <span className="flex min-w-0 flex-col whitespace-nowrap">
+                        <span lang={language.lang}>{language.name}</span>
+                        <span className="mt-0.5 text-[0.72rem] leading-none">{language.englishName}</span>
+                      </span>
+                      <span className="shrink-0 rounded-full border border-line px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide">
+                        Soon
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
               )}
             </div>
