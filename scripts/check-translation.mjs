@@ -33,7 +33,7 @@ function load(name) {
     if (Array.isArray(value)) { value.forEach((item, i) => walk(item, `${at}[${i}]`)); return; }
     for (const [key, item] of Object.entries(value)) walk(item, at ? `${at}.${key}` : key);
   };
-  walk(mod.exports[name], "");
+  walk(mod.exports[name.replace("-", "")], "");
   return flat;
 }
 

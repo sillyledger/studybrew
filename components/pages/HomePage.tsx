@@ -196,7 +196,7 @@ function PlanList({ items, tone = "teal" }: { items: string[]; tone?: "teal" | "
 const SECTION = "pt-24 md:pt-[140px]";
 
 export default async function HomePage({ locale }: { locale: Locale }) {
-  const price = pricingForCountry((await headers()).get("x-vercel-ip-country"));
+  const price = pricingForCountry((await headers()).get("x-vercel-ip-country"), locale);
   const t = getDict(locale);
   const h = t.home;
   const signup = { label: t.common.signUpFree, closedLabel: t.common.seeRoadmap };

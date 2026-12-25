@@ -55,7 +55,7 @@ export default async function AudiencePage({ locale, slug }: { locale: Locale; s
   const text = dict.audiencePages[slug];
   // Only pages that name a price read the visitor's country; the others stay static.
   const t = hasLocalPrice(text)
-    ? fillPrices(text, pricingForCountry((await headers()).get("x-vercel-ip-country")))
+    ? fillPrices(text, pricingForCountry((await headers()).get("x-vercel-ip-country"), locale))
     : text;
   const p: any = t;
   const signupLabels = locale === "en" ? {} : {

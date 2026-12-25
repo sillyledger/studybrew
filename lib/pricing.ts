@@ -2,6 +2,8 @@
 // currency from the visitor's country (x-vercel-ip-country).
 // Plus is a yearly subscription; `monthly` is only the "about … a month" hint.
 
+import type { Locale } from "@/lib/i18n/config";
+
 /** Words a free account can save. Used by /pricing and /demo. */
 export const FREE_WORD_LIMIT = 100;
 
@@ -27,8 +29,10 @@ const COUNTRY_CURRENCY: Record<string, CurrencyCode> = {
   TW: "TWD",
 };
 
-export function pricingForCountry(country: string | null | undefined): Pricing {
+export function pricingForCountry(country: string | null | undefined, locale?: Locale): Pricing {
   const code = (country && COUNTRY_CURRENCY[country.toUpperCase()]) || "USD";
+  // Brazil writes its own real as "R$", so "$" alone is unclear there: Portuguese pages say "US$", with a decimal comma.
+  if (code === "USD" && locale === "pt-BR") return { ...PRICING.USD, symbol: "US$", plusMonthly: PRICING.USD.plusMonthly.replace(".", ",") };
   return PRICING[code];
 }
 

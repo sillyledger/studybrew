@@ -1,8 +1,8 @@
 // Locale basics. Pure functions only: safe to import from client components
 // and from middleware. The dictionaries themselves live in en.ts, zh-CN.ts,
-// zh-TW.ts, nl.ts, de.ts, fr.ts, ko.ts, ja.ts and es.ts and are only read through getDict() (lib/i18n/index.ts),
+// zh-TW.ts, nl.ts, de.ts, fr.ts, ko.ts, ja.ts, es.ts and pt-BR.ts and are only read through getDict() (lib/i18n/index.ts),
 // on the server.
-export type Locale = "en" | "zh-CN" | "zh-TW" | "nl" | "de" | "fr" | "ko" | "ja" | "es";
+export type Locale = "en" | "zh-CN" | "zh-TW" | "nl" | "de" | "fr" | "ko" | "ja" | "es" | "pt-BR";
 
 /**
  * Locales whose pages exist but are not public yet: "Coming soon" in the
@@ -19,11 +19,11 @@ export function isPublicLocale(locale: Locale): boolean {
 
 export const DEFAULT_LOCALE: Locale = "en";
 
-/** Cookie set by the language picker. "en", "zh-CN", "zh-TW", "nl", "de", "fr", "ko", "ja" or "es". It beats auto-detection. */
+/** Cookie set by the language picker. "en", "zh-CN", "zh-TW", "nl", "de", "fr", "ko", "ja", "es" or "pt-BR". It beats auto-detection. */
 export const LOCALE_COOKIE = "sb-lang";
 
 export function isLocale(value: unknown): value is Locale {
-  return value === "en" || value === "zh-CN" || value === "zh-TW" || value === "nl" || value === "de" || value === "fr" || value === "ko" || value === "ja" || value === "es";
+  return value === "en" || value === "zh-CN" || value === "zh-TW" || value === "nl" || value === "de" || value === "fr" || value === "ko" || value === "ja" || value === "es" || value === "pt-BR";
 }
 
 export function isChineseLocale(locale: Locale): boolean {
@@ -62,6 +62,8 @@ export function localeFromLanguage(header: string | null | undefined): Locale | 
     if (/^ja(?:-[a-z]+)?$/.test(tag)) return "ja";
     // es-ES, es-MX and also es-419, the tag Chrome uses for Latin America.
     if (/^es(?:-[a-z0-9]+)*$/.test(tag)) return "es";
+    // Any Portuguese (pt, pt-BR, pt-PT): Brazilian Portuguese is the one we have.
+    if (/^pt(?:-[a-z0-9]+)*$/.test(tag)) return "pt-BR";
   }
   return null;
 }
@@ -90,9 +92,12 @@ export const JA_PREFIX = "/ja";
 /** URL prefix of the Spanish site. */
 export const ES_PREFIX = "/es";
 
+/** URL prefix of the Brazilian Portuguese site. */
+export const PT_PREFIX = "/pt-br";
+
 /**
  * Countries that get Spanish by default: Spain, Mexico and the Spanish-speaking countries of
- * Central America, South America and the Caribbean. Puerto Rico counts too; the rest of the United States and Brazil do not. The app
+ * Central America, South America and the Caribbean. Puerto Rico counts too; the rest of the United States does not, and Brazil gets Portuguese. The app
  * has the same list in lib/i18n/detect.ts.
  */
 export const SPANISH_COUNTRIES: ReadonlySet<string> = new Set([
@@ -184,8 +189,10 @@ export const FR_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
 export const KO_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
 export const JA_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
 export const ES_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
+export const PT_INDEXED_PAGES: readonly string[] = ZH_INDEXED_PAGES;
 
 export function localeFromPathname(pathname: string | null | undefined): Locale {
+  if (pathname === PT_PREFIX || pathname?.startsWith(`${PT_PREFIX}/`)) return "pt-BR";
   if (pathname === ES_PREFIX || pathname?.startsWith(`${ES_PREFIX}/`)) return "es";
   if (pathname === JA_PREFIX || pathname?.startsWith(`${JA_PREFIX}/`)) return "ja";
   if (pathname === KO_PREFIX || pathname?.startsWith(`${KO_PREFIX}/`)) return "ko";
@@ -197,8 +204,10 @@ export function localeFromPathname(pathname: string | null | undefined): Locale 
   return "en";
 }
 
-/** "/zh-tw/pricing", "/zh/pricing", "/nl/pricing", "/de/pricing", "/fr/pricing", "/ko/pricing", "/ja/pricing" and "/es/pricing" -> "/pricing", else unchanged. */
+/** "/zh-tw/pricing", "/zh/pricing", "/nl/pricing", "/de/pricing", "/fr/pricing", "/ko/pricing", "/ja/pricing", "/es/pricing" and "/pt-br/pricing" -> "/pricing", else unchanged. */
 export function stripLocale(pathname: string): string {
+  if (pathname === PT_PREFIX) return "/";
+  if (pathname.startsWith(`${PT_PREFIX}/`)) return pathname.slice(PT_PREFIX.length);
   if (pathname === ES_PREFIX) return "/";
   if (pathname.startsWith(`${ES_PREFIX}/`)) return pathname.slice(ES_PREFIX.length);
   if (pathname === JA_PREFIX) return "/";
@@ -258,6 +267,11 @@ export function esPath(path: string): string {
   return path === "/" ? ES_PREFIX : `${ES_PREFIX}${path}`;
 }
 
+/** "/" -> "/pt-br", "/pricing" -> "/pt-br/pricing". */
+export function ptPath(path: string): string {
+  return path === "/" ? PT_PREFIX : `${PT_PREFIX}${path}`;
+}
+
 /** The URL of `path` in `locale`. English has no prefix. */
 export function localizedPath(locale: Locale, path: string): string {
   if (locale === "nl") return nlPath(path);
@@ -266,6 +280,7 @@ export function localizedPath(locale: Locale, path: string): string {
   if (locale === "ko") return koPath(path);
   if (locale === "ja") return jaPath(path);
   if (locale === "es") return esPath(path);
+  if (locale === "pt-BR") return ptPath(path);
   if (locale === "zh-CN") return zhPath(path);
   if (locale === "zh-TW") return twPath(path);
   return path;
@@ -288,7 +303,7 @@ export function hasChineseVersion(path: string): boolean {
 
 /**
  * The href to use for an internal link on a page in `locale`. English never
- * changes. Chinese, Dutch, German, French, Korean, Japanese and Spanish get their own version when there is one (hash and
+ * changes. Chinese, Dutch, German, French, Korean, Japanese, Spanish and Brazilian Portuguese get their own version when there is one (hash and
  * query kept).
  */
 export function localizeHref(locale: Locale, href: string): string {
@@ -306,7 +321,7 @@ export function togglePath(target: Locale, pathname: string): string {
   return hasChineseVersion(path) ? localizedPath(target, path) : path;
 }
 
-/** `alternates.languages` for Next metadata: hreflang links between the nine versions. */
+/** `alternates.languages` for Next metadata: hreflang links between the ten versions. */
 export function languageAlternates(path: string): Record<string, string> {
   return {
     en: path,
@@ -318,6 +333,7 @@ export function languageAlternates(path: string): Record<string, string> {
     ko: koPath(path),
     ja: jaPath(path),
     es: esPath(path),
+    "pt-BR": ptPath(path),
     "x-default": path,
   };
 }

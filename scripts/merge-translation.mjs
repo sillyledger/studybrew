@@ -11,7 +11,7 @@ import ts from "typescript";
 
 const root = path.resolve(import.meta.dirname, "..");
 const chunkDir = path.join(root, "scripts/translation-chunks");
-const LANGUAGES = { nl: "Dutch", de: "German", fr: "French", ko: "Korean", ja: "Japanese", es: "Spanish" };
+const LANGUAGES = { nl: "Dutch", de: "German", fr: "French", ko: "Korean", ja: "Japanese", es: "Spanish", "pt-BR": "Brazilian Portuguese" };
 const locale = process.argv[2] ?? "nl";
 if (!LANGUAGES[locale]) throw new Error(`Unknown locale ${locale}`);
 const manifest = JSON.parse(fs.readFileSync(path.join(chunkDir, "manifest.json"), "utf8"));
@@ -83,6 +83,6 @@ function apply(value, at) {
 }
 
 const dict = apply(en, "");
-const header = `// ${LANGUAGES[locale]} text for the site. Same nested shape as en.ts (Dict), so a missing\n// or extra key is a type error. Generated from reviewed translation chunks;\n// regenerate with scripts/merge-translation.mjs${locale === "nl" ? "" : ` ${locale}`}, never edit by hand.\n//\n// "{name}" is a placeholder filled with fmt(). "\\n" is a line-break\n// opportunity. English learning content stays English.\n\nimport type { Dict } from "./en";\n\nexport const ${locale}: Dict = `;
+const header = `// ${LANGUAGES[locale]} text for the site. Same nested shape as en.ts (Dict), so a missing\n// or extra key is a type error. Generated from reviewed translation chunks;\n// regenerate with scripts/merge-translation.mjs${locale === "nl" ? "" : ` ${locale}`}, never edit by hand.\n//\n// "{name}" is a placeholder filled with fmt(). "\\n" is a line-break\n// opportunity. English learning content stays English.\n\nimport type { Dict } from "./en";\n\nexport const ${locale.replace("-", "")}: Dict = `;
 fs.writeFileSync(path.join(root, `lib/i18n/${locale}.ts`), `${header}${JSON.stringify(dict, null, 2)};\n`);
 console.log(`Wrote lib/i18n/${locale}.ts with ${Object.keys(flat).length} strings`);

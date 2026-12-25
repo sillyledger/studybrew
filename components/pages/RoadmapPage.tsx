@@ -14,6 +14,7 @@ import { frRoadmap } from "@/lib/roadmap-fr";
 import { koRoadmap } from "@/lib/roadmap-ko";
 import { jaRoadmap } from "@/lib/roadmap-ja";
 import { esRoadmap } from "@/lib/roadmap-es";
+import { ptRoadmap } from "@/lib/roadmap-pt";
 import { fmt, getDict } from "@/lib/i18n";
 import { toTaiwanTraditional } from "@/lib/i18n/zh-hant";
 import type { Locale } from "@/lib/i18n/config";
@@ -23,7 +24,7 @@ import type { Locale } from "@/lib/i18n/config";
 /**
  * Roadmap copy is stored in English with a Simplified twin. Traditional
  * converts that copy on read; Dutch, German, French, Korean, Japanese and Spanish use the translation of the
- * English source in lib/roadmap-nl.ts, roadmap-de.ts, roadmap-fr.ts, roadmap-ko.ts, roadmap-ja.ts and roadmap-es.ts.
+ * English source in lib/roadmap-nl.ts, roadmap-de.ts, roadmap-fr.ts, roadmap-ko.ts, roadmap-ja.ts, roadmap-es.ts and roadmap-pt.ts.
  */
 function zhCopy(locale: Locale, simplified: string | undefined, english: string): string;
 function zhCopy(locale: Locale, simplified: string | undefined, english: string | undefined): string | undefined;
@@ -39,6 +40,7 @@ function zhCopy(
   if (locale === "ko") return english ? koRoadmap(english) : english;
   if (locale === "ja") return english ? jaRoadmap(english) : english;
   if (locale === "es") return english ? esRoadmap(english) : english;
+  if (locale === "pt-BR") return english ? ptRoadmap(english) : english;
   if (!simplified) return english;
   return locale === "zh-TW" ? toTaiwanTraditional(simplified) : simplified;
 }
@@ -215,6 +217,7 @@ export default function RoadmapPage({ locale }: { locale: Locale }) {
     if (locale === "de") return `${n} ${n === 1 ? "Eintrag" : "Einträge"}`;
     if (locale === "fr") return `${n} ${n < 2 ? "élément" : "éléments"}`;
     if (locale === "es") return `${n} ${n === 1 ? "elemento" : "elementos"}`;
+    if (locale === "pt-BR") return `${n} ${n === 1 ? "item" : "itens"}`;
     return fmt(t.count, { n });
   };
 

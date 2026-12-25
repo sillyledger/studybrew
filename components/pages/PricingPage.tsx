@@ -118,7 +118,7 @@ function CellText({ cell, space }: { cell: Cell; space?: string }) {
 /* ---------- Page ---------- */
 
 export default async function PricingPage({ locale }: { locale: Locale }) {
-  const price = pricingForCountry((await headers()).get("x-vercel-ip-country"));
+  const price = pricingForCountry((await headers()).get("x-vercel-ip-country"), locale);
   const t = getDict(locale);
   const p = t.pricing;
   const limit = String(FREE_WORD_LIMIT);

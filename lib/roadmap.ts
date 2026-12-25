@@ -26,8 +26,8 @@ export type BetaMilestone = {
 };
 
 /** Shown in the page header: "Public roadmap, updated …". */
-export const ROADMAP_UPDATED = "Dec 24, 2026";
-export const ROADMAP_UPDATED_ZH = "2026 年 12 月 24 日";
+export const ROADMAP_UPDATED = "Dec 25, 2026";
+export const ROADMAP_UPDATED_ZH = "2026 年 12 月 25 日";
 
 /** Milestones on the road to beta. The cup fills by done / total. */
 export const BETA_MILESTONES: BetaMilestone[] = [
@@ -132,6 +132,24 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
 
   // Served, newest first
+  {
+    stage: "served",
+    title: "Brazilian Portuguese in the app",
+    zhTitle: "软件里的巴西葡萄牙语",
+    description: "The app is now in Brazilian Portuguese, with Portuguese meanings when you tap a word.",
+    zhDescription: "软件现在有巴西葡萄牙语版。点一下单词，就能看到葡萄牙语意思。",
+    date: "Dec 25",
+    zhDate: "12 月 25 日",
+  },
+  {
+    stage: "served",
+    title: "Brazilian Portuguese website",
+    zhTitle: "巴西葡萄牙语网站",
+    description: "The site is now in Brazilian Portuguese, with Portuguese meanings when you tap a word in a story.",
+    zhDescription: "网站现在有巴西葡萄牙语版。在故事里点一下单词，就能看到葡萄牙语意思。",
+    date: "Dec 25",
+    zhDate: "12 月 25 日",
+  },
   {
     stage: "served",
     title: "Spanish in the app",

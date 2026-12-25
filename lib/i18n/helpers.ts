@@ -14,18 +14,18 @@ export function withSuffix(title: string, suffix: string): string {
   return `${title.trimEnd()} ${suffix.trimStart()}`.replace(/\u200b/g, "");
 }
 
-/** Gap between pieces of one sentence. Chinese and Japanese need none; English, Dutch, German, French, Korean and Spanish do. */
+/** Gap between pieces of one sentence. Chinese and Japanese need none; English, Dutch, German, French, Korean, Spanish and Portuguese do. */
 export function segmentSpace(locale: Locale): string {
   return locale === "zh-CN" || locale === "zh-TW" || locale === "ja" ? "" : " ";
 }
 
 /**
  * Gap before a separate UI label (a Soon pill, a second line under a title).
- * English layouts already carry their own gap; Dutch, German, French, Korean, Japanese and Spanish need a text space so
+ * English layouts already carry their own gap; Dutch, German, French, Korean, Japanese, Spanish and Portuguese need a text space so
  * screen readers and copied text do not glue the two pieces together.
  */
 export function dutchSpace(locale: Locale): string {
-  return locale === "nl" || locale === "de" || locale === "fr" || locale === "ko" || locale === "ja" || locale === "es" ? " " : "";
+  return locale === "nl" || locale === "de" || locale === "fr" || locale === "ko" || locale === "ja" || locale === "es" || locale === "pt-BR" ? " " : "";
 }
 
 export type MenuText = { title: string; line: string; previewText: string; previewLink: string };
