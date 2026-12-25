@@ -4,7 +4,8 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import test from "node:test";
 import {
-  DAILY_START, GAP, dailyId, dateKey, keyMarks, newGame, nextRound, openProgress, pickRound, readKey, replay, scoreGuess, shareText,
+  DAILY_START, GAP, dailyId, dateKey, endDaily, givesAway, hintTranslations, keyMarks, newGame, nextRound, openProgress, pickRound, readKey, replay,
+  scoreGuess, shareText, streakOn, wordForms,
 } from "../lib/word-game/logic.ts";
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../lib/word-game/${name}`, import.meta.url), "utf8"));
@@ -14,17 +15,6 @@ const list = read("words.json").split(" ");
 const words = new Set(list);
 
 const tokens = (text) => text.toLowerCase().match(/[a-z]+/g) ?? [];
-/** cook → cooks, cooked, cooking, cook's; bake → baking; study → studies; stop → stopping. */
-function forms(word) {
-  const cut = word.replace(/[ey]$/, "");
-  const end = word.at(-1);
-  return new Set([
-    word, `${word}s`, `${word}es`, `${word}ed`, `${word}d`, `${word}ing`, `${word}er`, `${word}r`, `${word}ly`, `${word}y`,
-    `${cut}ing`, `${cut}ed`, `${cut}er`, `${cut}ies`, `${cut}ied`, `${cut}y`, `${word}${end}ing`, `${word}${end}ed`,
-    ...(word.endsWith("s") ? [word.slice(0, -1)] : []),
-  ]);
-}
-
 test("there are 500 rounds with their own id and word", () => {
   assert.equal(rounds.length, 500);
   assert.equal(new Set(rounds.map((r) => r.id)).size, rounds.length);
@@ -53,7 +43,7 @@ test("every round is complete and its answer is accepted", () => {
 
 test("no sentence or meaning gives its answer away", () => {
   for (const r of rounds) {
-    const own = forms(r.word);
+    const own = wordForms(r.word);
     for (const token of [...tokens(r.sentence), ...tokens(r.meaning)]) {
       assert.ok(!own.has(token), `${r.id}: "${token}"`);
     }
@@ -154,4 +144,38 @@ test("the shared text never shows a word", () => {
   const text = shareText("Daily word:", ["bread", "judge"], "judge", "https://studybrew.co/practice/word-game");
   assert.equal(text, "Daily word: 2/6\n\n⬛⬛🟨⬛🟨\n🟩🟩🟩🟩🟩\n\nhttps://studybrew.co/practice/word-game");
   assert.match(shareText("x", Array(6).fill("bread"), "judge", "u"), /^x X\/6/);
+});
+
+test("no hint meaning has the answer or a form of it", () => {
+  for (const r of rounds) assert.ok(!givesAway(r.meaning, r.word), `${r.id}: ${r.meaning}`);
+});
+
+test("translation hints: three at most, never the answer", () => {
+  assert.deepEqual(hintTranslations("richten, entscheiden, finden, urteilen", "judge", true), ["richten", "entscheiden", "finden"]);
+  assert.deepEqual(hintTranslations("Radio, Funkgerät, Funk", "radio", true), ["Funkgerät", "Funk"]);
+  assert.deepEqual(hintTranslations("vídeo", "video", true), []);
+  assert.deepEqual(hintTranslations("n. 法官, 裁判員\nvt. [法] 審理", "judge", false), ["法官", "裁判員", "審理"]);
+  assert.deepEqual(hintTranslations("drink的過去式", "drank", false), []);
+  assert.deepEqual(hintTranslations(null, "judge", true), []);
+});
+
+test("the streak counts Daily words solved on days in a row", () => {
+  let s = endDaily({ count: 0, last: "" }, "2026-12-31", true);
+  s = endDaily(s, "2027-01-01", true);
+  assert.deepEqual(s, { count: 2, last: "2027-01-01" });
+  assert.equal(streakOn(s, "2027-01-02"), 2);
+  assert.equal(streakOn(s, "2027-01-03"), 0); // a missed day
+  assert.equal(endDaily(s, "2027-01-03", true).count, 1);
+  assert.equal(endDaily(s, "2027-01-02", false).count, 0);
+});
+
+test("the hint and streak are saved; a new round has no hint", () => {
+  let p = openProgress(null, "2026-12-25", rounds, daily);
+  p = { ...p, daily: { ...p.daily, hint: true }, streak: { count: 3, last: "2026-12-24" } };
+  assert.deepEqual(openProgress(JSON.stringify(p), "2026-12-25", rounds, daily), p);
+  const next = nextRound(p, "2026-12-25", rounds, daily);
+  assert.equal(next.extra.hint, undefined);
+  assert.equal(next.extraNo, 1);
+  assert.deepEqual(openProgress(JSON.stringify(p), "2026-12-26", rounds, daily).streak, p.streak);
+  assert.match(shareText("x", ["judge"], "judge", "u", true), /^x 1\/6 💡\n/);
 });

@@ -118,15 +118,88 @@ export function scoreText(guesses: string[], answer: string): string {
 }
 
 /** What "Share result" copies: never the word or the letters. */
-export function shareText(heading: string, guesses: string[], answer: string, url: string): string {
+export function shareText(heading: string, guesses: string[], answer: string, url: string, hint = false): string {
   const rows = guesses.map((g) => scoreGuess(g, answer).map((m) => SQUARES[m]).join(""));
-  return [`${heading} ${scoreText(guesses, answer)}`, "", ...rows, "", url].join("\n");
+  return [`${heading} ${scoreText(guesses, answer)}${hint ? " 💡" : ""}`, "", ...rows, "", url].join("\n");
+}
+
+/* ---------- Hints ---------- */
+
+/** Forms of answers in rounds.json that the spelling rules below can't build. */
+const IRREGULAR: Record<string, string> = {
+  asked: "ask", began: "begin begun", birth: "born", broke: "break broken", build: "built", built: "build",
+  burnt: "burn", child: "children", drank: "drink drunk", drink: "drank drunk", drive: "drove driven",
+  drove: "drive driven", eaten: "eat ate", fifth: "five", found: "find", fried: "fry", given: "give gave",
+  heard: "hear", known: "know knew", leave: "left", least: "less little", lived: "live", lives: "live life",
+  meant: "mean", mouse: "mice", named: "name", other: "another", shake: "shook shaken", shook: "shake shaken",
+  sleep: "slept", slept: "sleep", speak: "spoke spoken", spend: "spent", spent: "spend", spoke: "speak spoken",
+  stand: "stood", stood: "stand", stuck: "stick", taken: "take took", teach: "taught", teeth: "tooth",
+  their: "they them", think: "thought", third: "three", threw: "throw thrown", tooth: "teeth", tried: "try",
+  typed: "type", waved: "wave", worse: "bad", worst: "bad", write: "wrote written", wrote: "write written",
+  yours: "you your",
+};
+
+/** cook → cooks, cooked, cooking; bake → baking; study → studies; stop → stopping. */
+export function wordForms(word: string): Set<string> {
+  const cut = word.replace(/[ey]$/, "");
+  const end = word.slice(-1);
+  return new Set([
+    word, `${word}s`, `${word}es`, `${word}ed`, `${word}d`, `${word}ing`, `${word}er`, `${word}r`, `${word}ly`, `${word}y`,
+    `${cut}ing`, `${cut}ed`, `${cut}er`, `${cut}ies`, `${cut}ied`, `${cut}y`, `${word}${end}ing`, `${word}${end}ed`,
+    ...(end === "s" ? [word.slice(0, -1)] : []),
+  ]);
+}
+
+/** Whether a hint would hand over the answer: it, or a form of it, is in the text. */
+export function givesAway(text: string, answer: string): boolean {
+  const plain = text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (plain.indexOf(answer) !== -1) return true;
+  const forms = wordForms(answer);
+  (IRREGULAR[answer] ?? "").split(" ").forEach((f) => f && forms.add(f));
+  return (plain.match(/[a-z]+/g) ?? []).some((token) => forms.has(token));
+}
+
+/** Up to three translations from a dictionary meaning, without any that give the
+    answer away. `latin`: the language is written in Latin letters; where it isn't,
+    English in the text ("drink的過去式") is dropped too. */
+export function hintTranslations(meaning: string | null, answer: string, latin: boolean): string[] {
+  const terms = (meaning ?? "")
+    // Notes in brackets and the part of speech ("n. ", "vt. ") are not translations.
+    .replace(/\([^)]*\)|（[^）]*）|\[[^\]]*\]|【[^】]*】/g, "")
+    .split("\n")
+    .map((line) => line.replace(/^\s*(?:[a-z]+\.\s*)+/, ""))
+    .join("\n")
+    .split(/[\n,;，、；]/)
+    .map((term) => term.trim())
+    .filter((term) => term && !givesAway(term, answer) && (latin || !/[a-z]{2}/i.test(term)));
+  return Array.from(new Set(terms)).slice(0, 3);
+}
+
+/* ---------- The streak ---------- */
+
+/** Days in a row the Daily word was solved. `last`: the date of the latest one. */
+export type Streak = { count: number; last: string };
+
+function dayBefore(key: string): string {
+  return new Date((dayNumber(key) - 1) * 86400000).toISOString().slice(0, 10);
+}
+
+/** The streak to show: it lasts through the day after the latest solved word. */
+export function streakOn(streak: Streak, today: string): number {
+  return streak.last === today || streak.last === dayBefore(today) ? streak.count : 0;
+}
+
+/** The streak after the Daily word of `date` was solved or lost. */
+export function endDaily(streak: Streak, date: string, won: boolean): Streak {
+  if (!won) return { count: 0, last: "" };
+  if (streak.last === date) return streak;
+  return { count: streakOn(streak, date) + 1, last: date };
 }
 
 /* ---------- Saved progress ---------- */
 
 /** One round in progress or finished. `draft`: letters typed but not sent yet. */
-export type Game = { id: string; guesses: string[]; draft: string };
+export type Game = { id: string; guesses: string[]; draft: string; hint?: boolean };
 
 export type Progress = {
   /** The date `daily` belongs to. */
@@ -134,6 +207,9 @@ export type Progress = {
   daily: Game;
   /** The latest round after the Daily word. */
   extra: Game | null;
+  /** The number of `extra` among today's extra words. */
+  extraNo: number;
+  streak: Streak;
   /** What is on the screen. "finished": every round has been played. */
   view: "daily" | "extra" | "finished";
   /** Ids of finished rounds. */
@@ -150,7 +226,7 @@ function readGame(value: unknown, has: (id: string) => boolean): Game | null {
   const word = /^[a-z]{5}$/;
   if (g.guesses.length > MAX_TRIES || !g.guesses.every((x) => typeof x === "string" && word.test(x))) return null;
   const draft = typeof g.draft === "string" && /^[a-z]{0,5}$/.test(g.draft) ? g.draft : "";
-  return { id: g.id, guesses: g.guesses, draft };
+  return { id: g.id, guesses: g.guesses, draft, ...(g.hint === true ? { hint: true } : {}) };
 }
 
 /** Progress to start with today: what was saved, with a fresh Daily word on a
@@ -170,7 +246,17 @@ export function openProgress(saved: string | null, today: string, rounds: Round[
   const game = readGame(old.daily, has);
   const sameDay = old.date === today && game !== null && game.id === id;
   const view = sameDay && (old.view === "finished" || (old.view === "extra" && extra)) ? old.view! : "daily";
-  return { date: today, daily: sameDay ? game : newGame(id), extra, view, played };
+  const extraNo = old.date === today && typeof old.extraNo === "number" && old.extraNo > 0 ? old.extraNo : 0;
+  let streak: Streak = { count: 0, last: "" };
+  const s = old.streak;
+  if (s && typeof s.count === "number" && s.count > 0 && /^\d{4}-\d\d-\d\d$/.test(s.last)) {
+    streak = { count: Math.floor(s.count), last: s.last };
+  } else if (!s && game && /^\d{4}-\d\d-\d\d$/.test(old.date ?? "")) {
+    // Saved before streaks were counted: a solved Daily word starts one.
+    const word = rounds.find((r) => r.id === game.id)!.word;
+    if (game.guesses.indexOf(word) !== -1) streak = { count: 1, last: old.date! };
+  }
+  return { date: today, daily: sameDay ? game : newGame(id), extra, extraNo, streak, view, played };
 }
 
 /** "Next word": today's Daily word if a new day has begun, else the round left
@@ -183,15 +269,16 @@ export function nextRound(
   random: () => number = Math.random,
 ): Progress {
   if (p.date !== today) {
-    return { ...p, date: today, daily: newGame(dailyId(today, daily)), view: "daily" };
+    return { ...p, date: today, daily: newGame(dailyId(today, daily)), extraNo: 0, view: "daily" };
   }
-  if (p.view === "daily" && p.extra && p.played.indexOf(p.extra.id) === -1) return { ...p, view: "extra" };
+  if (p.view === "daily" && p.extra && p.played.indexOf(p.extra.id) === -1) return { ...p, extraNo: p.extraNo || 1, view: "extra" };
   const round = pickRound(rounds, daily, p.played, random);
-  return round ? { ...p, extra: newGame(round.id), view: "extra" } : { ...p, view: "finished" };
+  return round ? { ...p, extra: newGame(round.id), extraNo: p.extraNo + 1, view: "extra" } : { ...p, view: "finished" };
 }
 
 /** Play all rounds again (the Daily word stays as it is). */
 export function replay(p: Progress, rounds: Round[], daily: string[], random: () => number = Math.random): Progress {
   const round = pickRound(rounds, daily, p.extra ? [p.extra.id] : [], random);
-  return { ...p, played: [], extra: round ? newGame(round.id) : null, view: round ? "extra" : "daily" };
+  const extra = round ? newGame(round.id) : null;
+  return { ...p, played: [], extra, extraNo: p.extraNo + 1, view: round ? "extra" : "daily" };
 }
