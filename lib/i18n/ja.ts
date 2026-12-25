@@ -968,7 +968,7 @@ export const ja: Dict = {
         {
           "word": "どのメールでも",
           "title": "どこからでも​登録できる",
-          "body": "Gmail、Yahoo!メール、Outlook、QQメール、163、独自ドメインでも大丈夫です。"
+          "body": "Gmail、Yahoo!メール、Outlook、独自ドメインでも大丈夫です。"
         },
         {
           "word": "支払い方法いろいろ",
@@ -2743,7 +2743,7 @@ export const ja: Dict = {
         "keepHeading": "単語を​残しておく",
         "keepBody": "{keep}をタップして、メールアドレスを入力します。次に、Study Brewから届いたメールのリンクをタップしてください。単語がアカウントに移り、どのスマホやパソコンでも使えるようになります。",
         "keep": "単語を残しておく",
-        "tipEmail": "Gmail、Yahoo!メール、Outlook、QQ、163など、どのメールでも使えます。",
+        "tipEmail": "Gmail、Yahoo!メール、Outlookなど、どのメールでも使えます。",
         "noteDevice": "アカウントがないと、単語はこの端末にだけ保存されます。"
       },
       "trying-without-an-account": {
@@ -2772,7 +2772,7 @@ export const ja: Dict = {
           },
           {
             "title": "メールアドレスを​入力します。",
-            "body": "Gmail、Yahoo!メール、Outlook、QQ、163など、どのメールでも使えます。"
+            "body": "Gmail、Yahoo!メール、Outlookなど、どのメールでも使えます。"
           },
           {
             "title": "リンクを​タップします。",

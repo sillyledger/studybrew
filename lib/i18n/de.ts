@@ -205,7 +205,7 @@ export const de: Dict = {
     "heroPoints": [
       "Funktioniert in China, Zahlung mit Alipay",
       "Läuft auf deinem Handy, ganz ohne Download",
-      "Registrierung mit Gmail, QQ Mail, 163 oder jeder anderen E-Mail",
+      "Mit Gmail oder anderer E-Mail registrieren",
       "Nichts wird live generiert, keine Werbung"
     ],
     "openingSoon": "Öffnet bald.",
@@ -968,7 +968,7 @@ export const de: Dict = {
         {
           "word": "Jede E-Mail",
           "title": "Registriere dich von überall",
-          "body": "Gmail, Outlook, QQ Mail, 163 oder deine eigene Domain."
+          "body": "Gmail, Outlook oder deine eigene Domain."
         },
         {
           "word": "Jede Zahlungsart",
@@ -2743,7 +2743,7 @@ export const de: Dict = {
         "keepHeading": "Behalte deine Wörter",
         "keepBody": "Tippe auf {keep} und gib deine E-Mail-Adresse ein. Tippe dann auf den Link in der E-Mail von Study Brew. Deine Wörter ziehen in dein Konto um, und du kannst sie auf jedem Handy oder Computer nutzen.",
         "keep": "Meine Wörter behalten",
-        "tipEmail": "Jede E-Mail-Adresse geht, auch QQ, 163, Gmail und Outlook.",
+        "tipEmail": "Gmail, Outlook oder jede andere E-Mail-Adresse geht.",
         "noteDevice": "Ohne Konto sind deine Wörter nur auf diesem Gerät."
       },
       "trying-without-an-account": {
@@ -2772,7 +2772,7 @@ export const de: Dict = {
           },
           {
             "title": "Gib deine E-Mail-Adresse ein.",
-            "body": "Jede E-Mail-Adresse geht, auch QQ, 163, Gmail und Outlook."
+            "body": "Gmail, Outlook oder jede andere E-Mail-Adresse geht."
           },
           {
             "title": "Tippe auf den Link",

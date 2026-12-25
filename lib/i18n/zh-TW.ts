@@ -202,7 +202,7 @@ export const zhTW: Dict = {
     "heroPoints": [
       "在中國能用，支援支付寶付款",
       "用手機就能用，不用下載",
-      "用 Gmail、QQ 電子信箱、163 電子信箱或任何電子信箱註冊",
+      "用 Gmail 或其他任何電子信箱註冊",
       "內容不是 AI 即時生成的，也沒有廣告"
     ],
     "openingSoon": "即將開放。",
@@ -965,7 +965,7 @@ export const zhTW: Dict = {
         {
           "word": "任何電子信箱",
           "title": "在哪裡都能註冊",
-          "body": "Gmail、Outlook、QQ 電子信箱、163 電子信箱，或你自己的電子信箱。"
+          "body": "Gmail、Outlook，或你自己的電子信箱。"
         },
         {
           "word": "多種付款",
@@ -2740,7 +2740,7 @@ export const zhTW: Dict = {
         "keepHeading": "把單字留住",
         "keepBody": "點{keep}，填上你的電子信箱，然後點 Study Brew 郵件裡的連結。單字會搬到你的帳號裡，換手機、換電腦都能用。",
         "keep": "留住我的單字",
-        "tipEmail": "QQ 電子信箱、163、Gmail、Outlook 都能用。",
+        "tipEmail": "Gmail、Outlook 或其他任何電子信箱都能用。",
         "noteDevice": "不註冊的話，單字只存在這臺裝置上。"
       },
       "trying-without-an-account": {
@@ -2769,7 +2769,7 @@ export const zhTW: Dict = {
           },
           {
             "title": "填上你的電子信箱。",
-            "body": "QQ 電子信箱、163、Gmail、Outlook 都能用。"
+            "body": "Gmail、Outlook 或其他任何電子信箱都能用。"
           },
           {
             "title": "點郵件裡的連結",

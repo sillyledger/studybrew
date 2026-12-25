@@ -58,7 +58,7 @@ export const JA_ROADMAP_COPY: Record<string, string> = {
   "Reads picked for you": "おすすめの\u200b読みもの",
   "See how much of a text you already know, and get the right next read.": "文章の中で知っている単語の割合がわかり、次に読むのにちょうどいいものが見つかります。",
   "Sign in with an email code": "メールの\u200bコードで\u200bログイン",
-  "No password needed. Type your email, get a 6-digit code, and you're in. Works with QQ Mail too.": "パスワードは不要です。メールアドレスを入力し、届いた6桁のコードでログインできます。QQメールでも使えます。",
+  "No password needed. Type your email, get a 6-digit code, and you're in. Works with Gmail or any other email.": "パスワードは不要です。メールアドレスを入力し、届いた6桁のコードでログインできます。Gmailなど、どのメールでも使えます。",
   "German in the app": "アプリが\u200bドイツ語に\u200b対応",
   "The app is now in German, with German meanings when you tap a word.": "アプリをドイツ語で使えるようになりました。単語をタップすると、ドイツ語の意味が表示されます。",
   "Japanese in the app": "アプリが\u200b日本語に\u200b対応",

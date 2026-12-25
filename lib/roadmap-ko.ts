@@ -58,7 +58,7 @@ export const KO_ROADMAP_COPY: Record<string, string> = {
   "Reads picked for you": "나에게 맞춘 읽을거리",
   "See how much of a text you already know, and get the right next read.": "글에서 이미 아는 단어가 얼마나 되는지 보고, 다음에 읽기 좋은 글을 추천받으세요.",
   "Sign in with an email code": "이메일 코드로 로그인",
-  "No password needed. Type your email, get a 6-digit code, and you're in. Works with QQ Mail too.": "비밀번호가 필요 없어요. 이메일을 입력하고 6자리 코드를 받으면 바로 로그인돼요. QQ 메일도 돼요.",
+  "No password needed. Type your email, get a 6-digit code, and you're in. Works with Gmail or any other email.": "비밀번호가 필요 없어요. 이메일을 입력하고 6자리 코드를 받으면 바로 로그인돼요. 네이버, Gmail 등 어떤 이메일이든 돼요.",
   "German in the app": "앱에서 독일어 지원",
   "The app is now in German, with German meanings when you tap a word.": "이제 앱을 독일어로 쓸 수 있고, 단어를 누르면 독일어 뜻이 나와요.",
   "Japanese in the app": "앱에서 일본어 지원",

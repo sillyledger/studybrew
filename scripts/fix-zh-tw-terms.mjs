@@ -25,6 +25,11 @@ const rules = [
   // Swiping a card, not rowing a boat.
   ["划走", "滑走"],
   ["ogLocale\": \"zh_CN\"", "ogLocale\": \"zh_TW\""],
+  // QQ Mail and 163 are named in Simplified Chinese and in texts about China
+  // only. After the 電子信箱 rule above, so match its result.
+  ["用 Gmail、QQ 電子信箱、163 電子信箱或任何電子信箱註冊", "用 Gmail 或其他任何電子信箱註冊"],
+  ["Gmail、Outlook、QQ 電子信箱、163 電子信箱，或你自己的電子信箱。", "Gmail、Outlook，或你自己的電子信箱。"],
+  ["QQ 電子信箱、163、Gmail、Outlook 都能用。", "Gmail、Outlook 或其他任何電子信箱都能用。"],
 ];
 
 let text = fs.readFileSync(file, "utf8");

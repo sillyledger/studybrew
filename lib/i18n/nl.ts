@@ -205,7 +205,7 @@ export const nl: Dict = {
     "heroPoints": [
       "Werkt in China, betalen met Alipay",
       "Werkt op je telefoon, geen download nodig",
-      "Registreren met Gmail, QQ Mail, 163 of elk e-mailadres",
+      "Registreren met Gmail of een ander adres",
       "Niets live gegenereerd, geen advertenties"
     ],
     "openingSoon": "Binnenkort open.",
@@ -968,7 +968,7 @@ export const nl: Dict = {
         {
           "word": "Elk e-mailadres",
           "title": "Registreer vanaf overal",
-          "body": "Gmail, Outlook, QQ Mail, 163 of je eigen domein."
+          "body": "Gmail, Outlook of je eigen domein."
         },
         {
           "word": "Elke betaalmethode",
@@ -2743,7 +2743,7 @@ export const nl: Dict = {
         "keepHeading": "Bewaar je woorden",
         "keepBody": "Tik op {keep} en typ je e-mailadres. Klik daarna op de link in de e-mail van Study Brew. Je woorden gaan naar je account, zodat je ze op elke telefoon of computer kunt gebruiken.",
         "keep": "Bewaar mijn woorden",
-        "tipEmail": "Elk e-mailadres werkt, inclusief QQ, 163, Gmail en Outlook.",
+        "tipEmail": "Gmail, Outlook of elk ander e-mailadres werkt.",
         "noteDevice": "Zonder account staan je woorden alleen op dit apparaat."
       },
       "trying-without-an-account": {
@@ -2772,7 +2772,7 @@ export const nl: Dict = {
           },
           {
             "title": "Typ je e-mailadres.",
-            "body": "Elk e-mailadres werkt, inclusief QQ, 163, Gmail en Outlook."
+            "body": "Gmail, Outlook of elk ander e-mailadres werkt."
           },
           {
             "title": "Tik op de link",

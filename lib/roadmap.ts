@@ -12,6 +12,8 @@ export type RoadmapItem = {
   date?: string;
   zhTitle?: string;
   zhDescription?: string;
+  /** Traditional Chinese text, only when it differs from the converted zhDescription. */
+  twDescription?: string;
   zhDate?: string;
   /** When set, a "Build log ↗" link is shown. Leave out to hide it. */
   buildLogUrl?: string;
@@ -309,8 +311,9 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
     title: "Sign in with an email code",
     zhTitle: "用邮箱验证码登录",
     description:
-      "No password needed. Type your email, get a 6-digit code, and you're in. Works with QQ Mail too.",
+      "No password needed. Type your email, get a 6-digit code, and you're in. Works with Gmail or any other email.",
     zhDescription: "不用记密码。输入邮箱，收到 6 位验证码就能登录。QQ 邮箱也可以用。",
+    twDescription: "不用記密碼。輸入電子信箱，收到 6 位驗證碼就能登入。Gmail 或其他任何電子信箱都可以用。",
     date: "Dec 2",
     zhDate: "12 月 2 日",
   },

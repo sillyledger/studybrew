@@ -41,7 +41,7 @@ export const NL_ROADMAP_COPY: Record<string, string> = {
   "Reads picked for you": "Leesteksten voor jou gekozen",
   "See how much of a text you already know, and get the right next read.": "Zie hoeveel van een tekst je al kent en krijg de passende volgende leestekst.",
   "Sign in with an email code": "Inloggen met een e-mailcode",
-  "No password needed. Type your email, get a 6-digit code, and you're in. Works with QQ Mail too.": "Geen wachtwoord nodig. Typ je e-mailadres, krijg een code van 6 cijfers en je bent binnen. Werkt ook met QQ Mail.",
+  "No password needed. Type your email, get a 6-digit code, and you're in. Works with Gmail or any other email.": "Geen wachtwoord nodig. Typ je e-mailadres, krijg een code van 6 cijfers en je bent binnen. Werkt met Gmail of elk ander e-mailadres.",
   "French in the app": "Frans in de app",
   "The app is now in French, with French meanings when you tap a word.": "De app is nu in het Frans, met Franse betekenissen als je op een woord tikt.",
   "French website": "Franse website",

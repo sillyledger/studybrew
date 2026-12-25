@@ -968,7 +968,7 @@ export const ko: Dict = {
         {
           "word": "어떤 이메일이든",
           "title": "어디서나 가입",
-          "body": "네이버, Gmail, Outlook, QQ 메일, 163, 개인 도메인까지."
+          "body": "네이버, Gmail, Outlook, 개인 도메인까지."
         },
         {
           "word": "어떤 결제든",
@@ -2743,7 +2743,7 @@ export const ko: Dict = {
         "keepHeading": "단어 보관하기",
         "keepBody": "{keep} 버튼을 누르고 이메일을 입력하세요. 그다음 Study Brew에서 보낸 이메일의 링크를 누르세요. 단어가 계정으로 옮겨져서 어떤 휴대폰이나 컴퓨터에서든 쓸 수 있어요.",
         "keep": "내 단어 보관하기",
-        "tipEmail": "네이버, Gmail, Outlook, QQ, 163 등 어떤 이메일이든 괜찮아요.",
+        "tipEmail": "네이버, Gmail, Outlook 등 어떤 이메일이든 괜찮아요.",
         "noteDevice": "계정이 없으면 단어가 이 기기에만 저장돼요."
       },
       "trying-without-an-account": {
@@ -2772,7 +2772,7 @@ export const ko: Dict = {
           },
           {
             "title": "이메일을 입력하세요.",
-            "body": "네이버, Gmail, Outlook, QQ, 163 등 어떤 이메일이든 괜찮아요."
+            "body": "네이버, Gmail, Outlook 등 어떤 이메일이든 괜찮아요."
           },
           {
             "title": "링크를 누르세요.",

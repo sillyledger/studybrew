@@ -163,7 +163,7 @@ export const en = {
     heroPoints: [
       "Works in China, pay with Alipay",
       "Works on your phone, no download needed",
-      "Sign up with Gmail, QQ Mail, 163 or any email",
+      "Sign up with Gmail or any other email",
       "Nothing generated live, no ads",
     ],
     openingSoon: "Opening soon.",
@@ -690,7 +690,7 @@ export const en = {
         {
           "word": "Any email",
           "title": "Sign up from anywhere",
-          "body": "Gmail, Outlook, QQ Mail, 163 or your own domain."
+          "body": "Gmail, Outlook or your own domain."
         },
         {
           "word": "Any way to pay",
@@ -2101,7 +2101,7 @@ export const en = {
         "keepHeading": "Keep your words",
         "keepBody": "Tap {keep} and type your email. Then tap the link in the email from Study Brew. Your words move to your account, so you can use them on any phone or computer.",
         "keep": "Keep my words",
-        "tipEmail": "All email works, including QQ, 163, Gmail and Outlook.",
+        "tipEmail": "Gmail, Outlook or any other email works.",
         "noteDevice": "Without an account, your words are on this device only."
       },
       "trying-without-an-account": {
@@ -2116,7 +2116,7 @@ export const en = {
         "makeHeading": "Make your account",
         "steps": [
           { "title": "Tap Make an account.", "body": "You find it at the top of {today}." },
-          { "title": "Type your email.", "body": "All email works, including QQ, 163, Gmail and Outlook." },
+          { "title": "Type your email.", "body": "Gmail, Outlook or any other email works." },
           { "title": "Tap the link", "body": "in the email from Study Brew." }
         ],
         "today": "Today",

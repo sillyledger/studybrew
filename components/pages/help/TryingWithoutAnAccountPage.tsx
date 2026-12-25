@@ -29,7 +29,7 @@ const STEPS_EN: { title: React.ReactNode; body: React.ReactNode }[] = [
       </>
     ),
   },
-  { title: "Type your email.", body: "All email works, including QQ, 163, Gmail and Outlook." },
+  { title: "Type your email.", body: "Gmail, Outlook or any other email works." },
   { title: "Tap the link", body: "in the email from Study Brew." },
 ];
 

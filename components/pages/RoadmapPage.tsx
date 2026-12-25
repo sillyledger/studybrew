@@ -45,6 +45,11 @@ function zhCopy(
   return locale === "zh-TW" ? toTaiwanTraditional(simplified) : simplified;
 }
 
+function descriptionCopy(locale: Locale, item: RoadmapItem) {
+  if (locale === "zh-TW" && item.twDescription) return item.twDescription;
+  return zhCopy(locale, item.zhDescription, item.description);
+}
+
 function StageDot({ stage, className = "" }: { stage: Stage; className?: string }) {
   const styles: Record<Stage, string> = {
     served: "bg-teal",
@@ -133,7 +138,7 @@ function BrewingList({ items, locale }: { items: RoadmapItem[]; locale: Locale }
                 {zhCopy(locale, item.zhTitle, item.title)}
               </h3>
               <p className="mt-1.5 text-[0.95rem] leading-[1.6] text-text-muted">
-                {zhCopy(locale, item.zhDescription, item.description)}
+                {descriptionCopy(locale, item)}
               </p>
               {item.progress && (
                 <div className="mt-4 flex items-center gap-3">
@@ -173,7 +178,7 @@ function PlainList({ items, stage, locale }: { items: RoadmapItem[]; stage: Stag
                 {zhCopy(locale, item.zhTitle, item.title)}
               </h3>
               <p className="mt-1 text-[0.95rem] leading-[1.6] text-text-muted">
-                {zhCopy(locale, item.zhDescription, item.description)}
+                {descriptionCopy(locale, item)}
               </p>
             </div>
             <ItemMeta item={item} locale={locale} buildLog={getDict(locale).roadmap.buildLog} />
@@ -196,7 +201,7 @@ function SomedayList({ items, locale }: { items: RoadmapItem[]; locale: Locale }
             {zhCopy(locale, item.zhTitle, item.title)}
           </h3>
           <p className="mt-1 text-[0.9rem] leading-[1.55] text-text-muted">
-            {zhCopy(locale, item.zhDescription, item.description)}
+            {descriptionCopy(locale, item)}
           </p>
           <ItemMeta item={item} locale={locale} buildLog={getDict(locale).roadmap.buildLog} />
         </li>

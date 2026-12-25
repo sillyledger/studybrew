@@ -67,7 +67,7 @@ export const PT_ROADMAP_COPY: Record<string, string> = {
   "Reads picked for you": "Leituras escolhidas para você",
   "See how much of a text you already know, and get the right next read.": "Veja quanto de um texto você já conhece e receba a próxima leitura ideal.",
   "Sign in with an email code": "Entrar com um código por e-mail",
-  "No password needed. Type your email, get a 6-digit code, and you're in. Works with QQ Mail too.": "Sem senha. Digite seu e-mail, receba um código de 6 dígitos e pronto. Funciona com o QQ Mail também.",
+  "No password needed. Type your email, get a 6-digit code, and you're in. Works with Gmail or any other email.": "Sem senha. Digite seu e-mail, receba um código de 6 dígitos e pronto. Funciona com Gmail ou qualquer outro e-mail.",
   "An editor for the German dictionary": "Um editor para o dicionário de alemão",
   "So we can correct and add German meanings ourselves.": "Assim nós corrigimos e adicionamos os significados em alemão.",
   "Works on your phone": "Funciona no celular",

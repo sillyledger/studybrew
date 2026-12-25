@@ -205,7 +205,7 @@ export const es: Dict = {
     "heroPoints": [
       "Funciona en China, con pago por Alipay",
       "Funciona en tu teléfono, sin descargar nada",
-      "Regístrate con Gmail, QQ Mail, 163 o cualquier correo",
+      "Regístrate con Gmail o cualquier otro correo",
       "Nada se genera al momento, sin anuncios"
     ],
     "openingSoon": "Abre pronto.",
@@ -968,7 +968,7 @@ export const es: Dict = {
         {
           "word": "Cualquier correo",
           "title": "Regístrate desde cualquier lugar",
-          "body": "Gmail, Outlook, QQ Mail, 163 o tu propio dominio."
+          "body": "Gmail, Outlook o tu propio dominio."
         },
         {
           "word": "Paga como quieras",
@@ -2743,7 +2743,7 @@ export const es: Dict = {
         "keepHeading": "Conserva tus palabras",
         "keepBody": "Toca {keep} y escribe tu correo. Después toca el enlace del correo de Study Brew. Tus palabras pasan a tu cuenta, así que puedes usarlas en cualquier dispositivo.",
         "keep": "Conservar mis palabras",
-        "tipEmail": "Funciona con cualquier correo, también QQ, 163, Gmail y Outlook.",
+        "tipEmail": "Funciona con Gmail, Outlook o cualquier otro correo.",
         "noteDevice": "Sin una cuenta, tus palabras solo están en este dispositivo."
       },
       "trying-without-an-account": {
@@ -2772,7 +2772,7 @@ export const es: Dict = {
           },
           {
             "title": "Escribe tu correo.",
-            "body": "Funciona con cualquier correo, también QQ, 163, Gmail y Outlook."
+            "body": "Funciona con Gmail, Outlook o cualquier otro correo."
           },
           {
             "title": "Toca el enlace",

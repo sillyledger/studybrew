@@ -39,7 +39,7 @@ export const DE_ROADMAP_COPY: Record<string, string> = {
   "Reads picked for you": "Lesetexte, passend für dich",
   "See how much of a text you already know, and get the right next read.": "Sieh, wie viel von einem Text du schon kennst, und bekomm den passenden nächsten Lesetext.",
   "Sign in with an email code": "Anmelden mit E-Mail-Code",
-  "No password needed. Type your email, get a 6-digit code, and you're in. Works with QQ Mail too.": "Kein Passwort nötig. Gib deine E-Mail-Adresse ein, du bekommst einen 6-stelligen Code, und schon bist du drin. Klappt auch mit QQ Mail.",
+  "No password needed. Type your email, get a 6-digit code, and you're in. Works with Gmail or any other email.": "Kein Passwort nötig. Gib deine E-Mail-Adresse ein, du bekommst einen 6-stelligen Code, und schon bist du drin. Klappt mit Gmail oder jeder anderen E-Mail.",
   "French in the app": "Französisch in der App",
   "The app is now in French, with French meanings when you tap a word.": "Die App gibt es jetzt auf Französisch, mit französischen Bedeutungen, wenn du auf ein Wort tippst.",
   "French website": "Französische Website",
