@@ -162,11 +162,7 @@ export const ptBR: Dict = {
     "importPdf": "Importar um PDF",
     "pagesRange": "Páginas 12 a 20",
     "splitByChapter": "Dividir por capítulo",
-    "parentsSub": "Lida em voz alta · A1–A2",
-    "classLabel": "Turma 3B",
-    "students": "{n} estudantes",
-    "sharedDeck": "Baralho compartilhado",
-    "unitWords": "Palavras da unidade 4"
+    "parentsSub": "Lida em voz alta · A1–A2"
   },
   "footer": {
     "product": "Produto",

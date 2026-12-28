@@ -142,10 +142,6 @@ export const zhCN: Dict = {
     pagesRange: "第 12 到 20 页",
     splitByChapter: "按章节拆分",
     parentsSub: "朗读 · A1–A2",
-    classLabel: "3B 班",
-    students: "{n} 位学生",
-    sharedDeck: "共享卡组",
-    unitWords: "第 4 单元单词",
   },
 
   footer: {

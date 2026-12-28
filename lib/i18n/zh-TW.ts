@@ -159,11 +159,7 @@ export const zhTW: Dict = {
     "importPdf": "匯入 PDF",
     "pagesRange": "第 12 到 20 頁",
     "splitByChapter": "按章節拆分",
-    "parentsSub": "朗讀 · A1–A2",
-    "classLabel": "3B 班",
-    "students": "{n} 位學生",
-    "sharedDeck": "共享卡組",
-    "unitWords": "第 4 單元單字"
+    "parentsSub": "朗讀 · A1–A2"
   },
   "footer": {
     "product": "功能",

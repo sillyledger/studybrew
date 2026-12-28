@@ -14,6 +14,8 @@ export type LocaleValue = {
   nav: Dict["nav"];
   menu: Record<string, MenuText>;
   previews: Dict["previews"];
+  /** Labels of the tutor folder picture, shared with /for/tutors. */
+  tutorPicture: Dict["pictureLabels"]["tutor"];
 };
 
 const LocaleContext = createContext<LocaleValue | null>(null);

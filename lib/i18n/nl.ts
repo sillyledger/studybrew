@@ -162,11 +162,7 @@ export const nl: Dict = {
     "importPdf": "Een PDF importeren",
     "pagesRange": "Pagina's 12 tot 20",
     "splitByChapter": "Splitsen per hoofdstuk",
-    "parentsSub": "Hardop lezen · A1–A2",
-    "classLabel": "Klas 3B",
-    "students": "{n} leerlingen",
-    "sharedDeck": "Gedeelde stapel",
-    "unitWords": "Woorden van eenheid 4"
+    "parentsSub": "Hardop lezen · A1–A2"
   },
   "footer": {
     "product": "Product",

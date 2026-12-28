@@ -9,9 +9,12 @@ import { CheckIcon } from "@/components/Icons";
 import { useLocaleText } from "@/components/LocaleProvider";
 import type { Dict } from "@/lib/i18n/en";
 import { fmt } from "@/lib/i18n/helpers";
+import { TUTOR_LESSON, TUTOR_LESSON_PARTS_SHORT, TUTOR_STUDENTS } from "@/lib/tutor-sample";
 
 const CHIP =
   "inline-flex items-center rounded-full border border-line-strong px-2.5 py-1 text-[0.7rem] font-medium text-text-primary";
+
+const PILL = "shrink-0 rounded-full border px-1.5 py-px text-[0.64rem] font-semibold";
 
 function Checklist({ items }: { items: string[] }) {
   return (
@@ -45,7 +48,7 @@ function MiniPlayer({ title, sub }: { title: string; sub: string }) {
   );
 }
 
-function previewFor(slug: string, p: Dict["previews"]): React.ReactNode {
+function previewFor(slug: string, p: Dict["previews"], tutor: Dict["pictureLabels"]["tutor"]): React.ReactNode {
   const previews: Record<string, React.ReactNode> = {
   "tap-a-word": (
     <div className="relative pb-1 text-[0.8rem] leading-[1.7] text-text-primary">
@@ -132,15 +135,29 @@ function previewFor(slug: string, p: Dict["previews"]): React.ReactNode {
     </div>
   ),
   parents: <MiniPlayer title="Story Valley for Kids" sub={p.parentsSub} />,
+  // The labels are the ones of the preview on /for/tutors, so the two match.
   tutors: (
-    <div className="grid grid-cols-2 gap-2">
-      <div className="rounded-[8px] border border-line bg-panel-2 p-2.5">
-        <div className="text-[0.74rem] font-semibold text-text-primary">{p.classLabel}</div>
-        <div className="text-[0.64rem] text-text-muted">{fmt(p.students, { n: 12 })}</div>
+    <div className="flex flex-col gap-1.5">
+      <div className="rounded-[8px] border border-teal/35 bg-teal/[0.06] p-2">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[0.74rem] font-semibold text-text-primary">{fmt(tutor.lesson, { n: TUTOR_LESSON })}</span>
+          <span className={`${PILL} border-teal/30 bg-teal/10 text-teal`}>{fmt(tutor.sees, { name: TUTOR_STUDENTS[0] })}</span>
+        </div>
+        <p lang="en" className="mt-1 text-[0.72rem] leading-[1.6] text-text-muted">
+          {TUTOR_LESSON_PARTS_SHORT.map((part, i) =>
+            i % 2 ? (
+              <mark key={i} className="rounded bg-teal/20 px-1 text-text-primary">
+                {part}
+              </mark>
+            ) : (
+              part
+            ),
+          )}
+        </p>
       </div>
-      <div className="rounded-[8px] border border-line bg-panel-2 p-2.5">
-        <div className="text-[0.74rem] font-semibold text-text-primary">{p.sharedDeck}</div>
-        <div className="text-[0.64rem] text-text-muted">{p.unitWords}</div>
+      <div className="flex items-center justify-between gap-1 rounded-[8px] border border-line bg-panel-2 p-2">
+        <span className="text-[0.74rem] font-semibold text-text-primary">{tutor.privateNotes}</span>
+        <span className={`${PILL} border-line-strong text-text-muted`}>{tutor.onlyYou}</span>
       </div>
     </div>
   ),
@@ -150,7 +167,7 @@ function previewFor(slug: string, p: Dict["previews"]): React.ReactNode {
 
 /** A small app window with the preview for `slug` inside. */
 export default function MenuPreview({ slug }: { slug: string }) {
-  const { previews } = useLocaleText();
+  const { previews, tutorPicture } = useLocaleText();
   return (
     <div className="overflow-hidden rounded-[12px] border border-line bg-background">
       <div className="flex gap-1.5 border-b border-line px-3 py-2" aria-hidden="true">
@@ -158,7 +175,7 @@ export default function MenuPreview({ slug }: { slug: string }) {
         <span className="h-2 w-2 rounded-full bg-line-strong" />
         <span className="h-2 w-2 rounded-full bg-line-strong" />
       </div>
-      <div className="flex min-h-[148px] flex-col justify-center p-4">{previewFor(slug, previews)}</div>
+      <div className="flex min-h-[148px] flex-col justify-center p-4">{previewFor(slug, previews, tutorPicture)}</div>
     </div>
   );
 }

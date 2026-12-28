@@ -21,7 +21,7 @@ export default function RootLayout({
         className="flex min-h-screen flex-col overflow-x-clip"
       >
         <Analytics />
-        <LocaleProvider locale="zh-CN" nav={t.nav} menu={t.menu} previews={t.previews}>
+        <LocaleProvider locale="zh-CN" nav={t.nav} menu={t.menu} previews={t.previews} tutorPicture={t.pictureLabels.tutor}>
           {children}
           <Footer locale="zh-CN" />
         </LocaleProvider>

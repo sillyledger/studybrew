@@ -162,11 +162,7 @@ export const de: Dict = {
     "importPdf": "PDF importieren",
     "pagesRange": "Seite 12 bis 20",
     "splitByChapter": "Nach Kapiteln teilen",
-    "parentsSub": "Zum Vorlesen · A1–A2",
-    "classLabel": "Klasse 3B",
-    "students": "{n} Lernende",
-    "sharedDeck": "Geteilter Stapel",
-    "unitWords": "Wörter aus Lektion 4"
+    "parentsSub": "Zum Vorlesen · A1–A2"
   },
   "footer": {
     "product": "Produkt",

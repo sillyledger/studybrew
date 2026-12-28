@@ -162,11 +162,7 @@ export const es: Dict = {
     "importPdf": "Importar un PDF",
     "pagesRange": "Páginas 12 a 20",
     "splitByChapter": "Dividir por capítulo",
-    "parentsSub": "Leída en voz alta · A1–A2",
-    "classLabel": "Clase 3B",
-    "students": "{n} estudiantes",
-    "sharedDeck": "Mazo compartido",
-    "unitWords": "Palabras de la unidad 4"
+    "parentsSub": "Leída en voz alta · A1–A2"
   },
   "footer": {
     "product": "Producto",

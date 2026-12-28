@@ -162,11 +162,7 @@ export const ja: Dict = {
     "importPdf": "PDFをインポート",
     "pagesRange": "12〜20ページ",
     "splitByChapter": "章ごとに分ける",
-    "parentsSub": "読み聞かせ · A1–A2",
-    "classLabel": "3年B組",
-    "students": "生徒{n}人",
-    "sharedDeck": "共有デッキ",
-    "unitWords": "第4課の単語"
+    "parentsSub": "読み聞かせ · A1–A2"
   },
   "footer": {
     "product": "機能",

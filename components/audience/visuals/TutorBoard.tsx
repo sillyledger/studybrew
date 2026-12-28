@@ -3,9 +3,9 @@
 // live. The labels are in the page's language; the lesson text stays English.
 
 import { fmt, getDict, type Locale } from "@/lib/i18n";
+import { TUTOR_LESSON, TUTOR_LESSON_PARTS, TUTOR_STUDENTS } from "@/lib/tutor-sample";
 
-const STUDENTS = ["Anna", "Daniel", "Lisa"];
-const OPEN = STUDENTS[0];
+const OPEN = TUTOR_STUDENTS[0];
 
 const PILL = "shrink-0 rounded-full border px-2.5 py-0.5 text-[0.72rem] font-semibold";
 
@@ -20,7 +20,7 @@ export default function TutorBoard({ locale }: { locale: Locale }) {
       <aside className="border-b border-line p-4 md:border-b-0 md:border-r">
         <div className="mb-2 px-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-text-muted-2">{t.students}</div>
         <ul className="flex flex-col gap-1">
-          {STUDENTS.map((name) => (
+          {TUTOR_STUDENTS.map((name) => (
             <li key={name} className={`rounded-[9px] px-3 py-2.5 text-[0.86rem] font-semibold ${name === OPEN ? "bg-panel text-text-primary" : "text-text-muted"}`}>
               {name}
             </li>
@@ -30,12 +30,11 @@ export default function TutorBoard({ locale }: { locale: Locale }) {
       <ul className="grid gap-4 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_260px]">
         <li className="rounded-[14px] border border-teal/35 bg-teal/[0.06] p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[0.95rem] font-bold">{fmt(t.lesson, { n: 14 })}</span>
+            <span className="text-[0.95rem] font-bold">{fmt(t.lesson, { n: TUTOR_LESSON })}</span>
             <span className={`${PILL} border-teal/30 bg-teal/10 text-teal`}>{fmt(t.sees, { name: OPEN })}</span>
           </div>
           <p lang="en" className="mt-3 text-[0.95rem] leading-[1.8] text-text-muted">
-            We ate at a <Marked>hawker centre</Marked> last night. The soup was very <Marked>spicy</Marked>, and the city
-            lights began to <Marked>sparkle</Marked>.
+            {TUTOR_LESSON_PARTS.map((part, i) => (i % 2 ? <Marked key={i}>{part}</Marked> : part))}
           </p>
         </li>
         <li className="self-start rounded-[14px] border border-line bg-panel p-4">

@@ -162,11 +162,7 @@ export const ko: Dict = {
     "importPdf": "PDF 가져오기",
     "pagesRange": "12~20쪽",
     "splitByChapter": "챕터별로 나누기",
-    "parentsSub": "소리 내어 읽기 · A1–A2",
-    "classLabel": "3B반",
-    "students": "학생 {n}명",
-    "sharedDeck": "공유 단어장",
-    "unitWords": "4과 단어"
+    "parentsSub": "소리 내어 읽기 · A1–A2"
   },
   "footer": {
     "product": "기능",

@@ -114,10 +114,6 @@ export const en = {
     pagesRange: "Pages 12 to 20",
     splitByChapter: "Split by chapter",
     parentsSub: "Read aloud · A1–A2",
-    classLabel: "Class 3B",
-    students: "{n} students",
-    sharedDeck: "Shared deck",
-    unitWords: "Unit 4 words",
   },
 
   footer: {
