@@ -775,8 +775,8 @@ export const ptBR: Dict = {
     "leadStrong": "O Study Brew reúne os três em um só lugar.",
     "listen": "Ouvir uma história",
     "maker": "O criador",
-    "makerLine": "Pieter Borremans · Criador do Study Brew",
-    "imageAlt": "Pieter Borremans",
+    "makerLine": "Pieter · Criador do Study Brew",
+    "imageAlt": "Pieter",
     "facts": [
       {
         "label": "Nasceu na",

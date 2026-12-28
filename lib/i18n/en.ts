@@ -517,8 +517,8 @@ export const en = {
     leadStrong: "Study Brew puts all three in one place.",
     listen: "Listen to a story",
     maker: "The maker",
-    makerLine: "Pieter Borremans · Maker of Study Brew",
-    imageAlt: "Pieter Borremans",
+    makerLine: "Pieter · Maker of Study Brew",
+    imageAlt: "Pieter",
     facts: [
       { label: "Born in", value: "Indonesia" },
       { label: "Raised in", value: "Belgium" },

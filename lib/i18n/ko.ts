@@ -775,8 +775,8 @@ export const ko: Dict = {
     "leadStrong": "Study Brew는 이 세 가지를 한곳에 모았어요.",
     "listen": "이야기 듣기",
     "maker": "만든 사람",
-    "makerLine": "Pieter Borremans · Study Brew를 만든 사람",
-    "imageAlt": "Pieter Borremans",
+    "makerLine": "Pieter · Study Brew를 만든 사람",
+    "imageAlt": "Pieter",
     "facts": [
       {
         "label": "태어난 곳",

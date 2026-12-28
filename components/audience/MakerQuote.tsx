@@ -36,7 +36,7 @@ export function MakerQuoteCard({
             className="h-9 w-9 shrink-0 rounded-full object-cover"
           />
           <span className="flex flex-col text-[0.88rem] leading-[1.35]">
-            <span className="font-semibold">Pieter Borremans</span>
+            <span className="font-semibold">Pieter</span>
             <span className="text-[0.8rem]">{byline}</span>
           </span>
         </figcaption>

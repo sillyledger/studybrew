@@ -775,8 +775,8 @@ export const ja: Dict = {
     "leadStrong": "Study Brewは、その3つをひとつにまとめたアプリです。",
     "listen": "ストーリーを聴く",
     "maker": "開発者",
-    "makerLine": "Pieter Borremans · Study Brew開発者",
-    "imageAlt": "Pieter Borremans",
+    "makerLine": "Pieter · Study Brew開発者",
+    "imageAlt": "Pieter",
     "facts": [
       {
         "label": "生まれた場所",

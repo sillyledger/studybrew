@@ -775,8 +775,8 @@ export const de: Dict = {
     "leadStrong": "Study Brew vereint alle drei an einem Ort.",
     "listen": "Geschichte anhören",
     "maker": "Der Macher",
-    "makerLine": "Pieter Borremans · Macher von Study Brew",
-    "imageAlt": "Pieter Borremans",
+    "makerLine": "Pieter · Macher von Study Brew",
+    "imageAlt": "Pieter",
     "facts": [
       {
         "label": "Geboren in",
