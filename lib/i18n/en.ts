@@ -83,6 +83,7 @@ export const en = {
     closeMenu: "Close menu",
     viewAllFeatures: "View all features →",
     soon: "Soon",
+    inDevelopment: "In development",
     language: "Language",
     practiceItems: {
       wordGame: { label: "Word game", sub: "Find the missing word" },
@@ -251,14 +252,7 @@ export const en = {
       },
       tutor: {
         name: "Tutor",
-        badge: "Coming soon",
         join: "Join",
-        features: [
-          "A shared space for each student",
-          "Words you mark in the lesson go straight into their review",
-          "See what each student keeps forgetting",
-          "Lesson notes and materials in one place",
-        ],
       },
       comparePlans: "Compare plans →",
     },

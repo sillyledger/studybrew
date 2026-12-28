@@ -33,10 +33,10 @@ export default function OtherAudiences({ title, current, locale = "en" }: OtherA
                 <span className={`flex h-10 w-10 items-center justify-center rounded-[11px] ${ICON_TILE[item.tile]}`}>
                   <Icon className="h-5 w-5" />
                 </span>
-                <span className="mt-4 flex items-center gap-2 text-[1.02rem] font-bold">
+                <span className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[1.02rem] font-bold">
                   {item.title}
-                  {item.soon && dutchSpace(locale)}
-                  {item.soon && <SoonPill label={t.common.soon} />}
+                  {item.inDevelopment && dutchSpace(locale)}
+                  {item.inDevelopment && <SoonPill label={t.nav.inDevelopment} />}
                 </span>
                 <span className="mt-1.5 text-[0.86rem] leading-[1.55] text-text-muted">{item.line}</span>
                 <span className="mt-auto pt-4 text-[0.86rem] font-semibold text-teal underline-offset-4 group-hover:underline">

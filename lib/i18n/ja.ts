@@ -45,6 +45,7 @@ export const ja: Dict = {
     "closeMenu": "メニューを閉じる",
     "viewAllFeatures": "すべての機能を見る →",
     "soon": "準備中",
+    "inDevelopment": "開発中",
     "language": "言語",
     "practiceItems": {
       "wordGame": {
@@ -128,7 +129,7 @@ export const ja: Dict = {
     },
     "tutors": {
       "title": "講師",
-      "line": "生徒とストーリーやデッキを共有できます。",
+      "line": "生徒ごとに非公開のフォルダを使えます。",
       "previewText": "いちばん早くお試しいただけます。",
       "previewLink": "順番待ちに登録する"
     }
@@ -304,14 +305,7 @@ export const ja: Dict = {
       },
       "tutor": {
         "name": "講師",
-        "badge": "近日公開",
-        "join": "登録",
-        "features": [
-          "生徒ごとの共有スペース",
-          "授業中に印をつけた単語が、そのまま生徒の復習へ",
-          "生徒がよく忘れる単語がわかる",
-          "授業のノートと教材をひとつの場所に"
-        ]
+        "join": "登録"
       },
       "comparePlans": "プランを比べる →"
     },

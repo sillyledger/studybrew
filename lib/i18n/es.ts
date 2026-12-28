@@ -45,6 +45,7 @@ export const es: Dict = {
     "closeMenu": "Cerrar menú",
     "viewAllFeatures": "Ver todas las funciones →",
     "soon": "Pronto",
+    "inDevelopment": "En desarrollo",
     "language": "Idioma",
     "practiceItems": {
       "wordGame": {
@@ -128,7 +129,7 @@ export const es: Dict = {
     },
     "tutors": {
       "title": "Docentes",
-      "line": "Comparte historias y mazos con tus estudiantes.",
+      "line": "Una carpeta privada para cada estudiante.",
       "previewText": "Pruébalo antes que nadie.",
       "previewLink": "Unirse a la lista de espera"
     }
@@ -304,14 +305,7 @@ export const es: Dict = {
       },
       "tutor": {
         "name": "Docentes",
-        "badge": "Próximamente",
-        "join": "Unirse",
-        "features": [
-          "Un espacio compartido para cada estudiante",
-          "Las palabras que marcas en clase van directo a su repaso",
-          "Mira qué olvida cada estudiante",
-          "Notas y materiales de clase en un solo lugar"
-        ]
+        "join": "Unirse"
       },
       "comparePlans": "Comparar planes →"
     },

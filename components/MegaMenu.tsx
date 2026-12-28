@@ -30,8 +30,8 @@ export function MenuItemContent({ item }: { item: MenuItem }) {
       <span className="min-w-0">
         <span className="flex items-center gap-2 text-[0.92rem] font-bold text-text-primary">
           {item.title}
-          {item.soon && dutchSpace(locale)}
-          {item.soon && <SoonPill label={nav.soon} />}
+          {item.inDevelopment && dutchSpace(locale)}
+          {item.inDevelopment && <SoonPill label={nav.inDevelopment} />}
         </span>
         <span className="mt-0.5 block text-[0.78rem] leading-[1.45] text-text-muted">{item.line}</span>
       </span>

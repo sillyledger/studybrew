@@ -45,6 +45,7 @@ export const ptBR: Dict = {
     "closeMenu": "Fechar menu",
     "viewAllFeatures": "Ver todos os recursos →",
     "soon": "Em breve",
+    "inDevelopment": "Em desenvolvimento",
     "language": "Idioma",
     "practiceItems": {
       "wordGame": {
@@ -128,7 +129,7 @@ export const ptBR: Dict = {
     },
     "tutors": {
       "title": "Docentes",
-      "line": "Compartilhe histórias e baralhos com a sua turma.",
+      "line": "Uma pasta particular para cada estudante.",
       "previewText": "Teste antes de todo mundo.",
       "previewLink": "Entrar na lista de espera"
     }
@@ -304,14 +305,7 @@ export const ptBR: Dict = {
       },
       "tutor": {
         "name": "Docentes",
-        "badge": "Em breve",
-        "join": "Participar",
-        "features": [
-          "Um espaço compartilhado para cada estudante",
-          "As palavras que você marca na aula vão direto para a revisão de cada estudante",
-          "Veja o que cada estudante vive esquecendo",
-          "Notas e materiais da aula em um só lugar"
-        ]
+        "join": "Participar"
       },
       "comparePlans": "Comparar planos →"
     },

@@ -45,6 +45,7 @@ export const de: Dict = {
     "closeMenu": "Menü schließen",
     "viewAllFeatures": "Alle Funktionen ansehen →",
     "soon": "Bald",
+    "inDevelopment": "In Entwicklung",
     "language": "Sprache",
     "practiceItems": {
       "wordGame": {
@@ -128,7 +129,7 @@ export const de: Dict = {
     },
     "tutors": {
       "title": "Lehrkräfte",
-      "line": "Teile Geschichten und Stapel mit deinen Lernenden.",
+      "line": "Ein privater Ordner für jede Schülerin und jeden Schüler.",
       "previewText": "Probier es als Erste oder Erster aus.",
       "previewLink": "Auf die Warteliste"
     }
@@ -304,14 +305,7 @@ export const de: Dict = {
       },
       "tutor": {
         "name": "Lehrkraft",
-        "badge": "Kommt bald",
-        "join": "Eintragen",
-        "features": [
-          "Ein gemeinsamer Bereich für jede Schülerin und jeden Schüler",
-          "Wörter, die du im Unterricht markierst, landen direkt in der Wiederholung",
-          "Sieh, was wer immer wieder vergisst",
-          "Unterrichtsnotizen und Material an einem Ort"
-        ]
+        "join": "Eintragen"
       },
       "comparePlans": "Tarife vergleichen →"
     },

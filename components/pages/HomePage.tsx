@@ -306,10 +306,12 @@ export default async function HomePage({ locale }: { locale: Locale }) {
               <div className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-text-muted-2">{h.pricing.tutor.name}</div>
               <div className="mt-2.5 text-[1.9rem] font-bold tracking-[-0.03em]">
                 <span className="inline-block rounded-full border border-blue/30 bg-blue/10 px-3 py-1 align-middle text-[0.8rem] font-semibold leading-none tracking-normal text-blue">
-                  {h.pricing.tutor.badge}
+                  {t.pricing.tutor.badge}
                 </span>
               </div>
-              <PlanList items={h.pricing.tutor.features} tone="blue" />
+              {/* Same badge, intro and list as the tutor card on /pricing. */}
+              <p className="mt-3 text-[0.84rem] leading-[1.5] text-text-muted">{t.pricing.tutor.tagline}</p>
+              <PlanList items={t.pricing.tutor.features.slice(0, 3).map((f) => f.text)} tone="blue" />
               <WaitlistForm
                 list="tutor"
                 tone="light"

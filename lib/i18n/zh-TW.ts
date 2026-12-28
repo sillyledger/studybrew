@@ -42,6 +42,7 @@ export const zhTW: Dict = {
     "closeMenu": "關閉選單",
     "viewAllFeatures": "檢視全部功能 →",
     "soon": "即將推出",
+    "inDevelopment": "開發中",
     "language": "語言",
     "practiceItems": {
       "wordGame": {
@@ -125,7 +126,7 @@ export const zhTW: Dict = {
     },
     "tutors": {
       "title": "英文老師",
-      "line": "和學生分享故事和卡組。",
+      "line": "每位學生一個私人資料夾。",
       "previewText": "做第一批試用的人。",
       "previewLink": "加入等候名單"
     }
@@ -301,14 +302,7 @@ export const zhTW: Dict = {
       },
       "tutor": {
         "name": "老師版",
-        "badge": "即將推出",
-        "join": "加入",
-        "features": [
-          "每位學生一個共享空間",
-          "你在課上標記的單字，會直接進入學生的複習",
-          "看看每位學生總是忘記哪些詞",
-          "課堂筆記和資料都在一個地方"
-        ]
+        "join": "加入"
       },
       "comparePlans": "對比各個方案 →"
     },
@@ -1275,7 +1269,7 @@ export const zhTW: Dict = {
       "title": "課上的單字，進到每個學生的複習裡。",
       "statusLabel": "開發中",
       "lead": "Study Brew 老師版為每位學生準備一個私人資料夾。我們正在開發。",
-      "joinWaitlist": "加入候補名單",
+      "joinWaitlist": "加入等候名單",
       "previewLabel": "老師版預覽",
       "previewNote": "預覽，還沒上線",
       "quote": "我學英文時，最好的課，是老師知道我哪些詞總記不住。老師版就是為了讓這些單字不只留在課堂上。",
@@ -1291,7 +1285,7 @@ export const zhTW: Dict = {
         },
         {
           "lead": "提前體驗。",
-          "rest": "候補名單上的老師會先試用，也參與打磨。"
+          "rest": "等候名單上的老師會先試用，也參與打磨。"
         }
       ],
       "benefitsTitle": "老師版會帶來什麼。",
@@ -1344,7 +1338,7 @@ export const zhTW: Dict = {
       "faq": [
         {
           "q": "老師版什麼時候開放？",
-          "a": "正在做。候補名單上的老師會先收到訊息。"
+          "a": "正在做。等候名單上的老師會先收到訊息。"
         },
         {
           "q": "會賣多少錢？",

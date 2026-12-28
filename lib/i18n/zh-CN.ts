@@ -49,6 +49,7 @@ export const zhCN: Dict = {
     closeMenu: "关闭菜单",
     viewAllFeatures: "查看全部功能 →",
     soon: "即将推出",
+    inDevelopment: "开发中",
     language: "语言",
     practiceItems: {
       wordGame: { label: "猜词游戏", sub: "找出缺少的单词" },
@@ -121,7 +122,7 @@ export const zhCN: Dict = {
     },
     tutors: {
       title: "英语老师",
-      line: "和学生分享故事和卡组。",
+      line: "每位学生一个私人文件夹。",
       previewText: "做第一批试用的人。",
       previewLink: "加入等候名单",
     },
@@ -268,14 +269,7 @@ export const zhCN: Dict = {
       },
       tutor: {
         name: "老师版",
-        badge: "即将推出",
         join: "加入",
-        features: [
-          "每位学生一个共享空间",
-          "你在课上标记的单词，会直接进入学生的复习",
-          "看看每位学生总是忘记哪些词",
-          "课堂笔记和资料都在一个地方",
-        ],
       },
       comparePlans: "对比各个方案 →",
     },
@@ -1004,7 +998,7 @@ export const zhCN: Dict = {
       "title": "课上的单词，进到每个学生的复习里。",
       "statusLabel": "开发中",
       "lead": "Study Brew 老师版为每位学生准备一个私人文件夹。我们正在开发。",
-      "joinWaitlist": "加入候补名单",
+      "joinWaitlist": "加入等候名单",
       "previewLabel": "老师版预览",
       "previewNote": "预览，还没上线",
       "quote": "我学英语时，最好的课，是老师知道我哪些词总记不住。老师版就是为了让这些单词不只留在课堂上。",
@@ -1020,7 +1014,7 @@ export const zhCN: Dict = {
         },
         {
           "lead": "提前体验。",
-          "rest": "候补名单上的老师会先试用，也参与打磨。"
+          "rest": "等候名单上的老师会先试用，也参与打磨。"
         }
       ],
       "benefitsTitle": "老师版会带来什么。",
@@ -1073,7 +1067,7 @@ export const zhCN: Dict = {
       "faq": [
         {
           "q": "老师版什么时候开放？",
-          "a": "正在做。候补名单上的老师会先收到消息。"
+          "a": "正在做。等候名单上的老师会先收到消息。"
         },
         {
           "q": "会卖多少钱？",

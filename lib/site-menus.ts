@@ -27,8 +27,8 @@ export type MenuItem = {
   description: string;
   icon: (p: { className?: string }) => ReactNode;
   tile: TileColor;
-  /** Shown with a SOON pill. */
-  soon?: boolean;
+  /** Shown with an "In development" pill. */
+  inDevelopment?: boolean;
   /** The line under the preview box, and its link label. */
   previewText: string;
   previewLink: string;
@@ -153,11 +153,11 @@ export const AUDIENCE_ITEMS: MenuItem[] = [
     slug: "tutors",
     href: "/for/tutors",
     title: "Tutors",
-    line: "Share stories and decks with your students.",
+    line: "A private folder for each student.",
     description: "Tutor plans for Study Brew are coming soon. Join the waitlist to hear when they open.",
     icon: UsersIcon,
     tile: "blue",
-    soon: true,
+    inDevelopment: true,
     previewText: "Be the first to try it.",
     previewLink: "Join the waitlist",
   },

@@ -45,6 +45,7 @@ export const nl: Dict = {
     "closeMenu": "Menu sluiten",
     "viewAllFeatures": "Alle functies bekijken →",
     "soon": "Binnenkort",
+    "inDevelopment": "In ontwikkeling",
     "language": "Taal",
     "practiceItems": {
       "wordGame": {
@@ -128,7 +129,7 @@ export const nl: Dict = {
     },
     "tutors": {
       "title": "Docenten",
-      "line": "Deel verhalen en stapels met je leerlingen.",
+      "line": "Een privémap voor elke leerling.",
       "previewText": "Wees de eerste die het probeert.",
       "previewLink": "Op de wachtlijst"
     }
@@ -304,14 +305,7 @@ export const nl: Dict = {
       },
       "tutor": {
         "name": "Docent",
-        "badge": "Binnenkort",
-        "join": "Meedoen",
-        "features": [
-          "Een gedeelde ruimte per leerling",
-          "Woorden die je in de les markeert, gaan meteen naar hun herhaling",
-          "Zie wat elke leerling steeds vergeet",
-          "Lesnotities en materiaal op één plek"
-        ]
+        "join": "Meedoen"
       },
       "comparePlans": "Plannen vergelijken →"
     },

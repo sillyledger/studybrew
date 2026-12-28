@@ -45,6 +45,7 @@ export const ko: Dict = {
     "closeMenu": "메뉴 닫기",
     "viewAllFeatures": "모든 기능 보기 →",
     "soon": "준비 중",
+    "inDevelopment": "개발 중",
     "language": "언어",
     "practiceItems": {
       "wordGame": {
@@ -128,7 +129,7 @@ export const ko: Dict = {
     },
     "tutors": {
       "title": "튜터",
-      "line": "학생들과 이야기와 단어장을 나누세요.",
+      "line": "학생마다 비공개 폴더가 하나씩 있어요.",
       "previewText": "가장 먼저 써 보세요.",
       "previewLink": "대기자 명단 등록하기"
     }
@@ -304,14 +305,7 @@ export const ko: Dict = {
       },
       "tutor": {
         "name": "튜터",
-        "badge": "준비 중",
-        "join": "등록하기",
-        "features": [
-          "학생마다 함께 쓰는 공간",
-          "수업에서 표시한 단어가 바로 학생의 복습으로 들어가요",
-          "학생이 자꾸 잊는 단어를 볼 수 있어요",
-          "수업 노트와 자료를 한곳에"
-        ]
+        "join": "등록하기"
       },
       "comparePlans": "요금제 비교하기 →"
     },
