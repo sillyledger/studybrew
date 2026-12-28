@@ -457,23 +457,22 @@ export const fr: Dict = {
     },
     "tutor": {
       "name": "Prof",
-      "badge": "Bientôt",
-      "tagline": "Pour les profs particuliers qui donnent des cours individuels.",
-      "headline": "Rejoindre la liste d’attente",
-      "sub": "Les premiers profs ont leur mot à dire.",
+      "badge": "En développement",
+      "tagline": "Pour les profs particuliers qui donnent des cours individuels. On le construit en ce moment.",
+      "sub": "Rejoins la liste d’attente et on t’enverra un e-mail à l’ouverture.",
       "join": "Rejoindre",
       "features": [
         {
-          "text": "Un espace partagé pour chaque élève"
+          "text": "Un dossier privé pour chaque élève"
         },
         {
-          "text": "Marque des mots pendant le cours, et ils vont directement dans la révision de ton élève"
+          "text": "Des notes de cours que ton élève voit en direct pendant l’appel"
         },
         {
-          "text": "Vois ce que chaque élève a appris et ce qu’il oublie toujours"
+          "text": "Les mots que tu surlignes vont dans la révision de ton élève"
         },
         {
-          "text": "Notes et supports de cours au même endroit"
+          "text": "Des notes privées, visibles par toi uniquement"
         }
       ]
     },

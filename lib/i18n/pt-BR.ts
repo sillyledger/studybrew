@@ -457,23 +457,22 @@ export const ptBR: Dict = {
     },
     "tutor": {
       "name": "Docentes",
-      "badge": "Em breve",
-      "tagline": "Para quem dá aulas particulares.",
-      "headline": "Entre na lista de espera",
-      "sub": "Quem entra primeiro ajuda a decidir como funciona.",
+      "badge": "Em desenvolvimento",
+      "tagline": "Para quem dá aulas particulares individuais. Estamos criando agora.",
+      "sub": "Entre na lista de espera e avisaremos por e-mail quando abrir.",
       "join": "Participar",
       "features": [
         {
-          "text": "Um espaço compartilhado para cada estudante"
+          "text": "Uma pasta particular para cada estudante"
         },
         {
-          "text": "Marque palavras durante a aula, e elas vão direto para a revisão de cada estudante"
+          "text": "Notas da aula que cada estudante vê ao vivo durante a chamada"
         },
         {
-          "text": "Veja o que cada estudante aprendeu e o que vive esquecendo"
+          "text": "As palavras que você destaca vão para a revisão de cada estudante"
         },
         {
-          "text": "Notas e materiais da aula em um só lugar"
+          "text": "Notas particulares que só você vê"
         }
       ]
     },

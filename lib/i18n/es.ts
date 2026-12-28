@@ -457,23 +457,22 @@ export const es: Dict = {
     },
     "tutor": {
       "name": "Docentes",
-      "badge": "Próximamente",
-      "tagline": "Para docentes que dan clases particulares.",
-      "headline": "Únete a la lista de espera",
-      "sub": "Quienes entran primero ayudan a decidir cómo funciona.",
+      "badge": "En desarrollo",
+      "tagline": "Para docentes que dan clases particulares individuales. Lo estamos creando ahora.",
+      "sub": "Únete a la lista de espera y te escribiremos por correo cuando abra.",
       "join": "Unirse",
       "features": [
         {
-          "text": "Un espacio compartido para cada estudiante"
+          "text": "Una carpeta privada para cada estudiante"
         },
         {
-          "text": "Marca palabras durante la clase y van directo al repaso de tu estudiante"
+          "text": "Notas de clase que tu estudiante ve en vivo durante la llamada"
         },
         {
-          "text": "Mira qué aprendió cada estudiante y qué sigue olvidando"
+          "text": "Las palabras que resaltas van al repaso de tu estudiante"
         },
         {
-          "text": "Notas y materiales de clase en un solo lugar"
+          "text": "Notas privadas que solo tú puedes ver"
         }
       ]
     },

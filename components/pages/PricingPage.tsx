@@ -204,10 +204,8 @@ export default async function PricingPage({ locale }: { locale: Locale }) {
             <p className={TAGLINE}>
               {p.tutor.tagline}
             </p>
-            <p className="mt-6 text-[1.35rem] font-bold leading-[1.25] tracking-[-0.02em] text-text-muted">
-              {p.tutor.headline}
-            </p>
-            <p className={SMALL_LINE}>
+            {/* No price yet: the waitlist line takes the price and small-line rows. */}
+            <p className="mt-6 text-[1.05rem] font-semibold leading-[1.45] text-text-muted lg:row-span-2">
               {p.tutor.sub}
             </p>
             <div>

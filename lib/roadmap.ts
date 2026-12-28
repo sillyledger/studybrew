@@ -15,6 +15,14 @@ export type RoadmapItem = {
   /** Traditional Chinese text, only when it differs from the converted zhDescription. */
   twDescription?: string;
   zhDate?: string;
+  /** Traditional Chinese title, only when it differs from the converted zhTitle. */
+  twTitle?: string;
+  /** Page on this site. With a linkLabel it shows as a link under the text, otherwise the title is the link. */
+  href?: string;
+  linkLabel?: string;
+  zhLinkLabel?: string;
+  /** Only used for "brewing" items: the main item, in a highlighted card. */
+  featured?: boolean;
   /** When set, a "Build log ↗" link is shown. Leave out to hide it. */
   buildLogUrl?: string;
   /** Only used for "brewing" items: how many steps are done out of the total. */
@@ -28,8 +36,8 @@ export type BetaMilestone = {
 };
 
 /** Shown in the page header: "Public roadmap, updated …". */
-export const ROADMAP_UPDATED = "Dec 25, 2026";
-export const ROADMAP_UPDATED_ZH = "2026 年 12 月 25 日";
+export const ROADMAP_UPDATED = "Dec 28, 2026";
+export const ROADMAP_UPDATED_ZH = "2026 年 12 月 28 日";
 
 /** Milestones on the road to beta. The cup fills by done / total. */
 export const BETA_MILESTONES: BetaMilestone[] = [
@@ -95,24 +103,28 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   // Brewing now
   {
     stage: "brewing",
-    title: "The Study Brew Dictionary",
-    zhTitle: "Study Brew 词典",
+    featured: true,
+    title: "The tutor space",
+    zhTitle: "老师空间",
     description:
-      "Our own dictionary, built for learners. It grows from our stories and reads, and from the words learners look up.",
-    zhDescription: "为学习者做的自己的词典。它从我们的故事、短文和学习者查过的单词里慢慢长大。",
-    date: "Started Nov 25",
-    zhDate: "11 月 25 日开始",
+      "A private folder for each student. The tutor writes the lesson notes and highlights words during the call. The student sees them live, and the words go into their review.",
+    zhDescription: "每位学生都有一个私人文件夹。老师在通话时写课堂笔记、标出单词。学生能实时看到，这些单词也会进入学生的复习。",
+    twDescription: "每位學生都有一個私人資料夾。老師在通話時寫課堂筆記、標出單字。學生能即時看到，這些單字也會進入學生的複習。",
+    date: "Started Dec 16",
+    zhDate: "12 月 16 日开始",
+    href: "/for/tutors",
+    linkLabel: "For tutors",
+    zhLinkLabel: "给老师",
   },
 
   // Next pour
   {
     stage: "next",
-    title: "A daily word game",
-    zhTitle: "每天的单词小游戏",
-    description: "One short word puzzle a day. Play, share, and save the words you learn.",
-    zhDescription: "每天一个小猜词游戏。玩一玩，分享出去，还能收藏学到的单词。",
-    date: "Planned",
-    zhDate: "计划中",
+    title: "The Study Brew Dictionary",
+    zhTitle: "Study Brew 词典",
+    description:
+      "Our own dictionary, built for learners. It grows from our stories and reads, and from the words learners look up.",
+    zhDescription: "为学习者做的自己的词典。它从我们的故事、短文和学习者查过的单词里慢慢长大。",
   },
   {
     stage: "next",
@@ -134,6 +146,17 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
 
   // Served, newest first
+  {
+    stage: "served",
+    title: "Word game",
+    zhTitle: "猜词游戏",
+    twTitle: "猜字遊戲",
+    description: "Guess the missing word in a line from a story. Play as many rounds as you like.",
+    zhDescription: "猜出故事句子里缺少的单词。想玩几轮就玩几轮。",
+    date: "Dec 25",
+    zhDate: "12 月 25 日",
+    href: "/practice/word-game",
+  },
   {
     stage: "served",
     title: "Brazilian Portuguese in the app",

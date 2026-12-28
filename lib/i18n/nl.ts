@@ -457,23 +457,22 @@ export const nl: Dict = {
     },
     "tutor": {
       "name": "Docent",
-      "badge": "Binnenkort",
-      "tagline": "Voor privédocenten die 1-op-1 lesgeven.",
-      "headline": "Op de wachtlijst",
-      "sub": "Vroege docenten helpen bepalen hoe het werkt.",
+      "badge": "In ontwikkeling",
+      "tagline": "Voor privédocenten die 1-op-1 lesgeven. We bouwen er nu aan.",
+      "sub": "Zet je op de wachtlijst en we mailen je zodra het opengaat.",
       "join": "Meedoen",
       "features": [
         {
-          "text": "Een gedeelde ruimte per leerling"
+          "text": "Een privémap voor elke leerling"
         },
         {
-          "text": "Markeer woorden in de les en ze gaan meteen naar de herhaling van je leerling"
+          "text": "Lesnotities die je leerling live ziet tijdens het gesprek"
         },
         {
-          "text": "Zie wat elke leerling geleerd heeft en wat hij steeds vergeet"
+          "text": "Woorden die je markeert, gaan naar de herhaling van je leerling"
         },
         {
-          "text": "Lesnotities en materiaal op één plek"
+          "text": "Privénotities die alleen jij ziet"
         }
       ]
     },

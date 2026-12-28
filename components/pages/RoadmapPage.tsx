@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import Cup from "@/components/Cup";
 import {
@@ -17,7 +18,7 @@ import { esRoadmap } from "@/lib/roadmap-es";
 import { ptRoadmap } from "@/lib/roadmap-pt";
 import { fmt, getDict } from "@/lib/i18n";
 import { toTaiwanTraditional } from "@/lib/i18n/zh-hant";
-import type { Locale } from "@/lib/i18n/config";
+import { localizeHref, type Locale } from "@/lib/i18n/config";
 
 /* ---------- Small building blocks ---------- */
 
@@ -48,6 +49,32 @@ function zhCopy(
 function descriptionCopy(locale: Locale, item: RoadmapItem) {
   if (locale === "zh-TW" && item.twDescription) return item.twDescription;
   return zhCopy(locale, item.zhDescription, item.description);
+}
+
+function ItemTitle({ item, locale }: { item: RoadmapItem; locale: Locale }) {
+  const title =
+    locale === "zh-TW" && item.twTitle ? item.twTitle : zhCopy(locale, item.zhTitle, item.title);
+  if (!item.href || item.linkLabel) return <>{title}</>;
+  return (
+    <Link
+      href={localizeHref(locale, item.href)}
+      className="underline decoration-teal-dim underline-offset-4 transition-colors hover:text-teal"
+    >
+      {title}
+    </Link>
+  );
+}
+
+function ItemLink({ item, locale }: { item: RoadmapItem; locale: Locale }) {
+  if (!item.href || !item.linkLabel) return null;
+  return (
+    <Link
+      href={localizeHref(locale, item.href)}
+      className="mt-3 inline-block text-[0.9rem] font-semibold text-blue underline-offset-4 hover:underline"
+    >
+      {zhCopy(locale, item.zhLinkLabel, item.linkLabel)}
+    </Link>
+  );
 }
 
 function StageDot({ stage, className = "" }: { stage: Stage; className?: string }) {
@@ -129,17 +156,22 @@ function BrewingList({ items, locale }: { items: RoadmapItem[]; locale: Locale }
       {items.map((item) => (
         <li
           key={item.title}
-          className="flex gap-4 rounded-2xl border border-line bg-panel p-5 md:p-6"
+          className={`flex gap-4 rounded-2xl border p-5 md:p-6 ${
+            item.featured
+              ? "border-blue/55 bg-gradient-to-b from-blue/[0.07] to-transparent"
+              : "border-line bg-panel"
+          }`}
         >
           <StageDot stage="brewing" className="mt-[0.5rem]" />
           <div className="flex min-w-0 flex-1 flex-col gap-3 md:flex-row md:gap-6">
             <div className="min-w-0 flex-1">
-              <h3 className="text-[1.15rem] font-bold leading-snug">
-                {zhCopy(locale, item.zhTitle, item.title)}
+              <h3 className={`${item.featured ? "text-[1.35rem]" : "text-[1.15rem]"} font-bold leading-snug`}>
+                <ItemTitle item={item} locale={locale} />
               </h3>
               <p className="mt-1.5 text-[0.95rem] leading-[1.6] text-text-muted">
                 {descriptionCopy(locale, item)}
               </p>
+              <ItemLink item={item} locale={locale} />
               {item.progress && (
                 <div className="mt-4 flex items-center gap-3">
                   <div className="flex gap-1" aria-hidden="true">
@@ -175,11 +207,12 @@ function PlainList({ items, stage, locale }: { items: RoadmapItem[]; stage: Stag
           <div className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:gap-6">
             <div className="min-w-0 flex-1">
               <h3 className="text-[1.1rem] font-bold leading-snug">
-                {zhCopy(locale, item.zhTitle, item.title)}
+                <ItemTitle item={item} locale={locale} />
               </h3>
               <p className="mt-1 text-[0.95rem] leading-[1.6] text-text-muted">
                 {descriptionCopy(locale, item)}
               </p>
+              <ItemLink item={item} locale={locale} />
             </div>
             <ItemMeta item={item} locale={locale} buildLog={getDict(locale).roadmap.buildLog} />
           </div>
@@ -198,7 +231,7 @@ function SomedayList({ items, locale }: { items: RoadmapItem[]; locale: Locale }
           className="flex-[1_1_220px] rounded-2xl border border-dashed border-line-strong p-5"
         >
           <h3 className="text-[1.05rem] font-bold leading-snug">
-            {zhCopy(locale, item.zhTitle, item.title)}
+            <ItemTitle item={item} locale={locale} />
           </h3>
           <p className="mt-1 text-[0.9rem] leading-[1.55] text-text-muted">
             {descriptionCopy(locale, item)}

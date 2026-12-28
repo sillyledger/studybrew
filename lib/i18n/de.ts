@@ -457,23 +457,22 @@ export const de: Dict = {
     },
     "tutor": {
       "name": "Lehrkraft",
-      "badge": "Kommt bald",
-      "tagline": "Für private Lehrkräfte im Einzelunterricht.",
-      "headline": "Komm auf die Warteliste",
-      "sub": "Wer früh dabei ist, bestimmt mit, wie es funktioniert.",
+      "badge": "In Entwicklung",
+      "tagline": "Für private Lehrkräfte im Einzelunterricht. Wir bauen gerade daran.",
+      "sub": "Trag dich in die Warteliste ein, und wir schicken dir eine E-Mail, sobald es losgeht.",
       "join": "Eintragen",
       "features": [
         {
-          "text": "Ein gemeinsamer Bereich für jede Schülerin und jeden Schüler"
+          "text": "Ein privater Ordner für jede Schülerin und jeden Schüler"
         },
         {
-          "text": "Markiere Wörter im Unterricht, und sie landen direkt in der Wiederholung deiner Lernenden"
+          "text": "Unterrichtsnotizen, die deine Lernenden während des Calls live sehen"
         },
         {
-          "text": "Sieh, was alle schon gelernt haben und was sie immer wieder vergessen"
+          "text": "Wörter, die du markierst, landen in der Wiederholung deiner Lernenden"
         },
         {
-          "text": "Unterrichtsnotizen und Material an einem Ort"
+          "text": "Private Notizen, die nur du siehst"
         }
       ]
     },
