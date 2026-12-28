@@ -1273,10 +1273,11 @@ export const fr: Dict = {
     },
     "tutors": {
       "metaTitle": "Outils pour profs d’anglais | Study Brew",
-      "metaDescription": "Une formule pour les profs arrive sur Study Brew : un espace partagé avec tes élèves, et les mots du cours envoyés dans leur révision. Rejoins la liste d’attente.",
+      "metaDescription": "Une formule pour les profs est en développement chez Study Brew : un dossier privé pour chaque élève, et les mots du cours directement dans sa révision. Rejoins la liste d’attente.",
       "eyebrow": "Profs particuliers",
       "title": "Les mots de ton cours, dans la révision de chaque élève.",
-      "lead": "La formule Prof arrive. Partage des histoires et des paquets avec tes élèves, et envoie les mots de chaque cours directement dans leur révision.",
+      "statusLabel": "En développement",
+      "lead": "Study Brew pour les profs te donne un dossier privé pour chaque élève. On le construit en ce moment.",
       "joinWaitlist": "Rejoindre la liste d’attente",
       "previewLabel": "Aperçu de la formule Prof",
       "previewNote": "Aperçu, pas encore disponible",
@@ -1284,12 +1285,12 @@ export const fr: Dict = {
       "quoteTitle": "Créée avec des profs, pas seulement pour eux.",
       "points": [
         {
-          "lead": "Un espace partagé.",
-          "rest": "Un seul endroit pour toi et tes élèves."
+          "lead": "Un dossier privé.",
+          "rest": "Un pour chaque élève, pour vos cours ensemble."
         },
         {
           "lead": "Les mots du cours dans la révision.",
-          "rest": "Envoie les mots du cours dans la révision quotidienne de chaque élève."
+          "rest": "Les mots de chaque cours vont dans la révision quotidienne de l’élève."
         },
         {
           "lead": "Accès en avant-première.",
@@ -1297,27 +1298,27 @@ export const fr: Dict = {
         }
       ],
       "benefitsTitle": "Ce que la formule Prof apporte.",
-      "benefitsLabel": "Prévu",
+      "benefitsLabel": "En développement",
       "benefits": [
         {
-          "word": "Partagé",
-          "title": "Un espace pour tes élèves",
-          "body": "Histoires, paquets et mots au même endroit."
+          "word": "Privé",
+          "title": "Un dossier pour chaque élève",
+          "body": "Un endroit privé pour vos cours ensemble. Seuls toi et cet élève pouvez l’ouvrir."
+        },
+        {
+          "word": "En direct",
+          "title": "Des notes visibles en direct",
+          "body": "Écris pendant l’appel, et ton élève te suit sur son propre écran."
         },
         {
           "word": "Mots du cours",
-          "title": "Directement dans leur révision",
-          "body": "Plus de listes de mots envoyées par message."
+          "title": "Directement dans sa révision",
+          "body": "Surligne un mot pendant le cours, et ton élève peut le réviser dès le lendemain."
         },
         {
-          "word": "Paquets",
-          "title": "Partage un paquet avec une classe",
-          "body": "Tout le monde étudie les mêmes mots."
-        },
-        {
-          "word": "Histoires gratuites",
-          "title": "Du contenu tout prêt",
-          "body": "Utilise toutes les histoires Study Brew en cours, gratuitement."
+          "word": "Rien qu’à toi",
+          "title": "Tes propres notes privées",
+          "body": "Chaque note reste privée jusqu’à ce que tu la partages."
         }
       ],
       "compareTitle": "Après le cours, aujourd’hui et bientôt.",
@@ -1329,12 +1330,12 @@ export const fr: Dict = {
         {
           "label": "Partager des mots",
           "usual": "Une liste envoyée par message",
-          "ours": "Envoyés dans la révision de chaque élève"
+          "ours": "Surlignés pendant le cours, enregistrés dans sa révision"
         },
         {
-          "label": "Contenu partagé",
-          "usual": "Des liens dans un groupe",
-          "ours": "Un seul espace pour la classe"
+          "label": "Notes de cours",
+          "usual": "Des documents et des liens à différents endroits",
+          "ours": "Un dossier pour chaque élève"
         },
         {
           "label": "S’entraîner entre les cours",
@@ -3580,16 +3581,11 @@ export const fr: Dict = {
       "redeem": "Activer"
     },
     "tutor": {
-      "classes": "Classes",
-      "class": "Classe 3B",
-      "students": "{n} élèves",
-      "private": "cours particulier",
-      "group": "Groupe du samedi",
-      "lessonWords": "Mots du cours {n}",
-      "send": "Envoyer en révision",
-      "sharedDeck": "Paquet partagé",
-      "unitWords": "Mots de l’unité {n}",
-      "cards": "{n} cartes"
+      "students": "Élèves",
+      "lesson": "Cours {n}",
+      "sees": "{name} voit ceci",
+      "privateNotes": "Notes privées",
+      "onlyYou": "Toi uniquement"
     },
     "student": {
       "pages": "pages {a} à {b}",

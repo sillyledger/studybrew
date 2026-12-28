@@ -1273,10 +1273,11 @@ export const de: Dict = {
     },
     "tutors": {
       "metaTitle": "Für Englischlehrkräfte | Study Brew",
-      "metaDescription": "Für Study Brew kommt ein Tarif für Lehrkräfte: ein gemeinsamer Bereich für deine Lernenden und Unterrichtswörter, die direkt in ihrer Wiederholung landen. Komm auf die Warteliste.",
+      "metaDescription": "Study Brew entwickelt einen Tarif für Lehrkräfte: ein privater Ordner für jede Schülerin und jeden Schüler, und Unterrichtswörter landen direkt in der Wiederholung. Komm auf die Warteliste.",
       "eyebrow": "Lehrkräfte",
       "title": "Die Wörter aus deinem Unterricht, in jeder Wiederholung.",
-      "lead": "Der Tarif für Lehrkräfte ist unterwegs. Teile Geschichten und Stapel mit deinen Lernenden und schick die Wörter aus jeder Stunde direkt in ihre Wiederholung.",
+      "statusLabel": "In Entwicklung",
+      "lead": "Study Brew für Lehrkräfte gibt dir einen privaten Ordner für jede Schülerin und jeden Schüler. Wir bauen gerade daran.",
       "joinWaitlist": "Auf die Warteliste",
       "previewLabel": "Vorschau auf den Tarif für Lehrkräfte",
       "previewNote": "Vorschau, noch nicht live",
@@ -1284,12 +1285,12 @@ export const de: Dict = {
       "quoteTitle": "Mit Lehrkräften gebaut, nicht nur für sie.",
       "points": [
         {
-          "lead": "Ein gemeinsamer Bereich.",
-          "rest": "Ein Ort für dich und deine Lernenden."
+          "lead": "Ein privater Ordner.",
+          "rest": "Einer für jede Schülerin und jeden Schüler, für euren gemeinsamen Unterricht."
         },
         {
           "lead": "Vom Unterricht zur Wiederholung.",
-          "rest": "Schick die Wörter aus der Stunde in die tägliche Wiederholung aller Lernenden."
+          "rest": "Die Wörter aus jeder Stunde landen in der täglichen Wiederholung der Schülerin oder des Schülers."
         },
         {
           "lead": "Früher Zugang.",
@@ -1297,27 +1298,27 @@ export const de: Dict = {
         }
       ],
       "benefitsTitle": "Was der Tarif für Lehrkräfte bringt.",
-      "benefitsLabel": "Geplant",
+      "benefitsLabel": "In Entwicklung",
       "benefits": [
         {
-          "word": "Gemeinsam",
-          "title": "Ein Bereich für deine Lernenden",
-          "body": "Geschichten, Stapel und Wörter an einem Ort."
+          "word": "Privat",
+          "title": "Ein Ordner für jede Schülerin und jeden Schüler",
+          "body": "Ein privater Ort für euren gemeinsamen Unterricht. Nur ihr beide könnt ihn öffnen."
+        },
+        {
+          "word": "Live",
+          "title": "Notizen, die sie live sehen",
+          "body": "Schreib während des Calls, und deine Schülerin oder dein Schüler liest am eigenen Bildschirm mit."
         },
         {
           "word": "Unterrichtswörter",
           "title": "Direkt in die Wiederholung",
-          "body": "Keine Wortlisten mehr per Chat."
+          "body": "Markiere ein Wort im Unterricht, und deine Schülerin oder dein Schüler kann es am nächsten Tag wiederholen."
         },
         {
-          "word": "Stapel",
-          "title": "Teile einen Stapel mit einer Klasse",
-          "body": "Alle lernen dieselben Wörter."
-        },
-        {
-          "word": "Kostenlose Geschichten",
-          "title": "Fertiges Material",
-          "body": "Nutze jede Study Brew Geschichte kostenlos im Unterricht."
+          "word": "Nur du",
+          "title": "Deine eigenen privaten Notizen",
+          "body": "Jede Notiz bleibt privat, bis du sie teilst."
         }
       ],
       "compareTitle": "Nach dem Unterricht: heute und bald.",
@@ -1329,12 +1330,12 @@ export const de: Dict = {
         {
           "label": "Wörter teilen",
           "usual": "Eine Liste per Chat",
-          "ours": "Direkt in der Wiederholung aller Lernenden"
+          "ours": "Im Unterricht markiert, in der Wiederholung gespeichert"
         },
         {
-          "label": "Gemeinsames Material",
-          "usual": "Links im Gruppenchat",
-          "ours": "Ein Bereich für die Klasse"
+          "label": "Unterrichtsnotizen",
+          "usual": "Dokumente und Links an verschiedenen Orten",
+          "ours": "Ein Ordner für jede Schülerin und jeden Schüler"
         },
         {
           "label": "Üben zwischen den Stunden",
@@ -3580,16 +3581,11 @@ export const de: Dict = {
       "redeem": "Anwenden"
     },
     "tutor": {
-      "classes": "Klassen",
-      "class": "Klasse 3B",
-      "students": "{n} Lernende",
-      "private": "Einzelunterricht",
-      "group": "Samstagsgruppe",
-      "lessonWords": "Wörter aus Stunde {n}",
-      "send": "In die Wiederholung",
-      "sharedDeck": "Gemeinsamer Stapel",
-      "unitWords": "Wörter aus Unit {n}",
-      "cards": "{n} Karten"
+      "students": "Lernende",
+      "lesson": "Stunde {n}",
+      "sees": "{name} sieht das",
+      "privateNotes": "Private Notizen",
+      "onlyYou": "Nur du"
     },
     "student": {
       "pages": "Seiten {a} bis {b}",

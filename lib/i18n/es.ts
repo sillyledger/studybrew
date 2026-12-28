@@ -1273,10 +1273,11 @@ export const es: Dict = {
     },
     "tutors": {
       "metaTitle": "Herramientas para docentes de inglés | Study Brew",
-      "metaDescription": "Pronto habrá un plan para docentes en Study Brew: un espacio compartido para tus estudiantes y las palabras de clase directo en su repaso. Únete a la lista de espera.",
+      "metaDescription": "Study Brew está creando un plan para docentes: una carpeta privada para cada estudiante y las palabras de clase directo en su repaso. Únete a la lista de espera.",
       "eyebrow": "Docentes",
       "title": "Las palabras de tu clase, en el repaso de cada estudiante.",
-      "lead": "El plan para docentes está en camino. Comparte historias y mazos con tus estudiantes y envía las palabras de cada clase directo a su repaso.",
+      "statusLabel": "En desarrollo",
+      "lead": "Study Brew para docentes te da una carpeta privada para cada estudiante. Lo estamos creando ahora.",
       "joinWaitlist": "Únete a la lista de espera",
       "previewLabel": "Vista previa del plan para docentes",
       "previewNote": "Vista previa, todavía no disponible",
@@ -1284,12 +1285,12 @@ export const es: Dict = {
       "quoteTitle": "Creado con docentes, no solo para docentes.",
       "points": [
         {
-          "lead": "Un espacio compartido.",
-          "rest": "Un solo lugar para ti y tus estudiantes."
+          "lead": "Una carpeta privada.",
+          "rest": "Una para cada estudiante, para sus clases contigo."
         },
         {
           "lead": "Palabras de clase para repasar.",
-          "rest": "Envía las palabras de la clase al repaso diario de cada estudiante."
+          "rest": "Las palabras de cada clase van al repaso diario de ese estudiante."
         },
         {
           "lead": "Acceso anticipado.",
@@ -1297,27 +1298,27 @@ export const es: Dict = {
         }
       ],
       "benefitsTitle": "Lo que trae el plan para docentes.",
-      "benefitsLabel": "Previsto",
+      "benefitsLabel": "En desarrollo",
       "benefits": [
         {
-          "word": "Compartido",
-          "title": "Un espacio para tus estudiantes",
-          "body": "Historias, mazos y palabras en un solo lugar."
+          "word": "Privado",
+          "title": "Una carpeta para cada estudiante",
+          "body": "Un lugar privado para sus clases contigo. Solo tú y cada estudiante pueden abrir la suya."
+        },
+        {
+          "word": "En vivo",
+          "title": "Notas que ve en vivo",
+          "body": "Escribe durante la llamada y tu estudiante te sigue en su propia pantalla."
         },
         {
           "word": "Palabras de clase",
           "title": "Directo a su repaso",
-          "body": "No más listas de palabras por chat."
+          "body": "Resalta una palabra en la clase y tu estudiante podrá repasarla al día siguiente."
         },
         {
-          "word": "Mazos",
-          "title": "Comparte un mazo con una clase",
-          "body": "Todo el grupo estudia las mismas palabras."
-        },
-        {
-          "word": "Historias",
-          "title": "Material ya preparado",
-          "body": "Usa cualquier historia de Study Brew en clase, gratis."
+          "word": "Solo tú",
+          "title": "Tus propias notas privadas",
+          "body": "Cada nota es privada hasta que la compartes."
         }
       ],
       "compareTitle": "Después de clase: hoy y muy pronto.",
@@ -1329,12 +1330,12 @@ export const es: Dict = {
         {
           "label": "Compartir palabras",
           "usual": "Una lista enviada por chat",
-          "ours": "Enviadas al repaso de cada estudiante"
+          "ours": "Resaltadas en la clase, guardadas en su repaso"
         },
         {
-          "label": "Material compartido",
-          "usual": "Enlaces en un chat de grupo",
-          "ours": "Un espacio para la clase"
+          "label": "Notas de clase",
+          "usual": "Documentos y enlaces en distintos lugares",
+          "ours": "Una carpeta para cada estudiante"
         },
         {
           "label": "Práctica entre clases",
@@ -3580,16 +3581,11 @@ export const es: Dict = {
       "redeem": "Aplicar"
     },
     "tutor": {
-      "classes": "Clases",
-      "class": "Clase 3B",
-      "students": "{n} estudiantes",
-      "private": "particular",
-      "group": "Grupo del sábado",
-      "lessonWords": "Palabras de la clase {n}",
-      "send": "Enviar al repaso",
-      "sharedDeck": "Mazo compartido",
-      "unitWords": "Palabras de la unidad {n}",
-      "cards": "{n} tarjetas"
+      "students": "Estudiantes",
+      "lesson": "Clase {n}",
+      "sees": "{name} ve esto",
+      "privateNotes": "Notas privadas",
+      "onlyYou": "Solo tú"
     },
     "student": {
       "pages": "páginas {a} a {b}",

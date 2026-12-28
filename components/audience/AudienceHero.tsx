@@ -16,8 +16,8 @@ export type AudienceHeroProps = {
   children?: React.ReactNode;
   /** Colour of the eyebrow. Default teal. */
   accent?: Accent;
-  /** Amber SOON pill after the eyebrow. */
-  soon?: boolean;
+  /** Amber status pill above the title, e.g. "In development". */
+  status?: string;
   /** Replaces the two buttons (e.g. other buttons, or a waitlist form). */
   actions?: React.ReactNode;
   /** Language of the page's fixed text (default English). */
@@ -29,7 +29,7 @@ export default function AudienceHero({
   lead,
   secondary,
   children,
-  soon = false,
+  status,
   actions,
   locale = "en",
 }: AudienceHeroProps) {
@@ -38,9 +38,9 @@ export default function AudienceHero({
   return (
     <section className="pt-14 md:pt-[92px]">
       <div className="text-center">
-        {soon && (
+        {status && (
           <div className="mb-4 flex justify-center">
-            <SoonPill label={t.common.soon} />
+            <SoonPill label={status} />
           </div>
         )}
         <h1 className="mx-auto max-w-[20ch] text-[clamp(2.4rem,5.4vw,4.1rem)] leading-[1.05] tracking-[-0.04em] [text-wrap:balance]">

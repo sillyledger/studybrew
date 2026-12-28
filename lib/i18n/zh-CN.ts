@@ -999,10 +999,11 @@ export const zhCN: Dict = {
     },
     "tutors": {
       "metaTitle": "英语老师工具 | Study Brew",
-      "metaDescription": "老师版即将上线：给学生一个共享空间，把课上的单词直接送到他们的复习里。欢迎加入候补名单。",
+      "metaDescription": "Study Brew 老师版正在开发中：每位学生一个私人文件夹，课上的单词直接进入学生的复习。欢迎加入等候名单。",
       "eyebrow": "老师",
       "title": "课上的单词，进到每个学生的复习里。",
-      "lead": "老师版快来了。和学生分享故事和单词卡，把每节课的单词直接送进他们的复习。",
+      "statusLabel": "开发中",
+      "lead": "Study Brew 老师版为每位学生准备一个私人文件夹。我们正在开发。",
       "joinWaitlist": "加入候补名单",
       "previewLabel": "老师版预览",
       "previewNote": "预览，还没上线",
@@ -1010,12 +1011,12 @@ export const zhCN: Dict = {
       "quoteTitle": "和老师一起做，不只是为老师做。",
       "points": [
         {
-          "lead": "一个共享空间。",
-          "rest": "你和学生都在同一个地方。"
+          "lead": "一个私人文件夹。",
+          "rest": "每位学生一个，只放你们一起上课的内容。"
         },
         {
           "lead": "课上的单词进入复习。",
-          "rest": "把课堂上的单词送进每个学生的每日复习。"
+          "rest": "每节课的单词都会进入这位学生的每日复习。"
         },
         {
           "lead": "提前体验。",
@@ -1023,27 +1024,27 @@ export const zhCN: Dict = {
         }
       ],
       "benefitsTitle": "老师版会带来什么。",
-      "benefitsLabel": "计划中",
+      "benefitsLabel": "开发中",
       "benefits": [
         {
-          "word": "共享",
-          "title": "给学生的空间",
-          "body": "故事、单词卡和单词都在一个地方。"
+          "word": "私人",
+          "title": "每位学生一个文件夹",
+          "body": "你们一起上课的私人空间。只有你和这位学生能打开。"
+        },
+        {
+          "word": "实时",
+          "title": "学生能实时看到的笔记",
+          "body": "你在通话时写，学生在自己的屏幕上跟着看。"
         },
         {
           "word": "课上单词",
           "title": "直接进入复习",
-          "body": "不用再用聊天软件发单词表。"
+          "body": "课上标出一个单词，学生第二天就能复习。"
         },
         {
-          "word": "单词卡",
-          "title": "分享给全班",
-          "body": "大家一起学同一批单词。"
-        },
-        {
-          "word": "免费故事",
-          "title": "现成材料",
-          "body": "任何 Study Brew 故事都能免费用在课堂上。"
+          "word": "只有你",
+          "title": "你自己的私人笔记",
+          "body": "每篇笔记都是私人的，直到你分享它。"
         }
       ],
       "compareTitle": "下课后，现在和以后。",
@@ -1055,12 +1056,12 @@ export const zhCN: Dict = {
         {
           "label": "分享单词",
           "usual": "聊天里发一份列表",
-          "ours": "送进每个学生的复习"
+          "ours": "课上标出，存进学生的复习"
         },
         {
-          "label": "共享材料",
-          "usual": "群里发链接",
-          "ours": "班级共用一个空间"
+          "label": "课堂笔记",
+          "usual": "文档和链接散落在各处",
+          "ours": "每位学生一个文件夹"
         },
         {
           "label": "课间练习",
@@ -2753,16 +2754,11 @@ export const zhCN: Dict = {
       redeem: "使用",
     },
     tutor: {
-      classes: "班级",
-      class: "3B 班",
-      students: "{n} 位学生",
-      private: "一对一",
-      group: "周六小组",
-      lessonWords: "第 {n} 课的单词",
-      send: "送进复习",
-      sharedDeck: "共享卡组",
-      unitWords: "第 {n} 单元的单词",
-      cards: "{n} 张卡片",
+      students: "学生",
+      lesson: "第 {n} 课",
+      sees: "{name} 能看到",
+      privateNotes: "私人笔记",
+      onlyYou: "只有你",
     },
     student: { pages: "第 {a} 到 {b} 页", wordsSaved: "个单词已收藏", review: "复习", minutes: "{n} 分钟" },
     pdfPages: "{n} 页",

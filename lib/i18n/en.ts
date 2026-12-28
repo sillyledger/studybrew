@@ -992,10 +992,11 @@ export const en = {
     },
     "tutors": {
       "metaTitle": "English Tutor Tools | Study Brew",
-      "metaDescription": "A tutor plan is coming to Study Brew: a shared space for your students and lesson words sent straight to their review. Join the waitlist.",
+      "metaDescription": "A tutor plan is in development at Study Brew: a private folder for each student, and lesson words that go straight into their review. Join the waitlist.",
       "eyebrow": "Tutors",
       "title": "Your lesson words, in every student's review.",
-      "lead": "The tutor plan is on its way. Share stories and decks with your students, and send the words from each lesson straight into their review.",
+      "statusLabel": "In development",
+      "lead": "Study Brew for tutors gives you a private folder for each student. We're building it now.",
       "joinWaitlist": "Join the waitlist",
       "previewLabel": "Preview of the tutor plan",
       "previewNote": "Preview, not live yet",
@@ -1003,12 +1004,12 @@ export const en = {
       "quoteTitle": "Built with tutors, not just for them.",
       "points": [
         {
-          "lead": "A shared space.",
-          "rest": "One place for you and your students."
+          "lead": "A private folder.",
+          "rest": "One for each student, for your lessons together."
         },
         {
           "lead": "Lesson words to review.",
-          "rest": "Send the words from class into each student's daily review."
+          "rest": "The words from each lesson go into that student's daily review."
         },
         {
           "lead": "Early access.",
@@ -1016,27 +1017,27 @@ export const en = {
         }
       ],
       "benefitsTitle": "What the tutor plan brings.",
-      "benefitsLabel": "Planned",
+      "benefitsLabel": "In development",
       "benefits": [
         {
-          "word": "Shared",
-          "title": "A space for your students",
-          "body": "Stories, decks and words in one place."
+          "word": "Private",
+          "title": "A folder for each student",
+          "body": "One private place for your lessons together. Only you and that student can open it."
+        },
+        {
+          "word": "Live",
+          "title": "Notes they see live",
+          "body": "Write during the call, and your student follows along on their own screen."
         },
         {
           "word": "Lesson words",
           "title": "Straight into their review",
-          "body": "No more word lists sent by chat."
+          "body": "Highlight a word in the lesson, and it's ready for your student to review the next day."
         },
         {
-          "word": "Decks",
-          "title": "Share a deck with a class",
-          "body": "Everyone studies the same words."
-        },
-        {
-          "word": "Free stories",
-          "title": "Ready-made material",
-          "body": "Use any Study Brew story in a lesson, free."
+          "word": "Only you",
+          "title": "Your own private notes",
+          "body": "Every note stays private until you share it."
         }
       ],
       "compareTitle": "After the lesson, today vs soon.",
@@ -1048,12 +1049,12 @@ export const en = {
         {
           "label": "Sharing words",
           "usual": "A list sent by chat",
-          "ours": "Sent to each student's review"
+          "ours": "Highlighted in the lesson, saved to their review"
         },
         {
-          "label": "Shared material",
-          "usual": "Links in a group chat",
-          "ours": "One space for the class"
+          "label": "Lesson notes",
+          "usual": "Documents and links in different places",
+          "ours": "One folder for each student"
         },
         {
           "label": "Practice between lessons",
@@ -2745,16 +2746,11 @@ export const en = {
       redeem: "Redeem",
     },
     tutor: {
-      classes: "Classes",
-      class: "Class 3B",
-      students: "{n} students",
-      private: "private",
-      group: "Saturday group",
-      lessonWords: "Lesson {n} words",
-      send: "Send to review",
-      sharedDeck: "Shared deck",
-      unitWords: "Unit {n} words",
-      cards: "{n} cards",
+      students: "Students",
+      lesson: "Lesson {n}",
+      sees: "{name} sees this",
+      privateNotes: "Private notes",
+      onlyYou: "Only you",
     },
     student: { pages: "pages {a} to {b}", wordsSaved: "words saved", review: "Review", minutes: "{n} minutes" },
     pdfPages: "{n} pages",

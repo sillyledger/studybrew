@@ -1273,10 +1273,11 @@ export const ptBR: Dict = {
     },
     "tutors": {
       "metaTitle": "Ferramentas para quem ensina inglês | Study Brew",
-      "metaDescription": "Um plano para docentes está chegando ao Study Brew: um espaço compartilhado com a sua turma e as palavras da aula direto na revisão. Entre na lista de espera.",
+      "metaDescription": "Um plano para docentes está em desenvolvimento no Study Brew: uma pasta particular para cada estudante e as palavras da aula direto na revisão. Entre na lista de espera.",
       "eyebrow": "Docentes",
       "title": "As palavras da sua aula, na revisão de cada estudante.",
-      "lead": "O plano para docentes está a caminho. Compartilhe histórias e baralhos com a sua turma e envie as palavras de cada aula direto para a revisão.",
+      "statusLabel": "Em desenvolvimento",
+      "lead": "O Study Brew para docentes oferece uma pasta particular para cada estudante. Estamos criando agora.",
       "joinWaitlist": "Entre na lista de espera",
       "previewLabel": "Prévia do plano para docentes",
       "previewNote": "Prévia, ainda não disponível",
@@ -1284,12 +1285,12 @@ export const ptBR: Dict = {
       "quoteTitle": "Criado com quem ensina, não só para quem ensina.",
       "points": [
         {
-          "lead": "Um espaço compartilhado.",
-          "rest": "Um só lugar para você e a sua turma."
+          "lead": "Uma pasta particular.",
+          "rest": "Uma para cada estudante, para as aulas de vocês."
         },
         {
           "lead": "Palavras da aula para revisar.",
-          "rest": "Envie as palavras da aula para a revisão diária de cada estudante."
+          "rest": "As palavras de cada aula vão para a revisão diária de cada estudante."
         },
         {
           "lead": "Acesso antecipado.",
@@ -1297,27 +1298,27 @@ export const ptBR: Dict = {
         }
       ],
       "benefitsTitle": "O que o plano para docentes traz.",
-      "benefitsLabel": "Planejado",
+      "benefitsLabel": "Em desenvolvimento",
       "benefits": [
         {
-          "word": "Compartilhado",
-          "title": "Um espaço para a sua turma",
-          "body": "Histórias, baralhos e palavras em um só lugar."
+          "word": "Particular",
+          "title": "Uma pasta para cada estudante",
+          "body": "Um lugar particular para as aulas de vocês. Só você e cada estudante podem abrir a pasta."
+        },
+        {
+          "word": "Ao vivo",
+          "title": "Notas para ver ao vivo",
+          "body": "Escreva durante a chamada, e cada estudante acompanha na própria tela."
         },
         {
           "word": "Palavras da aula",
           "title": "Direto para a revisão",
-          "body": "Chega de listas de palavras por mensagem."
+          "body": "Destaque uma palavra na aula, e ela fica pronta para a revisão do dia seguinte."
         },
         {
-          "word": "Baralhos",
-          "title": "Compartilhe um baralho com a turma",
-          "body": "Todo mundo estuda as mesmas palavras."
-        },
-        {
-          "word": "Histórias",
-          "title": "Material pronto",
-          "body": "Use qualquer história do Study Brew na aula, de graça."
+          "word": "Só você",
+          "title": "Suas próprias notas particulares",
+          "body": "Cada nota continua particular até você compartilhar."
         }
       ],
       "compareTitle": "Depois da aula: hoje e em breve.",
@@ -1329,12 +1330,12 @@ export const ptBR: Dict = {
         {
           "label": "Compartilhar palavras",
           "usual": "Uma lista enviada por mensagem",
-          "ours": "Enviadas para a revisão de cada estudante"
+          "ours": "Destacadas na aula, salvas na revisão"
         },
         {
-          "label": "Material compartilhado",
-          "usual": "Links em um grupo de mensagens",
-          "ours": "Um espaço para a turma"
+          "label": "Notas da aula",
+          "usual": "Documentos e links em lugares diferentes",
+          "ours": "Uma pasta para cada estudante"
         },
         {
           "label": "Prática entre as aulas",
@@ -1353,7 +1354,7 @@ export const ptBR: Dict = {
           "a": "O preço ainda não foi definido."
         },
         {
-          "q": "Minha turma já pode usar o Study Brew?",
+          "q": "Quem aprende comigo já pode usar o Study Brew?",
           "a": "Sim. Todo mundo pode criar uma conta grátis hoje, e todas as histórias são grátis."
         },
         {
@@ -1364,7 +1365,7 @@ export const ptBR: Dict = {
       "bottomTitle": "Saiba antes de todo mundo.",
       "bottomText": "Um único e-mail quando abrir. Mais nada.",
       "ctaTitle": "Ensine as palavras. Deixe que elas fiquem.",
-      "ctaSub": "Sua turma pode começar grátis hoje."
+      "ctaSub": "Quem aprende com você pode começar grátis hoje."
     }
   },
   "charactersPage": {
@@ -3580,16 +3581,11 @@ export const ptBR: Dict = {
       "redeem": "Aplicar"
     },
     "tutor": {
-      "classes": "Turmas",
-      "class": "Turma 3B",
-      "students": "{n} estudantes",
-      "private": "particular",
-      "group": "Grupo de sábado",
-      "lessonWords": "Palavras da aula {n}",
-      "send": "Enviar para a revisão",
-      "sharedDeck": "Baralho compartilhado",
-      "unitWords": "Palavras da unidade {n}",
-      "cards": "{n} cartões"
+      "students": "Estudantes",
+      "lesson": "Aula {n}",
+      "sees": "{name} vê isto",
+      "privateNotes": "Notas particulares",
+      "onlyYou": "Só você"
     },
     "student": {
       "pages": "páginas {a} a {b}",

@@ -1273,10 +1273,11 @@ export const nl: Dict = {
     },
     "tutors": {
       "metaTitle": "Engelse docenttools | Study Brew",
-      "metaDescription": "Er komt een Docentenplan bij Study Brew: een gedeelde ruimte voor je leerlingen en woorden uit de les die meteen naar hun herhaling gaan. Meld je aan voor de wachtlijst.",
+      "metaDescription": "Er is een Docentenplan in ontwikkeling bij Study Brew: een privémap voor elke leerling en leswoorden die meteen naar de herhaling gaan. Meld je aan voor de wachtlijst.",
       "eyebrow": "Docenten",
       "title": "Je leswoorden, in de herhaling van elke leerling.",
-      "lead": "Het Docentenplan is onderweg. Deel verhalen en stapels met je leerlingen en stuur de woorden uit elke les meteen naar hun herhaling.",
+      "statusLabel": "In ontwikkeling",
+      "lead": "Study Brew voor docenten geeft je een privémap voor elke leerling. We bouwen er nu aan.",
       "joinWaitlist": "Op de wachtlijst",
       "previewLabel": "Voorbeeld van het Docentenplan",
       "previewNote": "Voorbeeld, nog niet live",
@@ -1284,12 +1285,12 @@ export const nl: Dict = {
       "quoteTitle": "Gemaakt met docenten, niet alleen voor hen.",
       "points": [
         {
-          "lead": "Een gedeelde ruimte.",
-          "rest": "Eén plek voor jou en je leerlingen."
+          "lead": "Een privémap.",
+          "rest": "Eén voor elke leerling, voor jullie lessen samen."
         },
         {
           "lead": "Leswoorden om te herhalen.",
-          "rest": "Stuur woorden uit de les naar de dagelijkse herhaling van elke leerling."
+          "rest": "De woorden uit elke les gaan naar de dagelijkse herhaling van die leerling."
         },
         {
           "lead": "Vroeg toegang.",
@@ -1297,27 +1298,27 @@ export const nl: Dict = {
         }
       ],
       "benefitsTitle": "Wat het Docentenplan brengt.",
-      "benefitsLabel": "Gepland",
+      "benefitsLabel": "In ontwikkeling",
       "benefits": [
         {
-          "word": "Gedeeld",
-          "title": "Een ruimte voor je leerlingen",
-          "body": "Verhalen, stapels en woorden op één plek."
+          "word": "Privé",
+          "title": "Een map voor elke leerling",
+          "body": "Eén privéplek voor jullie lessen samen. Alleen jij en die leerling kunnen de map openen."
+        },
+        {
+          "word": "Live",
+          "title": "Notities die ze live zien",
+          "body": "Schrijf tijdens het gesprek, en je leerling leest mee op het eigen scherm."
         },
         {
           "word": "Leswoorden",
           "title": "Meteen naar hun herhaling",
-          "body": "Geen woordenlijsten meer via chat."
+          "body": "Markeer een woord in de les, en je leerling kan het de volgende dag herhalen."
         },
         {
-          "word": "Stapels",
-          "title": "Deel een stapel met een klas",
-          "body": "Iedereen leert dezelfde woorden."
-        },
-        {
-          "word": "Gratis verhalen",
-          "title": "Kant-en-klaar materiaal",
-          "body": "Gebruik elk Study Brew-verhaal in een les, gratis."
+          "word": "Alleen jij",
+          "title": "Je eigen privénotities",
+          "body": "Elke notitie blijft privé tot je die deelt."
         }
       ],
       "compareTitle": "Na de les: nu versus binnenkort.",
@@ -1329,12 +1330,12 @@ export const nl: Dict = {
         {
           "label": "Woorden delen",
           "usual": "Een lijst via chat",
-          "ours": "Naar de herhaling van elke leerling"
+          "ours": "Gemarkeerd in de les, bewaard in hun herhaling"
         },
         {
-          "label": "Gedeeld materiaal",
-          "usual": "Links in een groepschat",
-          "ours": "Eén ruimte voor de klas"
+          "label": "Lesnotities",
+          "usual": "Documenten en links op verschillende plekken",
+          "ours": "Eén map voor elke leerling"
         },
         {
           "label": "Oefenen tussen lessen",
@@ -3580,16 +3581,11 @@ export const nl: Dict = {
       "redeem": "Toepassen"
     },
     "tutor": {
-      "classes": "Klassen",
-      "class": "Klas 3B",
-      "students": "{n} leerlingen",
-      "private": "privé",
-      "group": "Zaterdaggroep",
-      "lessonWords": "Woorden van les {n}",
-      "send": "Naar herhaling sturen",
-      "sharedDeck": "Gedeelde stapel",
-      "unitWords": "Woorden van unit {n}",
-      "cards": "{n} kaarten"
+      "students": "Leerlingen",
+      "lesson": "Les {n}",
+      "sees": "{name} ziet dit",
+      "privateNotes": "Privénotities",
+      "onlyYou": "Alleen jij"
     },
     "student": {
       "pages": "pagina's {a} tot {b}",

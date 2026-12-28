@@ -70,7 +70,6 @@ export default async function AudiencePage({ locale, slug }: { locale: Locale; s
   let heroChildren: React.ReactNode;
   let heroActions: React.ReactNode | undefined;
   let heroAccent: Accent | undefined;
-  let heroSoon = false;
   let secondary: { href: string; label: string } | undefined;
 
   if (slug === "learners") {
@@ -110,7 +109,6 @@ export default async function AudiencePage({ locale, slug }: { locale: Locale; s
     heroChildren = <StudyPipeline text={dict.pictureLabels.student} />;
     secondary = { href: localizeHref(locale, p.secondary.href), label: p.secondary.label };
   } else {
-    heroSoon = true;
     heroActions = (
       <WaitlistForm
         list="tutor"
@@ -133,7 +131,7 @@ export default async function AudiencePage({ locale, slug }: { locale: Locale; s
           title={t.title}
           lead={t.lead}
           accent={heroAccent}
-          soon={heroSoon}
+          status={slug === "tutors" ? p.statusLabel : undefined}
           actions={heroActions}
           secondary={secondary}
           locale={locale}
