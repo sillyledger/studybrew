@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { HELP_TOPICS, helpArticleHref, helpTopicHref, type HelpDot } from "@/lib/help";
 import { getDict, localizeHref } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";

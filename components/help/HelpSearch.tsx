@@ -5,8 +5,9 @@
 // Combobox pattern: the input owns a listbox of results.
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { useRouter } from "next/navigation";
+import { isKidsHref } from "@/lib/kids";
 import { HELP_TOPICS, helpArticleHref } from "@/lib/help";
 import { localizeHref, type Locale } from "@/lib/i18n/config";
 import Rich from "./Rich";
@@ -140,7 +141,10 @@ export default function HelpSearch({ locale = "en", text }: { locale?: Locale; t
   const go = (entry: Entry | undefined) => {
     if (!entry) return;
     setOpen(false);
-    router.push(localizeHref(locale, entry.href));
+    const href = localizeHref(locale, entry.href);
+    // Kids pages are always a full page load (lib/kids.ts).
+    if (isKidsHref(href)) window.location.assign(href);
+    else router.push(href);
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {

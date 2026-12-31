@@ -2,27 +2,27 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const STORY_VALLEY = "/stories/story-valley";
-
-/** True on Story Valley pages, which must stay free of analytics. */
-export function useOnStoryValley() {
-  const pathname = usePathname();
-  return pathname === STORY_VALLEY || (pathname?.startsWith(`${STORY_VALLEY}/`) ?? false);
-}
+import { useKidsPage } from "@/components/useKidsPage";
+import { isKidsHref } from "@/lib/kids";
 
 /**
- * Site-wide link for the nav and footer. On Story Valley pages it renders a
- * plain <a>: no prefetching of pages that run analytics, and leaving Story
- * Valley is always a full page load. Everywhere else it is a normal next/link.
+ * The link for every internal page: use this, not next/link. A link into or out
+ * of a kids page (lib/kids.ts) renders a plain <a>, so it is always a full page
+ * load and Google's script is never still in memory on a kids page. Everything
+ * else is a normal next/link, and so are the filters and paging inside one kids
+ * page (same path, only the query changes).
  */
 export default function SiteLink({
   href,
+  scroll,
   children,
   ...rest
-}: Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & { href: string }) {
-  const plain = useOnStoryValley();
-  if (plain) {
+}: Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & { href: string; scroll?: boolean }) {
+  const pathname = usePathname();
+  const onKids = useKidsPage(false);
+  const toKids = isKidsHref(href);
+  const samePage = onKids && toKids && href.split(/[?#]/)[0] === pathname;
+  if ((onKids || toKids) && !samePage) {
     return (
       <a href={href} {...rest}>
         {children}
@@ -30,7 +30,7 @@ export default function SiteLink({
     );
   }
   return (
-    <Link href={href} {...rest}>
+    <Link href={href} scroll={scroll} {...rest}>
       {children}
     </Link>
   );

@@ -4,7 +4,7 @@
 // and one preview on the right for the active tool. Plain client code.
 
 import { useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { fmt } from "@/lib/i18n/helpers";
 import type { Dict } from "@/lib/i18n/en";
 import {

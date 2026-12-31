@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { headers } from "next/headers";
 import Nav from "@/components/Nav";
 import Cup from "@/components/Cup";

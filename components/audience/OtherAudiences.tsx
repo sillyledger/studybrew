@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { ICON_TILE } from "@/components/Icons";
 import { SoonPill } from "@/components/MegaMenu";
 import { H2, SECTION } from "@/components/product/styles";

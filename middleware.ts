@@ -66,6 +66,8 @@ function isInternalNavigation(req: NextRequest): boolean {
   if ((h.get("purpose") ?? h.get("sec-purpose") ?? "").includes("prefetch")) return true;
   const mode = h.get("sec-fetch-mode");
   if (mode && mode !== "navigate") return true;
+  // Kids pages send no referer (next.config.js), but the browser still says this.
+  if (h.get("sec-fetch-site") === "same-origin") return true;
   const referer = h.get("referer");
   if (referer) {
     try {

@@ -1,23 +1,24 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
 import Script from "next/script";
+import { useKidsPage } from "@/components/useKidsPage";
 
 const GA_ID = "G-YJBP409ZS3";
-const NO_ANALYTICS_PATH = "/stories/story-valley";
 
-function isBlocked(pathname: string | null) {
-  if (!pathname) return false;
-  return pathname === NO_ANALYTICS_PATH || pathname.startsWith(`${NO_ANALYTICS_PATH}/`);
-}
+// Set once Google's script has been added to this document.
+let loaded = false;
 
+/** Google Analytics, never on kids pages (lib/kids.ts). */
 export default function Analytics() {
-  const pathname = usePathname();
-  const blocked = isBlocked(pathname);
+  const blocked = useKidsPage(true);
 
   useEffect(() => {
     (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = blocked;
+    if (!blocked) loaded = true;
+    // Links into kids pages are full page loads, so this should not happen. If
+    // one is ever missed, reload to get Google's script out of memory.
+    else if (loaded) window.location.reload();
   }, [blocked]);
 
   if (blocked) return null;

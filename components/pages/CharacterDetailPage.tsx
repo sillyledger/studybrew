@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import Nav from "@/components/Nav";
 import CharacterStories from "@/components/CharacterStories";
 import { Cover, LevelPill, StoryLink } from "@/components/StoryCards";

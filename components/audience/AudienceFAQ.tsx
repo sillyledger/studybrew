@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { H2, SECTION } from "@/components/product/styles";
 
 /** If the link label appears in the answer, it is linked in place; otherwise it is added after. */

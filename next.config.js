@@ -8,6 +8,18 @@ const OLD_CATEGORY_PAGES = [
   { slug: "fantasy", query: "category=fantasy" },
 ];
 
+/** Kids pages in every language (":locale?" is any prefix), the same pages as
+    lib/kids.ts: tests/kids.test.mjs checks that the two agree. */
+const KIDS_CAST = "sara|lucy|tom|ben";
+const KIDS_PAGES = [
+  { source: "/:locale?/for/parents" },
+  { source: "/:locale?/stories/story-valley/:path*" },
+  { source: `/:locale?/stories/characters/:slug(${KIDS_CAST})` },
+  { source: "/:locale?/stories", has: [{ type: "query", key: "show", value: "story-valley" }] },
+  { source: "/:locale?/stories", has: [{ type: "query", key: "level", value: "a1-a2" }] },
+  { source: "/:locale?/stories", has: [{ type: "query", key: "character", value: `(?:${KIDS_CAST})` }] },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Keep the title, description, canonical and hreflang in <head> for everyone.
@@ -41,6 +53,13 @@ const nextConfig = {
         destination: "/stories/story-valley/:slug/opengraph-image-1xiuag",
       },
     ];
+  },
+  // The page after a kids page must not be able to tell Google where the visitor came from.
+  async headers() {
+    return KIDS_PAGES.map((page) => ({
+      ...page,
+      headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+    }));
   },
   async redirects() {
     return [

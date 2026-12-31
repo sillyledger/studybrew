@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import Cup from "@/components/Cup";
 import { RestartIcon, ShuffleIcon } from "@/components/Icons";
 import type { FlashcardCard } from "@/app/(en)/flashcards/english/data";

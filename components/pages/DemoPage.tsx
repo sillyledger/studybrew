@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import Nav from "@/components/Nav";
 import { SignupButton } from "@/components/FinalCta";
 import DemoPlayground from "@/components/demo/DemoPlayground";

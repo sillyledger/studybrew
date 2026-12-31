@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { SignupButton } from "@/components/FinalCta";
 import { BTN_GHOST, BTN_PRIMARY } from "@/components/product/styles";
 import { type Accent } from "@/components/product/accent";

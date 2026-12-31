@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
 
 const BTN_PRIMARY =

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { comingSoonPill, type Character } from "@/lib/characters";
 
 const AVATAR_COLORS = ["bg-coral", "bg-teal", "bg-blue"];

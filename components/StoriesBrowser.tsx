@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import {
   STORY_CATEGORIES,
   STORY_SHOWS,
@@ -9,6 +9,7 @@ import {
   type ShowKey,
   type StoryListItem,
 } from "@/lib/stories-list";
+import { isKidsFilter } from "@/lib/kids";
 import { APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
 import { Cover, LevelPill, StoryCard, StoryLink, categoryLabel } from "@/components/StoryCards";
 import { fmt, getDict, localizeHref } from "@/lib/i18n";
@@ -54,14 +55,23 @@ function readUrl(): Filters {
   };
 }
 
-function writeUrl(f: Filters) {
+/** Puts the filters in the URL. Going to or from a Story Valley filter is a full
+    page load instead (returns true): Google Analytics must be off with that
+    filter, and must never see its URL. */
+function writeUrl(f: Filters): boolean {
   const url = new URL(window.location.href);
   for (const key of ["show", "level", "category", "character", "q"] as const) {
     const value = f[key];
     if (value) url.searchParams.set(key, value);
     else url.searchParams.delete(key);
   }
+  if (isKidsFilter(url.search) !== isKidsFilter(window.location.search)) {
+    url.hash = "stories";
+    window.location.replace(url);
+    return true;
+  }
   window.history.replaceState(null, "", url);
+  return false;
 }
 
 function matches(s: StoryListItem, f: Filters) {
@@ -314,7 +324,7 @@ export default function StoriesBrowser({
     const merged = { ...f, ...next };
     setF(merged);
     setVisible(PAGE_SIZE);
-    writeUrl(merged);
+    if (writeUrl(merged)) return;
     if (scroll) document.getElementById("stories")?.scrollIntoView({ block: "start" });
   }
 

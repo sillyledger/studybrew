@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { H2, SECTION } from "./styles";
 import { ACCENT, type Accent } from "./accent";
 

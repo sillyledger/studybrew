@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import Nav from "@/components/Nav";
 import CastAvatars from "@/components/CastAvatars";
 import CharacterCard from "@/components/CharacterCard";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import Nav from "@/components/Nav";
 import { StoryCard } from "@/components/StoryCards";
 import { BookIcon, HeartIcon, ShieldIcon, SproutIcon } from "@/components/Icons";

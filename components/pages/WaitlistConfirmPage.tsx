@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import Nav from "@/components/Nav";
 import { getDict } from "@/lib/i18n";
 import { localizeHref, type Locale } from "@/lib/i18n/config";

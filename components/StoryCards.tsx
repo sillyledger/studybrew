@@ -1,5 +1,5 @@
 // Story cards and their small pieces, shared by /stories and the character pages.
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { STORY_SHOWS, type LevelKey, type StoryListItem } from "@/lib/stories-list";
 import { fmt, getDict } from "@/lib/i18n";
 import { localizeHref, type Locale } from "@/lib/i18n/config";

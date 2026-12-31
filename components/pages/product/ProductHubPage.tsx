@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import PageShell from "@/components/PageShell";
 import { ICON_TILE } from "@/components/Icons";
 import { PRODUCT_ITEMS } from "@/lib/site-menus";

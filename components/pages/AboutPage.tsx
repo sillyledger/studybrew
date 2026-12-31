@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import Nav from "@/components/Nav";
 import CastAvatars from "@/components/CastAvatars";
 import { MakerQuoteCard } from "@/components/audience/MakerQuote";

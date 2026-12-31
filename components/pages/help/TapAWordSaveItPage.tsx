@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import HelpArticle from "@/components/help/HelpArticle";
 import HelpTip from "@/components/help/HelpTip";
 import Rich from "@/components/help/Rich";
