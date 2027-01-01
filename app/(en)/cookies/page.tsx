@@ -46,6 +46,8 @@ export default function CookiePolicyPage() {
         We use one cookie, named sb-lang, to remember the language you choose.
         The website and the app share it. It is not used for tracking. The word
         game saves your progress in your own browser, and we don't receive it.
+        The app also saves a few small things in your browser, such as display
+        settings and recently played audio. None of this is used for tracking.
       </p>
 
       <h2 className={h2}>Spotify and Apple Podcasts players</h2>
@@ -77,8 +79,10 @@ export default function CookiePolicyPage() {
       <h2 className={h2}>Pages without analytics</h2>
       <p className={p}>
         These pages load no analytics, in any language: all Story Valley pages,
-        the Parents page, and the Stories page when you search or filter it to
-        Story Valley. They set no analytics or advertising cookies. If you
+        the Parents page, and the Stories page when you filter it to Story
+        Valley or open a search link. If you start typing a search on the
+        Stories page, analytics stops at that moment and your search text is not
+        sent to Google. They set no analytics or advertising cookies. If you
         visited other pages on our website before, Google Analytics cookies from
         those visits may still be in your browser, but nothing is sent to Google
         from these pages.
