@@ -9,7 +9,8 @@ import {
   type ShowKey,
   type StoryListItem,
 } from "@/lib/stories-list";
-import { isKidsFilter } from "@/lib/kids";
+import { turnAnalyticsOff } from "@/components/searchPrivacy";
+import { hasSearchText, isKidsFilter } from "@/lib/kids";
 import { APP_WELCOME_URL, SIGNUPS_OPEN } from "@/lib/site";
 import { Cover, LevelPill, StoryCard, StoryLink, categoryLabel } from "@/components/StoryCards";
 import { fmt, getDict, localizeHref } from "@/lib/i18n";
@@ -65,6 +66,7 @@ function writeUrl(f: Filters): boolean {
     if (value) url.searchParams.set(key, value);
     else url.searchParams.delete(key);
   }
+  if (hasSearchText(url.search)) turnAnalyticsOff();
   if (isKidsFilter(url.search) !== isKidsFilter(window.location.search)) {
     url.hash = "stories";
     window.location.replace(url);
@@ -317,6 +319,7 @@ export default function StoriesBrowser({
   const [visible, setVisible] = useState(PAGE_SIZE);
 
   useEffect(() => {
+    if (hasSearchText(window.location.search)) turnAnalyticsOff();
     setF(readUrl());
   }, []);
 

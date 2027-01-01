@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import test from "node:test";
 import { languageAlternates } from "../lib/i18n/config.ts";
-import { isKidsHref, isKidsPath } from "../lib/kids.ts";
+import { hasSearchText, isKidsHref, isKidsPath } from "../lib/kids.ts";
 import { storyValleyCast } from "../lib/story-valley.ts";
 
 /** The path in English and every other language of the site. */
@@ -42,6 +42,13 @@ test("/stories is a kids page only with a Story Valley filter", () => {
   }
   assert.equal(isKidsHref("/pricing?show=story-valley"), false);
   assert.equal(isKidsHref("/nl/stories/story-valley?character=Sara#episodes"), true);
+});
+
+test("search text on /stories is found, and its pages send no referrer", async () => {
+  for (const q of ["?q=Sara", "?show=study-brew&q=a", "?q=&q=x", "?q=%E8%8C%B6", "?q=+"]) assert.equal(hasSearchText(q), true, q);
+  for (const q of ["", "?q=", "?q", "?show=study-brew"]) assert.equal(hasSearchText(q), false, q);
+  const rules = await createRequire(import.meta.url)("../next.config.js").headers();
+  assert.ok(rules.some((r) => r.source === "/:locale?/stories" && r.has?.[0].key === "q"));
 });
 
 test("the no-referrer headers cover the whole Story Valley cast", async () => {

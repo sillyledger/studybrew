@@ -42,6 +42,11 @@ export function isKidsFilter(search: string): boolean {
   );
 }
 
+/** True when a /stories query string has search text (?q=), which Google must never see. */
+export function hasSearchText(search: string): boolean {
+  return new URLSearchParams(search).getAll("q").some(Boolean);
+}
+
 /** isKidsPath for a whole internal link, including the /stories filters. */
 export function isKidsHref(href: string): boolean {
   const { pathname, search } = new URL(href, "https://studybrew.co");

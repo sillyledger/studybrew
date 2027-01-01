@@ -20,3 +20,7 @@ export const SIGNUP = SIGNUPS_OPEN
 
 /** Beta invite code, shown on /beta. Redeemed in the app under Settings → Plan. */
 export const BETA_CODE = "STUDYBREW168";
+
+export const GA_ID = "G-YJBP409ZS3";
+/** While window[this] is true, Google Analytics sends nothing. */
+export const GA_DISABLE_KEY = `ga-disable-${GA_ID}`;

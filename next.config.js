@@ -19,6 +19,8 @@ const KIDS_PAGES = [
   { source: "/:locale?/stories", has: [{ type: "query", key: "level", value: "a1-a2" }] },
   { source: "/:locale?/stories", has: [{ type: "query", key: "character", value: `(?:${KIDS_CAST})` }] },
 ];
+/** /stories with search text: not a kids page, but Google must not see the text. */
+const SEARCH_PAGE = { source: "/:locale?/stories", has: [{ type: "query", key: "q" }] };
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -54,9 +56,9 @@ const nextConfig = {
       },
     ];
   },
-  // The page after a kids page must not be able to tell Google where the visitor came from.
+  // The page after a kids page or a search must not be able to tell Google where the visitor came from.
   async headers() {
-    return KIDS_PAGES.map((page) => ({
+    return [...KIDS_PAGES, SEARCH_PAGE].map((page) => ({
       ...page,
       headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
     }));

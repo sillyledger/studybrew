@@ -2,24 +2,26 @@
 
 import { useEffect } from "react";
 import Script from "next/script";
+import { useSearched } from "@/components/searchPrivacy";
 import { useKidsPage } from "@/components/useKidsPage";
-
-const GA_ID = "G-YJBP409ZS3";
+import { GA_DISABLE_KEY } from "@/lib/site";
 
 // Set once Google's script has been added to this document.
 let loaded = false;
 
-/** Google Analytics, never on kids pages (lib/kids.ts). */
+/** Google Analytics, never on kids pages (lib/kids.ts) or with search text (searchPrivacy.ts). */
 export default function Analytics() {
-  const blocked = useKidsPage(true);
+  const kids = useKidsPage(true);
+  const searched = useSearched();
+  const blocked = kids || searched;
 
   useEffect(() => {
-    (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = blocked;
+    (window as unknown as Record<string, unknown>)[GA_DISABLE_KEY] = blocked;
     if (!blocked) loaded = true;
     // Links into kids pages are full page loads, so this should not happen. If
     // one is ever missed, reload to get Google's script out of memory.
-    else if (loaded) window.location.reload();
-  }, [blocked]);
+    else if (kids && loaded) window.location.reload();
+  }, [blocked, kids]);
 
   if (blocked) return null;
 
