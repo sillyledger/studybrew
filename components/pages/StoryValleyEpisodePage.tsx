@@ -104,7 +104,7 @@ export default async function StoryValleyEpisodePage({ locale, story }: { locale
               <p className="text-[0.95rem] leading-[1.65]">
                 {locale === "en" ? (
                   <>
-                    <b className="font-bold">For grown-ups.</b> This page uses no analytics, no cookies and no ads, and
+                    <b className="font-bold">For grown-ups.</b> This page uses no analytics, no tracking cookies and no ads, and
                     children never need an account. Learning English yourself?{" "}
                     <a href="/" className="font-semibold underline underline-offset-4">
                       Study Brew

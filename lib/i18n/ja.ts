@@ -1581,7 +1581,7 @@ export const ja: Dict = {
     "defaultDescription": "ノンネイティブが読み上げる、やさしいA1-A2の子ども向け英語ストーリーです。AI音声ではありません。",
     "back": "Story Valley",
     "grownTitle": "保護者の​方へ",
-    "grownBody": "このページでは、アクセス解析もCookieも広告も使っていません。お子さんのアカウントも必要ありません。ご自身も英語を学んでいますか？",
+    "grownBody": "このページでは、アクセス解析もトラッキングCookieも広告も使っていません。お子さんのアカウントも必要ありません。ご自身も英語を学んでいますか？",
     "grownLink": "Study Brew",
     "grownAfter": "なら、単語を残しておけます。",
     "coffee": "ストーリーを気に入っていただけましたか？",
@@ -1769,7 +1769,7 @@ export const ja: Dict = {
     "prev": "← 前へ",
     "next": "次へ →",
     "grownTitle": "保護者の​方へ",
-    "grownBody": "Story Valleyは、お子さんと一緒に英語を学ぶ大人のためのStudy Brewのシリーズです。このページでは、アクセス解析もCookieも広告も使っていません。お子さんのアカウントも必要ありません。",
+    "grownBody": "Story Valleyは、お子さんと一緒に英語を学ぶ大人のためのStudy Brewのシリーズです。このページでは、アクセス解析もトラッキングCookieも広告も使っていません。お子さんのアカウントも必要ありません。",
     "coffee": "ストーリーを気に入っていただけましたか？",
     "coffeeLink": "Ko-fiでコーヒーをごちそうしてください。",
     "castLine": {

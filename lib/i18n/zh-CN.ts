@@ -1308,7 +1308,7 @@ export const zhCN: Dict = {
     "defaultDescription": "给孩子的简单 A1–A2 英语故事，由非母语者朗读，不用 AI 声音。",
     "back": "Story Valley",
     "grownTitle": "给家长的话。",
-    "grownBody": "这个页面不使用分析工具，不使用 Cookie，也没有广告。孩子不需要账号。你自己也在学英语吗？",
+    "grownBody": "这个页面不使用分析工具，不使用追踪 Cookie，也没有广告。孩子不需要账号。你自己也在学英语吗？",
     "grownLink": "Study Brew",
     "grownAfter": "可以帮你留下单词。",
     "coffee": "喜欢这些故事？",
@@ -1469,7 +1469,7 @@ export const zhCN: Dict = {
     "prev": "\u2190 上一页",
     "next": "下一页 \u2192",
     "grownTitle": "给家长的话。",
-    "grownBody": "Story Valley 是 Study Brew 旗下的一档节目，给和孩子一起学英语的成年人听。这个页面不使用分析工具，不使用 Cookie，也没有广告，孩子不需要注册账号。",
+    "grownBody": "Story Valley 是 Study Brew 旗下的一档节目，给和孩子一起学英语的成年人听。这个页面不使用分析工具，不使用追踪 Cookie，也没有广告，孩子不需要注册账号。",
     "coffee": "喜欢这些故事？",
     "coffeeLink": "在 Ko-fi 请我们喝杯咖啡。",
     "castLine": {

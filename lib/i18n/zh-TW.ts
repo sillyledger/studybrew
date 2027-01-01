@@ -1578,7 +1578,7 @@ export const zhTW: Dict = {
     "defaultDescription": "給孩子的簡單 A1–A2 英文故事，由非母語者朗讀，不用 AI 聲音。",
     "back": "Story Valley",
     "grownTitle": "給家長的話。",
-    "grownBody": "這個頁面不使用分析工具，不使用 Cookie，也沒有廣告。孩子不需要帳號。你自己也在學英文嗎？",
+    "grownBody": "這個頁面不使用分析工具，不使用追蹤 Cookie，也沒有廣告。孩子不需要帳號。你自己也在學英文嗎？",
     "grownLink": "Study Brew",
     "grownAfter": "可以幫你留下單字。",
     "coffee": "喜歡這些故事？",
@@ -1766,7 +1766,7 @@ export const zhTW: Dict = {
     "prev": "← 上一頁",
     "next": "下一頁 →",
     "grownTitle": "給家長的話。",
-    "grownBody": "Story Valley 是 Study Brew 旗下的一檔節目，給和孩子一起學英文的成年人聽。這個頁面不使用分析工具，不使用 Cookie，也沒有廣告，孩子不需要註冊帳號。",
+    "grownBody": "Story Valley 是 Study Brew 旗下的一檔節目，給和孩子一起學英文的成年人聽。這個頁面不使用分析工具，不使用追蹤 Cookie，也沒有廣告，孩子不需要註冊帳號。",
     "coffee": "喜歡這些故事？",
     "coffeeLink": "在 Ko-fi 請我們喝杯咖啡。",
     "castLine": {

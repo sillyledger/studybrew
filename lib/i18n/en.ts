@@ -1302,7 +1302,7 @@ export const en = {
     "defaultDescription": "A simple A1-A2 English story for kids, read aloud by a non-native speaker. No AI voices.",
     "back": "Story Valley",
     "grownTitle": "For grown-ups.",
-    "grownBody": "This page uses no analytics, no cookies and no ads, and children never need an account. Learning English yourself?",
+    "grownBody": "This page uses no analytics, no tracking cookies and no ads, and children never need an account. Learning English yourself?",
     "grownLink": "Study Brew",
     "grownAfter": "helps you keep the words.",
     "coffee": "Like the stories?",
@@ -1463,7 +1463,7 @@ export const en = {
     "prev": "\u2190 Previous",
     "next": "Next \u2192",
     "grownTitle": "For grown-ups.",
-    "grownBody": "Story Valley is a Study Brew show for adults learning English with their kids. This page uses no analytics, no cookies and no ads, and children never need an account.",
+    "grownBody": "Story Valley is a Study Brew show for adults learning English with their kids. This page uses no analytics, no tracking cookies and no ads, and children never need an account.",
     "coffee": "Like the stories?",
     "coffeeLink": "Buy us a coffee on Ko-fi.",
     "castLine": {

@@ -446,7 +446,7 @@ export default async function StoryValleyHubPage({
                 {locale === "en" ? (
                   <>
                     <b className="font-bold">For grown-ups.</b> Story Valley is a Study Brew show for
-                    adults learning English with their kids. This page uses no analytics, no cookies and
+                    adults learning English with their kids. This page uses no analytics, no tracking cookies and
                     no ads, and children never need an account.
                   </>
                 ) : (

@@ -1581,7 +1581,7 @@ export const ko: Dict = {
     "defaultDescription": "원어민이 아닌 사람이 소리 내어 읽어 주는 쉬운 A1-A2 어린이 영어 이야기예요. AI 음성은 없어요.",
     "back": "Story Valley",
     "grownTitle": "보호자께 알려 드려요.",
-    "grownBody": "이 페이지에는 분석 도구도, 쿠키도, 광고도 없고 아이는 계정이 필요 없어요. 직접 영어를 배우고 계신가요?",
+    "grownBody": "이 페이지에는 분석 도구도, 추적 쿠키도, 광고도 없고 아이는 계정이 필요 없어요. 직접 영어를 배우고 계신가요?",
     "grownLink": "Study Brew",
     "grownAfter": "하나면 단어를 계속 간직할 수 있어요.",
     "coffee": "이야기가 마음에 드셨나요?",
@@ -1769,7 +1769,7 @@ export const ko: Dict = {
     "prev": "← 이전",
     "next": "다음 →",
     "grownTitle": "보호자께 알려 드려요.",
-    "grownBody": "Story Valley는 아이와 함께 영어를 배우는 어른을 위한 Study Brew 시리즈예요. 이 페이지에는 분석 도구도, 쿠키도, 광고도 없고 아이는 계정이 필요 없어요.",
+    "grownBody": "Story Valley는 아이와 함께 영어를 배우는 어른을 위한 Study Brew 시리즈예요. 이 페이지에는 분석 도구도, 추적 쿠키도, 광고도 없고 아이는 계정이 필요 없어요.",
     "coffee": "이야기가 마음에 드셨나요?",
     "coffeeLink": "Ko-fi에서 커피 한 잔 사 주세요.",
     "castLine": {

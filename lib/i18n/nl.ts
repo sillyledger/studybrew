@@ -1581,7 +1581,7 @@ export const nl: Dict = {
     "defaultDescription": "Een eenvoudig A1-A2-Engels verhaal voor kinderen, voorgelezen door iemand die geen moedertaalspreker is. Geen AI-stemmen.",
     "back": "Story Valley",
     "grownTitle": "Voor volwassenen.",
-    "grownBody": "Deze pagina gebruikt geen analytics, geen cookies en geen advertenties, en kinderen hebben nooit een account nodig. Zelf Engels leren?",
+    "grownBody": "Deze pagina gebruikt geen analytics, geen trackingcookies en geen advertenties, en kinderen hebben nooit een account nodig. Zelf Engels leren?",
     "grownLink": "Study Brew",
     "grownAfter": "helpt je de woorden te bewaren.",
     "coffee": "Vind je de verhalen leuk?",
@@ -1769,7 +1769,7 @@ export const nl: Dict = {
     "prev": "← Vorige",
     "next": "Volgende →",
     "grownTitle": "Voor volwassenen.",
-    "grownBody": "Story Valley is een Study Brew-show voor volwassenen die Engels leren met hun kinderen. Deze pagina gebruikt geen analytics, geen cookies en geen advertenties, en kinderen hebben nooit een account nodig.",
+    "grownBody": "Story Valley is een Study Brew-show voor volwassenen die Engels leren met hun kinderen. Deze pagina gebruikt geen analytics, geen trackingcookies en geen advertenties, en kinderen hebben nooit een account nodig.",
     "coffee": "Vind je de verhalen leuk?",
     "coffeeLink": "Koop ons een koffie op Ko-fi.",
     "castLine": {

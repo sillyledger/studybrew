@@ -1581,7 +1581,7 @@ export const es: Dict = {
     "defaultDescription": "Una historia sencilla en inglés A1–A2 para la infancia, leída en voz alta por una persona no nativa. Sin voces de IA.",
     "back": "Story Valley",
     "grownTitle": "Para personas adultas.",
-    "grownBody": "Esta página no usa analítica, cookies ni anuncios, y las niñas y los niños nunca necesitan una cuenta. ¿Tú también aprendes inglés?",
+    "grownBody": "Esta página no usa analítica, cookies de seguimiento ni anuncios, y las niñas y los niños nunca necesitan una cuenta. ¿Tú también aprendes inglés?",
     "grownLink": "Study Brew",
     "grownAfter": "te ayuda a conservar las palabras.",
     "coffee": "¿Te gustan las historias?",
@@ -1769,7 +1769,7 @@ export const es: Dict = {
     "prev": "← Anterior",
     "next": "Siguiente →",
     "grownTitle": "Para personas adultas.",
-    "grownBody": "Story Valley es un programa de Study Brew para personas adultas que aprenden inglés en familia. Esta página no usa analítica, cookies ni anuncios, y las niñas y los niños nunca necesitan una cuenta.",
+    "grownBody": "Story Valley es un programa de Study Brew para personas adultas que aprenden inglés en familia. Esta página no usa analítica, cookies de seguimiento ni anuncios, y las niñas y los niños nunca necesitan una cuenta.",
     "coffee": "¿Te gustan las historias?",
     "coffeeLink": "Invítanos a un café en Ko-fi.",
     "castLine": {
