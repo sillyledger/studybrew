@@ -1,18 +1,19 @@
+import CookieSettingsLink from "@/components/CookieSettingsLink";
 import SiteLink from "@/components/SiteLink";
 import LanguageToggle from "@/components/LanguageToggle";
 import { APP_URL } from "@/lib/site";
 import { ALL_FEATURES_HREF, AUDIENCE_ITEMS, PRODUCT_ITEMS } from "@/lib/site-menus";
 import { getDict, localizeHref, type Locale } from "@/lib/i18n";
 
+const LINK_CLASS =
+  "flex min-h-[44px] items-center text-[0.88rem] text-text-muted transition-colors hover:text-text-primary md:inline md:min-h-0";
+
 function FooterLinks({ links }: { links: { href: string; label: string }[] }) {
   return (
     <>
       {links.map((link) => (
         <li key={link.href}>
-          <SiteLink
-            href={link.href}
-            className="flex min-h-[44px] items-center text-[0.88rem] text-text-muted transition-colors hover:text-text-primary md:inline md:min-h-0"
-          >
+          <SiteLink href={link.href} className={LINK_CLASS}>
             {link.label}
           </SiteLink>
         </li>
@@ -100,6 +101,7 @@ export default function Footer({ locale = "en" }: { locale?: Locale }) {
 
           <FooterColumn heading={f.legal}>
             <FooterLinks links={legalLinks} />
+            <CookieSettingsLink label={t.consent.title} className={LINK_CLASS} />
           </FooterColumn>
         </div>
       </div>

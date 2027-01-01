@@ -188,6 +188,20 @@ export const es: Dict = {
     "copyright": "© 2026 Study Brew. Todos los derechos reservados.",
     "tagline": "Hecho por alguien que aprende, para quienes aprenden."
   },
+  "consent": {
+    "banner": "Usamos cookies esenciales para que el sitio funcione y analítica opcional para ver qué páginas ayudan a la gente. ¿Quieres permitir la analítica?",
+    "policy": "Política de cookies",
+    "accept": "Aceptar todo",
+    "reject": "Rechazar opcionales",
+    "settings": "Ajustes",
+    "title": "Ajustes de cookies",
+    "essential": "Esenciales",
+    "essentialBody": "Hacen que el sitio funcione y recuerdan tu idioma.",
+    "alwaysOn": "Siempre activas",
+    "analytics": "Analítica",
+    "analyticsBody": "Nos muestra qué páginas visita la gente.",
+    "save": "Guardar ajustes"
+  },
   "waitlist": {
     "join": "Unirse a la lista",
     "note": "Sin spam. Un solo correo, cuando las notas estén listas.",

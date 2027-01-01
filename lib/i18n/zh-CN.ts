@@ -169,6 +169,21 @@ export const zhCN: Dict = {
     tagline: "学习者做的，为学习者而做。",
   },
 
+  consent: {
+    banner: "我们使用必要的 Cookie 让网站正常运行，也想用可选的分析工具，看看哪些页面对大家有帮助。可以开启分析吗？",
+    policy: "Cookie 政策",
+    accept: "全部接受",
+    reject: "拒绝可选项",
+    settings: "设置",
+    title: "Cookie 设置",
+    essential: "必要",
+    essentialBody: "让网站正常运行，并记住你的语言。",
+    alwaysOn: "始终开启",
+    analytics: "分析",
+    analyticsBody: "让我们知道大家看了哪些页面。",
+    save: "保存设置",
+  },
+
   waitlist: {
     join: "加入等候名单",
     note: "不发垃圾邮件。笔记准备好时，只发一封邮件。",

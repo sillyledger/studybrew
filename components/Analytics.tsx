@@ -2,18 +2,26 @@
 
 import { useEffect } from "react";
 import Script from "next/script";
+import { startConsent, useConsent } from "@/components/consentStore";
 import { useSearched } from "@/components/searchPrivacy";
 import { useKidsPage } from "@/components/useKidsPage";
+import { analyticsAllowed } from "@/lib/consent";
 import { GA_DISABLE_KEY } from "@/lib/site";
 
 // Set once Google's script has been added to this document.
 let loaded = false;
 
-/** Google Analytics, never on kids pages (lib/kids.ts) or with search text (searchPrivacy.ts). */
+/** Google Analytics, only when the visitor's country or choice allows it (consentStore.ts), never on kids pages (lib/kids.ts) or with search text (searchPrivacy.ts). */
 export default function Analytics() {
   const kids = useKidsPage(true);
   const searched = useSearched();
-  const blocked = kids || searched;
+  const { choice, askFirst } = useConsent();
+  const blocked = kids || searched || !analyticsAllowed(choice, askFirst);
+
+  // Kids pages have no analytics to decide about, so nothing is looked up there.
+  useEffect(() => {
+    if (!kids) startConsent();
+  }, [kids]);
 
   useEffect(() => {
     (window as unknown as Record<string, unknown>)[GA_DISABLE_KEY] = blocked;

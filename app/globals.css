@@ -250,3 +250,11 @@ html[lang="zh-CN"] h3 { line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) {
   .home-fade { animation: none; }
 }
+
+/* The cookie banner and cookie settings (components/CookieCard.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cookie-card-in {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+  .cookie-card { animation: cookie-card-in 0.25s ease-out; }
+}

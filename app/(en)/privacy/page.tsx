@@ -83,7 +83,7 @@ export default function PrivacyPolicyPage() {
           The app (app.studybrew.co) has no tracking or analytics. It only uses
           cookies to keep you signed in and remember your language. Our website
           (studybrew.co) uses Google Analytics to count visits, but not on our
-          pages for kids. See our{" "}
+          pages for kids. In Europe, we only do this if you accept. See our{" "}
           <Link className={a} href="/cookies">
             Cookie Policy
           </Link>

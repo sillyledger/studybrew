@@ -188,6 +188,20 @@ export const ko: Dict = {
     "copyright": "© 2026 Study Brew. All rights reserved.",
     "tagline": "학습자가 학습자를 위해 만들었어요."
   },
+  "consent": {
+    "banner": "사이트가 작동하는 데 꼭 필요한 쿠키와, 어떤 페이지가 도움이 되는지 알아보는 선택 분석을 사용해요. 분석을 허용할까요?",
+    "policy": "쿠키 정책",
+    "accept": "모두 허용",
+    "reject": "선택 항목 거부",
+    "settings": "설정",
+    "title": "쿠키 설정",
+    "essential": "필수",
+    "essentialBody": "사이트가 작동하게 하고 언어를 기억해요.",
+    "alwaysOn": "항상 켜짐",
+    "analytics": "분석",
+    "analyticsBody": "사람들이 어떤 페이지를 보는지 알려 줘요.",
+    "save": "설정 저장"
+  },
   "waitlist": {
     "join": "대기자 명단 등록",
     "note": "스팸은 없어요. 노트가 준비되면 이메일 한 통만 보내 드려요.",

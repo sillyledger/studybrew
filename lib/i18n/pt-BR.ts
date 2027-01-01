@@ -188,6 +188,20 @@ export const ptBR: Dict = {
     "copyright": "© 2026 Study Brew. Todos os direitos reservados.",
     "tagline": "Feito por quem aprende, para quem aprende."
   },
+  "consent": {
+    "banner": "Usamos cookies essenciais para manter o site funcionando e análises opcionais para ver quais páginas ajudam as pessoas. Quer permitir as análises?",
+    "policy": "Política de Cookies",
+    "accept": "Aceitar tudo",
+    "reject": "Recusar opcionais",
+    "settings": "Configurações",
+    "title": "Configurações de cookies",
+    "essential": "Essenciais",
+    "essentialBody": "Mantêm o site funcionando e lembram seu idioma.",
+    "alwaysOn": "Sempre ativos",
+    "analytics": "Análises",
+    "analyticsBody": "Mostram quais páginas as pessoas visitam.",
+    "save": "Salvar configurações"
+  },
   "waitlist": {
     "join": "Entrar na lista",
     "note": "Sem spam. Um único e-mail, quando as notas estiverem prontas.",

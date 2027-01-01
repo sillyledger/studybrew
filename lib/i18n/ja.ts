@@ -188,6 +188,20 @@ export const ja: Dict = {
     "copyright": "© 2026 Study Brew. All rights reserved.",
     "tagline": "学習者が、学習者のために作っています。"
   },
+  "consent": {
+    "banner": "サイトを動かすために必要なCookieと、どのページが役に立っているかを知るための任意のアクセス解析を使っています。アクセス解析を許可しますか？",
+    "policy": "Cookieポリシー",
+    "accept": "すべて許可",
+    "reject": "任意のものを拒否",
+    "settings": "設定",
+    "title": "Cookieの設定",
+    "essential": "必須",
+    "essentialBody": "サイトを動かし、選んだ言語を覚えておきます。",
+    "alwaysOn": "常にオン",
+    "analytics": "アクセス解析",
+    "analyticsBody": "どのページが見られているかがわかります。",
+    "save": "設定を保存"
+  },
   "waitlist": {
     "join": "順番待ちに登録",
     "note": "迷惑メールは送りません。準備ができたら、一度だけお知らせします。",

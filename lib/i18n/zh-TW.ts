@@ -185,6 +185,20 @@ export const zhTW: Dict = {
     "copyright": "© 2026 Study Brew. 保留所有權利。",
     "tagline": "學習者做的，為學習者而做。"
   },
+  "consent": {
+    "banner": "我們使用必要的 Cookie 讓網站正常運作，也想用可選的分析工具，看看哪些頁面對大家有幫助。可以開啟分析嗎？",
+    "policy": "Cookie 政策",
+    "accept": "全部接受",
+    "reject": "拒絕可選項目",
+    "settings": "設定",
+    "title": "Cookie 設定",
+    "essential": "必要",
+    "essentialBody": "讓網站正常運作，並記住你的語言。",
+    "alwaysOn": "一律開啟",
+    "analytics": "分析",
+    "analyticsBody": "讓我們知道大家看了哪些頁面。",
+    "save": "儲存設定"
+  },
   "waitlist": {
     "join": "加入等候名單",
     "note": "不發垃圾郵件。筆記準備好時，只發一封郵件。",

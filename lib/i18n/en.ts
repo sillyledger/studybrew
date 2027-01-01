@@ -141,6 +141,22 @@ export const en = {
     tagline: "Made by a learner, for learners.",
   },
 
+  // The cookie banner and the cookie settings (components/CookieCard.tsx). The title is also the footer link.
+  consent: {
+    banner: "We use essential cookies to keep the site running, plus optional analytics to see which pages help people. Want to allow analytics?",
+    policy: "Cookie Policy",
+    accept: "Accept all",
+    reject: "Reject optional",
+    settings: "Settings",
+    title: "Cookie settings",
+    essential: "Essential",
+    essentialBody: "Keep the site running and remember your language.",
+    alwaysOn: "Always on",
+    analytics: "Analytics",
+    analyticsBody: "Show us which pages people visit.",
+    save: "Save settings",
+  },
+
   waitlist: {
     join: "Join waitlist",
     note: "No spam. One email, when notes are ready.",

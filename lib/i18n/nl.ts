@@ -188,6 +188,20 @@ export const nl: Dict = {
     "copyright": "© 2026 Study Brew. Alle rechten voorbehouden.",
     "tagline": "Gemaakt door een leerder, voor leerders."
   },
+  "consent": {
+    "banner": "We gebruiken noodzakelijke cookies om de site te laten werken, en optionele analytics om te zien welke pagina's mensen helpen. Wil je analytics toestaan?",
+    "policy": "Cookiebeleid",
+    "accept": "Alles accepteren",
+    "reject": "Optionele weigeren",
+    "settings": "Instellingen",
+    "title": "Cookie-instellingen",
+    "essential": "Noodzakelijk",
+    "essentialBody": "Laten de site werken en onthouden je taal.",
+    "alwaysOn": "Altijd aan",
+    "analytics": "Analytics",
+    "analyticsBody": "Laat ons zien welke pagina's mensen bezoeken.",
+    "save": "Instellingen opslaan"
+  },
   "waitlist": {
     "join": "Op de wachtlijst",
     "note": "Geen spam. Eén e-mail zodra Notities klaar zijn.",

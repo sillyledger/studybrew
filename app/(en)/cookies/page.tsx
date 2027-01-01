@@ -38,14 +38,20 @@ export default function CookiePolicyPage() {
         viewed, device type and approximate location. We turn off Google's
         advertising features, including Google signals and ad
         personalization. The website has no sign-in, so it sets no sign-in
-        cookies.
+        cookies. If you visit from the EU, Iceland, Liechtenstein, Norway, the
+        UK or Switzerland, we only use Google Analytics if you accept it. We use
+        your IP address to see which country you are in and decide whether to
+        show the cookie banner. Wherever you are, you can change your choice at
+        any time under Cookie settings at the bottom of our website pages,
+        except on our pages for kids.
       </p>
 
       <h2 className={h2}>Language and saved progress</h2>
       <p className={p}>
         We use one cookie, named sb-lang, to remember the language you choose.
-        The website and the app share it. It is not used for tracking. The word
-        game saves your progress in your own browser, and we don't receive it.
+        The website and the app share it. It is not used for tracking.
+        Another cookie, named sb-consent, remembers your cookie choice for 6
+        months. The word game saves your progress in your own browser, and we don't receive it.
         The app also saves a few small things in your browser, such as display
         settings and recently played audio. None of this is used for tracking.
       </p>
