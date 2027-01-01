@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <LegalLayout title="Cookie Policy" lastUpdated="November 30, 2026">
+    <LegalLayout title="Cookie Policy" lastUpdated="January 1, 2027">
       <LegalNotice />
 
       <p className={p}>
@@ -24,10 +24,10 @@ export default function CookiePolicyPage() {
 
       <h2 className={h2}>The app (app.studybrew.co)</h2>
       <p className={p}>
-        The app has no tracking or analytics. It only uses the cookies you
-        need to stay signed in. When you sign in, our sign-in provider
-        (Supabase) sets them so you stay signed in between visits. Without
-        them, you would need to sign in again on every page load.
+        The app has no tracking or analytics. It only uses cookies to keep
+        you signed in and remember your language. When you sign in, our sign-in
+        provider (Supabase) sets the sign-in cookies so you stay signed in
+        between visits. Without them, you would need to sign in again on every page load.
       </p>
 
       <h2 className={h2}>The website (studybrew.co)</h2>
@@ -39,6 +39,13 @@ export default function CookiePolicyPage() {
         advertising features, including Google signals and ad
         personalization. The website has no sign-in, so it sets no sign-in
         cookies.
+      </p>
+
+      <h2 className={h2}>Language and saved progress</h2>
+      <p className={p}>
+        We use one cookie, named sb-lang, to remember the language you choose.
+        The website and the app share it. It is not used for tracking. The word
+        game saves your progress in your own browser, and we don't receive it.
       </p>
 
       <h2 className={h2}>Spotify and Apple Podcasts players</h2>
@@ -69,8 +76,12 @@ export default function CookiePolicyPage() {
 
       <h2 className={h2}>Pages without analytics</h2>
       <p className={p}>
-        The Story Valley page (studybrew.co/stories/story-valley) loads no
-        analytics and sets no cookies.
+        These pages load no analytics, in any language: all Story Valley pages,
+        the Parents page, and the Stories page when you search or filter it to
+        Story Valley. They set no analytics or advertising cookies. If you
+        visited other pages on our website before, Google Analytics cookies from
+        those visits may still be in your browser, but nothing is sent to Google
+        from these pages.
       </p>
 
       <h2 className={h2}>What We Don't Use</h2>

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalLayout title="Privacy policy" lastUpdated="November 30, 2026">
+    <LegalLayout title="Privacy policy" lastUpdated="January 1, 2027">
       <LegalNotice />
 
       <p className={p}>
@@ -81,8 +81,9 @@ export default function PrivacyPolicyPage() {
         <li>We don&apos;t use your data to train AI.</li>
         <li>
           The app (app.studybrew.co) has no tracking or analytics. It only uses
-          the cookies you need to stay signed in. Our website (studybrew.co)
-          uses Google Analytics to count visits. See our{" "}
+          cookies to keep you signed in and remember your language. Our website
+          (studybrew.co) uses Google Analytics to count visits, but not on our
+          pages for kids. See our{" "}
           <Link className={a} href="/cookies">
             Cookie Policy
           </Link>
@@ -148,7 +149,19 @@ export default function PrivacyPolicyPage() {
 
       <h2 className={h2}>Children</h2>
       <p className={p}>
-        Study Brew is for adults and teenagers aged 13 and older.
+        The Study Brew app is for adults and teenagers aged 13 and older.
+      </p>
+      <p className={p}>
+        Story Valley, on our website, has stories for parents and children to
+        listen to together. Children don&apos;t need an account, and we
+        don&apos;t ask for their name, email or any other details. Story Valley
+        pages have no analytics and no ads. Like any website, our servers
+        receive basic technical data, such as an IP address, to show the page
+        and keep it safe.
+      </p>
+      <p className={p}>
+        If you think a child has given us personal information, email <Email />{" "}
+        and we will delete it.
       </p>
 
       <h2 className={h2}>Changes</h2>
